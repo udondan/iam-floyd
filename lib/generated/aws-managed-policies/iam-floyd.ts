@@ -904,6 +904,16 @@ export class AwsManagedPolicy {
     public static AmazonS3TablesReadOnlyAccess = 'AmazonS3TablesReadOnlyAccess';
     /** Service role policy used by the AWS Service Catalog service to provision products from Amazon SageMaker portfolio of products. Grants permissions to a set of related services including CodePipeline, CodeBuild, CodeCommit, Glue, CloudFormation, etc,. */
     public static AmazonSageMakerAdminServiceCatalogProductsServiceRolePolicy = 'AmazonSageMakerAdmin-ServiceCatalogProductsServiceRolePolicy';
+    /** Grants permissions for data preparation in Amazon SageMaker AI, including generating, transforming, evaluating, and labeling datasets with SageMaker jobs, and managing spaces for human review. */
+    public static AmazonSageMakerAIDataPreparationAccess = 'AmazonSageMakerAIDataPreparationAccess';
+    /** Grants permissions for evaluating models with retrieval from Amazon Bedrock Knowledge Bases in Amazon SageMaker AI, including reading and retrieving from Knowledge Bases, creating, versioning, and reading Amazon Bedrock prompt templates, and listing trial components to record evaluation lineage. */
+    public static AmazonSageMakerAIKnowledgeBaseEvaluationAccess = 'AmazonSageMakerAIKnowledgeBaseEvaluationAccess';
+    /** Grants permissions for deploying and customizing models in Amazon SageMaker AI, including updating endpoints, running inference benchmark and recommendation jobs, creating MLflow apps, configuring endpoint auto scaling with Application Auto Scaling (including its service-linked role) and Amazon CloudWatch alarms, deleting endpoint log groups in Amazon CloudWatch Logs, creating the SageMaker default Amazon S3 bucket, requesting SageMaker quota increases in Service Quotas, and updating AWS Lambda reward functions. */
+    public static AmazonSageMakerAIModelDeploymentAndCustomizationAccess = 'AmazonSageMakerAIModelDeploymentAndCustomizationAccess';
+    /** Grants permissions for prompt optimization in Amazon SageMaker AI, including creating and managing Amazon Bedrock prompt optimization jobs and prompt versions, AWS Lambda grader functions, and the pipeline executions that produce optimized prompts. */
+    public static AmazonSageMakerAIPromptOptimizationAccess = 'AmazonSageMakerAIPromptOptimizationAccess';
+    /** Grants the permissions an execution role needs to run model evaluation jobs in Amazon SageMaker AI on its own: reading evaluation datasets and writing results in Amazon S3, writing job logs in Amazon CloudWatch Logs, reading evaluation criteria and JumpStart models from SageMaker AI hubs, invoking Amazon Bedrock models, models served through the Amazon Bedrock Mantle OpenAI-compatible endpoint, SageMaker AI endpoints and custom scorer AWS Lambda functions, retrieving from Amazon Bedrock Knowledge Bases and reading Amazon Bedrock prompt templates for RAG evaluation, hosting JumpStart and fine-tuned candidates through SageMaker AI inference recommendation, benchmark and optimization jobs, recording results in MLflow and lineage, and passing a role to SageMaker AI for those jobs (IAM PassRole). */
+    public static AmazonSageMakerAIUnifiedEvaluationAccess = 'AmazonSageMakerAIUnifiedEvaluationAccess';
     /** Provides permissions for Amazon SageMaker Canvas to use AI services to support ready to use AI solutions. This policy will add more mutating permissions for services as Amazon SageMaker Canvas adds support. */
     public static AmazonSageMakerCanvasAIServicesAccess = 'AmazonSageMakerCanvasAIServicesAccess';
     /** This policy grants permissions to use Amazon Bedrock in SageMaker Canvas by providing access to downstream services such as S3. */
@@ -1134,6 +1144,8 @@ export class AwsManagedPolicy {
     public static AmazonZocaloReadOnlyAccess = 'AmazonZocaloReadOnlyAccess';
     /** Provides Amplify full access permissions to deploy Amplify backend resources (AWS AppSync, Amazon Cognito, Amazon S3 and other related services) via the AWS Cloud Development Kit (AWS CDK) */
     public static AmplifyBackendDeployFullAccess = 'service-role/AmplifyBackendDeployFullAccess';
+    /** Allows Amplify Gen 3 to call AWS services on your behalf. */
+    public static AmplifyGen3ServiceRolePolicy = 'service-role/AmplifyGen3ServiceRolePolicy';
     /** Provides full access to Claude Platform on AWS */
     public static AnthropicFullAccess = 'AnthropicFullAccess';
     /** Provides limited access to Claude Platform on AWS */
@@ -1566,6 +1578,10 @@ export class AwsManagedPolicy {
     public static AWSConnector = 'AWSConnector';
     /** Grants Amazon Continuum access to AWS services for discovering and reading configuration, assessing network reachability and security posture data in your account. */
     public static AWSContinuumCollectorServiceRolePolicy = 'aws-service-role/AWSContinuumCollectorServiceRolePolicy';
+    /** This is an Internal Managed Policy for AWS Continuum Configurations Service linked role. This policy grants Continuum access to read and describe the Organization structure for the Delegated Administrator assigned for the Continuum service. */
+    public static AWSContinuumConfigurationsServiceRolePolicy = 'aws-service-role/AWSContinuumConfigurationsServiceRolePolicy';
+    /** Grants Continuum for agents access to AWS Services to perform security assessments for AI agents. */
+    public static AWSContinuumForAgentsServiceRolePolicy = 'aws-service-role/AWSContinuumForAgentsServiceRolePolicy';
     /** Allows AWS Control Tower to call AWS services that provide automated account configuration and centralized governance on your behalf. */
     public static AWSControlTowerAccountServiceRolePolicy = 'aws-service-role/AWSControlTowerAccountServiceRolePolicy';
     /** AWS Control Tower enables AWS CloudTrail as a best practice and provides this role to AWS CloudTrail. AWS CloudTrail assumes this role to create and publish CloudTrail logs */
@@ -2816,6 +2832,8 @@ export class AwsManagedPolicy {
     public static CloudWatchOmniGrantEnforcementPolicy = 'CloudWatchOmniGrantEnforcementPolicy';
     /** Managed policy for customers to attach to CloudWatch Omni so that CloudWatch Omni features can make Bedrock Model Inference calls such as in Agent Playground or Evaluations */
     public static CloudWatchOmniModelInferencePolicy = 'CloudWatchOmniModelInferencePolicy';
+    /** Provides permissions to set up CloudWatch Omni in an AWS Organizations member account on behalf of the organization's administrator. */
+    public static CloudWatchOmniProvisioningPolicy = 'CloudWatchOmniProvisioningPolicy';
     /** Provides access to manage CloudWatch Omni spaces, view Applications Telemetry, and other Observability and Monitoring features through the new CloudWatch Omni Product */
     public static CloudWatchOmniSpaceAccessPolicy = 'CloudWatchOmniSpaceAccessPolicy';
     /** This policy provides user access to view OpenSearch dashboards on the CloudWatch Logs console. */
