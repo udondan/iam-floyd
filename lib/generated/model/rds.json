@@ -194,7 +194,8 @@
       "DownloadDBLogFilePortion",
       "ListTagsForResource",
       "DescribeRecommendationGroups",
-      "DescribeRecommendations"
+      "DescribeRecommendations",
+      "DescribeSchemas"
     ]
   },
   "actions": [
@@ -1405,6 +1406,13 @@
       "description": "Grants permission to return information about recommendations",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/USER_Recommendations.html"
+    },
+    {
+      "name": "DescribeSchemas",
+      "methodName": "toDescribeSchemas",
+      "description": "Grants permission to return the database schema metadata of an RDS resource that is opted in to AWS Schema Catalog schema discovery",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonrds.html"
     },
     {
       "name": "DisableInternetAccessGateway",

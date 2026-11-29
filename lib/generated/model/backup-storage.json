@@ -8,17 +8,23 @@
   "accessLevelList": {
     "Write": [
       "CommitBackupJob",
+      "DeleteChunk",
+      "DeleteObject",
       "DeleteObjects",
       "DescribeBackupJob",
       "GetBaseBackup",
       "GetChunk",
+      "GetChunks",
       "GetIncrementalBaseBackup",
       "GetObjectMetadata",
       "ListChunks",
+      "ListInProcessChunks",
+      "ListInProcessObjects",
       "ListObjects",
       "MountCapsule",
       "NotifyObjectComplete",
       "PutChunk",
+      "PutChunks",
       "PutObject",
       "StartObject",
       "UpdateObjectComplete"
@@ -29,6 +35,20 @@
       "name": "CommitBackupJob",
       "methodName": "toCommitBackupJob",
       "description": "Grants permission to commit backup job",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html"
+    },
+    {
+      "name": "DeleteChunk",
+      "methodName": "toDeleteChunk",
+      "description": "Grants permission to delete a chunk from a backup job",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html"
+    },
+    {
+      "name": "DeleteObject",
+      "methodName": "toDeleteObject",
+      "description": "Grants permission to delete an object from a backup job",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html"
     },
@@ -61,6 +81,13 @@
       "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html"
     },
     {
+      "name": "GetChunks",
+      "methodName": "toGetChunks",
+      "description": "Grants permission to get multiple chunks of data from a recovery point for a restore job",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html"
+    },
+    {
       "name": "GetIncrementalBaseBackup",
       "methodName": "toGetIncrementalBaseBackup",
       "description": "Grants permission to get incremental base backup",
@@ -78,6 +105,20 @@
       "name": "ListChunks",
       "methodName": "toListChunks",
       "description": "Grants permission to list data from a recovery point for a restore job",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html"
+    },
+    {
+      "name": "ListInProcessChunks",
+      "methodName": "toListInProcessChunks",
+      "description": "Grants permission to list the chunks uploaded so far for an in-progress backup job",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html"
+    },
+    {
+      "name": "ListInProcessObjects",
+      "methodName": "toListInProcessObjects",
+      "description": "Grants permission to list the objects uploaded so far for an in-progress backup job",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html"
     },
@@ -106,6 +147,13 @@
       "name": "PutChunk",
       "methodName": "toPutChunk",
       "description": "Grants permission to upload data to an AWS Backup-managed recovery point for a backup job",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html"
+    },
+    {
+      "name": "PutChunks",
+      "methodName": "toPutChunks",
+      "description": "Grants permission to upload multiple chunks of data to an AWS Backup-managed recovery point for a backup job",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-data-transfer.html"
     },

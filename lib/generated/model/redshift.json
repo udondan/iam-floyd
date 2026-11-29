@@ -68,6 +68,7 @@
       "GetClusterCredentials",
       "GetClusterCredentialsWithIAM",
       "JoinGroup",
+      "ModifyAccountAttributes",
       "ModifyAquaConfiguration",
       "ModifyAuthenticationProfile",
       "ModifyCluster",
@@ -126,6 +127,7 @@
       "DeauthorizeDataShare",
       "DeleteResourcePolicy",
       "JoinGroup",
+      "ModifyAccountAttributes",
       "ModifyClusterIamRoles",
       "PutResourcePolicy",
       "RejectDataShare",
@@ -373,7 +375,11 @@
       "methodName": "toCreateRedshiftIdcApplication",
       "description": "Grants permission to create a redshift idc application",
       "accessLevel": "Write",
-      "url": "https://docs.aws.amazon.com/redshift/latest/APIReference/API_CreateRedshiftIdcApplication.html"
+      "url": "https://docs.aws.amazon.com/redshift/latest/APIReference/API_CreateRedshiftIdcApplication.html",
+      "conditionMethods": [
+        "ifAwsRequestTag",
+        "ifAwsTagKeys"
+      ]
     },
     {
       "name": "CreateScheduledAction",
@@ -953,6 +959,13 @@
       "url": ""
     },
     {
+      "name": "ModifyAccountAttributes",
+      "methodName": "toModifyAccountAttributes",
+      "description": "Grants permission to modify the account-level settings for Amazon Redshift and Amazon Redshift Serverless in the current AWS Region",
+      "accessLevel": "Permissions management, Write",
+      "url": "https://docs.aws.amazon.com/redshift/latest/APIReference/API_ModifyAccountAttributes.html"
+    },
+    {
       "name": "ModifyAquaConfiguration",
       "methodName": "toModifyAquaConfiguration",
       "description": "Grants permission to modify the AQUA configuration of a cluster",
@@ -1237,7 +1250,11 @@
       "methodName": "toCreateQev2IdcApplication",
       "description": "Grants permission to create a qev2 idc application",
       "accessLevel": "Write",
-      "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-idp-connect.html"
+      "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-idp-connect.html",
+      "conditionMethods": [
+        "ifAwsRequestTag",
+        "ifAwsTagKeys"
+      ]
     },
     {
       "name": "CreateSavedQuery",
@@ -1760,7 +1777,9 @@
           "kind": "partition"
         }
       ],
-      "conditionMethods": [],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ],
       "cdkRef": {
         "module": "aws_redshift",
         "interface": "IQEV2IdcApplicationRef",
@@ -1795,7 +1814,9 @@
           "kind": "partition"
         }
       ],
-      "conditionMethods": [],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ],
       "cdkRef": {
         "module": "aws_redshift",
         "interface": "IRedshiftIdcApplicationRef",
@@ -2117,10 +2138,12 @@
         "toCreateHsmClientCertificate",
         "toCreateHsmConfiguration",
         "toCreateIntegration",
+        "toCreateRedshiftIdcApplication",
         "toCreateSnapshotCopyGrant",
         "toCreateSnapshotSchedule",
         "toCreateTags",
-        "toCreateUsageLimit"
+        "toCreateUsageLimit",
+        "toCreateQev2IdcApplication"
       ],
       "relatedResourceTypes": [],
       "keyLiteral": "aws:RequestTag/",
@@ -2174,6 +2197,7 @@
         "toDeleteHsmConfiguration",
         "toDeleteIntegration",
         "toDeletePartner",
+        "toDeleteRedshiftIdcApplication",
         "toDeleteSnapshotCopyGrant",
         "toDeleteSnapshotSchedule",
         "toDeleteTags",
@@ -2214,6 +2238,7 @@
         "toModifyEventSubscription",
         "toModifyIntegration",
         "toModifyLakehouseConfiguration",
+        "toModifyRedshiftIdcApplication",
         "toModifySnapshotCopyRetentionPeriod",
         "toModifySnapshotSchedule",
         "toModifyUsageLimit",
@@ -2231,8 +2256,10 @@
         "toRotateEncryptionKey",
         "toUpdatePartnerStatus",
         "toCancelQuerySession",
+        "toDeleteQev2IdcApplication",
         "toDescribeAutonomicsDenylist",
         "toModifyAutonomicsDenylist",
+        "toModifyQev2IdcApplication",
         "toViewQueriesInConsole"
       ],
       "relatedResourceTypes": [
@@ -2243,6 +2270,8 @@
         "hsmconfiguration",
         "integration",
         "parametergroup",
+        "qev2idcapplication",
+        "redshiftidcapplication",
         "securitygroup",
         "securitygroupingress-cidr",
         "securitygroupingress-ec2securitygroup",
@@ -2277,12 +2306,14 @@
         "toCreateHsmClientCertificate",
         "toCreateHsmConfiguration",
         "toCreateIntegration",
+        "toCreateRedshiftIdcApplication",
         "toCreateSnapshotCopyGrant",
         "toCreateSnapshotSchedule",
         "toCreateTags",
         "toCreateUsageLimit",
         "toDeleteTags",
-        "toRestoreFromClusterSnapshot"
+        "toRestoreFromClusterSnapshot",
+        "toCreateQev2IdcApplication"
       ],
       "relatedResourceTypes": [],
       "keyLiteral": "aws:TagKeys",
