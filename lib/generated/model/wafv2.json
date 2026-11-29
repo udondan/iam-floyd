@@ -638,6 +638,35 @@
       "conditionMethods": []
     },
     {
+      "name": "amplifygen3-app",
+      "methodName": "onAmplifygen3App",
+      "url": "https://docs.aws.amazon.com/waf/latest/APIReference/API_WebACL.html",
+      "arn": "arn:${Partition}:amplifygen3:${Region}:${Account}:app/${AppName}",
+      "placeholders": [
+        {
+          "placeholder": "AppName",
+          "name": "appName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": []
+    },
+    {
       "name": "apigateway",
       "methodName": "onApigateway",
       "url": "https://docs.aws.amazon.com/waf/latest/APIReference/API_WebACL.html",
@@ -714,6 +743,40 @@
         {
           "placeholder": "GraphQLAPIId",
           "name": "graphQLAPIId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": []
+    },
+    {
+      "name": "elb-proxy",
+      "methodName": "onElbProxy",
+      "url": "https://docs.aws.amazon.com/waf/latest/APIReference/API_WebACL.html",
+      "arn": "arn:${Partition}:elasticloadbalancing:${Region}:${Account}:proxy/${ProxyName}:${ProxyId}",
+      "placeholders": [
+        {
+          "placeholder": "ProxyName",
+          "name": "proxyName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "ProxyId",
+          "name": "proxyId",
           "kind": "required"
         },
         {

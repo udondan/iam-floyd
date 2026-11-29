@@ -16,6 +16,7 @@
       "ExportAutomatedReasoningPolicyVersion",
       "GenerateQuery",
       "GetAccountDataRetention",
+      "GetAccountDataRetentionStorage",
       "GetAdvancedPromptOptimizationJob",
       "GetAgent",
       "GetAgentActionGroup",
@@ -68,11 +69,18 @@
       "GetModelImportJob",
       "GetModelInvocationJob",
       "GetModelInvocationLoggingConfiguration",
+      "GetOrganizationDataRetentionStorage",
+      "GetProject",
+      "GetProjectDataRetentionStorage",
       "GetPrompt",
       "GetPromptRouter",
       "GetProvisionedModelThroughput",
       "GetRetrievalInstruction",
       "GetSession",
+      "GetTrustedAccessProgram",
+      "GetTrustedAccessProgramAccountEnrollment",
+      "GetTrustedAccessProgramOrganizationEnrollment",
+      "GetTrustedAccessProgramProjectEnrollment",
       "GetUseCaseForModelAccess",
       "InvokeAgent",
       "InvokeFlow",
@@ -92,6 +100,7 @@
       "RenderPrompt"
     ],
     "Write": [
+      "ArchiveProject",
       "AssociateAgentCollaborator",
       "AssociateAgentKnowledgeBase",
       "BatchDeleteAdvancedPromptOptimizationJob",
@@ -130,6 +139,7 @@
       "CreateModelEvaluationJob",
       "CreateModelImportJob",
       "CreateModelInvocationJob",
+      "CreateProject",
       "CreatePrompt",
       "CreatePromptRouter",
       "CreatePromptVersion",
@@ -137,6 +147,7 @@
       "CreateRetrievalInstruction",
       "CreateRetrievalInstructionVersion",
       "CreateSession",
+      "DeleteAccountDataRetentionStorage",
       "DeleteAgent",
       "DeleteAgentActionGroup",
       "DeleteAgentAlias",
@@ -165,6 +176,8 @@
       "DeleteMarketplaceModelAgreement",
       "DeleteMarketplaceModelEndpoint",
       "DeleteModelInvocationLoggingConfiguration",
+      "DeleteOrganizationDataRetentionStorage",
+      "DeleteProjectDataRetentionStorage",
       "DeletePrompt",
       "DeletePromptRouter",
       "DeleteProvisionedModelThroughput",
@@ -182,10 +195,16 @@
       "PrepareAgent",
       "PrepareFlow",
       "PutAccountDataRetention",
+      "PutAccountDataRetentionStorage",
       "PutEnforcedGuardrailConfiguration",
       "PutFoundationModelEntitlement",
       "PutInvocationStep",
       "PutModelInvocationLoggingConfiguration",
+      "PutOrganizationDataRetentionStorage",
+      "PutProjectDataRetentionStorage",
+      "PutTrustedAccessProgramAccountEnrollment",
+      "PutTrustedAccessProgramOrganizationEnrollment",
+      "PutTrustedAccessProgramProjectEnrollment",
       "PutUseCaseForModelAccess",
       "RegisterMarketplaceModelEndpoint",
       "Rerank",
@@ -194,6 +213,9 @@
       "StartAutomatedReasoningPolicyTestWorkflow",
       "StartFlowExecution",
       "StartIngestionJob",
+      "StartTrustedAccessProgramAccountApplication",
+      "StartTrustedAccessProgramOrganizationApplication",
+      "StartTrustedAccessProgramProjectApplication",
       "StopAdvancedPromptOptimizationJob",
       "StopEvaluationJob",
       "StopFlowExecution",
@@ -220,6 +242,7 @@
       "UpdateGuardrail",
       "UpdateKnowledgeBase",
       "UpdateMarketplaceModelEndpoint",
+      "UpdateProject",
       "UpdatePrompt",
       "UpdateProvisionedModelThroughput",
       "UpdateRetrievalInstruction",
@@ -274,12 +297,14 @@
       "ListModelEvaluationJobs",
       "ListModelImportJobs",
       "ListModelInvocationJobs",
+      "ListProjects",
       "ListPromptRouters",
       "ListPrompts",
       "ListProvisionedModelThroughputs",
       "ListRetrievalInstructionVersions",
       "ListRetrievalInstructions",
-      "ListSessions"
+      "ListSessions",
+      "ListTrustedAccessPrograms"
     ],
     "Tagging": [
       "TagResource",
@@ -303,6 +328,13 @@
       "description": "Grants permission to apply a guardrail",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "ArchiveProject",
+      "methodName": "toArchiveProject",
+      "description": "Grants permission to archive a Bedrock project",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ArchiveProject.html"
     },
     {
       "name": "AssociateAgentCollaborator",
@@ -627,6 +659,13 @@
       "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateModelInvocationJob.html"
     },
     {
+      "name": "CreateProject",
+      "methodName": "toCreateProject",
+      "description": "Grants permission to create a Bedrock project",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateProject.html"
+    },
+    {
       "name": "CreatePrompt",
       "methodName": "toCreatePrompt",
       "description": "Grants permission to create a prompt",
@@ -686,6 +725,13 @@
         "ifAwsRequestTag",
         "ifAwsTagKeys"
       ]
+    },
+    {
+      "name": "DeleteAccountDataRetentionStorage",
+      "methodName": "toDeleteAccountDataRetentionStorage",
+      "description": "Grants permission to delete the data retention storage configuration for an account",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteAccountDataRetentionStorage.html"
     },
     {
       "name": "DeleteAgent",
@@ -884,6 +930,20 @@
       "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteModelInvocationLoggingConfiguration.html"
     },
     {
+      "name": "DeleteOrganizationDataRetentionStorage",
+      "methodName": "toDeleteOrganizationDataRetentionStorage",
+      "description": "Grants permission to delete the data retention storage configuration for an organization",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteOrganizationDataRetentionStorage.html"
+    },
+    {
+      "name": "DeleteProjectDataRetentionStorage",
+      "methodName": "toDeleteProjectDataRetentionStorage",
+      "description": "Grants permission to delete the data retention storage configuration for a project",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteProjectDataRetentionStorage.html"
+    },
+    {
       "name": "DeletePrompt",
       "methodName": "toDeletePrompt",
       "description": "Grants permission to delete a prompt or its version",
@@ -973,6 +1033,13 @@
       "description": "Returns the account-wide data retention mode for Amazon Bedrock",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetAccountDataRetention.html"
+    },
+    {
+      "name": "GetAccountDataRetentionStorage",
+      "methodName": "toGetAccountDataRetentionStorage",
+      "description": "Grants permission to get the data retention storage configuration for an account",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetAccountDataRetentionStorage.html"
     },
     {
       "name": "GetAdvancedPromptOptimizationJob",
@@ -1339,6 +1406,27 @@
       "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetModelInvocationLoggingConfiguration.html"
     },
     {
+      "name": "GetOrganizationDataRetentionStorage",
+      "methodName": "toGetOrganizationDataRetentionStorage",
+      "description": "Grants permission to get the data retention storage configuration for an organization",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetOrganizationDataRetentionStorage.html"
+    },
+    {
+      "name": "GetProject",
+      "methodName": "toGetProject",
+      "description": "Grants permission to get a Bedrock project",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetProject.html"
+    },
+    {
+      "name": "GetProjectDataRetentionStorage",
+      "methodName": "toGetProjectDataRetentionStorage",
+      "description": "Grants permission to get the data retention storage configuration for a project",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetProjectDataRetentionStorage.html"
+    },
+    {
       "name": "GetPrompt",
       "methodName": "toGetPrompt",
       "description": "Grants permission to retrieve an existing prompt or its version",
@@ -1372,6 +1460,34 @@
       "description": "Grants permission to retrieve an existing session",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_GetSession.html"
+    },
+    {
+      "name": "GetTrustedAccessProgram",
+      "methodName": "toGetTrustedAccessProgram",
+      "description": "Grants permission to get a trusted access program",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetTrustedAccessProgram.html"
+    },
+    {
+      "name": "GetTrustedAccessProgramAccountEnrollment",
+      "methodName": "toGetTrustedAccessProgramAccountEnrollment",
+      "description": "Grants permission to get trusted access program enrollment for an account",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetTrustedAccessProgramAccountEnrollment.html"
+    },
+    {
+      "name": "GetTrustedAccessProgramOrganizationEnrollment",
+      "methodName": "toGetTrustedAccessProgramOrganizationEnrollment",
+      "description": "Grants permission to get trusted access program enrollment for an organization",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetTrustedAccessProgramOrganizationEnrollment.html"
+    },
+    {
+      "name": "GetTrustedAccessProgramProjectEnrollment",
+      "methodName": "toGetTrustedAccessProgramProjectEnrollment",
+      "description": "Grants permission to get trusted access program enrollment for a project",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetTrustedAccessProgramProjectEnrollment.html"
     },
     {
       "name": "GetUseCaseForModelAccess",
@@ -1668,7 +1784,10 @@
       "methodName": "toListFoundationModels",
       "description": "Grants permission to list Bedrock foundation models that you can use",
       "accessLevel": "List",
-      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListFoundationModels.html"
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListFoundationModels.html",
+      "conditionMethods": [
+        "ifProjectArn"
+      ]
     },
     {
       "name": "ListGuardrails",
@@ -1769,6 +1888,13 @@
       "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListModelInvocationJobs.html"
     },
     {
+      "name": "ListProjects",
+      "methodName": "toListProjects",
+      "description": "Grants permission to list Bedrock projects",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListProjects.html"
+    },
+    {
       "name": "ListPromptRouters",
       "methodName": "toListPromptRouters",
       "description": "Grants permission to list prompt routers that you can use",
@@ -1818,6 +1944,13 @@
       "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListTagsForResource.html"
     },
     {
+      "name": "ListTrustedAccessPrograms",
+      "methodName": "toListTrustedAccessPrograms",
+      "description": "Grants permission to list trusted access programs",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListTrustedAccessPrograms.html"
+    },
+    {
       "name": "OptimizePrompt",
       "methodName": "toOptimizePrompt",
       "description": "Grants permission to optimize a prompt with user input",
@@ -1849,6 +1982,13 @@
       ]
     },
     {
+      "name": "PutAccountDataRetentionStorage",
+      "methodName": "toPutAccountDataRetentionStorage",
+      "description": "Grants permission to set the data retention storage configuration for an account",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_PutAccountDataRetentionStorage.html"
+    },
+    {
       "name": "PutEnforcedGuardrailConfiguration",
       "methodName": "toPutEnforcedGuardrailConfiguration",
       "description": "Grants permission to set account-level enforced guardrail configuration",
@@ -1875,6 +2015,41 @@
       "description": "Grants permission to create an existing Invocation logging configuration",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_PutModelInvocationLoggingConfiguration.html"
+    },
+    {
+      "name": "PutOrganizationDataRetentionStorage",
+      "methodName": "toPutOrganizationDataRetentionStorage",
+      "description": "Grants permission to set the data retention storage configuration for an organization",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_PutOrganizationDataRetentionStorage.html"
+    },
+    {
+      "name": "PutProjectDataRetentionStorage",
+      "methodName": "toPutProjectDataRetentionStorage",
+      "description": "Grants permission to set the data retention storage configuration for a project",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_PutProjectDataRetentionStorage.html"
+    },
+    {
+      "name": "PutTrustedAccessProgramAccountEnrollment",
+      "methodName": "toPutTrustedAccessProgramAccountEnrollment",
+      "description": "Grants permission to set trusted access program enrollment preferences for an account",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_PutTrustedAccessProgramAccountEnrollment.html"
+    },
+    {
+      "name": "PutTrustedAccessProgramOrganizationEnrollment",
+      "methodName": "toPutTrustedAccessProgramOrganizationEnrollment",
+      "description": "Grants permission to set trusted access program enrollment preferences for an organization",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_PutTrustedAccessProgramOrganizationEnrollment.html"
+    },
+    {
+      "name": "PutTrustedAccessProgramProjectEnrollment",
+      "methodName": "toPutTrustedAccessProgramProjectEnrollment",
+      "description": "Grants permission to set trusted access program enrollment preferences for a project",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_PutTrustedAccessProgramProjectEnrollment.html"
     },
     {
       "name": "PutUseCaseForModelAccess",
@@ -1938,6 +2113,27 @@
       "description": "Grants permission to start an ingestion job",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_StartIngestionJob.html"
+    },
+    {
+      "name": "StartTrustedAccessProgramAccountApplication",
+      "methodName": "toStartTrustedAccessProgramAccountApplication",
+      "description": "Grants permission to start a trusted access program application for an account",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_StartTrustedAccessProgramAccountApplication.html"
+    },
+    {
+      "name": "StartTrustedAccessProgramOrganizationApplication",
+      "methodName": "toStartTrustedAccessProgramOrganizationApplication",
+      "description": "Grants permission to start a trusted access program application for an organization",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_StartTrustedAccessProgramOrganizationApplication.html"
+    },
+    {
+      "name": "StartTrustedAccessProgramProjectApplication",
+      "methodName": "toStartTrustedAccessProgramProjectApplication",
+      "description": "Grants permission to start a trusted access program application for a project",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_StartTrustedAccessProgramProjectApplication.html"
     },
     {
       "name": "StopAdvancedPromptOptimizationJob",
@@ -2122,6 +2318,13 @@
       "url": ""
     },
     {
+      "name": "UpdateProject",
+      "methodName": "toUpdateProject",
+      "description": "Grants permission to update a Bedrock project",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_UpdateProject.html"
+    },
+    {
       "name": "UpdatePrompt",
       "methodName": "toUpdatePrompt",
       "description": "Grants permission to update a prompt",
@@ -2159,7 +2362,7 @@
     {
       "name": "AllowVendedLogDeliveryForResource",
       "methodName": "toAllowVendedLogDeliveryForResource",
-      "description": "Grants permission to configure vended log delivery for a knowledge base",
+      "description": "Grants permission to configure vended log delivery for a knowledge base or project",
       "accessLevel": "Permissions management, Write",
       "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
     },
@@ -3566,6 +3769,25 @@
         }
       ],
       "conditionMethods": []
+    },
+    {
+      "name": "trusted-access-program",
+      "methodName": "onTrustedAccessProgram",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html",
+      "arn": "arn:${Partition}:bedrock::aws:trusted-access-program/${ProgramId}",
+      "placeholders": [
+        {
+          "placeholder": "ProgramId",
+          "name": "programId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": []
     }
   ],
   "conditions": [
@@ -3597,6 +3819,7 @@
         "toCreateModelEvaluationJob",
         "toCreateModelImportJob",
         "toCreateModelInvocationJob",
+        "toCreateProject",
         "toCreatePrompt",
         "toCreatePromptRouter",
         "toCreatePromptVersion",
@@ -3627,6 +3850,7 @@
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-globally-available",
       "relatedActionMethods": [
         "toApplyGuardrail",
+        "toArchiveProject",
         "toAssociateAgentCollaborator",
         "toAssociateAgentKnowledgeBase",
         "toBatchDeleteAdvancedPromptOptimizationJob",
@@ -3654,6 +3878,7 @@
         "toCreateModelCustomizationJob",
         "toCreateModelEvaluationJob",
         "toCreateModelInvocationJob",
+        "toCreateProject",
         "toCreatePromptRouter",
         "toCreatePromptVersion",
         "toCreateProvisionedModelThroughput",
@@ -3681,6 +3906,7 @@
         "toDeleteInvoke",
         "toDeleteKnowledgeBase",
         "toDeleteKnowledgeBaseDocuments",
+        "toDeleteProjectDataRetentionStorage",
         "toDeletePrompt",
         "toDeletePromptRouter",
         "toDeleteProvisionedModelThroughput",
@@ -3735,11 +3961,15 @@
         "toGetModelEvaluationJob",
         "toGetModelImportJob",
         "toGetModelInvocationJob",
+        "toGetProject",
+        "toGetProjectDataRetentionStorage",
         "toGetPrompt",
         "toGetPromptRouter",
         "toGetProvisionedModelThroughput",
         "toGetRetrievalInstruction",
         "toGetSession",
+        "toGetTrustedAccessProgram",
+        "toGetTrustedAccessProgramProjectEnrollment",
         "toIngestKnowledgeBaseDocuments",
         "toInvokeAgent",
         "toInvokeBlueprintOptimizationAsync",
@@ -3769,21 +3999,27 @@
         "toListFlowExecutions",
         "toListFlowVersions",
         "toListGuardrails",
+        "toListInferenceProfiles",
         "toListIngestionJobs",
         "toListInvocationSteps",
         "toListInvocations",
         "toListKnowledgeBaseDocuments",
+        "toListProjects",
         "toListPrompts",
         "toListRetrievalInstructionVersions",
         "toListTagsForResource",
+        "toListTrustedAccessPrograms",
         "toPrepareAgent",
         "toPrepareFlow",
         "toPutInvocationStep",
+        "toPutProjectDataRetentionStorage",
+        "toPutTrustedAccessProgramProjectEnrollment",
         "toRetrieve",
         "toStartAutomatedReasoningPolicyBuildWorkflow",
         "toStartAutomatedReasoningPolicyTestWorkflow",
         "toStartFlowExecution",
         "toStartIngestionJob",
+        "toStartTrustedAccessProgramProjectApplication",
         "toStopAdvancedPromptOptimizationJob",
         "toStopEvaluationJob",
         "toStopFlowExecution",
@@ -3809,6 +4045,7 @@
         "toUpdateFlowAlias",
         "toUpdateGuardrail",
         "toUpdateKnowledgeBase",
+        "toUpdateProject",
         "toUpdatePrompt",
         "toUpdateProvisionedModelThroughput",
         "toUpdateRetrievalInstruction",
@@ -3892,6 +4129,7 @@
         "toCreateModelEvaluationJob",
         "toCreateModelImportJob",
         "toCreateModelInvocationJob",
+        "toCreateProject",
         "toCreatePrompt",
         "toCreatePromptRouter",
         "toCreatePromptVersion",
@@ -3938,7 +4176,9 @@
       "description": "Filters access by the specified Data Retention Mode",
       "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html#amazonbedrock-policy-keys",
       "relatedActionMethods": [
-        "toPutAccountDataRetention"
+        "toCreateProject",
+        "toPutAccountDataRetention",
+        "toUpdateProject"
       ],
       "relatedResourceTypes": [],
       "keyLiteral": "DataRetentionMode",
@@ -4005,10 +4245,11 @@
     {
       "key": "bedrock:ModelArn",
       "methodName": "ifModelArn",
-      "description": "Filters access by the model that a stateful invocation runs, on the authorization whose resource is the project",
+      "description": "Filters access by the model associated with a request authorized against a project",
       "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html#amazonbedrock-policy-keys",
       "relatedActionMethods": [
-        "toInvokeModel"
+        "toInvokeModel",
+        "toInvokeModelWithResponseStream"
       ],
       "relatedResourceTypes": [],
       "keyLiteral": "ModelArn",
@@ -4022,10 +4263,15 @@
     {
       "key": "bedrock:ProjectArn",
       "methodName": "ifProjectArn",
-      "description": "Filters access by the project that a stateful invocation belongs to, on authorizations whose resource is the inference target it runs",
+      "description": "Filters access by the project associated with a request",
       "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html#amazonbedrock-policy-keys",
       "relatedActionMethods": [
-        "toInvokeModel"
+        "toGetFoundationModel",
+        "toGetInferenceProfile",
+        "toInvokeModel",
+        "toInvokeModelWithResponseStream",
+        "toListFoundationModels",
+        "toListInferenceProfiles"
       ],
       "relatedResourceTypes": [],
       "keyLiteral": "ProjectArn",
@@ -4053,6 +4299,32 @@
         "string"
       ],
       "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_ARN"
+    },
+    {
+      "key": "bedrock:Provider",
+      "methodName": "ifProvider",
+      "description": "Filters access by the provider of a trusted access program",
+      "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html#amazonbedrock-policy-keys",
+      "relatedActionMethods": [
+        "toGetTrustedAccessProgram",
+        "toGetTrustedAccessProgramAccountEnrollment",
+        "toGetTrustedAccessProgramOrganizationEnrollment",
+        "toGetTrustedAccessProgramProjectEnrollment",
+        "toPutTrustedAccessProgramAccountEnrollment",
+        "toPutTrustedAccessProgramOrganizationEnrollment",
+        "toPutTrustedAccessProgramProjectEnrollment",
+        "toStartTrustedAccessProgramAccountApplication",
+        "toStartTrustedAccessProgramOrganizationApplication",
+        "toStartTrustedAccessProgramProjectApplication"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "Provider",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
     },
     {
       "key": "bedrock:ServiceTier",
@@ -4088,6 +4360,25 @@
         "string"
       ],
       "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_ARN"
+    },
+    {
+      "key": "bedrock:TrustedAccessProgramOptIn",
+      "methodName": "ifTrustedAccessProgramOptIn",
+      "description": "Filters access by the requested trusted access program opt-in preference",
+      "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html#amazonbedrock-policy-keys",
+      "relatedActionMethods": [
+        "toPutTrustedAccessProgramAccountEnrollment",
+        "toPutTrustedAccessProgramOrganizationEnrollment",
+        "toPutTrustedAccessProgramProjectEnrollment"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "TrustedAccessProgramOptIn",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
     }
   ]
 }

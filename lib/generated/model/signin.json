@@ -299,6 +299,23 @@
   ],
   "conditions": [
     {
+      "key": "signin:MaxSigninSessionDuration",
+      "methodName": "ifMaxSigninSessionDuration",
+      "description": "Filters access by the maximum allowed sign-in session duration, in seconds, for OAuth-based authentication",
+      "url": "https://docs.aws.amazon.com/signin/latest/userguide/reference-signin-condition-keys.html",
+      "relatedActionMethods": [
+        "toCreateOAuth2Token"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "MaxSigninSessionDuration",
+      "valueKind": "numeric",
+      "defaultOperator": "NumericEquals",
+      "valueTypes": [
+        "number"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_Numeric"
+    },
+    {
       "key": "signin:OAuthClientAuthentication",
       "methodName": "ifOAuthClientAuthentication",
       "description": "Filters access by the client authentication method used in the OAuth token request",

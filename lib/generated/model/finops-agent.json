@@ -399,6 +399,167 @@
       "url": "https://docs.aws.amazon.com/finops-agent/"
     }
   ],
-  "resources": [],
+  "resources": [
+    {
+      "name": "agentspace",
+      "methodName": "onAgentspace",
+      "url": "https://docs.aws.amazon.com/finops-agent/",
+      "arn": "arn:${Partition}:finops-agent:${Region}:${Account}:agentspace/${AgentSpaceId}",
+      "placeholders": [
+        {
+          "placeholder": "AgentSpaceId",
+          "name": "agentSpaceId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": []
+    },
+    {
+      "name": "automation",
+      "methodName": "onAutomation",
+      "url": "https://docs.aws.amazon.com/finops-agent/",
+      "arn": "arn:${Partition}:finops-agent:${Region}:${Account}:agentspace/${AgentSpaceId}/automation/${AutomationId}",
+      "placeholders": [
+        {
+          "placeholder": "AgentSpaceId",
+          "name": "agentSpaceId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "AutomationId",
+          "name": "automationId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": []
+    },
+    {
+      "name": "connection",
+      "methodName": "onConnection",
+      "url": "https://docs.aws.amazon.com/finops-agent/",
+      "arn": "arn:${Partition}:finops-agent:${Region}:${Account}:agentspace/${AgentSpaceId}/connection/${ConnectionId}",
+      "placeholders": [
+        {
+          "placeholder": "AgentSpaceId",
+          "name": "agentSpaceId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "ConnectionId",
+          "name": "connectionId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": []
+    },
+    {
+      "name": "document",
+      "methodName": "onDocument",
+      "url": "https://docs.aws.amazon.com/finops-agent/",
+      "arn": "arn:${Partition}:finops-agent:${Region}:${Account}:agentspace/${AgentSpaceId}/document/${DocumentId}",
+      "placeholders": [
+        {
+          "placeholder": "AgentSpaceId",
+          "name": "agentSpaceId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "DocumentId",
+          "name": "documentId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": []
+    },
+    {
+      "name": "integration",
+      "methodName": "onIntegration",
+      "url": "https://docs.aws.amazon.com/finops-agent/",
+      "arn": "arn:${Partition}:finops-agent:${Region}:${Account}:integration/${IntegrationId}",
+      "placeholders": [
+        {
+          "placeholder": "IntegrationId",
+          "name": "integrationId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": []
+    }
+  ],
   "conditions": []
 }

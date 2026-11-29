@@ -132,10 +132,10 @@ s := statement.NewEc2(nil).
 
 Support for:
 
-- 464 Services
-- 23049 Actions
-- 2421 Resource Types
-- 2584 Condition keys
+- 465 Services
+- 23222 Actions
+- 2441 Resource Types
+- 2590 Condition keys
 
 <!-- /stats -->
 

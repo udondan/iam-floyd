@@ -18,18 +18,23 @@
     ],
     "Write": [
       "AssumeAccessProfile",
+      "CompleteExperimentRun",
       "CreateAccessGrant",
       "CreateAccessProfile",
       "CreateAlert",
       "CreateDomain",
       "CreateDomainAccessGrantForOrganization",
       "CreateDomainForOrganization",
+      "CreateExperiment",
       "CreateIngestionEndpoint",
       "CreateIntegration",
+      "CreateLookup",
       "CreateOmniAgentAsset",
       "CreateOmniDashboard",
+      "CreateOmniSlo",
       "CreateOmniThread",
       "CreateOneTimeDeepLinkCode",
+      "CreateProvisioningRolesForOrganization",
       "CreateResourceMetricsConfiguration",
       "CreateServiceLevelObjective",
       "CreateSpace",
@@ -44,13 +49,17 @@
       "DeleteDomain",
       "DeleteDomainAccessGrantForOrganization",
       "DeleteDomainForOrganization",
+      "DeleteExperiment",
+      "DeleteExperimentRun",
       "DeleteIngestionEndpoint",
       "DeleteInsightRules",
       "DeleteIntegration",
+      "DeleteLookup",
       "DeleteMetricDataQueryDefinition",
       "DeleteMetricStream",
       "DeleteOmniAgentAsset",
       "DeleteOmniDashboard",
+      "DeleteOmniSlo",
       "DeleteOmniThread",
       "DeleteResourceMetricsConfiguration",
       "DeleteServiceLevelObjective",
@@ -66,6 +75,7 @@
       "PutAnomalyDetector",
       "PutCompositeAlarm",
       "PutDashboard",
+      "PutExperimentRunResults",
       "PutInsightRule",
       "PutIntelligenceConfiguration",
       "PutLogAlarm",
@@ -79,10 +89,12 @@
       "QueryTraces",
       "SearchPrincipals",
       "SetAlarmState",
+      "StartExperimentRun",
       "StartMetricStreams",
       "StartOmniThreadSession",
       "StartTelemetryQuery",
       "StartTelemetryQuerySession",
+      "StopExperimentRun",
       "StopMetricStreams",
       "StopTelemetryQuery",
       "StopTelemetryQuerySession",
@@ -93,10 +105,13 @@
       "UpdateAlert",
       "UpdateDomain",
       "UpdateDomainForOrganization",
+      "UpdateExperiment",
       "UpdateIngestionEndpoint",
       "UpdateIntegration",
+      "UpdateLookup",
       "UpdateOmniAgentAsset",
       "UpdateOmniDashboard",
+      "UpdateOmniSlo",
       "UpdateOmniThread",
       "UpdatePreferences",
       "UpdateResourceMetricsConfiguration",
@@ -113,6 +128,7 @@
       "UpdateOTelEnrichment"
     ],
     "Read": [
+      "BatchGetOmniSloReport",
       "BatchGetServiceLevelIndicatorReport",
       "BatchGetServiceLevelObjectiveBudgetReport",
       "DescribeAlarmHistory",
@@ -133,10 +149,13 @@
       "GetDomain",
       "GetDomainAccessGrantForOrganization",
       "GetDomainForOrganization",
+      "GetExperiment",
+      "GetExperimentRun",
       "GetIngestionEndpoint",
       "GetInsightRuleReport",
       "GetIntegration",
       "GetIntelligenceConfiguration",
+      "GetLookup",
       "GetMetricData",
       "GetMetricDataQueryDefinition",
       "GetMetricStatistics",
@@ -145,6 +164,7 @@
       "GetMonitoringAssessment",
       "GetOmniAgentAsset",
       "GetOmniDashboard",
+      "GetOmniSlo",
       "GetOmniThread",
       "GetPreferences",
       "GetProfileRecords",
@@ -172,18 +192,25 @@
       "ListAlarmMuteRules",
       "ListAlertContributors",
       "ListAlerts",
+      "ListAnomalies",
       "ListDashboards",
       "ListDomainAccessGrantsForOrganization",
       "ListDomains",
+      "ListExperimentRuns",
+      "ListExperiments",
       "ListIngestionEndpoints",
+      "ListIntegrationTargets",
       "ListIntegrations",
+      "ListLookups",
       "ListMetricDataQueryDefinitions",
       "ListMetricStreams",
       "ListMetrics",
       "ListMonitoringAssessmentResults",
       "ListMonitoringAssessments",
+      "ListObservations",
       "ListOmniAgentAssets",
       "ListOmniDashboards",
+      "ListOmniSlos",
       "ListOmniThreads",
       "ListServiceLevelObjectives",
       "ListServices",
@@ -213,6 +240,13 @@
       ]
     },
     {
+      "name": "BatchGetOmniSloReport",
+      "methodName": "toBatchGetOmniSloReport",
+      "description": "Grants permission to get current reports for Omni SLOs",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_BatchGetOmniSloReport.html"
+    },
+    {
       "name": "BatchGetServiceLevelIndicatorReport",
       "methodName": "toBatchGetServiceLevelIndicatorReport",
       "description": "Grants permission to batch get service level indicator report",
@@ -225,6 +259,13 @@
       "description": "Grants permission to batch retrieve a service level objective budget report",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Application-Monitoring-Sections.html#ApplicationSignals-PreviewSDK"
+    },
+    {
+      "name": "CompleteExperimentRun",
+      "methodName": "toCompleteExperimentRun",
+      "description": "Grants permission to complete a run of an experiment",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_CompleteExperimentRun.html"
     },
     {
       "name": "CreateAccessGrant",
@@ -281,6 +322,18 @@
       "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_CreateDomainForOrganization.html"
     },
     {
+      "name": "CreateExperiment",
+      "methodName": "toCreateExperiment",
+      "description": "Grants permission to create an experiment",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_CreateExperiment.html",
+      "conditionMethods": [
+        "ifAwsRequestTag",
+        "ifAwsTagKeys",
+        "ifHasAccessGrant"
+      ]
+    },
+    {
       "name": "CreateIngestionEndpoint",
       "methodName": "toCreateIngestionEndpoint",
       "description": "Grants permission to create an ingestion endpoint",
@@ -294,6 +347,18 @@
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_CreateIntegration.html",
       "conditionMethods": [
+        "ifHasAccessGrant"
+      ]
+    },
+    {
+      "name": "CreateLookup",
+      "methodName": "toCreateLookup",
+      "description": "Grants permission to create a lookup",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_CreateLookup.html",
+      "conditionMethods": [
+        "ifAwsRequestTag",
+        "ifAwsTagKeys",
         "ifHasAccessGrant"
       ]
     },
@@ -318,6 +383,13 @@
       ]
     },
     {
+      "name": "CreateOmniSlo",
+      "methodName": "toCreateOmniSlo",
+      "description": "Grants permission to create an Omni SLO",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_CreateOmniSlo.html"
+    },
+    {
       "name": "CreateOmniThread",
       "methodName": "toCreateOmniThread",
       "description": "Grants permission to create an omni thread",
@@ -333,6 +405,13 @@
       "description": "Grants permission to create a one-time deep link code",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_CreateOneTimeDeepLinkCode.html"
+    },
+    {
+      "name": "CreateProvisioningRolesForOrganization",
+      "methodName": "toCreateProvisioningRolesForOrganization",
+      "description": "Grants permission to create the provisioning roles for an organization member account",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_CreateProvisioningRolesForOrganization.html"
     },
     {
       "name": "CreateResourceMetricsConfiguration",
@@ -443,6 +522,20 @@
       "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_DeleteDomainForOrganization.html"
     },
     {
+      "name": "DeleteExperiment",
+      "methodName": "toDeleteExperiment",
+      "description": "Grants permission to delete an experiment",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_DeleteExperiment.html"
+    },
+    {
+      "name": "DeleteExperimentRun",
+      "methodName": "toDeleteExperimentRun",
+      "description": "Grants permission to delete a run of an experiment",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_DeleteExperimentRun.html"
+    },
+    {
       "name": "DeleteIngestionEndpoint",
       "methodName": "toDeleteIngestionEndpoint",
       "description": "Grants permission to delete an ingestion endpoint",
@@ -462,6 +555,13 @@
       "description": "Grants permission to delete an integration",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_DeleteIntegration.html"
+    },
+    {
+      "name": "DeleteLookup",
+      "methodName": "toDeleteLookup",
+      "description": "Grants permission to delete a lookup",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_DeleteLookup.html"
     },
     {
       "name": "DeleteMetricDataQueryDefinition",
@@ -490,6 +590,13 @@
       "description": "Grants permission to delete an omni dashboard",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_DeleteOmniDashboard.html"
+    },
+    {
+      "name": "DeleteOmniSlo",
+      "methodName": "toDeleteOmniSlo",
+      "description": "Grants permission to delete an Omni SLO",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_DeleteOmniSlo.html"
     },
     {
       "name": "DeleteOmniThread",
@@ -697,6 +804,20 @@
       "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_GetDomainForOrganization.html"
     },
     {
+      "name": "GetExperiment",
+      "methodName": "toGetExperiment",
+      "description": "Grants permission to get an experiment",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_GetExperiment.html"
+    },
+    {
+      "name": "GetExperimentRun",
+      "methodName": "toGetExperimentRun",
+      "description": "Grants permission to get a run of an experiment",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_GetExperimentRun.html"
+    },
+    {
       "name": "GetIngestionEndpoint",
       "methodName": "toGetIngestionEndpoint",
       "description": "Grants permission to get an ingestion endpoint",
@@ -726,6 +847,13 @@
       "conditionMethods": [
         "ifHasAccessGrant"
       ]
+    },
+    {
+      "name": "GetLookup",
+      "methodName": "toGetLookup",
+      "description": "Grants permission to get a lookup",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_GetLookup.html"
     },
     {
       "name": "GetMetricData",
@@ -782,6 +910,13 @@
       "description": "Grants permission to get an omni dashboard",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_GetOmniDashboard.html"
+    },
+    {
+      "name": "GetOmniSlo",
+      "methodName": "toGetOmniSlo",
+      "description": "Grants permission to get an Omni SLO",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_GetOmniSlo.html"
     },
     {
       "name": "GetOmniThread",
@@ -957,6 +1092,16 @@
       ]
     },
     {
+      "name": "ListAnomalies",
+      "methodName": "toListAnomalies",
+      "description": "Grants permission to list anomalies",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_ListAnomalies.html",
+      "conditionMethods": [
+        "ifHasAccessGrant"
+      ]
+    },
+    {
       "name": "ListDashboards",
       "methodName": "toListDashboards",
       "description": "Grants permission to return a list of all CloudWatch dashboards in your account",
@@ -981,6 +1126,23 @@
       "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_ListDomains.html"
     },
     {
+      "name": "ListExperimentRuns",
+      "methodName": "toListExperimentRuns",
+      "description": "Grants permission to list the runs of an experiment",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_ListExperimentRuns.html"
+    },
+    {
+      "name": "ListExperiments",
+      "methodName": "toListExperiments",
+      "description": "Grants permission to list experiments",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_ListExperiments.html",
+      "conditionMethods": [
+        "ifHasAccessGrant"
+      ]
+    },
+    {
       "name": "ListIngestionEndpoints",
       "methodName": "toListIngestionEndpoints",
       "description": "Grants permission to list ingestion endpoints",
@@ -988,11 +1150,28 @@
       "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_ListIngestionEndpoints.html"
     },
     {
+      "name": "ListIntegrationTargets",
+      "methodName": "toListIntegrationTargets",
+      "description": "Grants permission to list the targets available on an integration",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_ListIntegrationTargets.html"
+    },
+    {
       "name": "ListIntegrations",
       "methodName": "toListIntegrations",
       "description": "Grants permission to list integrations",
       "accessLevel": "List",
       "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_ListIntegrations.html",
+      "conditionMethods": [
+        "ifHasAccessGrant"
+      ]
+    },
+    {
+      "name": "ListLookups",
+      "methodName": "toListLookups",
+      "description": "Grants permission to list lookups",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_ListLookups.html",
       "conditionMethods": [
         "ifHasAccessGrant"
       ]
@@ -1045,6 +1224,16 @@
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/permissions-reference-cw.html"
     },
     {
+      "name": "ListObservations",
+      "methodName": "toListObservations",
+      "description": "Grants permission to list observations",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_ListObservations.html",
+      "conditionMethods": [
+        "ifHasAccessGrant"
+      ]
+    },
+    {
       "name": "ListOmniAgentAssets",
       "methodName": "toListOmniAgentAssets",
       "description": "Grants permission to list agent assets",
@@ -1060,6 +1249,16 @@
       "description": "Grants permission to list omni dashboards",
       "accessLevel": "List",
       "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_ListOmniDashboards.html",
+      "conditionMethods": [
+        "ifHasAccessGrant"
+      ]
+    },
+    {
+      "name": "ListOmniSlos",
+      "methodName": "toListOmniSlos",
+      "description": "Grants permission to list Omni SLOs",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_ListOmniSlos.html",
       "conditionMethods": [
         "ifHasAccessGrant"
       ]
@@ -1184,6 +1383,13 @@
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_PutDashboard.html"
     },
     {
+      "name": "PutExperimentRunResults",
+      "methodName": "toPutExperimentRunResults",
+      "description": "Grants permission to report results for a run of an experiment",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_PutExperimentRunResults.html"
+    },
+    {
       "name": "PutInsightRule",
       "methodName": "toPutInsightRule",
       "description": "Grants permission to create a new insight rule or replace an existing insight rule",
@@ -1289,6 +1495,13 @@
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_SetAlarmState.html"
     },
     {
+      "name": "StartExperimentRun",
+      "methodName": "toStartExperimentRun",
+      "description": "Grants permission to start a run of an experiment",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_StartExperimentRun.html"
+    },
+    {
       "name": "StartMetricStreams",
       "methodName": "toStartMetricStreams",
       "description": "Grants permission to start all CloudWatch metric streams that you specify",
@@ -1331,6 +1544,13 @@
       "conditionMethods": [
         "ifHasAccessGrant"
       ]
+    },
+    {
+      "name": "StopExperimentRun",
+      "methodName": "toStopExperimentRun",
+      "description": "Grants permission to stop a run of an experiment",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_StopExperimentRun.html"
     },
     {
       "name": "StopMetricStreams",
@@ -1412,6 +1632,13 @@
       "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_UpdateDomainForOrganization.html"
     },
     {
+      "name": "UpdateExperiment",
+      "methodName": "toUpdateExperiment",
+      "description": "Grants permission to update an experiment",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_UpdateExperiment.html"
+    },
+    {
       "name": "UpdateIngestionEndpoint",
       "methodName": "toUpdateIngestionEndpoint",
       "description": "Grants permission to update an ingestion endpoint",
@@ -1426,6 +1653,13 @@
       "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_UpdateIntegration.html"
     },
     {
+      "name": "UpdateLookup",
+      "methodName": "toUpdateLookup",
+      "description": "Grants permission to update a lookup",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_UpdateLookup.html"
+    },
+    {
       "name": "UpdateOmniAgentAsset",
       "methodName": "toUpdateOmniAgentAsset",
       "description": "Grants permission to update an agent asset",
@@ -1438,6 +1672,13 @@
       "description": "Grants permission to update an omni dashboard",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_UpdateOmniDashboard.html"
+    },
+    {
+      "name": "UpdateOmniSlo",
+      "methodName": "toUpdateOmniSlo",
+      "description": "Grants permission to update an Omni SLO",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_UpdateOmniSlo.html"
     },
     {
       "name": "UpdateOmniThread",
@@ -1869,6 +2110,37 @@
       }
     },
     {
+      "name": "experiment",
+      "methodName": "onExperiment",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/Welcome.html",
+      "arn": "arn:${Partition}:cloudwatch:${Region}:${Account}:experiment/${ExperimentId}",
+      "placeholders": [
+        {
+          "placeholder": "ExperimentId",
+          "name": "experimentId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
       "name": "ingestion-endpoint",
       "methodName": "onIngestionEndpoint",
       "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/Welcome.html",
@@ -1977,6 +2249,42 @@
         "property": "integrationRef",
         "arn": "integrationArn"
       }
+    },
+    {
+      "name": "lookup",
+      "methodName": "onLookup",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/Welcome.html",
+      "arn": "arn:${Partition}:cloudwatch:${Region}:${Account}:lookup/${LookupName}/${LookupId}",
+      "placeholders": [
+        {
+          "placeholder": "LookupName",
+          "name": "lookupName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "LookupId",
+          "name": "lookupId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
     },
     {
       "name": "metric-query-definition",
@@ -2113,6 +2421,37 @@
         "property": "omniDashboardRef",
         "arn": "omniDashboardArn"
       }
+    },
+    {
+      "name": "omni-slo",
+      "methodName": "onOmniSlo",
+      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/Welcome.html",
+      "arn": "arn:${Partition}:cloudwatch:${Region}:${Account}:omni-slo/${SloId}",
+      "placeholders": [
+        {
+          "placeholder": "SloId",
+          "name": "sloId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
     },
     {
       "name": "organization-access-grant",
@@ -2324,6 +2663,9 @@
       "description": "Filters access by the presence of tags in the request",
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag",
       "relatedActionMethods": [
+        "toCreateExperiment",
+        "toCreateLookup",
+        "toCreateOmniSlo",
         "toCreateServiceLevelObjective",
         "toListManagedInsightRules",
         "toPutAlarmMuteRule",
@@ -2353,7 +2695,10 @@
       "description": "Filters access by tags associated with the resource",
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag",
       "relatedActionMethods": [
+        "toBatchGetOmniSloReport",
         "toBatchGetServiceLevelObjectiveBudgetReport",
+        "toCompleteExperimentRun",
+        "toCreateOmniSlo",
         "toDeleteAccessGrant",
         "toDeleteAccessProfile",
         "toDeleteAlarmMuteRule",
@@ -2363,13 +2708,17 @@
         "toDeleteDomain",
         "toDeleteDomainAccessGrantForOrganization",
         "toDeleteDomainForOrganization",
+        "toDeleteExperiment",
+        "toDeleteExperimentRun",
         "toDeleteIngestionEndpoint",
         "toDeleteInsightRules",
         "toDeleteIntegration",
+        "toDeleteLookup",
         "toDeleteMetricDataQueryDefinition",
         "toDeleteMetricStream",
         "toDeleteOmniAgentAsset",
         "toDeleteOmniDashboard",
+        "toDeleteOmniSlo",
         "toDeleteServiceLevelObjective",
         "toDeleteSpace",
         "toDeleteView",
@@ -2388,25 +2737,32 @@
         "toGetDomain",
         "toGetDomainAccessGrantForOrganization",
         "toGetDomainForOrganization",
+        "toGetExperiment",
+        "toGetExperimentRun",
         "toGetIngestionEndpoint",
         "toGetInsightRuleReport",
         "toGetIntegration",
+        "toGetLookup",
         "toGetMetricData",
         "toGetMetricDataQueryDefinition",
         "toGetMetricStream",
         "toGetOmniAgentAsset",
         "toGetOmniDashboard",
+        "toGetOmniSlo",
         "toGetProfileRecords",
         "toGetService",
         "toGetServiceLevelObjective",
         "toGetSpace",
         "toGetView",
         "toListAlarmMuteRules",
+        "toListExperimentRuns",
+        "toListIntegrationTargets",
         "toListMetrics",
         "toListTagsForResource",
         "toPutAlarmMuteRule",
         "toPutCompositeAlarm",
         "toPutDashboard",
+        "toPutExperimentRunResults",
         "toPutInsightRule",
         "toPutLogAlarm",
         "toPutMetricAlarm",
@@ -2415,7 +2771,9 @@
         "toPutMetricStream",
         "toPutProfileRecords",
         "toSetAlarmState",
+        "toStartExperimentRun",
         "toStartMetricStreams",
+        "toStopExperimentRun",
         "toStopMetricStreams",
         "toTagResource",
         "toUntagResource",
@@ -2423,10 +2781,13 @@
         "toUpdateAlert",
         "toUpdateDomain",
         "toUpdateDomainForOrganization",
+        "toUpdateExperiment",
         "toUpdateIngestionEndpoint",
         "toUpdateIntegration",
+        "toUpdateLookup",
         "toUpdateOmniAgentAsset",
         "toUpdateOmniDashboard",
+        "toUpdateOmniSlo",
         "toUpdateServiceLevelObjective",
         "toUpdateSpace",
         "toUpdateView",
@@ -2443,13 +2804,16 @@
         "dashboard",
         "dataset",
         "domain",
+        "experiment",
         "ingestion-endpoint",
         "insight-rule",
         "integration",
+        "lookup",
         "metric-query-definition",
         "metric-stream",
         "omni-agent-asset",
         "omni-dashboard",
+        "omni-slo",
         "organization-access-grant",
         "organization-domain",
         "service",
@@ -2472,6 +2836,9 @@
       "description": "Filters access by the presence of tags in the request",
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tagkeys",
       "relatedActionMethods": [
+        "toCreateExperiment",
+        "toCreateLookup",
+        "toCreateOmniSlo",
         "toCreateServiceLevelObjective",
         "toListManagedInsightRules",
         "toPutAlarmMuteRule",
@@ -2536,22 +2903,31 @@
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/reference_policies_condition-keys.html",
       "relatedActionMethods": [
         "toAssumeAccessProfile",
+        "toBatchGetOmniSloReport",
+        "toCompleteExperimentRun",
         "toCreateAccessGrant",
         "toCreateAccessProfile",
         "toCreateAlert",
         "toCreateDomainAccessGrantForOrganization",
+        "toCreateExperiment",
         "toCreateIntegration",
+        "toCreateLookup",
         "toCreateOmniAgentAsset",
         "toCreateOmniDashboard",
+        "toCreateOmniSlo",
         "toCreateOmniThread",
         "toCreateView",
         "toDeleteAccessGrant",
         "toDeleteAccessProfile",
         "toDeleteAlert",
         "toDeleteDomainAccessGrantForOrganization",
+        "toDeleteExperiment",
+        "toDeleteExperimentRun",
         "toDeleteIntegration",
+        "toDeleteLookup",
         "toDeleteOmniAgentAsset",
         "toDeleteOmniDashboard",
+        "toDeleteOmniSlo",
         "toDeleteOmniThread",
         "toDeleteView",
         "toGetAccessGrant",
@@ -2560,11 +2936,15 @@
         "toGetContextGraph",
         "toGetDomain",
         "toGetDomainAccessGrantForOrganization",
+        "toGetExperiment",
+        "toGetExperimentRun",
         "toGetIntegration",
         "toGetIntelligenceConfiguration",
+        "toGetLookup",
         "toGetMetricData",
         "toGetOmniAgentAsset",
         "toGetOmniDashboard",
+        "toGetOmniSlo",
         "toGetOmniThread",
         "toGetPreferences",
         "toGetProfileRecords",
@@ -2578,11 +2958,18 @@
         "toListAccessProfiles",
         "toListAlertContributors",
         "toListAlerts",
+        "toListAnomalies",
         "toListDomainAccessGrantsForOrganization",
+        "toListExperimentRuns",
+        "toListExperiments",
+        "toListIntegrationTargets",
         "toListIntegrations",
+        "toListLookups",
         "toListMetrics",
+        "toListObservations",
         "toListOmniAgentAssets",
         "toListOmniDashboards",
+        "toListOmniSlos",
         "toListOmniThreads",
         "toListSpaceAccess",
         "toListSpaces",
@@ -2591,12 +2978,15 @@
         "toListTelemetryFields",
         "toListTelemetryQuerySessions",
         "toListViews",
+        "toPutExperimentRunResults",
         "toPutIntelligenceConfiguration",
         "toPutRecords",
         "toSearchPrincipals",
+        "toStartExperimentRun",
         "toStartOmniThreadSession",
         "toStartTelemetryQuery",
         "toStartTelemetryQuerySession",
+        "toStopExperimentRun",
         "toStopTelemetryQuery",
         "toStopTelemetryQuerySession",
         "toSubmitFeedback",
@@ -2604,9 +2994,12 @@
         "toUntagResource",
         "toUpdateAccessProfile",
         "toUpdateAlert",
+        "toUpdateExperiment",
         "toUpdateIntegration",
+        "toUpdateLookup",
         "toUpdateOmniAgentAsset",
         "toUpdateOmniDashboard",
+        "toUpdateOmniSlo",
         "toUpdateOmniThread",
         "toUpdatePreferences",
         "toUpdateSpace",

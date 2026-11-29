@@ -1,27 +1,32 @@
 {
   "schemaVersion": 1,
-  "filename": "elbv2",
+  "filename": "elb-v2",
   "className": "ElasticloadbalancingV2",
   "name": "elasticloadbalancing-v2",
   "servicePrefix": "elasticloadbalancing",
-  "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_elbv2.html",
+  "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_elb-v2.html",
   "accessLevelList": {
     "Write": [
       "AddListenerCertificates",
       "AddTags",
       "AddTrustStoreRevocations",
+      "AssociateCertificate",
+      "CancelProxyVersionUpdate",
       "CreateListener",
       "CreateLoadBalancer",
+      "CreateProxy",
       "CreateRule",
       "CreateTargetGroup",
       "CreateTrustStore",
       "DeleteListener",
       "DeleteLoadBalancer",
+      "DeleteProxy",
       "DeleteRule",
       "DeleteSharedTrustStoreAssociation",
       "DeleteTargetGroup",
       "DeleteTrustStore",
       "DeregisterTargets",
+      "DisassociateCertificate",
       "ModifyCapacityReservation",
       "ModifyIpPools",
       "ModifyListener",
@@ -39,14 +44,24 @@
       "SetRulePriorities",
       "SetSecurityGroups",
       "SetSubnets",
+      "TagResource",
+      "UntagResource",
+      "UpdateProxyAttributes",
+      "UpdateProxyConfiguration",
+      "UpdateProxyNetworkConfiguration",
+      "UpdateProxyVersion",
       "AllowVendedLogDeliveryForResource",
+      "CreateProxyWafAssociation",
       "CreateWebACLAssociation",
+      "DeleteProxyWafAssociation",
       "DeleteWebACLAssociation",
       "SetWebAcl"
     ],
     "Tagging": [
       "AddTags",
-      "RemoveTags"
+      "RemoveTags",
+      "TagResource",
+      "UntagResource"
     ],
     "Read": [
       "DescribeAccountLimits",
@@ -64,14 +79,25 @@
       "DescribeTrustStoreAssociations",
       "DescribeTrustStoreRevocations",
       "DescribeTrustStores",
+      "GetProxy",
+      "GetProxyAttributes",
+      "GetProxyConfigurationContents",
+      "GetProxyUpdate",
       "GetResourcePolicy",
       "GetTrustStoreCaCertificatesBundle",
       "GetTrustStoreRevocationContent",
-      "GetLoadBalancerWebACL"
+      "ListTagsForResource",
+      "GetLoadBalancerWebACL",
+      "GetProxyWafAssociation"
     ],
     "List": [
       "DescribeLoadBalancers",
-      "DescribeWebACLAssociation"
+      "ListCertificateAssociations",
+      "ListProxies",
+      "ListProxyUpdates",
+      "ListProxyVersions",
+      "DescribeWebACLAssociation",
+      "ListProxyWafAssociations"
     ],
     "Permissions management": [
       "AllowVendedLogDeliveryForResource"
@@ -100,6 +126,20 @@
       "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_AddTrustStoreRevocations.html"
     },
     {
+      "name": "AssociateCertificate",
+      "methodName": "toAssociateCertificate",
+      "description": "Grants permission to associate an ACM certificate with a proxy",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/elb-proxy/latest/APIReference/API_AssociateCertificate.html"
+    },
+    {
+      "name": "CancelProxyVersionUpdate",
+      "methodName": "toCancelProxyVersionUpdate",
+      "description": "Grants permission to cancel an in-progress version update for a proxy",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/elb-proxy/latest/APIReference/API_CancelProxyVersionUpdate.html"
+    },
+    {
       "name": "CreateListener",
       "methodName": "toCreateListener",
       "description": "Grants permission to create a listener for the specified Application Load Balancer",
@@ -112,6 +152,13 @@
       "description": "Grants permission to create a load balancer",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_CreateLoadBalancer.html"
+    },
+    {
+      "name": "CreateProxy",
+      "methodName": "toCreateProxy",
+      "description": "Grants permission to create a proxy",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/elb-proxy/latest/APIReference/API_CreateProxy.html"
     },
     {
       "name": "CreateRule",
@@ -147,6 +194,13 @@
       "description": "Grants permission to delete the specified load balancer",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_DeleteLoadBalancer.html"
+    },
+    {
+      "name": "DeleteProxy",
+      "methodName": "toDeleteProxy",
+      "description": "Grants permission to delete a proxy",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/elb-proxy/latest/APIReference/API_DeleteProxy.html"
     },
     {
       "name": "DeleteRule",
@@ -296,6 +350,41 @@
       "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_DescribeTrustStores.html"
     },
     {
+      "name": "DisassociateCertificate",
+      "methodName": "toDisassociateCertificate",
+      "description": "Grants permission to disassociate an ACM certificate from a proxy",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/elb-proxy/latest/APIReference/API_DisassociateCertificate.html"
+    },
+    {
+      "name": "GetProxy",
+      "methodName": "toGetProxy",
+      "description": "Grants permission to get information about a proxy",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/elb-proxy/latest/APIReference/API_GetProxy.html"
+    },
+    {
+      "name": "GetProxyAttributes",
+      "methodName": "toGetProxyAttributes",
+      "description": "Grants permission to get the attributes of a proxy",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/elb-proxy/latest/APIReference/API_GetProxyAttributes.html"
+    },
+    {
+      "name": "GetProxyConfigurationContents",
+      "methodName": "toGetProxyConfigurationContents",
+      "description": "Grants permission to get the configuration file and configuration archive contents of a proxy",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/elb-proxy/latest/APIReference/API_GetProxyConfigurationContents.html"
+    },
+    {
+      "name": "GetProxyUpdate",
+      "methodName": "toGetProxyUpdate",
+      "description": "Grants permission to get information about a proxy update",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/elb-proxy/latest/APIReference/API_GetProxyUpdate.html"
+    },
+    {
       "name": "GetResourcePolicy",
       "methodName": "toGetResourcePolicy",
       "description": "Grants permission to retrieve the resource policy associated with the resource",
@@ -315,6 +404,41 @@
       "description": "Grants permission to retrieve a trust store revocation content",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_GetTrustStoreRevocationContent.html"
+    },
+    {
+      "name": "ListCertificateAssociations",
+      "methodName": "toListCertificateAssociations",
+      "description": "Grants permission to list the ACM certificate associations for a proxy",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/elb-proxy/latest/APIReference/API_ListCertificateAssociations.html"
+    },
+    {
+      "name": "ListProxies",
+      "methodName": "toListProxies",
+      "description": "Grants permission to list the proxies in your account",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/elb-proxy/latest/APIReference/API_ListProxies.html"
+    },
+    {
+      "name": "ListProxyUpdates",
+      "methodName": "toListProxyUpdates",
+      "description": "Grants permission to list the updates for a proxy",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/elb-proxy/latest/APIReference/API_ListProxyUpdates.html"
+    },
+    {
+      "name": "ListProxyVersions",
+      "methodName": "toListProxyVersions",
+      "description": "Grants permission to list the available proxy versions",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/elb-proxy/latest/APIReference/API_ListProxyVersions.html"
+    },
+    {
+      "name": "ListTagsForResource",
+      "methodName": "toListTagsForResource",
+      "description": "Grants permission to list the tags for a proxy",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/elb-proxy/latest/APIReference/API_ListTagsForResource.html"
     },
     {
       "name": "ModifyCapacityReservation",
@@ -436,6 +560,48 @@
       "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_SetSubnets.html"
     },
     {
+      "name": "TagResource",
+      "methodName": "toTagResource",
+      "description": "Grants permission to add tags to a proxy",
+      "accessLevel": "Tagging, Write",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/elb-proxy/latest/APIReference/API_TagResource.html"
+    },
+    {
+      "name": "UntagResource",
+      "methodName": "toUntagResource",
+      "description": "Grants permission to remove tags from a proxy",
+      "accessLevel": "Tagging, Write",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/elb-proxy/latest/APIReference/API_UntagResource.html"
+    },
+    {
+      "name": "UpdateProxyAttributes",
+      "methodName": "toUpdateProxyAttributes",
+      "description": "Grants permission to update the attributes of a proxy",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/elb-proxy/latest/APIReference/API_UpdateProxyAttributes.html"
+    },
+    {
+      "name": "UpdateProxyConfiguration",
+      "methodName": "toUpdateProxyConfiguration",
+      "description": "Grants permission to update the configuration of a proxy",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/elb-proxy/latest/APIReference/API_UpdateProxyConfiguration.html"
+    },
+    {
+      "name": "UpdateProxyNetworkConfiguration",
+      "methodName": "toUpdateProxyNetworkConfiguration",
+      "description": "Grants permission to update the network configuration of a proxy",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/elb-proxy/latest/APIReference/API_UpdateProxyNetworkConfiguration.html"
+    },
+    {
+      "name": "UpdateProxyVersion",
+      "methodName": "toUpdateProxyVersion",
+      "description": "Grants permission to update the version of a proxy",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/elb-proxy/latest/APIReference/API_UpdateProxyVersion.html"
+    },
+    {
       "name": "AllowVendedLogDeliveryForResource",
       "methodName": "toAllowVendedLogDeliveryForResource",
       "description": "Grants permission to configure vended log delivery for load balancers",
@@ -443,11 +609,25 @@
       "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_AllowVendedLogDeliveryForResource.html"
     },
     {
+      "name": "CreateProxyWafAssociation",
+      "methodName": "toCreateProxyWafAssociation",
+      "description": "Grants permission to associate a WAF web ACL with a proxy",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/waf/latest/developerguide/security_iam_service-with-iam.html#security_iam_action-AssociateWebACL"
+    },
+    {
       "name": "CreateWebACLAssociation",
       "methodName": "toCreateWebACLAssociation",
       "description": "Grants permission to associate WAF WebACL to the specified load balancer",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/waf/latest/developerguide/security_iam_service-with-iam.html#security_iam_action-AssociateWebACL"
+    },
+    {
+      "name": "DeleteProxyWafAssociation",
+      "methodName": "toDeleteProxyWafAssociation",
+      "description": "Grants permission to disassociate a WAF web ACL from a proxy",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/waf/latest/developerguide/security_iam_service-with-iam.html#security_iam_action-DisassociateWebACL"
     },
     {
       "name": "DeleteWebACLAssociation",
@@ -469,6 +649,20 @@
       "description": "Grants permission to retrieve the WAF WebACL associated to the specified load balancer",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/waf/latest/developerguide/security_iam_service-with-iam.html#security_iam_action-AssociateWebACL"
+    },
+    {
+      "name": "GetProxyWafAssociation",
+      "methodName": "toGetProxyWafAssociation",
+      "description": "Grants permission to get the WAF web ACL associated with a proxy",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/waf/latest/developerguide/security_iam_service-with-iam.html#security_iam_action-GetWebACLForResource"
+    },
+    {
+      "name": "ListProxyWafAssociations",
+      "methodName": "toListProxyWafAssociations",
+      "description": "Grants permission to list the proxies associated with a WAF web ACL",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/waf/latest/developerguide/security_iam_service-with-iam.html#security_iam_action-ListResourcesForWebACL"
     },
     {
       "name": "SetWebAcl",
@@ -811,6 +1005,42 @@
       ]
     },
     {
+      "name": "proxy",
+      "methodName": "onProxy",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/",
+      "arn": "arn:${Partition}:elasticloadbalancing:${Region}:${Account}:proxy/${ProxyName}:${ProxyId}",
+      "placeholders": [
+        {
+          "placeholder": "ProxyName",
+          "name": "proxyName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "ProxyId",
+          "name": "proxyId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
       "name": "targetgroup",
       "methodName": "onTargetgroup",
       "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html",
@@ -895,10 +1125,12 @@
         "toAddTags",
         "toCreateListener",
         "toCreateLoadBalancer",
+        "toCreateProxy",
         "toCreateRule",
         "toCreateTargetGroup",
         "toCreateTrustStore",
-        "toRemoveTags"
+        "toRemoveTags",
+        "toTagResource"
       ],
       "relatedResourceTypes": [],
       "keyLiteral": "aws:RequestTag/",
@@ -919,21 +1151,33 @@
         "toAddListenerCertificates",
         "toAddTags",
         "toAddTrustStoreRevocations",
+        "toAssociateCertificate",
+        "toCancelProxyVersionUpdate",
         "toCreateListener",
         "toCreateLoadBalancer",
+        "toCreateProxy",
         "toCreateRule",
         "toCreateTargetGroup",
         "toCreateTrustStore",
         "toDeleteListener",
         "toDeleteLoadBalancer",
+        "toDeleteProxy",
         "toDeleteRule",
         "toDeleteSharedTrustStoreAssociation",
         "toDeleteTargetGroup",
         "toDeleteTrustStore",
         "toDeregisterTargets",
+        "toDisassociateCertificate",
+        "toGetProxy",
+        "toGetProxyAttributes",
+        "toGetProxyConfigurationContents",
+        "toGetProxyUpdate",
         "toGetResourcePolicy",
         "toGetTrustStoreCaCertificatesBundle",
         "toGetTrustStoreRevocationContent",
+        "toListCertificateAssociations",
+        "toListProxyUpdates",
+        "toListTagsForResource",
         "toModifyCapacityReservation",
         "toModifyIpPools",
         "toModifyListener",
@@ -951,6 +1195,12 @@
         "toSetRulePriorities",
         "toSetSecurityGroups",
         "toSetSubnets",
+        "toTagResource",
+        "toUntagResource",
+        "toUpdateProxyAttributes",
+        "toUpdateProxyConfiguration",
+        "toUpdateProxyNetworkConfiguration",
+        "toUpdateProxyVersion",
         "toCreateWebACLAssociation",
         "toDeleteWebACLAssociation",
         "toGetLoadBalancerWebACL"
@@ -964,6 +1214,7 @@
         "loadbalancer/app/",
         "loadbalancer/gwy/",
         "loadbalancer/net/",
+        "proxy",
         "targetgroup",
         "truststore"
       ],
@@ -985,10 +1236,13 @@
         "toAddTags",
         "toCreateListener",
         "toCreateLoadBalancer",
+        "toCreateProxy",
         "toCreateRule",
         "toCreateTargetGroup",
         "toCreateTrustStore",
-        "toRemoveTags"
+        "toRemoveTags",
+        "toTagResource",
+        "toUntagResource"
       ],
       "relatedResourceTypes": [],
       "keyLiteral": "aws:TagKeys",
