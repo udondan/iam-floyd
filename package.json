@@ -55,7 +55,7 @@
     "cheerio": "1.2.0",
     "colors": "1.4.0",
     "eslint": "10.15.0",
-    "eslint-config-prettier": "10.1.8",
+    "eslint-config-prettier": "10.1.9",
     "eslint-plugin-prettier": "5.5.7",
     "glob": "14.0.6",
     "globals": "17.14.0",
