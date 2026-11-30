@@ -199,6 +199,10 @@ The [documentation][documentation] explains all features, with examples in every
 
 [![Auto completion demo](https://raw.githubusercontent.com/udondan/iam-floyd/main/docs/movie-preview.png)](https://www.youtube.com/watch?v=4dHY8qPHbKA 'Auto completion demo')
 
+## Security and contributing
+
+Please report vulnerabilities as described in [SECURITY.md](https://github.com/udondan/iam-floyd/blob/main/SECURITY.md). [CONTRIBUTING.md](https://github.com/udondan/iam-floyd/blob/main/CONTRIBUTING.md) explains the setup, the tests and the rules for commits.
+
 ## License
 
 IAM Floyd is licensed under [Apache License 2.0][license]. Dependencies might be released under different licenses.
