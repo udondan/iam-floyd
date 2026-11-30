@@ -1,5 +1,9 @@
 # AGENTS.md
 
+Read [CONTRIBUTING.md](CONTRIBUTING.md) first: its rules for setup, tests and commits apply to agents too.
+
+@CONTRIBUTING.md
+
 This file provides guidance to AI agents when working with code in this repository.
 
 ## Project Overview
@@ -103,7 +107,7 @@ make install         # clean + bun install
 ```bash
 make generate        # scrape AWS docs into lib/generated/model/ and emit (25hr cache)
 make generate-force  # NOCACHE=1 - ignores time-based cache
-make index-managed-policies  # regenerate AWS managed policies index
+make index-managed-policies  # regenerate AWS managed policies index (needs AWS credentials)
 make index-service-principals  # collect the service principals and check them with IAM (needs AWS credentials)
 make cdk-refs        # match the resource types of the model with the CDK reference interfaces
 make stats           # update the counts in README.md and docs from the model
@@ -185,8 +189,6 @@ The versions of the linters are pinned, so Renovate updates them: npm packages i
 
 qlty (`.qlty/qlty.toml`) checks the code smells (complexity of functions and files, many returns, nesting, duplicated code) with its default limits, and runs the plugins bandit, radarlint (Python, Java, Go) and gitleaks, which complement `bin/lint` and Trivy. Locally: `qlty smells --all` (no network) and `qlty check --all`. Restructure code with smells rather than raising the limits. Intended findings are excluded narrowly in `qlty.toml`, whole plugins per path with `[[exclude]]`, single rules with `[[triage]]`, each with a comment why. qlty doesn't scan the dependencies (no osv-scanner, which fails pull requests even over advisories without a fixed version): vulnerable dependencies are Dependabot alerts, which never block a pull request, and Trivy (`trivy.yml`). GitHub's dependency graph doesn't read `bun.lock`, so `dependency-submission.yml` submits the packages locked in `tooter/bun.lock`.
 
-The actions in the workflows are pinned to commit SHAs with the version as comment.
-
 ### CDK Variant
 
 ```bash
@@ -233,20 +235,6 @@ Each top-level key is the URL slug of a service's IAM docs page (e.g. `ec2`, `ss
 1. Find the service's URL slug from its IAM docs URL (e.g. `https://…/list_amazons3.html` → slug is `s3`).
 2. Add an entry to the `fixes` object in `lib/generator/fixes.ts`.
 3. Run `make generate-force` to regenerate with the fix applied.
-
-## File Modification Rules
-
-**CRITICAL: Never manually edit files in `lib/generated/`.**
-They are auto-generated from AWS documentation and will be overwritten on next `make generate` or `make emit`.
-
-Allowed manual edits:
-
-- `lib/shared/` - Core shared classes
-- `lib/collection/` - Predefined collections
-- `lib/generator/` - Generation logic and fixes
-- `bin/` - CLI scripts
-- `test/` - Integration test scripts
-- `examples/` - Example files and their `.result` counterparts
 
 ## Code Style
 
@@ -323,25 +311,12 @@ new Statement.S3()
 
 SWC is used for faster transpilation: `"ts-node": { "swc": true }` in `tsconfig.json`.
 
-## Git Commit Conventions
-
-Follow conventional commits:
-
-- `feat: description` - New features
-- `fix: description` - Bug fixes
-- `chore(deps): description` - Dependency updates
-- `docs: description` - Documentation changes
-- `refactor: description` - Code refactoring
-- Simple prose for automated updates: `"Updates AWS managed policies"`
-
-**Never commit directly to `main`**. Use a feature branch. Commits may fail spell-checking; add missing words with `dict-add <word>`.
-
 ## CI Workflows (`.github/workflows/`)
 
 - `generate.yml` - Weekly on Sunday: scrapes AWS docs, opens a `feat:` PR with `automerge` label if the model changed
 - `index-managed-policies.yml` - Weekly on Sunday: updates managed policies and service principals, opens a `feat:` PR with `automerge` label
 - `release-please.yml` - On push to main: release-please maintains the release PR (version in `package.json` and `docs/source/conf.py`, `CHANGELOG.md`). After each run, `bin/changelog-add-iam-changes` adds the changes of the managed policies and the model since the last release to the new changelog entry of the PR. Merging the PR creates the tag and a draft release, and starts `publish.yml` with the tag
-- `automerge-schedule.yml` - Weekly on Monday: merges the release PR
+- `automerge-schedule.yml` - Weekly on Monday: enables auto-merge on the release PR
 - `test.yml` - On PR: `make install lint` (job `lint`), `make install coverage test-unit` + `make lint-cdk` + `make coverage-cdk` + CDK deploy test + `make build test-typescript-cdk` with the minimum aws-cdk-lib of `lib/generated/cdk-refs.json` + `make package-jsii test-jsii` per language + `make package-native test-transpile` against the built Python, Java, .NET and Go packages + `make coverage-native` per language. The tests start only after `lint` passed, and on PR only if the job `changes` (`dorny/paths-filter`) found a changed code or build file; when the code or the packages start depending on another file, add it to that filter, or the tests silently skip. Every job except `required` waits for `boarding-gate` (job name `Queue`) and fails in its first step if the gate failed; the gate is skipped for forks and on push to main. The coverage goes to Codecov, the job `coverage` waits for its checks. The job `required` is the check the ruleset requires. On push to main: `lint`, `coverage`, `test-unit`, `coverage-cdk` and `coverage-native` without AWS, for the coverage of main
 - `publish.yml` - Started by `release-please.yml` with a tag: builds the packages from the tag without testing them again, publishes to npm, PyPI, NuGet, Maven Central and the Go module proxy on GitHub Pages, sets the notes of the release from `CHANGELOG.md` and publishes the release. Trusted publishing on npm, PyPI and NuGet is configured for this file
 - `.github/actions/package-iam-floyd`, `.github/actions/package-cdk-iam-floyd` - The setup and build steps of the native and the jsii packages, shared by `test.yml` and `publish.yml`. They are referenced with `$/` (from the commit of the workflow, not the checked-out tag), which actionlint doesn't support yet (`.github/actionlint.yaml` ignores the error)
