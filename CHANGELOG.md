@@ -13,6 +13,241 @@
 
 * **deps:** override minimatch for test-exclude to 11.0.9 ([#2484](https://github.com/udondan/iam-floyd/issues/2484)) ([ad630ad](https://github.com/udondan/iam-floyd/commit/ad630ad1e130da528a54d1f1e7b540c92a8fbedf))
 
+---
+
+**New AWS managed policies:**
+
+- AWSContinuumConfigurationsServiceRolePolicy
+- AWSContinuumForAgentsServiceRolePolicy
+- AmazonSageMakerAIDataPreparationAccess
+- AmazonSageMakerAIKnowledgeBaseEvaluationAccess
+- AmazonSageMakerAIModelDeploymentAndCustomizationAccess
+- AmazonSageMakerAIPromptOptimizationAccess
+- AmazonSageMakerAIUnifiedEvaluationAccess
+- AmplifyGen3ServiceRolePolicy
+- CloudWatchOmniProvisioningPolicy
+
+---
+
+**New service principals:**
+
+- continuum.amazonaws.com
+- ops.athena.amazonaws.com
+
+---
+
+**New services:**
+
+- amplifygen3
+
+**New actions:**
+
+- amplifygen3:AcceptForkPullRequestDeployment
+- amplifygen3:AllowVendedLogDeliveryForResource
+- amplifygen3:AssociateWebACL
+- amplifygen3:CancelGradualRollout
+- amplifygen3:Connect
+- amplifygen3:CreateApp
+- amplifygen3:CreateDeployment
+- amplifygen3:CreateDomainAssociation
+- amplifygen3:CreateEnvironment
+- amplifygen3:CreateIntegrationConfiguration
+- amplifygen3:CreateIntegrationConnection
+- amplifygen3:CreateNetworkConnector
+- amplifygen3:CreateSourceUpload
+- amplifygen3:DeleteAlias
+- amplifygen3:DeleteApp
+- amplifygen3:DeleteBackendFromApp
+- amplifygen3:DeleteBranch
+- amplifygen3:DeleteDeployment
+- amplifygen3:DeleteDomainAssociation
+- amplifygen3:DeleteEnvironment
+- amplifygen3:DeleteEnvironmentVariables
+- amplifygen3:DeleteGitConnection
+- amplifygen3:DeleteIdentityProviderConfig
+- amplifygen3:DeleteIntegrationConfiguration
+- amplifygen3:DeleteIntegrationConnection
+- amplifygen3:DeleteNetworkConnector
+- amplifygen3:DeleteSourceUpload
+- amplifygen3:DisableAccessControl
+- amplifygen3:DisassociateWebACL
+- amplifygen3:EnableAccessControl
+- amplifygen3:GetAccessControl
+- amplifygen3:GetAlias
+- amplifygen3:GetApiKey
+- amplifygen3:GetApp
+- amplifygen3:GetBranch
+- amplifygen3:GetDeployment
+- amplifygen3:GetDomainAssociation
+- amplifygen3:GetDomainConnectUrl
+- amplifygen3:GetEnvironment
+- amplifygen3:GetEnvironmentsForNetworkConnector
+- amplifygen3:GetFile
+- amplifygen3:GetFolder
+- amplifygen3:GetIdentityProviderConfig
+- amplifygen3:GetIntegrationConfiguration
+- amplifygen3:GetIntegrationConnection
+- amplifygen3:GetNetworkConnector
+- amplifygen3:GetRestoreWindow
+- amplifygen3:GetSourceUpload
+- amplifygen3:GetWebACLForResource
+- amplifygen3:ListAccessControls
+- amplifygen3:ListAliases
+- amplifygen3:ListApiKeys
+- amplifygen3:ListApps
+- amplifygen3:ListBranches
+- amplifygen3:ListDeploymentsForApp
+- amplifygen3:ListDeploymentsForEnvironment
+- amplifygen3:ListDomainAssociationsForAccount
+- amplifygen3:ListDomainAssociationsForApp
+- amplifygen3:ListEnvironmentVariables
+- amplifygen3:ListEnvironments
+- amplifygen3:ListGitBranches
+- amplifygen3:ListGitConnections
+- amplifygen3:ListIntegrationConfigurations
+- amplifygen3:ListIntegrationConnections
+- amplifygen3:ListIntegrationTypes
+- amplifygen3:ListNetworkConnectors
+- amplifygen3:ListPlanViolations
+- amplifygen3:ListRepositories
+- amplifygen3:ListResourcesForWebACL
+- amplifygen3:ListSourceUploads
+- amplifygen3:ListTagsForResource
+- amplifygen3:PutEnvironmentVariables
+- amplifygen3:PutIdentityProviderConfig
+- amplifygen3:ResetCache
+- amplifygen3:RestoreBranch
+- amplifygen3:ResumeBackend
+- amplifygen3:RevokeApiKey
+- amplifygen3:RotateIdentityProviderSecret
+- amplifygen3:StartAuthorizationFlow
+- amplifygen3:StartCacheRevalidation
+- amplifygen3:TagResource
+- amplifygen3:UntagResource
+- amplifygen3:UpdateAccessControl
+- amplifygen3:UpdateAliasRouting
+- amplifygen3:UpdateApp
+- amplifygen3:UpdateDomainAssociation
+- amplifygen3:UpdateEnvironment
+- amplifygen3:UpdateIntegrationConfiguration
+- amplifygen3:UpdateNetworkConnector
+- backup-storage:DeleteChunk
+- backup-storage:DeleteObject
+- backup-storage:GetChunks
+- backup-storage:ListInProcessChunks
+- backup-storage:ListInProcessObjects
+- backup-storage:PutChunks
+- bedrock:ArchiveProject
+- bedrock:CreateProject
+- bedrock:DeleteAccountDataRetentionStorage
+- bedrock:DeleteOrganizationDataRetentionStorage
+- bedrock:DeleteProjectDataRetentionStorage
+- bedrock:GetAccountDataRetentionStorage
+- bedrock:GetOrganizationDataRetentionStorage
+- bedrock:GetProject
+- bedrock:GetProjectDataRetentionStorage
+- bedrock:GetTrustedAccessProgram
+- bedrock:GetTrustedAccessProgramAccountEnrollment
+- bedrock:GetTrustedAccessProgramOrganizationEnrollment
+- bedrock:GetTrustedAccessProgramProjectEnrollment
+- bedrock:ListProjects
+- bedrock:ListTrustedAccessPrograms
+- bedrock:PutAccountDataRetentionStorage
+- bedrock:PutOrganizationDataRetentionStorage
+- bedrock:PutProjectDataRetentionStorage
+- bedrock:PutTrustedAccessProgramAccountEnrollment
+- bedrock:PutTrustedAccessProgramOrganizationEnrollment
+- bedrock:PutTrustedAccessProgramProjectEnrollment
+- bedrock:StartTrustedAccessProgramAccountApplication
+- bedrock:StartTrustedAccessProgramOrganizationApplication
+- bedrock:StartTrustedAccessProgramProjectApplication
+- bedrock:UpdateProject
+- cloudwatch:BatchGetOmniSloReport
+- cloudwatch:CompleteExperimentRun
+- cloudwatch:CreateExperiment
+- cloudwatch:CreateLookup
+- cloudwatch:CreateOmniSlo
+- cloudwatch:CreateProvisioningRolesForOrganization
+- cloudwatch:DeleteExperiment
+- cloudwatch:DeleteExperimentRun
+- cloudwatch:DeleteLookup
+- cloudwatch:DeleteOmniSlo
+- cloudwatch:GetExperiment
+- cloudwatch:GetExperimentRun
+- cloudwatch:GetLookup
+- cloudwatch:GetOmniSlo
+- cloudwatch:ListAnomalies
+- cloudwatch:ListExperimentRuns
+- cloudwatch:ListExperiments
+- cloudwatch:ListIntegrationTargets
+- cloudwatch:ListLookups
+- cloudwatch:ListObservations
+- cloudwatch:ListOmniSlos
+- cloudwatch:PutExperimentRunResults
+- cloudwatch:StartExperimentRun
+- cloudwatch:StopExperimentRun
+- cloudwatch:UpdateExperiment
+- cloudwatch:UpdateLookup
+- cloudwatch:UpdateOmniSlo
+- elasticloadbalancing:AssociateCertificate
+- elasticloadbalancing:CancelProxyVersionUpdate
+- elasticloadbalancing:CreateProxy
+- elasticloadbalancing:CreateProxyWafAssociation
+- elasticloadbalancing:DeleteProxy
+- elasticloadbalancing:DeleteProxyWafAssociation
+- elasticloadbalancing:DisassociateCertificate
+- elasticloadbalancing:GetProxy
+- elasticloadbalancing:GetProxyAttributes
+- elasticloadbalancing:GetProxyConfigurationContents
+- elasticloadbalancing:GetProxyUpdate
+- elasticloadbalancing:GetProxyWafAssociation
+- elasticloadbalancing:ListCertificateAssociations
+- elasticloadbalancing:ListProxies
+- elasticloadbalancing:ListProxyUpdates
+- elasticloadbalancing:ListProxyVersions
+- elasticloadbalancing:ListProxyWafAssociations
+- elasticloadbalancing:ListTagsForResource
+- elasticloadbalancing:TagResource
+- elasticloadbalancing:UntagResource
+- elasticloadbalancing:UpdateProxyAttributes
+- elasticloadbalancing:UpdateProxyConfiguration
+- elasticloadbalancing:UpdateProxyNetworkConfiguration
+- elasticloadbalancing:UpdateProxyVersion
+- rds:DescribeSchemas
+- redshift:ModifyAccountAttributes
+
+**New resource types:**
+
+- amplifygen3:Alias
+- amplifygen3:App
+- amplifygen3:Branch
+- amplifygen3:Deployment
+- amplifygen3:DomainAssociation
+- amplifygen3:Environment
+- amplifygen3:IntegrationConfiguration
+- amplifygen3:NetworkConnector
+- bedrock:trusted-access-program
+- cloudwatch:experiment
+- cloudwatch:lookup
+- cloudwatch:omni-slo
+- elasticloadbalancing:proxy
+- finops-agent:agentspace
+- finops-agent:automation
+- finops-agent:connection
+- finops-agent:document
+- finops-agent:integration
+- wafv2:amplifygen3-app
+- wafv2:elb-proxy
+
+**New condition keys:**
+
+- amplifygen3:RequestTag/${TagKey}
+- amplifygen3:ResourceTag/${TagKey}
+- amplifygen3:TagKeys
+- bedrock:Provider
+- bedrock:TrustedAccessProgramOptIn
+- signin:MaxSigninSessionDuration
+
 ## [0.855.0](https://github.com/udondan/iam-floyd/compare/v0.854.0...v0.855.0) (2026-11-23)
 
 
