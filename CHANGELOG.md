@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.856.0](https://github.com/udondan/iam-floyd/compare/v0.855.0...v0.856.0) (2026-11-30)
+
+
+### Features
+
+* add latest IAM updates from AWS ([#2498](https://github.com/udondan/iam-floyd/issues/2498)) ([8886fc0](https://github.com/udondan/iam-floyd/commit/8886fc087839209de00af351a39ca484b8c4f133))
+* update AWS managed policies and service principals ([#2496](https://github.com/udondan/iam-floyd/issues/2496)) ([7c9f2c2](https://github.com/udondan/iam-floyd/commit/7c9f2c28d0fea0d49d0ad702101bfae63ed47b48))
+
+
+### Bug Fixes
+
+* **deps:** override minimatch for test-exclude to 11.0.9 ([#2484](https://github.com/udondan/iam-floyd/issues/2484)) ([ad630ad](https://github.com/udondan/iam-floyd/commit/ad630ad1e130da528a54d1f1e7b540c92a8fbedf))
+
 ## [0.855.0](https://github.com/udondan/iam-floyd/compare/v0.854.0...v0.855.0) (2026-11-23)
 
 
