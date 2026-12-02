@@ -142,6 +142,12 @@ jobs:
       contents: read
       pull-requests: read # paths-filter lists the files of the pull request via the API
     outputs:
+      codeql-actions: ${{ steps.filter.outputs.codeql-actions }}
+      codeql-csharp: ${{ steps.filter.outputs.codeql-csharp }}
+      codeql-go: ${{ steps.filter.outputs.codeql-go }}
+      codeql-java-kotlin: ${{ steps.filter.outputs.codeql-java-kotlin }}
+      codeql-javascript-typescript: ${{ steps.filter.outputs.codeql-javascript-typescript }}
+      codeql-python: ${{ steps.filter.outputs.codeql-python }}
       code: ${{ steps.filter.outputs.code }}
     steps:
       # boarding-gate is skipped for forks
@@ -154,6 +160,47 @@ jobs:
         id: filter
         with:
           filters: |
+            codeql-actions:
+              - .github/workflows/**
+              - .github/actions/**
+              - '**/action.yml'
+              - '**/action.yaml'
+              - .github/workflows/codeql.yml
+              - .github/scripts/check-codeql-results.sh
+            codeql-csharp:
+              - '**/*.cs'
+              - '**/*.csproj'
+              - .github/workflows/codeql.yml
+              - .github/scripts/check-codeql-results.sh
+            codeql-go:
+              - '**/*.go'
+              - '**/go.mod'
+              - '**/go.sum'
+              - .github/workflows/codeql.yml
+              - .github/scripts/check-codeql-results.sh
+            codeql-java-kotlin:
+              - '**/*.java'
+              - '**/*.kt'
+              - '**/pom.xml'
+              - .github/workflows/codeql.yml
+              - .github/scripts/check-codeql-results.sh
+            codeql-javascript-typescript:
+              - '**/*.ts'
+              - '**/*.mts'
+              - '**/*.cts'
+              - '**/*.js'
+              - '**/*.mjs'
+              - '**/*.cjs'
+              - '**/package.json'
+              - '**/bun.lock'
+              - .github/workflows/codeql.yml
+              - .github/scripts/check-codeql-results.sh
+            codeql-python:
+              - '**/*.py'
+              - '**/pyproject.toml'
+              - '**/requirements*.txt'
+              - .github/workflows/codeql.yml
+              - .github/scripts/check-codeql-results.sh
             code:
               - lib/**
               - bin/**
@@ -575,6 +622,26 @@ jobs:
           done
           echo "::warning::Codecov didn't report within 5 minutes, only the 100% threshold of the unit tests is checked."
 
+  # Each analysis only runs if its files changed. Skipped if boarding-gate or changes failed or was
+  # cancelled; the required job fails on those anyway.
+  codeql:
+    needs: [boarding-gate, changes]
+    if: >-
+      ${{ !cancelled()
+      && needs.boarding-gate.result != 'failure' && needs.boarding-gate.result != 'cancelled'
+      && needs.changes.result != 'failure' && needs.changes.result != 'cancelled' }}
+    uses: $/.github/workflows/codeql.yml
+    with:
+      actions: ${{ needs.changes.result == 'skipped' || needs.changes.outputs.codeql-actions == 'true' }}
+      csharp: ${{ needs.changes.result == 'skipped' || needs.changes.outputs.codeql-csharp == 'true' }}
+      go: ${{ needs.changes.result == 'skipped' || needs.changes.outputs.codeql-go == 'true' }}
+      java-kotlin: ${{ needs.changes.result == 'skipped' || needs.changes.outputs.codeql-java-kotlin == 'true' }}
+      javascript-typescript: ${{ needs.changes.result == 'skipped' || needs.changes.outputs.codeql-javascript-typescript == 'true' }}
+      python: ${{ needs.changes.result == 'skipped' || needs.changes.outputs.codeql-python == 'true' }}
+    permissions:
+      contents: read
+      security-events: write # upload the results
+
   # The only test check the ruleset requires. The tests are skipped if no code changed.
   required:
     # A skipped job counts as passed for required checks, so this job must not
@@ -591,7 +658,13 @@ jobs:
       - test-cdk-iam-floyd
       - test-cdk-iam-floyd-jsii
       - coverage
+      - codeql
     steps:
+      # A skipped analysis passes, a failed or cancelled one fails the check.
+      - name: Check CodeQL
+        if: needs.codeql.result == 'failure' || needs.codeql.result == 'cancelled'
+        run: exit 1
+
       - name: Check tests
         if: needs.lint.result != 'success' || needs.qlty.result != 'success' || needs.changes.result != 'success' || (needs.changes.outputs.code == 'true' && (needs.test-iam-floyd-native.result != 'success' || needs.coverage-native.result != 'success' || needs.test-iam-floyd.result != 'success' || needs.test-cdk-iam-floyd.result != 'success' || needs.test-cdk-iam-floyd-jsii.result != 'success' || needs.coverage.result != 'success'))
         env:
