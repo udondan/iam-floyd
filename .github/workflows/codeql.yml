@@ -56,13 +56,17 @@ jobs:
           build-mode: none
 
       - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        id: analyze
         with:
           category: /language:actions
           output: ${{ runner.temp }}/codeql-results
 
       # The analysis succeeds whatever it finds, so fail on the alerts that block the merge here.
       - name: Check results
-        run: .github/scripts/check-codeql-results.sh "$RUNNER_TEMP/codeql-results"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SARIF_ID: ${{ steps.analyze.outputs.sarif-id }}
+        run: .github/scripts/check-codeql-results.sh "$RUNNER_TEMP/codeql-results" /language:actions
 
   csharp:
     name: Analyze (csharp)
@@ -82,13 +86,17 @@ jobs:
           build-mode: none
 
       - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        id: analyze
         with:
           category: /language:csharp
           output: ${{ runner.temp }}/codeql-results
 
       # The analysis succeeds whatever it finds, so fail on the alerts that block the merge here.
       - name: Check results
-        run: .github/scripts/check-codeql-results.sh "$RUNNER_TEMP/codeql-results"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SARIF_ID: ${{ steps.analyze.outputs.sarif-id }}
+        run: .github/scripts/check-codeql-results.sh "$RUNNER_TEMP/codeql-results" /language:csharp
 
   go:
     name: Analyze (go)
@@ -108,13 +116,17 @@ jobs:
           build-mode: autobuild
 
       - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        id: analyze
         with:
           category: /language:go
           output: ${{ runner.temp }}/codeql-results
 
       # The analysis succeeds whatever it finds, so fail on the alerts that block the merge here.
       - name: Check results
-        run: .github/scripts/check-codeql-results.sh "$RUNNER_TEMP/codeql-results"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SARIF_ID: ${{ steps.analyze.outputs.sarif-id }}
+        run: .github/scripts/check-codeql-results.sh "$RUNNER_TEMP/codeql-results" /language:go
 
   java-kotlin:
     name: Analyze (java-kotlin)
@@ -134,13 +146,17 @@ jobs:
           build-mode: none
 
       - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        id: analyze
         with:
           category: /language:java-kotlin
           output: ${{ runner.temp }}/codeql-results
 
       # The analysis succeeds whatever it finds, so fail on the alerts that block the merge here.
       - name: Check results
-        run: .github/scripts/check-codeql-results.sh "$RUNNER_TEMP/codeql-results"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SARIF_ID: ${{ steps.analyze.outputs.sarif-id }}
+        run: .github/scripts/check-codeql-results.sh "$RUNNER_TEMP/codeql-results" /language:java-kotlin
 
   javascript-typescript:
     name: Analyze (javascript-typescript)
@@ -160,13 +176,17 @@ jobs:
           build-mode: none
 
       - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        id: analyze
         with:
           category: /language:javascript-typescript
           output: ${{ runner.temp }}/codeql-results
 
       # The analysis succeeds whatever it finds, so fail on the alerts that block the merge here.
       - name: Check results
-        run: .github/scripts/check-codeql-results.sh "$RUNNER_TEMP/codeql-results"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SARIF_ID: ${{ steps.analyze.outputs.sarif-id }}
+        run: .github/scripts/check-codeql-results.sh "$RUNNER_TEMP/codeql-results" /language:javascript-typescript
 
   python:
     name: Analyze (python)
@@ -186,10 +206,14 @@ jobs:
           build-mode: none
 
       - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        id: analyze
         with:
           category: /language:python
           output: ${{ runner.temp }}/codeql-results
 
       # The analysis succeeds whatever it finds, so fail on the alerts that block the merge here.
       - name: Check results
-        run: .github/scripts/check-codeql-results.sh "$RUNNER_TEMP/codeql-results"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SARIF_ID: ${{ steps.analyze.outputs.sarif-id }}
+        run: .github/scripts/check-codeql-results.sh "$RUNNER_TEMP/codeql-results" /language:python
