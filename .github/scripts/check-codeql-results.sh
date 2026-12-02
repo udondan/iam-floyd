@@ -48,7 +48,7 @@ blocking_alerts() {
         or (.rule.security_severity_level | IN("high", "critical")))
     | .most_recent_instance as $instance
     | "\($instance.location.path):\($instance.location.start_line): \(.rule.id) (\(.rule.severity), security severity \(.rule.security_severity_level // "none")): \($instance.message.text) \(.html_url)"
-  ' <<<"$alerts"
+  ' <<< "$alerts"
 }
 
 # Prints the blocking results of the SARIF files.
