@@ -1,8 +1,8 @@
 # AGENTS.md
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) first: its rules for setup, tests and commits apply to agents too.
+Instructions for coding agents. `CLAUDE.md` is a symlink to this file.
 
-@CONTRIBUTING.md
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before you change anything: its rules for setup, tests and commits apply to agents too.
 
 This file provides guidance to AI agents when working with code in this repository.
 
