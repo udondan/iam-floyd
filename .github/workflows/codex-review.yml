@@ -29,9 +29,8 @@ on:
       ]
   issue_comment:
     types: [created, edited, deleted]
-  # Codex posts findings as a submitted pull request review, which issue_comment
-  # doesn't cover; without this the required status would stay stale until the next
-  # PR edit, label change or manual dispatch.
+  # Codex posts its findings as a pull request review, which issue_comment doesn't cover.
+  # Without this the required status can stay stale until the PR is edited or relabeled.
   pull_request_review:
     types: [submitted, edited, dismissed]
   workflow_dispatch:
@@ -46,12 +45,11 @@ permissions: {}
 jobs:
   gate:
     name: Update Codex review status
-    # Comment and review events only count when they come from Codex
-    # (chatgpt-codex-connector[bot], user id 199175422).
+    # Comment and review events only count when they come from Codex (chatgpt-codex-connector[bot]).
     if: >-
-      (github.event_name != 'issue_comment' && github.event_name != 'pull_request_review') ||
-      (github.event_name == 'issue_comment' && github.event.issue.pull_request && github.event.comment.user.id == 199175422) ||
-      (github.event_name == 'pull_request_review' && github.event.review.user.id == 199175422)
+      (github.event_name != 'issue_comment' ||
+      (github.event.issue.pull_request && github.event.comment.user.id == 199175422)) &&
+      (github.event_name != 'pull_request_review' || github.event.review.user.id == 199175422)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     # On the job, not the workflow: a skipped run (any comment not by Codex) must not
