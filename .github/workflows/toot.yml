@@ -25,7 +25,7 @@ jobs:
           fetch-depth: 0
 
       - name: Set up Node.js and Bun
-        uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
