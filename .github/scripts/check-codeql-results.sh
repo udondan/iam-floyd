@@ -4,36 +4,72 @@
 # (security-severity 7.0 or more). The analysis job itself succeeds whatever it
 # finds, so the required job only sees findings through this check.
 #
-# Usage: check-codeql-results.sh <directory with the SARIF files of the analysis>
+# With the ID of the uploaded results (SARIF_ID), it checks the open code
+# scanning alerts of the analysis on GitHub, so an alert dismissed there (for
+# example as "used in tests") no longer blocks. Without an upload, or when the
+# alerts can't be read, it checks the SARIF files of the analysis, where no
+# alert is dismissed.
+#
+# Usage: check-codeql-results.sh <directory with the SARIF files> <category>
+# Environment: SARIF_ID, GH_TOKEN, GITHUB_REPOSITORY, GITHUB_REF.
 set -euo pipefail
 
-dir="${1:?usage: check-codeql-results.sh <sarif-directory>}"
+dir="${1:?usage: check-codeql-results.sh <sarif-directory> <category>}"
+category="${2:?usage: check-codeql-results.sh <sarif-directory> <category>}"
 
-shopt -s nullglob
-files=("$dir"/*.sarif)
-if [[ ${#files[@]} -eq 0 ]]; then
-  echo "No SARIF file in $dir" >&2
-  exit 1
+# Prints the blocking open alerts of the category on the ref; fails when the
+# alerts can't be read.
+blocking_alerts() {
+  local alerts
+  alerts=$(gh api --paginate \
+    "repos/$GITHUB_REPOSITORY/code-scanning/alerts?ref=$GITHUB_REF&state=open&tool_name=CodeQL&per_page=100") || return 1
+  jq -rs --arg category "$category" '
+    add // []
+    | .[]
+    | select(.most_recent_instance.category == $category)
+    | select(.rule.severity == "error"
+        or (.rule.security_severity_level | IN("high", "critical")))
+    | .most_recent_instance as $instance
+    | "\($instance.location.path):\($instance.location.start_line): \(.rule.id) (\(.rule.severity), security severity \(.rule.security_severity_level // "none")): \($instance.message.text) \(.html_url)"
+  ' <<<"$alerts"
+}
+
+# Prints the blocking results of the SARIF files.
+blocking_results() {
+  shopt -s nullglob
+  local files=("$dir"/*.sarif)
+  if [[ ${#files[@]} -eq 0 ]]; then
+    echo "No SARIF file in $dir" >&2
+    return 1
+  fi
+  # A result has its own level or takes the default level of its rule. The
+  # rules are in the driver and in the extensions (query packs) of each run.
+  jq -r '
+    .runs[]
+    | ([.tool.driver.rules[]?, .tool.extensions[]?.rules[]?]
+       | map({key: .id, value: .}) | from_entries) as $rules
+    | .results[]?
+    | ($rules[.ruleId] // {}) as $rule
+    | (.level // $rule.defaultConfiguration.level // "warning") as $level
+    | (($rule.properties["security-severity"] // "0") | tonumber) as $severity
+    | select($level == "error" or $severity >= 7.0)
+    | .locations[0].physicalLocation as $loc
+    | "\($loc.artifactLocation.uri // "?"):\($loc.region.startLine // "?"): \(.ruleId) (\($level), security severity \($severity)): \(.message.text)"
+  ' "${files[@]}"
+}
+
+if [[ -n "${SARIF_ID:-}" ]] && blocking=$(blocking_alerts); then
+  source="open alerts on GitHub"
+else
+  echo "Checking the SARIF files: the open alerts on GitHub can't be read."
+  blocking=$(blocking_results)
+  source="results of the analysis"
 fi
-
-# A result has its own level or takes the default level of its rule. The rules
-# are in the driver and in the extensions (query packs) of each run.
-blocking=$(jq -r '
-  .runs[]
-  | ([.tool.driver.rules[]?, .tool.extensions[]?.rules[]?]
-     | map({key: .id, value: .}) | from_entries) as $rules
-  | .results[]?
-  | ($rules[.ruleId] // {}) as $rule
-  | (.level // $rule.defaultConfiguration.level // "warning") as $level
-  | (($rule.properties["security-severity"] // "0") | tonumber) as $severity
-  | select($level == "error" or $severity >= 7.0)
-  | .locations[0].physicalLocation as $loc
-  | "\($loc.artifactLocation.uri // "?"):\($loc.region.startLine // "?"): \(.ruleId) (\($level), security severity \($severity)): \(.message.text)"
-' "${files[@]}")
 
 if [[ -n "$blocking" ]]; then
-  echo "CodeQL found alerts that block the merge:"
+  echo "CodeQL found alerts that block the merge ($source):"
   echo "$blocking"
+  echo "Fix them, or dismiss a false positive on GitHub with its reason."
   exit 1
 fi
-echo "CodeQL found no alert that blocks the merge."
+echo "CodeQL found no alert that blocks the merge ($source)."
