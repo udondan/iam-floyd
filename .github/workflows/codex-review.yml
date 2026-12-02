@@ -16,7 +16,17 @@ on:
   # Doesn't check out or run code from the pull request, only reads PR metadata and
   # writes a commit status.
   pull_request_target: # zizmor: ignore[dangerous-triggers]
-    types: [opened, reopened, synchronize, ready_for_review, edited, closed, labeled, unlabeled]
+    types:
+      [
+        opened,
+        reopened,
+        synchronize,
+        ready_for_review,
+        edited,
+        closed,
+        labeled,
+        unlabeled,
+      ]
   issue_comment:
     types: [created, edited, deleted]
   workflow_dispatch:
