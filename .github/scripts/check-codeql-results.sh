@@ -38,8 +38,9 @@ upload_processed() {
 # alerts can't be read.
 blocking_alerts() {
   local alerts
-  alerts=$(gh api --paginate \
-    "repos/$GITHUB_REPOSITORY/code-scanning/alerts?ref=$GITHUB_REF&state=open&tool_name=CodeQL&per_page=100") || return 1
+  # The parameters go through -f, so gh encodes a ref like refs/heads/a&b.
+  alerts=$(gh api --paginate --method GET "repos/$GITHUB_REPOSITORY/code-scanning/alerts" \
+    -f ref="$GITHUB_REF" -f state=open -f tool_name=CodeQL -F per_page=100) || return 1
   jq -rs --arg category "$category" '
     add // []
     | .[]
