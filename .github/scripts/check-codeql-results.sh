@@ -6,9 +6,11 @@
 #
 # With the ID of the uploaded results (SARIF_ID), it checks the open code
 # scanning alerts of the analysis on GitHub, so an alert dismissed there (for
-# example as "used in tests") no longer blocks. Without an upload, or when the
-# alerts can't be read, it checks the SARIF files of the analysis, where no
-# alert is dismissed.
+# example as "used in tests") no longer blocks. It only trusts the alerts once
+# GitHub has finished processing that upload, since the analyze step goes on
+# when processing takes too long. Without an upload, when the processing does
+# not complete, or when the alerts can't be read, it checks the SARIF files of
+# the analysis, where no alert is dismissed.
 #
 # Usage: check-codeql-results.sh <directory with the SARIF files> <category>
 # Environment: SARIF_ID, GH_TOKEN, GITHUB_REPOSITORY, GITHUB_REF.
@@ -16,6 +18,21 @@ set -euo pipefail
 
 dir="${1:?usage: check-codeql-results.sh <sarif-directory> <category>}"
 category="${2:?usage: check-codeql-results.sh <sarif-directory> <category>}"
+
+# Waits until GitHub has processed the upload SARIF_ID; fails when the
+# processing fails or does not complete within five minutes.
+upload_processed() {
+  local status
+  for _ in $(seq 30); do
+    status=$(gh api "repos/$GITHUB_REPOSITORY/code-scanning/sarifs/$SARIF_ID" --jq .processing_status) || return 1
+    case "$status" in
+      complete) return 0 ;;
+      failed) return 1 ;;
+    esac
+    sleep 10
+  done
+  return 1
+}
 
 # Prints the blocking open alerts of the category on the ref; fails when the
 # alerts can't be read.
@@ -58,10 +75,10 @@ blocking_results() {
   ' "${files[@]}"
 }
 
-if [[ -n "${SARIF_ID:-}" ]] && blocking=$(blocking_alerts); then
+if [[ -n "${SARIF_ID:-}" ]] && upload_processed && blocking=$(blocking_alerts); then
   source="open alerts on GitHub"
 else
-  echo "Checking the SARIF files: the open alerts on GitHub can't be read."
+  echo "Checking the SARIF files: the alerts of this analysis on GitHub can't be read."
   blocking=$(blocking_results)
   source="results of the analysis"
 fi
