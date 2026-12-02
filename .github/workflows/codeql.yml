@@ -1,0 +1,195 @@
+---
+name: CodeQL
+
+on:
+  # Called by the test workflow, so its required job covers the analyses too. A skipped analysis
+  # passes like any skipped job there, a failed one fails the required job.
+  workflow_call:
+    inputs:
+      actions:
+        description: Run the actions analysis
+        type: boolean
+        default: true
+      csharp:
+        description: Run the csharp analysis
+        type: boolean
+        default: true
+      go:
+        description: Run the go analysis
+        type: boolean
+        default: true
+      java-kotlin:
+        description: Run the java-kotlin analysis
+        type: boolean
+        default: true
+      javascript-typescript:
+        description: Run the javascript-typescript analysis
+        type: boolean
+        default: true
+      python:
+        description: Run the python analysis
+        type: boolean
+        default: true
+  # Weekly, for queries that were added since main last changed.
+  schedule:
+    - cron: "23 4 * * 1"
+
+permissions: {}
+
+jobs:
+  actions:
+    name: Analyze (actions)
+    # inputs is empty on the schedule.
+    if: github.event_name == 'schedule' || inputs.actions
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write # upload the results
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: actions
+          build-mode: none
+
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          category: /language:actions
+          output: ${{ runner.temp }}/codeql-results
+
+      # The analysis succeeds whatever it finds, so fail on the alerts that block the merge here.
+      - name: Check results
+        run: .github/scripts/check-codeql-results.sh "$RUNNER_TEMP/codeql-results"
+
+  csharp:
+    name: Analyze (csharp)
+    if: github.event_name == 'schedule' || inputs.csharp
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write # upload the results
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: csharp
+          build-mode: none
+
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          category: /language:csharp
+          output: ${{ runner.temp }}/codeql-results
+
+      # The analysis succeeds whatever it finds, so fail on the alerts that block the merge here.
+      - name: Check results
+        run: .github/scripts/check-codeql-results.sh "$RUNNER_TEMP/codeql-results"
+
+  go:
+    name: Analyze (go)
+    if: github.event_name == 'schedule' || inputs.go
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write # upload the results
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: go
+          build-mode: autobuild
+
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          category: /language:go
+          output: ${{ runner.temp }}/codeql-results
+
+      # The analysis succeeds whatever it finds, so fail on the alerts that block the merge here.
+      - name: Check results
+        run: .github/scripts/check-codeql-results.sh "$RUNNER_TEMP/codeql-results"
+
+  java-kotlin:
+    name: Analyze (java-kotlin)
+    if: github.event_name == 'schedule' || inputs.java-kotlin
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write # upload the results
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: java-kotlin
+          build-mode: none
+
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          category: /language:java-kotlin
+          output: ${{ runner.temp }}/codeql-results
+
+      # The analysis succeeds whatever it finds, so fail on the alerts that block the merge here.
+      - name: Check results
+        run: .github/scripts/check-codeql-results.sh "$RUNNER_TEMP/codeql-results"
+
+  javascript-typescript:
+    name: Analyze (javascript-typescript)
+    if: github.event_name == 'schedule' || inputs.javascript-typescript
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write # upload the results
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: javascript-typescript
+          build-mode: none
+
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          category: /language:javascript-typescript
+          output: ${{ runner.temp }}/codeql-results
+
+      # The analysis succeeds whatever it finds, so fail on the alerts that block the merge here.
+      - name: Check results
+        run: .github/scripts/check-codeql-results.sh "$RUNNER_TEMP/codeql-results"
+
+  python:
+    name: Analyze (python)
+    if: github.event_name == 'schedule' || inputs.python
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write # upload the results
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: python
+          build-mode: none
+
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          category: /language:python
+          output: ${{ runner.temp }}/codeql-results
+
+      # The analysis succeeds whatever it finds, so fail on the alerts that block the merge here.
+      - name: Check results
+        run: .github/scripts/check-codeql-results.sh "$RUNNER_TEMP/codeql-results"
