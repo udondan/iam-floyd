@@ -1,0 +1,61 @@
+---
+name: Codex Review Gate
+
+# Publishes the commit status "Codex review (main)", which the ruleset of main requires.
+# It turns green once Codex has reviewed the current head commit of a pull request.
+# Codex reviews are requested with an "@codex review" comment; this workflow only checks
+# for the result. Unresolved review threads block the merge through the ruleset.
+#
+# Renovate PRs and the release PR of release-please need no Codex review and pass
+# right away, as does any PR with the label skip-codex-review.
+#
+# Uses the fork udondan/codex-review-gate until skip-authors, skip-branches and skip-labels are
+# available upstream (lakshyashastri/codex-review-gate).
+
+on:
+  # Doesn't check out or run code from the pull request, only reads PR metadata and
+  # writes a commit status.
+  pull_request_target: # zizmor: ignore[dangerous-triggers]
+    types: [opened, reopened, synchronize, ready_for_review, edited, closed, labeled, unlabeled]
+  issue_comment:
+    types: [created, edited, deleted]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number to recheck
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  gate:
+    name: Update Codex review status
+    # Comment events only count when they come from Codex (chatgpt-codex-connector[bot]).
+    if: >-
+      github.event_name != 'issue_comment' ||
+      (github.event.issue.pull_request && github.event.comment.user.id == 199175422)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # On the job, not the workflow: a skipped run (any comment not by Codex) must not
+    # cancel a running check, because GitHub shows a cancelled run as a failed check.
+    concurrency:
+      group: codex-review-${{ github.event.pull_request.number || github.event.issue.number || inputs.pr }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+      statuses: write
+    steps:
+      - uses: udondan/codex-review-gate@main
+        with:
+          protected-branches: main
+          skip-authors: renovate[bot]
+          skip-branches: release-please--branches--main
+          skip-labels: skip-codex-review
+          # A rebase by boarding-gate keeps the review when the changes stay the same.
+          # Otherwise a new review is requested with a user token: Codex ignores bots.
+          accept-rebased-reviews: true
+          review-request-token: ${{ secrets.OVERRIDE_TOKEN }}
+          pull-request-number: ${{ inputs.pr }}
