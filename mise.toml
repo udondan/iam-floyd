@@ -85,8 +85,15 @@ description = "CDK integration test: real deploy and destroy via the AWS CDK (ne
 run = "bin/cdk-test test-cdk"
 
 [tasks.cdk-all]
+# Strictly in order: depends would let mise run them in parallel, but install deletes node_modules
+# and cdk-test needs the finished build.
 description = "cdk, install, build, then the CDK integration test"
-depends = ["cdk", "install", "build", "cdk-test"]
+run = [
+  "mise run cdk",
+  "mise run install",
+  "mise run build",
+  "mise run cdk-test",
+]
 
 [tasks.test-jsii]
 description = "Test the packages of package-jsii against TypeScript (LANGUAGES limits the languages)"
