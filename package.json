@@ -57,7 +57,7 @@
     "eslint": "10.16.0",
     "eslint-config-prettier": "10.1.9",
     "eslint-plugin-prettier": "5.5.7",
-    "glob": "14.0.7",
+    "glob": "15.0.0",
     "globals": "17.14.0",
     "jsii-docgen": "10.13.6",
     "jsii-pacmak": "1.143.0",
@@ -74,7 +74,7 @@
     "katex": "0.19.1",
     "re2js": "2.10.0",
     "test-exclude": {
-      "glob": "14.0.7",
+      "glob": "15.0.0",
       "minimatch": "11.0.9"
     }
   }
