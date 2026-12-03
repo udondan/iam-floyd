@@ -70,6 +70,15 @@ function gofmtCheck() {
   fi
 }
 
+# golangci-lint on the hand-written Go module (the transpiled service classes are not committed),
+# run inside the module as the linter works per module. golangci-lint has its own tool module
+# lint/golangci, as its dependencies conflict with actionlint's over go.yaml.in/yaml/v4.
+function golangciLint() {
+  local bin
+  bin="$(go -C lint/golangci tool -n github.com/golangci/golangci-lint/v2/cmd/golangci-lint)" || return 1
+  (cd go/iamfloyd && "${bin}" run "$@" ./...)
+}
+
 # All shell scripts, by their shebang
 SCRIPTS=()
 while IFS= read -r script; do
@@ -120,9 +129,11 @@ if has go; then
   if ${FIX}; then
     run shfmt "$(gotool shfmt)" -i 2 -ci -sr -w "${SCRIPTS[@]}"
     run gofmt gofmt -w "${GO_FILES[@]}"
+    run golangci-lint golangciLint --fix
   else
     run shfmt "$(gotool shfmt)" -i 2 -ci -sr -d "${SCRIPTS[@]}"
     run gofmt gofmtCheck "${GO_FILES[@]}"
+    run golangci-lint golangciLint
   fi
   # Runs in the Python env, which has shellcheck for the scripts of the workflows
   if has uv; then
