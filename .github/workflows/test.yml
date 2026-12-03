@@ -67,7 +67,9 @@ jobs:
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: lint/go.mod
-          cache-dependency-path: lint/go.sum
+          cache-dependency-path: |
+            lint/go.sum
+            lint/golangci/go.sum
 
       - name: Set up .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0

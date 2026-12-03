@@ -181,7 +181,8 @@ mise run lint-cdk        # after `mise run cdk`: eslint on the CDK variant
 | doc8                         | reStructuredText in `docs/source` (`doc8.ini`)          |
 | zizmor, actionlint           | GitHub workflows (zizmor also the actions)              |
 | shellcheck, shfmt            | shell scripts, found by their shebang                   |
-| gofmt                        | Go                                                      |
+| gofmt                        | Go (all tracked `.go` files, formatting only)           |
+| golangci-lint                | the hand-written Go module `go/iamfloyd/`               |
 | dotnet format whitespace     | C# in `examples/`, `test/` and the runtime of `dotnet/` |
 | checkstyle (Google style)    | Java in `examples/` and `test/jsii/` (`lint/pom.xml`)   |
 
