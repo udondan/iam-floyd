@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# The native packages of iam-floyd in dist/iam-floyd/: Python, Java (a Maven repository) and .NET.
+# The Go module is go/iamfloyd, with the LICENSE; its zip is written in CI by goproxy-gh-pages/pack.
+# Set LANGUAGES to build only some of them, e.g. `LANGUAGES=python mise run package-native`.
+set -euo pipefail
+
+LANGUAGES="${LANGUAGES:-typescript python java dotnet go}"
+version="$(node -p "require('./package.json').version")"
+
+has() {
+  [[ " $LANGUAGES " == *" $1 "* ]]
+}
+
+bunx ts-node bin/transpile.ts
+rm -rf dist/iam-floyd
+
+if has python; then
+  cp LICENSE python/LICENSE
+  uv build --quiet python --out-dir dist/iam-floyd/python
+fi
+
+if has java; then
+  mvn --batch-mode --quiet -f java/pom.xml clean deploy -Drevision="$version" \
+    -DaltDeploymentRepository="local::file://$PWD/dist/iam-floyd/java"
+fi
+
+if has dotnet; then
+  dotnet pack dotnet/src/IAM.Floyd/IAM.Floyd.csproj --nologo -v quiet -c Release -p:Version="$version" \
+    --artifacts-path dist/iam-floyd/dotnet-build -p:PackageOutputPath="$PWD/dist/iam-floyd/dotnet"
+  rm -rf dist/iam-floyd/dotnet-build
+fi
+
+if has go; then
+  cp LICENSE go/iamfloyd/LICENSE
+fi

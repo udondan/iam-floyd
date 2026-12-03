@@ -6,7 +6,7 @@
 # Usage: bin/publish-maven [repository, default: dist/java]
 #
 # The repositories are dist/java, written by jsii-pacmak for cdk-iam-floyd, and dist/iam-floyd/java,
-# written by `make package-native` for iam-floyd.
+# written by `mise run package-native` for iam-floyd.
 #
 # Environment:
 #   MAVEN_GPG_PRIVATE_KEY              armored private key to sign with
@@ -22,7 +22,7 @@ REPO=${1:-dist/java}
 API=https://central.sonatype.com/api/v1/publisher
 
 if [[ ! -d "${REPO}" ]]; then
-  echo "${REPO} does not exist, run \`make package-jsii\` or \`make package-native\` first" >&2
+  echo "${REPO} does not exist, run \`mise run package-jsii\` or \`mise run package-native\` first" >&2
   exit 1
 fi
 

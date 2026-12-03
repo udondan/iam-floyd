@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   The JaCoCo agent and command line interface, which measure the coverage of the hand-written
-  runtime with COVERAGE=1 (make coverage-native). test/transpile/run.sh copies them with
+  runtime with COVERAGE=1 (mise run coverage-native). test/transpile/run.sh copies them with
   dependency:copy-dependencies.
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"

@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Dry-runs npm publish with README.md in TypeScript, checks that the package includes lib/index.js,
+# lib/index.d.ts and, for cdk-iam-floyd, the jsii assembly, then publishes when NPM_PUBLISH is true.
+set -euo pipefail
+
+find . -type f -name 'README.md' -mindepth 2 -exec rm {} \;
+
+bin/npm-with-readme bash -c 'npm publish --dry-run 2>&1 | tee publish_output.txt'
+
+if ! grep -q "lib/index.js" publish_output.txt; then
+  echo "❌ lib/index.js is NOT included in the package"
+  exit 1
+fi
+if ! grep -q "lib/index.d.ts" publish_output.txt; then
+  echo "❌ lib/index.d.ts is NOT included in the package"
+  exit 1
+fi
+if [ "$(node -p "require('./package.json').name")" == "cdk-iam-floyd" ] && ! grep -q " .jsii.gz$" publish_output.txt; then
+  echo "❌ The jsii assembly is NOT included in the package, run \`mise run package-jsii\` first"
+  exit 1
+fi
+rm publish_output.txt
+
+if [ "${NPM_PUBLISH:-}" != "true" ]; then
+  echo "⚠️ NPM_PUBLISH is not true. Skipping publish"
+else
+  bin/npm-with-readme npm publish
+fi

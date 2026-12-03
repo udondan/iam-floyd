@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Runs the TypeScript tests of the standalone variant with coverage: the examples (test-typescript),
+# the scenarios of test/transpile/ and the policy converter, and writes coverage/lcov.info.
+set -euo pipefail
+
+rm -rf coverage
+
+export NODE_V8_COVERAGE="$PWD/coverage/tmp"
+bin/test-typescript standalone
+mkdir -p coverage/scenarios
+bunx ts-node test/transpile/services.ts > coverage/scenarios/services.json
+bunx ts-node test/transpile/typescript/run.ts test/transpile/scenarios.json > /dev/null
+bunx ts-node test/transpile/typescript/run.ts coverage/scenarios/services.json > /dev/null
+bunx ts-node test/transpile/typescript/managed-policies.ts > /dev/null
+mkdir -p coverage/examples
+bunx ts-node test/converter/cases.ts Standalone coverage/examples
+
+bunx c8 report

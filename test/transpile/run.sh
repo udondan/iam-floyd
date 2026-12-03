@@ -10,9 +10,9 @@
 # Usage: test/transpile/run.sh [languages, default: python java dotnet go]
 #
 # The languages run against the generated sources, or against the built packages when they are set:
-# PYTHON_WHEEL=<wheel of make package-native>, JAVA_JAR=<jar of make package-native>,
-# DOTNET_PACKAGES=<directory of the nupkg of make package-native>, GO_MODULE=<zip of the module of
-# make package-native>. DOTNET_FRAMEWORK sets the target framework of the .NET test, default: that
+# PYTHON_WHEEL=<wheel of mise run package-native>, JAVA_JAR=<jar of mise run package-native>,
+# DOTNET_PACKAGES=<directory of the nupkg of mise run package-native>, GO_MODULE=<zip of the module of
+# mise run package-native>. DOTNET_FRAMEWORK sets the target framework of the .NET test, default: that
 # of the installed SDK
 #
 # COVERAGE=1 measures the coverage of the hand-written runtime of the generated sources into

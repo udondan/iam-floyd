@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Runs the given command with README.md in TypeScript, which npm packs, and restores README.md
+# afterwards. The copy is not next to it, as npm packs every README*.
+set -euo pipefail
+
+original="$(mktemp)"
+cp README.md "$original"
+bunx ts-node bin/readme.ts typescript "$(node -p "require('./package.json').name")" README.md
+
+status=0
+"$@" || status=$?
+
+cp "$original" README.md
+rm "$original"
+exit "$status"

@@ -3,7 +3,7 @@
  * with tokens, which are only resolved on deployment, and of the principal `*`, which the AWS CDK
  * writes as a string.
  *
- * Usage, after `make cdk`: ts-node test/cdk-variant/policy-document.ts
+ * Usage, after `mise run cdk`: ts-node test/cdk-variant/policy-document.ts
  */
 import { aws_iam as iam, aws_s3 as s3, Stack } from 'aws-cdk-lib';
 

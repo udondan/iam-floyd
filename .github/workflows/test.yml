@@ -81,7 +81,9 @@ jobs:
           java-version: 21
 
       - name: Lint
-        run: make install lint
+        run: |
+          mise run install
+          mise run lint
         env:
           GH_TOKEN: ${{ github.token }} # zizmor checks the actions online
 
@@ -215,8 +217,6 @@ jobs:
               - docs/source/_static/**
               - package.json
               - mise.toml
-              - Makefile
-              - "*.Makefile"
               - tsconfig*.json
               - .c8rc*.json
               - vitest.config.mts
@@ -306,7 +306,7 @@ jobs:
           DOTNET_PACKAGES=dist/iam-floyd/dotnet
           DOTNET_FRAMEWORK="net${VERSION}.0"
           GO_MODULE="$(find dist/iam-floyd -name '*.zip')"
-          make test-transpile LANGUAGES="$LANGUAGE"
+          LANGUAGES="$LANGUAGE" mise run test-transpile
         env:
           LANGUAGE: ${{ matrix.language }}
           VERSION: ${{ matrix.version }}
@@ -370,7 +370,7 @@ jobs:
           package: "false"
 
       - name: Test with coverage
-        run: make coverage-native LANGUAGES="$LANGUAGE"
+        run: LANGUAGES="$LANGUAGE" mise run coverage-native
         env:
           LANGUAGE: ${{ matrix.language }}
 
@@ -416,7 +416,9 @@ jobs:
 
       # Runs test-typescript with coverage. On push to main without the deployment of the policies.
       - name: Test npm package
-        run: make install coverage
+        run: |
+          mise run install
+          mise run coverage
         env:
           IAM_FLOYD_SKIP_DEPLOY: ${{ github.event_name == 'push' && '1' || '' }}
 
@@ -430,7 +432,7 @@ jobs:
           flags: typescript
 
       - name: Unit tests
-        run: make test-unit
+        run: mise run test-unit
 
       - name: Upload coverage of the unit tests to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
@@ -444,11 +446,13 @@ jobs:
       # A cancelled run can leave a test policy behind, the next run deletes it
       - name: Clean up test resources
         if: ${{ always() && steps.aws-credentials.outcome == 'success' }}
-        run: make clean-test-resources
+        run: mise run clean-test-resources
 
       - name: Dry run npm publish
         if: github.event_name == 'pull_request'
-        run: make build publish
+        run: |
+          mise run build
+          mise run publish
 
   test-cdk-iam-floyd:
     name: Test cdk-iam-floyd npm package
@@ -475,19 +479,19 @@ jobs:
 
       - name: Build CDK variant
         run: |
-          make install
-          make cdk
+          mise run install
+          mise run cdk
           cat package.json
 
       - name: Lint CDK variant
         if: github.event_name == 'pull_request'
-        run: make lint-cdk
+        run: mise run lint-cdk
 
       # Runs test-typescript-cdk with coverage
       - name: Test npm package
         run: |
-          make package
-          make coverage-cdk
+          mise run package
+          mise run coverage-cdk
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
@@ -507,7 +511,7 @@ jobs:
 
       - name: Deploy with the AWS CDK
         if: github.event_name == 'pull_request'
-        run: make cdk-test
+        run: mise run cdk-test
 
       # The steps above test the newest aws-cdk-lib (devDependency), this one the minimum of the
       # peer dependency, which has all reference interfaces the on*() methods accept. The exact
@@ -519,7 +523,8 @@ jobs:
           rm -rf bun.lock node_modules/aws-cdk-lib node_modules/@aws-cdk
           bun add --no-save "aws-cdk-lib@$(jq -r '."aws-cdk-lib"' lib/generated/cdk-refs.json)"
           node -p "require('aws-cdk-lib/package.json').version"
-          make build test-typescript-cdk
+          mise run build
+          mise run test-typescript-cdk
 
   # Python, Java, .NET and Go packages of cdk-iam-floyd, built with jsii-pacmak by the action
   # package-cdk-iam-floyd like in publish.yml. One job per language for speed; TypeScript is the
@@ -562,7 +567,7 @@ jobs:
           language: ${{ matrix.language }}
 
       - name: Test packages
-        run: make test-jsii LANGUAGES="$LANGUAGE"
+        run: LANGUAGES="$LANGUAGE" mise run test-jsii
         env:
           LANGUAGE: ${{ matrix.language }}
 
@@ -570,7 +575,7 @@ jobs:
       # assembly
       - name: Dry run npm publish
         if: matrix.language == 'typescript'
-        run: make publish
+        run: mise run publish
 
       # Signs, but does not upload without the Maven Central credentials. Forks have no signing key.
       - name: Build Maven Central bundle

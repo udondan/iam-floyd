@@ -5,7 +5,7 @@ import { emitConverterIndex } from '../lib/generator/emit/converter';
 import { emitTypeScriptFromModels } from '../lib/generator/emit/typescript';
 import { emitServicePrincipals } from '../lib/generator/service-principals';
 
-// after `make cdk`, the package is cdk-iam-floyd and the CDK variant is emitted
+// after `mise run cdk`, the package is cdk-iam-floyd and the CDK variant is emitted
 const packageJson = JSON.parse(fs.readFileSync('package.json', 'utf8')) as {
   name: string;
 };

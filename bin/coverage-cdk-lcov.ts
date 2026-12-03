@@ -1,7 +1,7 @@
 /**
  * Maps the coverage of the CDK variant to the committed files.
  *
- * `make cdk` swaps the `*.CDK.ts` files over the base files and changes some others, e.g. imports.
+ * `mise run cdk` swaps the `*.CDK.ts` files over the base files and changes some others, e.g. imports.
  * This writes the coverage of a swapped file to its `*.CDK.ts`, and maps the lines of every file
  * to the lines of the committed file (in HEAD), ignoring white space. Lines without a match are
  * left out.

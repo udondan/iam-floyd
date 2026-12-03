@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Prepares the built CDK variant for jsii-pacmak, which generates the Python, Java, .NET and Go
- * packages from the npm package and its jsii assembly. Run after `make cdk build`.
+ * packages from the npm package and its jsii assembly. Run after `mise run cdk` and `mise run build`.
  *
  * - sets the jsii targets in package.json
  * - writes the jsii assembly (`.jsii`) from the service models, with the README in TypeScript, for
@@ -24,7 +24,7 @@ const packageJson = JSON.parse(
 ) as PackageJson;
 const version = packageJson.version;
 if (packageJson.name !== 'cdk-iam-floyd') {
-  console.error('Run `make cdk` first');
+  console.error('Run `mise run cdk` first');
   process.exit(1);
 }
 
@@ -109,7 +109,9 @@ for (const [path, fqn] of ${JSON.stringify(entries)}) {
 `;
   const index = fs.readFileSync('lib/index.js', 'utf8');
   if (index.includes('JSII_RTTI')) {
-    throw new Error('lib/index.js already has RTTI, run `make build` first');
+    throw new Error(
+      'lib/index.js already has RTTI, run `mise run build` first',
+    );
   }
   fs.appendFileSync('lib/index.js', code);
   console.log(`Appended RTTI for ${entries.length} classes to lib/index.js`);

@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       command:
-        description: make command to run
+        description: mise task to run
         required: true
         default: generate
         type: choice
@@ -37,14 +37,14 @@ jobs:
         uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
 
       - name: Install dependencies
-        run: make install
+        run: mise run install
 
       - name: Generate code
-        run: make generate
+        run: mise run generate
         if: ${{ github.event_name == 'schedule' }}
 
       - name: Generate code
-        run: make "$COMMAND"
+        run: mise run "$COMMAND"
         env:
           COMMAND: ${{ github.event.inputs.command }}
         if: ${{ github.event_name == 'workflow_dispatch' }}
@@ -67,7 +67,7 @@ jobs:
         if: steps.changes.outputs.CHANGED >= 1
 
       - name: Update stats in documentation
-        run: make stats
+        run: mise run stats
         if: steps.changes.outputs.CHANGED >= 1
 
       # The release notes are written by release-please.yml, this is for the review of the PR.
@@ -90,7 +90,7 @@ jobs:
           aws-region: ${{ secrets.AWS_REGION }}
 
       - name: Regenerate code example results
-        run: make regenerate-code-example-results
+        run: mise run regenerate-code-example-results
         if: steps.changes.outputs.CHANGED >= 1
 
       - name: Add all changes

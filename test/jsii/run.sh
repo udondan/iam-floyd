@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Tests the cdk-iam-floyd packages for Python, Java, .NET and Go, written by `make package-jsii`.
+# Tests the cdk-iam-floyd packages for Python, Java, .NET and Go, written by `mise run package-jsii`.
 #
 # With TypeScript, the API docs are rendered from the jsii assembly with jsii-docgen, as Construct Hub
 # does.
@@ -34,7 +34,7 @@ export JSII_SILENCE_WARNING_UNTESTED_NODE_VERSION=1
 export NUGET_PACKAGES="${OUT}/nuget"
 
 if [[ ! -f "${ROOT}/.jsii" || (${#TARGETS[@]} -gt 0 && ! -d "${ROOT}/dist") ]]; then
-  echo "Run \`make package-jsii\` first" >&2
+  echo "Run \`mise run package-jsii\` first" >&2
   exit 1
 fi
 
@@ -131,7 +131,7 @@ EOF
 # cdk-iam-floyd for Go: the module zip that is published, written in CI by goproxy-gh-pages/pack,
 # through a local proxy with the files of the GOPROXY protocol. Not built by goproxy-gh-pages: it
 # compares the zips with the live site, where the version of package.json is already published with
-# other content. Without a zip (a local `make package-jsii`), the module directory of jsii-pacmak is
+# other content. Without a zip (a local `mise run package-jsii`), the module directory of jsii-pacmak is
 # used through a replace directive.
 GO_MODULE="udondan.github.io/iam-floyd/go/cdkiamfloyd"
 GO_ZIPS=("${ROOT}/dist/go-module/"*.zip)

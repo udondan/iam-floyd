@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# After `mise run cdk`: runs the TypeScript tests of the CDK variant with coverage: the examples
+# (test-typescript-cdk), the policy documents and the policy converter, and writes
+# coverage/cdk/lcov.info with the lines of the committed files.
+set -euo pipefail
+
+rm -rf coverage/cdk
+
+export NODE_V8_COVERAGE="$PWD/coverage/cdk/tmp"
+bin/test-typescript cdk
+bunx ts-node test/cdk-variant/policy-document.ts
+bunx ts-node test/converter/cases.ts CDK
+
+bunx c8 report --config .c8rc.cdk.json
+bunx ts-node bin/coverage-cdk-lcov.ts coverage/cdk/lcov.info

@@ -47,11 +47,11 @@ One codebase produces two npm packages:
 
 ### README of the Packages
 
-`README.md` has the example in every language, marked with `<!-- language: <language> -->` … `<!-- /language -->` (TypeScript first, the others in `<details>`), and the installation of all packages, marked with `<!-- install -->` … `<!-- /install -->`. Each package gets a README with only its language: `lib/generator/readme.ts` puts the example of the language in place of the TypeScript one, without `<details>` (which PyPI, NuGet and pkg.go.dev don't render), renames the imports for `cdk-iam-floyd`, and replaces the installation with that of the package. It fails if a marker or a language is missing. `make package` and `make publish` pack README.md in TypeScript and restore it afterwards, `bin/transpile.ts` writes `python/README.md`, `dotnet/README.md` and `go/iamfloyd/README.md` (not committed), and `make package-jsii` runs jsii-pacmak once per language, after `bin/readme.ts --jsii <language>` set the readme of the `.jsii` to it; at the end it is TypeScript again, for npm and Construct Hub.
+`README.md` has the example in every language, marked with `<!-- language: <language> -->` … `<!-- /language -->` (TypeScript first, the others in `<details>`), and the installation of all packages, marked with `<!-- install -->` … `<!-- /install -->`. Each package gets a README with only its language: `lib/generator/readme.ts` puts the example of the language in place of the TypeScript one, without `<details>` (which PyPI, NuGet and pkg.go.dev don't render), renames the imports for `cdk-iam-floyd`, and replaces the installation with that of the package. It fails if a marker or a language is missing. `mise run package` and `mise run publish` pack README.md in TypeScript and restore it afterwards, `bin/transpile.ts` writes `python/README.md`, `dotnet/README.md` and `go/iamfloyd/README.md` (not committed), and `mise run package-jsii` runs jsii-pacmak once per language, after `bin/readme.ts --jsii <language>` set the readme of the `.jsii` to it; at the end it is TypeScript again, for npm and Construct Hub.
 
 ### CDK Constructs in `on*()` Methods
 
-In the CDK variant, the `on*()` method of a resource type with a single required placeholder also takes a construct, if aws-cdk-lib has a reference interface for it (`aws-cdk-lib/interfaces`, e.g. `onFunction(fn)` with `interfaces.aws_lambda.IFunctionRef`). The method then uses the ARN of the reference (`fn.functionRef.functionArn`), or, if the reference has no ARN, its identifier in place of the placeholder. `lib/generator/cdk-refs.ts` matches the resource types of the model with the reference interfaces of the installed aws-cdk-lib (service prefix ↔ module, resource type ↔ interface) and writes them as `cdkRef` into the model; it runs with `make generate` and alone with `make cdk-refs`. `lib/generated/cdk-refs.json` (committed) has the interfaces in use and the minimum version of aws-cdk-lib, the peer dependency of `cdk-iam-floyd`, which is raised to the installed version only when interfaces are added, and the version of constructs this aws-cdk-lib requires, the other peer dependency (lower, NuGet fails with NU1605). Wrong matches are fixed in `fixes.ts` (`cdkModule`, `resourceTypes.<name>.cdkRef`).
+In the CDK variant, the `on*()` method of a resource type with a single required placeholder also takes a construct, if aws-cdk-lib has a reference interface for it (`aws-cdk-lib/interfaces`, e.g. `onFunction(fn)` with `interfaces.aws_lambda.IFunctionRef`). The method then uses the ARN of the reference (`fn.functionRef.functionArn`), or, if the reference has no ARN, its identifier in place of the placeholder. `lib/generator/cdk-refs.ts` matches the resource types of the model with the reference interfaces of the installed aws-cdk-lib (service prefix ↔ module, resource type ↔ interface) and writes them as `cdkRef` into the model; it runs with `mise run generate` and alone with `mise run cdk-refs`. `lib/generated/cdk-refs.json` (committed) has the interfaces in use and the minimum version of aws-cdk-lib, the peer dependency of `cdk-iam-floyd`, which is raised to the installed version only when interfaces are added, and the version of constructs this aws-cdk-lib requires, the other peer dependency (lower, NuGet fails with NU1605). Wrong matches are fixed in `fixes.ts` (`cdkModule`, `resourceTypes.<name>.cdkRef`).
 
 ### Other Languages (jsii)
 
@@ -59,7 +59,7 @@ In the CDK variant, the `on*()` method of a resource type with a single required
 
 `test/jsii/` builds `floyd-consumer`, a jsii library that depends on `cdk-iam-floyd`, and runs the same scenarios in TypeScript (the baseline, without jsii), Python, Java, .NET and Go against `test/jsii/expected.json`. It also runs the examples of the docs in each language (`examples/<name>/<name>.{py,java,cs,go}`, through the runners in `test/jsii/examples/`) and compares them to the `.result` files. Every example needs a file in every language.
 
-Publishing: the npm package of `cdk-iam-floyd` includes the `.jsii` (`make package-jsii publish LANGUAGES=typescript`), Python goes to PyPI and .NET to NuGet (both trusted publishing), Java to Maven Central (`bin/publish-maven`, signed bundle via the Central Portal API). Go has no registry: the module zip is written in CI by the action `udondan/goproxy-gh-pages/pack` (in the composite actions `package-iam-floyd` and `package-cdk-iam-floyd`, after `make`) and attached to the GitHub release; a local `make` writes no zips. The action `udondan/goproxy-gh-pages/build` builds a static Go module proxy of both modules (`cdkiamfloyd` and the native `iamfloyd`) for the newest 30 releases, served by GitHub Pages under `udondan.github.io/iam-floyd/go` (job `publish-go-proxy`), and `udondan/goproxy-gh-pages/seed` has proxy.golang.org fetch the new versions (job `seed-go-proxy`).
+Publishing: the npm package of `cdk-iam-floyd` includes the `.jsii` (`LANGUAGES=typescript mise run package-jsii`, then `mise run publish`), Python goes to PyPI and .NET to NuGet (both trusted publishing), Java to Maven Central (`bin/publish-maven`, signed bundle via the Central Portal API). Go has no registry: the module zip is written in CI by the action `udondan/goproxy-gh-pages/pack` (in the composite actions `package-iam-floyd` and `package-cdk-iam-floyd`, after the build) and attached to the GitHub release; a local build writes no zips. The action `udondan/goproxy-gh-pages/build` builds a static Go module proxy of both modules (`cdkiamfloyd` and the native `iamfloyd`) for the newest 30 releases, served by GitHub Pages under `udondan.github.io/iam-floyd/go` (job `publish-go-proxy`), and `udondan/goproxy-gh-pages/seed` has proxy.golang.org fetch the new versions (job `seed-go-proxy`).
 
 ### Native Packages (transpiled core)
 
@@ -83,35 +83,35 @@ The Go module is `go/iamfloyd`, with the LICENSE; CI zips it with `udondan/gopro
 
 ### Policy Converter
 
-The policy converter of the docs (`docs/source/policy-converter.rst`) converts an IAM policy to IAM Floyd code in TypeScript, JavaScript, Python, Java, C# and Go, for both variants. The conversion is in `docs/source/_static/js/converter.js` and its parts in `converter/`, without dependencies and without bundler, which run in the browser (as scripts, in the order of `policy-converter.rst`) and in Node.js; `policy-converter.js` is the UI. It knows the classes and actions from `docs/source/_static/policy-converter/services.json`, which `lib/generator/emit/converter.ts` writes from the model on `make emit` and `make generate` (committed, as Read the Docs builds the docs without Node.js).
+The policy converter of the docs (`docs/source/policy-converter.rst`) converts an IAM policy to IAM Floyd code in TypeScript, JavaScript, Python, Java, C# and Go, for both variants. The conversion is in `docs/source/_static/js/converter.js` and its parts in `converter/`, without dependencies and without bundler, which run in the browser (as scripts, in the order of `policy-converter.rst`) and in Node.js; `policy-converter.js` is the UI. It knows the classes and actions from `docs/source/_static/policy-converter/services.json`, which `lib/generator/emit/converter.ts` writes from the model on `mise run emit` and `mise run generate` (committed, as Read the Docs builds the docs without Node.js).
 
 `test/converter/cases.ts` converts the policies of `test/converter/policies/` and all AWS managed policies to JavaScript, runs the code against `lib/` and checks that the policy allows and denies the same as the input. Then it writes the code of the other languages as examples (`converter-<name>`) with their `.result` into a copy of `examples/`, which `test/transpile/run.sh` (Standalone) and `test/jsii/run.sh` (CDK) run with the other examples.
 
 ## Development Commands
 
-Bun is the package manager. Node.js and Bun are pinned only in `mise.toml`; the workflows install them with `jdx/mise-action`. Node.js still runs the code, ts-node, jsii-pacmak, vitest and the CDK CLI (`bunx` runs a package's bin with Node.js), and npm is only used for `npm pack` and `npm publish` (`make package`, `make publish`, `bin/jsii-pack.ts`, `test/jsii/run.sh`) and for the lockfile Trivy scans. The root and `test/` have no lock file (`bun.lock` is ignored), as all dependencies have exact versions. `tooter/` has its own `bun.lock` and is installed with `bun install --frozen-lockfile`.
+Bun is the package manager. Node.js and Bun are pinned only in `mise.toml`; the workflows install them with `jdx/mise-action`. Node.js still runs the code, ts-node, jsii-pacmak, vitest and the CDK CLI (`bunx` runs a package's bin with Node.js), and npm is only used for `npm pack` and `npm publish` (`mise run package`, `mise run publish`, `bin/jsii-pack.ts`, `test/jsii/run.sh`) and for the lockfile Trivy scans. The root and `test/` have no lock file (`bun.lock` is ignored), as all dependencies have exact versions. `tooter/` has its own `bun.lock` and is installed with `bun install --frozen-lockfile`.
 
 ### Build
 
 ```bash
-make emit            # emit lib/generated/policy-statements/ and lib/generated/index.ts from the model
-make build           # emit + tsc --build --force tsconfig.main.json tsconfig.types.json
-make package         # build + npm pack
-make package-native  # transpile and build the native packages of iam-floyd into dist/iam-floyd/ (Python: uv build, Java: mvn, .NET: dotnet pack, Go: module zip); LANGUAGES=python limits the languages
-make clean           # remove node_modules, *.js, *.d.ts
-make install         # clean + bun install
+mise run emit            # emit lib/generated/policy-statements/ and lib/generated/index.ts from the model
+mise run build           # emit + tsc --build --force tsconfig.main.json tsconfig.types.json
+mise run package         # build + npm pack
+mise run package-native  # transpile and build the native packages of iam-floyd into dist/iam-floyd/ (Python: uv build, Java: mvn, .NET: dotnet pack, Go: module zip); LANGUAGES=python limits the languages
+mise run clean           # remove node_modules, *.js, *.d.ts
+mise run install         # clean + bun install
 ```
 
 ### Code Generation
 
 ```bash
-make generate        # scrape AWS docs into lib/generated/model/ and emit (25hr cache)
-make generate-force  # NOCACHE=1 - ignores time-based cache
-make index-managed-policies  # regenerate AWS managed policies index (needs AWS credentials)
-make index-service-principals  # collect the service principals and check them with IAM (needs AWS credentials)
-make cdk-refs        # match the resource types of the model with the CDK reference interfaces
-make stats           # update the counts in README.md and docs from the model
-make changelog       # print the changes of the managed policies and the model since the last tag
+mise run generate        # scrape AWS docs into lib/generated/model/ and emit (25hr cache)
+mise run generate-force  # NOCACHE=1 - ignores time-based cache
+mise run index-managed-policies  # regenerate AWS managed policies index (needs AWS credentials)
+mise run index-service-principals  # collect the service principals and check them with IAM (needs AWS credentials)
+mise run cdk-refs        # match the resource types of the model with the CDK reference interfaces
+mise run stats           # update the counts in README.md and docs from the model
+mise run changelog       # print the changes of the managed policies and the model since the last tag
 ```
 
 `bin/model-list <services|actions|resources|conditions|cdk-refs>` prints those lists from the model, and `bin/model-diff [ref]` prints the differences to a git ref (default `HEAD`).
@@ -121,27 +121,27 @@ make changelog       # print the changes of the managed policies and the model s
 The runtime is tested integration-style: TypeScript examples are compiled, run, and their output is diffed against stored `.result` files, and the scenarios of `test/transpile/` run in every language. The generator (`lib/generator/`) and the scripts in `bin/*.ts` have unit tests with vitest in `test/unit/`, mirroring the source path (`lib/generator/model.ts` → `test/unit/model.test.ts`, a directory like `lib/generator/transpile/go/` → `test/unit/transpile/go.test.ts`, `bin/toot.ts` → `test/unit/bin/toot.test.ts`). `test/unit/helpers.ts` creates ts-morph source files in memory, for snippets of TypeScript for the transpilers. The unit tests don't write into the repository and don't use the network: writes, `fetch`, the AWS SDK and `child_process` are mocked.
 
 ```bash
-make test-unit           # the unit tests (vitest, vitest.config.mts) with coverage into coverage/unit/lcov.info; bunx vitest run <file> runs single files
-make test-typescript     # compile examples/ + diff against *.result files (standalone)
-make clean-test-resources # delete the test policies (path /iam-floyd-test/) and buckets of test-typescript older than an hour
-make test-typescript-cdk # after `make cdk`: same for the CDK examples (examples/**/*.cdk.ts)
-make cdk-test            # CDK test: real deploy + destroy via AWS CDK
-make cdk-all             # cdk + install + build + cdk-test
-make test-jsii           # test the packages of `make package-jsii` against TypeScript; LANGUAGES=python limits the languages
-make test-transpile      # transpile, compare the scenarios of test/transpile/ with TypeScript and run the examples; PYTHON_WHEEL=<wheel>, JAVA_JAR=<jar>, DOTNET_PACKAGES=<dir of the nupkg> and GO_MODULE=<zip> test the built packages
+mise run test-unit           # the unit tests (vitest, vitest.config.mts) with coverage into coverage/unit/lcov.info; bunx vitest run <file> runs single files
+mise run test-typescript     # compile examples/ + diff against *.result files (standalone)
+mise run clean-test-resources # delete the test policies (path /iam-floyd-test/) and buckets of test-typescript older than an hour
+mise run test-typescript-cdk # after `mise run cdk`: same for the CDK examples (examples/**/*.cdk.ts)
+mise run cdk-test            # CDK test: real deploy + destroy via AWS CDK
+mise run cdk-all             # cdk + install + build + cdk-test
+mise run test-jsii           # test the packages of `mise run package-jsii` against TypeScript; LANGUAGES=python limits the languages
+mise run test-transpile      # transpile, compare the scenarios of test/transpile/ with TypeScript and run the examples; PYTHON_WHEEL=<wheel>, JAVA_JAR=<jar>, DOTNET_PACKAGES=<dir of the nupkg> and GO_MODULE=<zip> test the built packages
 ```
 
 ### Coverage
 
 ```bash
-make coverage            # test-typescript, the scenarios of test/transpile/ and the policy converter with coverage (c8, .c8rc.json) into coverage/lcov.info
-make coverage-cdk        # after `make cdk`: test-typescript-cdk, test/cdk-variant/ and the policy converter with coverage (.c8rc.cdk.json) into coverage/cdk/lcov.info
-make coverage-native     # test-transpile against the transpiled sources (COVERAGE=1) with the coverage of the hand-written runtime into coverage/native/; LANGUAGES=python limits the languages
+mise run coverage            # test-typescript, the scenarios of test/transpile/ and the policy converter with coverage (c8, .c8rc.json) into coverage/lcov.info
+mise run coverage-cdk        # after `mise run cdk`: test-typescript-cdk, test/cdk-variant/ and the policy converter with coverage (.c8rc.cdk.json) into coverage/cdk/lcov.info
+mise run coverage-native     # test-transpile against the transpiled sources (COVERAGE=1) with the coverage of the hand-written runtime into coverage/native/; LANGUAGES=python limits the languages
 ```
 
-Counted are `lib/shared`, `lib/collection` and `docs/source/_static/js/converter.js` with `converter/` (by `make coverage` and `make coverage-cdk`), `lib/generator` and `bin/*.ts` (by `make test-unit`), the hand-written runtime of the native packages (by `make coverage-native`: `python/iam_floyd/__init__.py` and `_js.py` with coverage.py, `Js.java` and `Json.java` with JaCoCo, `Js.cs` and `Json.cs` with coverlet, `go/iamfloyd/helpers.go` and `internal/js/` with `go build -cover`), not `lib/generated` (the service classes all follow one pattern, and `test/transpile/services.ts` calls every method of every service). The `*.CDK.ts` and `*-CDK.ts` files are counted in the CDK variant only: `bin/coverage-cdk-lcov.ts` writes the coverage of a swapped file to its `*.CDK.ts` and maps the lines of all files to those of the committed files (in HEAD). `IAM_FLOYD_SKIP_DEPLOY=1` skips the deployment of the policies of the examples, which needs AWS credentials. The tools of `make coverage-native` are pinned for Renovate: coverage.py in `test/transpile/python/requirements.txt`, JaCoCo in `test/transpile/java/pom.xml` and coverlet in `.config/dotnet-tools.json`.
+Counted are `lib/shared`, `lib/collection` and `docs/source/_static/js/converter.js` with `converter/` (by `mise run coverage` and `mise run coverage-cdk`), `lib/generator` and `bin/*.ts` (by `mise run test-unit`), the hand-written runtime of the native packages (by `mise run coverage-native`: `python/iam_floyd/__init__.py` and `_js.py` with coverage.py, `Js.java` and `Json.java` with JaCoCo, `Js.cs` and `Json.cs` with coverlet, `go/iamfloyd/helpers.go` and `internal/js/` with `go build -cover`), not `lib/generated` (the service classes all follow one pattern, and `test/transpile/services.ts` calls every method of every service). The `*.CDK.ts` and `*-CDK.ts` files are counted in the CDK variant only: `bin/coverage-cdk-lcov.ts` writes the coverage of a swapped file to its `*.CDK.ts` and maps the lines of all files to those of the committed files (in HEAD). `IAM_FLOYD_SKIP_DEPLOY=1` skips the deployment of the policies of the examples, which needs AWS credentials. The tools of `mise run coverage-native` are pinned for Renovate: coverage.py in `test/transpile/python/requirements.txt`, JaCoCo in `test/transpile/java/pom.xml` and coverlet in `.config/dotnet-tools.json`.
 
-In CI, `test-iam-floyd` and `test-cdk-iam-floyd` upload the reports to Codecov (OIDC, flags `typescript`, `unit` and `cdk`), and `coverage-native` one per language (flags `python`, `java`, `dotnet` and `go`), also on push to main, without the AWS tests, so that pull requests are compared to main. `codecov.yml` waits for all uploads and requires 100% of the project and of the changed lines; the job `coverage` waits for the checks of Codecov and is part of `required`. Since that job passes with a warning when Codecov doesn't report, `make test-unit` also fails below 100% itself (`thresholds` in `vitest.config.mts`). Close gaps preferably with scenarios in `test/transpile/scenarios.json`, which test all languages, and remove dead code rather than ignoring it.
+In CI, `test-iam-floyd` and `test-cdk-iam-floyd` upload the reports to Codecov (OIDC, flags `typescript`, `unit` and `cdk`), and `coverage-native` one per language (flags `python`, `java`, `dotnet` and `go`), also on push to main, without the AWS tests, so that pull requests are compared to main. `codecov.yml` waits for all uploads and requires 100% of the project and of the changed lines; the job `coverage` waits for the checks of Codecov and is part of `required`. Since that job passes with a warning when Codecov doesn't report, `mise run test-unit` also fails below 100% itself (`thresholds` in `vitest.config.mts`). Close gaps preferably with scenarios in `test/transpile/scenarios.json`, which test all languages, and remove dead code rather than ignoring it.
 
 **Run a single example test manually:**
 
@@ -157,15 +157,15 @@ diff /tmp/out.txt examples/allow/allow.result
 **Regenerate expected results** (after intentional changes):
 
 ```bash
-make regenerate-code-example-results
+mise run regenerate-code-example-results
 ```
 
 ### Linting
 
 ```bash
-make lint            # emit + bin/lint: all linters, must pass in CI
-make lint-fix        # emit + bin/lint --fix: fixes what can be fixed
-make lint-cdk        # after `make cdk`: eslint on the CDK variant
+mise run lint            # emit + bin/lint: all linters, must pass in CI
+mise run lint-fix        # emit + bin/lint --fix: fixes what can be fixed
+mise run lint-cdk        # after `mise run cdk`: eslint on the CDK variant
 ```
 
 `bin/lint` runs:
@@ -192,9 +192,9 @@ qlty (`.qlty/qlty.toml`) checks the code smells (complexity of functions and fil
 ### CDK Variant
 
 ```bash
-make cdk             # transforms codebase to CDK variant (modifies lib/shared, lib/generated, package.json)
-make uncdk           # reverts via git stash (lib/generated/aws-managed-policies, lib/shared, package.json) and re-emits
-make package-jsii    # after `make cdk`: build, write .jsii and run jsii-pacmak into dist/; LANGUAGES=python limits the languages
+mise run cdk             # transforms codebase to CDK variant (modifies lib/shared, lib/generated, package.json)
+mise run uncdk           # reverts via git stash (lib/generated/aws-managed-policies, lib/shared, package.json) and re-emits
+mise run package-jsii    # after `mise run cdk`: build, write .jsii and run jsii-pacmak into dist/; LANGUAGES=python limits the languages
 ```
 
 ## Fixing AWS Documentation Errors (`lib/generator/fixes.ts`)
@@ -234,19 +234,19 @@ Each top-level key is the URL slug of a service's IAM docs page (e.g. `ec2`, `ss
 
 1. Find the service's URL slug from its IAM docs URL (e.g. `https://…/list_amazons3.html` → slug is `s3`).
 2. Add an entry to the `fixes` object in `lib/generator/fixes.ts`.
-3. Run `make generate-force` to regenerate with the fix applied.
+3. Run `mise run generate-force` to regenerate with the fix applied.
 
 ## Code Style
 
 ### Formatting (Prettier + ESLint)
 
-- **Indentation**: 2 spaces (tabs only in Makefiles)
+- **Indentation**: 2 spaces (tabs only in Go, per `.editorconfig`)
 - **Quotes**: Single quotes in TypeScript/JS; double quotes in YAML/JSON
 - **Trailing newline**: Required on all files
 - **No trailing whitespace**
 - Line endings: LF (`\n`)
 
-Run `make lint` to check; Prettier is enforced via `eslint-plugin-prettier` and for the other files by `bin/lint`. `.editorconfig` sets 4 spaces for Python and C#, and tabs for Go.
+Run `mise run lint` to check; Prettier is enforced via `eslint-plugin-prettier` and for the other files by `bin/lint`. `.editorconfig` sets 4 spaces for Python and C#, and tabs for Go.
 
 ### TypeScript
 
@@ -317,7 +317,7 @@ SWC is used for faster transpilation: `"ts-node": { "swc": true }` in `tsconfig.
 - `index-managed-policies.yml` - Weekly on Sunday: updates managed policies and service principals, opens a `feat:` PR with `automerge` label
 - `release-please.yml` - On push to main: release-please maintains the release PR (version in `package.json` and `docs/source/conf.py`, `CHANGELOG.md`). After each run, `bin/changelog-add-iam-changes` adds the changes of the managed policies and the model since the last release to the new changelog entry of the PR. Merging the PR creates the tag and a draft release, and starts `publish.yml` with the tag
 - `automerge-schedule.yml` - Weekly on Monday: enables auto-merge on the release PR
-- `test.yml` - On PR: `make install lint` (job `lint`), `make install coverage test-unit` + `make lint-cdk` + `make coverage-cdk` + CDK deploy test + `make build test-typescript-cdk` with the minimum aws-cdk-lib of `lib/generated/cdk-refs.json` + `make package-jsii test-jsii` per language + `make package-native test-transpile` against the built Python, Java, .NET and Go packages + `make coverage-native` per language. The tests start only after `lint` passed, and on PR only if the job `changes` (`dorny/paths-filter`) found a changed code or build file; when the code or the packages start depending on another file, add it to that filter, or the tests silently skip. Every job except `required` waits for `boarding-gate` (job name `Queue`) and fails in its first step if the gate failed; the gate is skipped for forks and on push to main. The coverage goes to Codecov, the job `coverage` waits for its checks. The job `required` is the check the ruleset requires. On push to main: `lint`, `coverage`, `test-unit`, `coverage-cdk` and `coverage-native` without AWS, for the coverage of main
+- `test.yml` - On PR: `mise run install lint` (job `lint`), `mise run install coverage test-unit` + `mise run lint-cdk` + `mise run coverage-cdk` + CDK deploy test + `mise run build test-typescript-cdk` with the minimum aws-cdk-lib of `lib/generated/cdk-refs.json` + `mise run package-jsii test-jsii` per language + `mise run package-native test-transpile` against the built Python, Java, .NET and Go packages + `mise run coverage-native` per language. The tests start only after `lint` passed, and on PR only if the job `changes` (`dorny/paths-filter`) found a changed code or build file; when the code or the packages start depending on another file, add it to that filter, or the tests silently skip. Every job except `required` waits for `boarding-gate` (job name `Queue`) and fails in its first step if the gate failed; the gate is skipped for forks and on push to main. The coverage goes to Codecov, the job `coverage` waits for its checks. The job `required` is the check the ruleset requires. On push to main: `lint`, `coverage`, `test-unit`, `coverage-cdk` and `coverage-native` without AWS, for the coverage of main
 - `codeql.yml` - Called by `test.yml` (job `codeql`) and weekly: CodeQL, one analysis per language (actions, C#, Go, Java/Kotlin, JavaScript/TypeScript, Python), each only when its `codeql-<language>` filter of the job `changes` matches. `.github/scripts/check-codeql-results.sh` fails an analysis on an open alert of severity `error` or of security severity high or above, and the job `required` fails when `codeql` failed; a skipped analysis passes. Fix such an alert, or dismiss a false positive on GitHub with its reason (for example "used in tests"): a dismissed alert no longer blocks
 - `publish.yml` - Started by `release-please.yml` with a tag: builds the packages from the tag without testing them again, publishes to npm, PyPI, NuGet, Maven Central and the Go module proxy on GitHub Pages, sets the notes of the release from `CHANGELOG.md` and publishes the release. Trusted publishing on npm, PyPI and NuGet is configured for this file
 - `.github/actions/package-iam-floyd`, `.github/actions/package-cdk-iam-floyd` - The setup and build steps of the native and the jsii packages, shared by `test.yml` and `publish.yml`. They are referenced with `$/` (from the commit of the workflow, not the checked-out tag), which actionlint doesn't support yet (`.github/actionlint.yaml` ignores the error)

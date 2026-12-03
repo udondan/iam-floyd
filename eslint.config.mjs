@@ -5,7 +5,7 @@ import { readFileSync } from 'fs';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
-// These files use the CDK variant, which only exists after `make cdk`. Before, they are linted without
+// These files use the CDK variant, which only exists after `mise run cdk`. Before, they are linted without
 // type information. After, all files are linted with tsconfig.lint-cdk.json, which resolves
 // `cdk-iam-floyd` to lib/.
 const cdkFiles = [
@@ -118,7 +118,7 @@ export default defineConfig(
   },
   prettierRecommended,
   {
-    // `make cdk` writes code that isn't formatted. The formatting is checked in the standalone variant.
+    // `mise run cdk` writes code that isn't formatted. The formatting is checked in the standalone variant.
     rules: isCdk ? { 'prettier/prettier': 'off' } : {},
   },
 );

@@ -198,7 +198,7 @@ describe('bin/jsii', () => {
       'const JSII_RTTI = 1;\n',
     );
     await expect(run()).rejects.toThrow(
-      'lib/index.js already has RTTI, run `make build` first',
+      'lib/index.js already has RTTI, run `mise run build` first',
     );
     expect(fs.readFileSync('lib/index.js', 'utf8')).toBe(
       'const JSII_RTTI = 1;\n',
@@ -212,7 +212,7 @@ describe('bin/jsii', () => {
       throw new Error(`exit ${code}`);
     });
     await expect(run()).rejects.toThrow('exit 1');
-    expect(error).toHaveBeenCalledWith('Run `make cdk` first');
+    expect(error).toHaveBeenCalledWith('Run `mise run cdk` first');
     expect(emitJsii).not.toHaveBeenCalled();
     expect(
       JSON.parse(fs.readFileSync('package.json', 'utf8')) as object,

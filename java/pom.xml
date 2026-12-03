@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   The native Java package of iam-floyd. Most of the sources are written by bin/transpile.ts.
-  `make package-native` builds it with the version of package.json into the Maven repository
+  `mise run package-native` builds it with the version of package.json into the Maven repository
   dist/iam-floyd/java, which bin/publish-maven publishes.
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
