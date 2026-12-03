@@ -1,6 +1,6 @@
 <!--
   The native .NET package of iam-floyd. Most of the sources are written by bin/transpile.ts.
-  `make package-native` packs it with the version of package.json into dist/iam-floyd/dotnet.
+  `mise run package-native` packs it with the version of package.json into dist/iam-floyd/dotnet.
 -->
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>

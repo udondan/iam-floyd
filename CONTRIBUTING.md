@@ -6,24 +6,24 @@
 
 ```sh
 mise install
-make install   # removes node_modules and built files, then bun install
-make emit      # emits the service classes from the model
-make build     # emit, then compiles lib/ into .js and .d.ts files
+mise run install   # removes node_modules and built files, then bun install
+mise run emit      # emits the service classes from the model
+mise run build     # emit, then compiles lib/ into .js and .d.ts files
 ```
 
-`make lint` and the packages of the other languages also need uv, Go, the .NET SDK, Java and Maven. Every dependency in a `package.json` has an exact version, without `^` or `~`, and `make lint` checks that. The root and `test/` have no lock file. The actions in the workflows are pinned to commit SHAs with the version as comment.
+`mise tasks` lists all tasks. `mise run lint` and the packages of the other languages also need uv, Go, the .NET SDK, Java and Maven. Every dependency in a `package.json` has an exact version, without `^` or `~`, and `mise run lint` checks that. The root and `test/` have no lock file. The actions in the workflows are pinned to commit SHAs with the version as comment.
 
 ## Generated code
 
-Never edit the files in `lib/generated/` by hand. The generator in `lib/generator/` scrapes the AWS documentation into one model per service in `lib/generated/model/`, and emits the service classes from that model. `make generate` or `make emit` overwrite manual changes.
+Never edit the files in `lib/generated/` by hand. The generator in `lib/generator/` scrapes the AWS documentation into one model per service in `lib/generated/model/`, and emits the service classes from that model. `mise run generate` or `mise run emit` overwrite manual changes.
 
 ```sh
-make generate         # scrape the AWS documentation into the model and emit, with a cache of 25 hours
-make generate-force   # the same without the cache
-make emit             # emit only, from the committed model
+mise run generate         # scrape the AWS documentation into the model and emit, with a cache of 25 hours
+mise run generate-force   # the same without the cache
+mise run emit             # emit only, from the committed model
 ```
 
-The AWS documentation sometimes has errors, like a wrong ARN or a condition key with an example name. Fix them in `lib/generator/fixes.ts`, keyed by the slug of the documentation page of the service, and run `make generate-force`.
+The AWS documentation sometimes has errors, like a wrong ARN or a condition key with an example name. Fix them in `lib/generator/fixes.ts`, keyed by the slug of the documentation page of the service, and run `mise run generate-force`.
 
 The hand-written code is in `lib/shared/` (the policy statement and the policy documents), `lib/collection/`, `lib/generator/`, `bin/`, `test/` and `examples/`.
 
@@ -36,16 +36,16 @@ Every example in `examples/<name>/` has a file in every language (`.ts`, `.py`, 
 ## Tests
 
 ```sh
-make test-unit                         # unit tests of lib/generator and bin with vitest, fails below 100% coverage
-make test-typescript                   # runs the examples and compares their output with the .result files
-make coverage                          # the examples, the scenarios of test/transpile/ and the policy converter with coverage
-make regenerate-code-example-results   # writes the .result files after an intended change of the output
-make test-transpile                    # transpiles the core and runs the scenarios and examples in every language
+mise run test-unit                         # unit tests of lib/generator and bin with vitest, fails below 100% coverage
+mise run test-typescript                   # runs the examples and compares their output with the .result files
+mise run coverage                          # the examples, the scenarios of test/transpile/ and the policy converter with coverage
+mise run regenerate-code-example-results   # writes the .result files after an intended change of the output
+mise run test-transpile                    # transpiles the core and runs the scenarios and examples in every language
 ```
 
 `bunx vitest run <file>` runs single unit test files. The unit tests use no network and write nothing into the repository.
 
-`make cdk` turns the working tree into the CDK variant (`cdk-iam-floyd`), and `make uncdk` reverts it with `git stash`. In the CDK variant, `make test-typescript-cdk`, `make coverage-cdk`, `make lint-cdk`, `make package-jsii` and `make test-jsii` test it and its jsii packages. `LANGUAGES=python` limits the languages of the targets that build or test other languages.
+`mise run cdk` turns the working tree into the CDK variant (`cdk-iam-floyd`), and `mise run uncdk` reverts it with `git stash`. In the CDK variant, `mise run test-typescript-cdk`, `mise run coverage-cdk`, `mise run lint-cdk`, `mise run package-jsii` and `mise run test-jsii` test it and its jsii packages. `LANGUAGES=python` limits the languages of the tasks that build or test other languages.
 
 CI requires 100% coverage of the hand-written code, of the whole project and of the changed lines. Close gaps preferably with scenarios in `test/transpile/scenarios.json`, which test all languages, and remove dead code rather than excluding it.
 
@@ -53,16 +53,16 @@ CI requires 100% coverage of the hand-written code, of the whole project and of 
 
 Some targets use the AWS credentials in your environment and change the account. Use a test account only.
 
-- The examples of `make test-typescript` and `make coverage` create and delete their policies as IAM policies under the path `/iam-floyd-test/`, or as bucket policies on S3 buckets named `random-bucket-for-floyd-*`. Set `IAM_FLOYD_SKIP_DEPLOY=1` to run them without AWS.
-- `make clean-test-resources` deletes the test policies and buckets that cancelled or failed runs left behind, if they are older than an hour.
-- `make cdk-test` deploys a CloudFormation stack with the AWS CDK and destroys it again.
-- `make index-managed-policies` reads the AWS managed policies with the IAM API. `make index-service-principals` creates and deletes the role `iam-floyd-service-principal-check` to check the service principals.
+- The examples of `mise run test-typescript` and `mise run coverage` create and delete their policies as IAM policies under the path `/iam-floyd-test/`, or as bucket policies on S3 buckets named `random-bucket-for-floyd-*`. Set `IAM_FLOYD_SKIP_DEPLOY=1` to run them without AWS.
+- `mise run clean-test-resources` deletes the test policies and buckets that cancelled or failed runs left behind, if they are older than an hour.
+- `mise run cdk-test` deploys a CloudFormation stack with the AWS CDK and destroys it again.
+- `mise run index-managed-policies` reads the AWS managed policies with the IAM API. `mise run index-service-principals` creates and deletes the role `iam-floyd-service-principal-check` to check the service principals.
 
 ## Lint
 
 ```sh
-make lint       # all linters, as in CI
-make lint-fix   # fixes what can be fixed
+mise run lint       # all linters, as in CI
+mise run lint-fix   # fixes what can be fixed
 ```
 
 `bin/lint` runs eslint, prettier, markdownlint, a check of the exact versions, ruff, yamllint, doc8, zizmor, actionlint, shellcheck, shfmt, gofmt, `dotnet format` and checkstyle. Locally, linters whose runtime (uv, Go, .NET, Maven) is missing are skipped; in CI they fail. The versions of the linters are pinned in `package.json` and `lint/`.
@@ -71,7 +71,7 @@ qlty (`.qlty/qlty.toml`) checks code smells, and the `qlty` CI job fails a pull 
 
 ## Documentation
 
-The documentation is built with Sphinx from `docs/source/` and published on [Read the Docs](https://iam-floyd.readthedocs.io/). `make -C docs install` installs Sphinx into `docs/.venv`, and `make docs` then builds the documentation into `docs/build/`. Keep the README, the documentation and `skills/iam-floyd-usage/SKILL.md` in step with the code.
+The documentation is built with Sphinx from `docs/source/` and published on [Read the Docs](https://iam-floyd.readthedocs.io/). `mise run docs:install` installs Sphinx into `docs/.venv`, and `mise run docs` then builds the documentation into `docs/build/`. Keep the README, the documentation and `skills/iam-floyd-usage/SKILL.md` in step with the code.
 
 ## Commits
 

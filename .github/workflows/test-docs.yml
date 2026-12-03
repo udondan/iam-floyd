@@ -33,10 +33,19 @@ jobs:
         with:
           python-version: ${{ steps.python.outputs.version }}
 
+      # Only mise itself, for the tasks. The documentation is built with the Python of Read the Docs
+      # above, so the tasks must not install Node.js or Bun.
+      - name: Set up mise
+        uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+        with:
+          install: false
+
       - name: Build documentation
+        env:
+          MISE_TASK_RUN_AUTO_INSTALL: false
         run: |
-          cd docs
-          make install html
+          mise run docs:install
+          mise run docs:html
 
       - name: Check for build errors
         run: |

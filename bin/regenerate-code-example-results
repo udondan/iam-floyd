@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Writes the .result files of the standalone examples after an intended change of the output.
+set -euo pipefail
+
+echo "Compiling TypeScript to JS"
+bunx tsc -p ./tsconfig.test-iam-floyd.json
+for f in examples/**/*.js; do
+  [[ "$f" == *".cdk."* ]] && continue
+  echo "Caching result of $(basename "$f")"
+  node "$f" > "${f%.js}.result" || exit
+done

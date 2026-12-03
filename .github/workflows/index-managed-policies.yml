@@ -34,11 +34,13 @@ jobs:
           aws-region: ${{ secrets.AWS_REGION }}
 
       - name: Index managed policies
-        run: make install index-managed-policies
+        run: |
+          mise run install
+          mise run index-managed-policies
 
       # needs iam:CreateRole and iam:DeleteRole on the role iam-floyd-service-principal-check
       - name: Index service principals
-        run: make index-service-principals
+        run: mise run index-service-principals
 
       - name: Check for changes
         id: changes

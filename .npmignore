@@ -28,8 +28,7 @@ tooter/*
 release-please-config.json
 .vscode/*
 
-Makefile
-*.Makefile
+mise.toml
 
 # Include all javascript files and typescript declarations
 !*.js

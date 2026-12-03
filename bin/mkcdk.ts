@@ -39,7 +39,7 @@ async function run() {
   if (doFixModule) {
     console.log('Emitting CDK variant of the statement providers');
     await emitTypeScriptFromModels({ cdk: true });
-    // the same in both variants, emitted here as `make cdk` runs without `make emit`
+    // the same in both variants, emitted here as `mise run cdk` runs without `mise run emit`
     emitServicePrincipals();
   }
   console.log('done');

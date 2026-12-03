@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# After `mise run cdk`: eslint on the CDK variant of the TypeScript code, the other files are the same.
+set -euo pipefail
+
+[ -d tooter/node_modules ] || bun install --cwd tooter --frozen-lockfile
+bunx eslint .

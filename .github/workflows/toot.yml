@@ -40,7 +40,7 @@ jobs:
           VERSION: ${{ github.event.release.tag_name || github.event.inputs.changelog }}
 
       - name: Toot
-        run: make toot
+        run: mise run toot
         env:
           RELEASE_NOTES: ${{ runner.temp }}/notes.md
           AWS_SQS_URL: ${{ secrets.AWS_SQS_URL_MASTODON }}

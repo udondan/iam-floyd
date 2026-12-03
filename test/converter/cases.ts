@@ -8,7 +8,7 @@
  * results as .result files. test/jsii/run.sh and test/transpile/run.sh run them with the other
  * examples.
  *
- * The variant is that of lib/: CDK after `make cdk`, Standalone otherwise.
+ * The variant is that of lib/: CDK after `mise run cdk`, Standalone otherwise.
  *
  * Usage: ts-node test/converter/cases.ts <CDK|Standalone> [examples directory]
  */

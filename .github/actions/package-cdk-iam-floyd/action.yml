@@ -50,9 +50,9 @@ runs:
     - name: Build packages
       shell: bash
       run: |
-        make install
-        make cdk
-        make package-jsii LANGUAGES="$LANGUAGE"
+        mise run install
+        mise run cdk
+        LANGUAGES="$LANGUAGE" mise run package-jsii
       env:
         LANGUAGE: ${{ inputs.language }}
 

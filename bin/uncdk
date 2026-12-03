@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Reverts the CDK variant with git stash and re-emits the service classes from the model.
+set -euo pipefail
+
+git stash -- lib/generated/aws-managed-policies
+git stash -- lib/shared
+git stash -- package.json
+bun run emit

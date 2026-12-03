@@ -67,13 +67,15 @@ runs:
     - name: Install
       if: inputs.package != 'true'
       shell: bash
-      run: make install
+      run: mise run install
 
     # hatchling needs a newer Python than the package
     - name: Build
       if: inputs.package == 'true'
       shell: bash
-      run: make install package-native LANGUAGES="$LANGUAGE"
+      run: |
+        mise run install
+        LANGUAGES="$LANGUAGE" mise run package-native
       env:
         LANGUAGE: ${{ inputs.language }}
         # renovate: datasource=python-version depName=python

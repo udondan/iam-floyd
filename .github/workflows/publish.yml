@@ -162,7 +162,10 @@ jobs:
 
       # npm authenticates with OIDC, there is no token
       - name: Publish to npm
-        run: make install build publish
+        run: |
+          mise run install
+          mise run build
+          mise run publish
         env:
           NPM_PUBLISH: "true"
 
@@ -294,13 +297,15 @@ jobs:
 
       - name: Build CDK variant
         run: |
-          make install
-          make cdk
+          mise run install
+          mise run cdk
           cat package.json
 
       # npm authenticates with OIDC, there is no token
       - name: Publish to npm
-        run: make package-jsii publish LANGUAGES=typescript
+        run: |
+          LANGUAGES=typescript mise run package-jsii
+          mise run publish
         env:
           NPM_PUBLISH: "true"
 

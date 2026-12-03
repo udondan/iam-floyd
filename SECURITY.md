@@ -14,6 +14,6 @@ The policy converter of the documentation runs in the browser. It loads the list
 
 The code generator and some tests talk to AWS, but they are not part of the packages:
 
-- `make generate` downloads the service authorization reference from the AWS documentation.
-- `make index-managed-policies` reads the AWS managed policies with the IAM API, and `make index-service-principals` creates and deletes a test role to check service principals. Both need AWS credentials.
-- `make test-typescript`, `make coverage` and `make cdk-test` create and delete IAM policies, S3 buckets and a CloudFormation stack in the AWS account of the credentials in the environment.
+- `mise run generate` downloads the service authorization reference from the AWS documentation.
+- `mise run index-managed-policies` reads the AWS managed policies with the IAM API, and `mise run index-service-principals` creates and deletes a test role to check service principals. Both need AWS credentials.
+- `mise run test-typescript`, `mise run coverage` and `mise run cdk-test` create and delete IAM policies, S3 buckets and a CloudFormation stack in the AWS account of the credentials in the environment.
