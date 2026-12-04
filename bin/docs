@@ -14,25 +14,25 @@ venv=.venv
 sphinx_build="$venv/bin/sphinx-build"
 
 case "${1:-}" in
-  install)
-    [ -d "$venv" ] || python3 -m venv "$venv"
-    "$venv/bin/pip" install -r requirements.txt
-    ;;
-  html)
-    "$sphinx_build" -M html source build
-    ;;
-  clean-html)
-    "$sphinx_build" -M clean source build
-    "$sphinx_build" -M html source build
-    ;;
-  serve)
-    "$venv/bin/sphinx-watch" source build html --httpd
-    ;;
-  clean-venv)
-    rm -rf "$venv"
-    ;;
-  *)
-    echo "Usage: $0 {install|html|clean-html|serve|clean-venv}" >&2
-    exit 1
-    ;;
+install)
+	[ -d "$venv" ] || python3 -m venv "$venv"
+	"$venv/bin/pip" install -r requirements.txt
+	;;
+html)
+	"$sphinx_build" -M html source build
+	;;
+clean-html)
+	"$sphinx_build" -M clean source build
+	"$sphinx_build" -M html source build
+	;;
+serve)
+	"$venv/bin/sphinx-watch" source build html --httpd
+	;;
+clean-venv)
+	rm -rf "$venv"
+	;;
+*)
+	echo "Usage: $0 {install|html|clean-html|serve|clean-venv}" >&2
+	exit 1
+	;;
 esac

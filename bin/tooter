@@ -12,42 +12,42 @@ set -euo pipefail
 cd "$(dirname "$0")/../tooter"
 
 clean() {
-  rm -rf node_modules
-  find . -type f \( -iname \*.js -o -iname \*.d.ts \) -delete
+	rm -rf node_modules
+	find . -type f \( -iname \*.js -o -iname \*.d.ts \) -delete
 }
 
 build() {
-  bun run build
+	bun run build
 }
 
 case "${1:-}" in
-  clean)
-    clean
-    ;;
-  install)
-    clean
-    bun install --frozen-lockfile
-    ;;
-  build)
-    build
-    ;;
-  diff)
-    build
-    cdk diff
-    ;;
-  synth)
-    build
-    cdk synth
-    ;;
-  deploy)
-    build
-    cdk deploy --require-approval never "*"
-    ;;
-  DESTROY)
-    cdk destroy
-    ;;
-  *)
-    echo "Usage: $0 {clean|install|build|diff|synth|deploy|DESTROY}" >&2
-    exit 1
-    ;;
+clean)
+	clean
+	;;
+install)
+	clean
+	bun install --frozen-lockfile
+	;;
+build)
+	build
+	;;
+diff)
+	build
+	cdk diff
+	;;
+synth)
+	build
+	cdk synth
+	;;
+deploy)
+	build
+	cdk deploy --require-approval never "*"
+	;;
+DESTROY)
+	cdk destroy
+	;;
+*)
+	echo "Usage: $0 {clean|install|build|diff|synth|deploy|DESTROY}" >&2
+	exit 1
+	;;
 esac

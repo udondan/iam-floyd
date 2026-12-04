@@ -66,10 +66,8 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version-file: lint/go.mod
-          cache-dependency-path: |
-            lint/go.sum
-            lint/golangci/go.sum
+          go-version-file: go/iamfloyd/go.mod
+          cache: false
 
       - name: Set up .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
@@ -112,6 +110,17 @@ jobs:
 
       - name: Install qlty
         uses: qltysh/qlty-action/install@56bee2d751c94b7bd8de22f64c9b5f398048e13f # v2.8.1
+
+      # oxlint checks the TypeScript with types, which needs the dependencies and the emitted
+      # service classes
+      - name: Set up Node.js and Bun
+        uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+
+      - name: Install dependencies and emit the service classes
+        run: |
+          mise run install
+          bun install --cwd tooter --frozen-lockfile
+          mise run emit
 
       - name: Lint via qlty plugins
         run: qlty check --all

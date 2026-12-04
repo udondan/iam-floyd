@@ -65,9 +65,9 @@ mise run lint       # all linters, as in CI
 mise run lint-fix   # fixes what can be fixed
 ```
 
-`bin/lint` runs eslint, prettier, markdownlint, a check of the exact versions, ruff, yamllint, doc8, zizmor, actionlint, shellcheck, shfmt, gofmt, `dotnet format` and checkstyle. Locally, linters whose runtime (uv, Go, .NET, Maven) is missing are skipped; in CI they fail. The versions of the linters are pinned in `package.json` and `lint/`.
+qlty (`.qlty/qlty.toml`) runs most linters: oxlint with types (`.oxlintrc.json`), prettier, markdownlint, yamllint, actionlint, zizmor, shellcheck, shfmt, ruff, golangci-lint, bandit, radarlint and gitleaks, in the `qlty` CI job and in the pre-commit hook. `qlty check --all` runs them (`--filter <plugin>` one, `qlty fmt --all` formats); install the dependencies and run `mise run emit` before, as oxlint needs the types. `bin/lint` runs the rest: eslint, which runs only `@typescript-eslint/naming-convention` (oxlint does not have it), a check of the exact versions, doc8, gofmt, `dotnet format` and checkstyle, and locally also `qlty check --all`. Locally, linters whose runtime (uv, Go, .NET, Maven) is missing are skipped; in CI they fail. The versions of the linters are pinned in `package.json` and `lint/`.
 
-qlty (`.qlty/qlty.toml`) checks code smells, and the `qlty` CI job fails a pull request that adds new ones. Run `qlty smells --all` locally. Restructure code with smells rather than raising the limits.
+qlty also checks code smells, and the `qlty` CI job fails a pull request that adds new ones. Run `qlty smells --all` locally. Restructure code with smells rather than raising the limits.
 
 ## Documentation
 

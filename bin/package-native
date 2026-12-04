@@ -8,28 +8,28 @@ LANGUAGES="${LANGUAGES:-typescript python java dotnet go}"
 version="$(node -p "require('./package.json').version")"
 
 has() {
-  [[ " $LANGUAGES " == *" $1 "* ]]
+	[[ " $LANGUAGES " == *" $1 "* ]]
 }
 
 bunx ts-node bin/transpile.ts
 rm -rf dist/iam-floyd
 
 if has python; then
-  cp LICENSE python/LICENSE
-  uv build --quiet python --out-dir dist/iam-floyd/python
+	cp LICENSE python/LICENSE
+	uv build --quiet python --out-dir dist/iam-floyd/python
 fi
 
 if has java; then
-  mvn --batch-mode --quiet -f java/pom.xml clean deploy -Drevision="$version" \
-    -DaltDeploymentRepository="local::file://$PWD/dist/iam-floyd/java"
+	mvn --batch-mode --quiet -f java/pom.xml clean deploy -Drevision="$version" \
+		-DaltDeploymentRepository="local::file://$PWD/dist/iam-floyd/java"
 fi
 
 if has dotnet; then
-  dotnet pack dotnet/src/IAM.Floyd/IAM.Floyd.csproj --nologo -v quiet -c Release -p:Version="$version" \
-    --artifacts-path dist/iam-floyd/dotnet-build -p:PackageOutputPath="$PWD/dist/iam-floyd/dotnet"
-  rm -rf dist/iam-floyd/dotnet-build
+	dotnet pack dotnet/src/IAM.Floyd/IAM.Floyd.csproj --nologo -v quiet -c Release -p:Version="$version" \
+		--artifacts-path dist/iam-floyd/dotnet-build -p:PackageOutputPath="$PWD/dist/iam-floyd/dotnet"
+	rm -rf dist/iam-floyd/dotnet-build
 fi
 
 if has go; then
-  cp LICENSE go/iamfloyd/LICENSE
+	cp LICENSE go/iamfloyd/LICENSE
 fi

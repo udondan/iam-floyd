@@ -1,23 +1,8 @@
-import eslint from '@eslint/js';
-import prettierRecommended from 'eslint-plugin-prettier/recommended';
+// ESLint only checks the naming convention, which oxlint has no rule for (see
+// https://github.com/udondan/iam-floyd/issues/2519). All other rules are in .oxlintrc.json, which
+// qlty runs. The rule needs no type information, so this is the same in the CDK variant.
 import { defineConfig } from 'eslint/config';
-import { readFileSync } from 'fs';
-import globals from 'globals';
 import tseslint from 'typescript-eslint';
-
-// These files use the CDK variant, which only exists after `mise run cdk`. Before, they are linted without
-// type information. After, all files are linted with tsconfig.lint-cdk.json, which resolves
-// `cdk-iam-floyd` to lib/.
-const cdkFiles = [
-  'lib/**/*.CDK.ts',
-  'lib/**/*-CDK.ts',
-  'examples/**/*.cdk.ts',
-  'test/cdk.ts',
-  'test/cdk-variant/**/*.ts',
-  'test/jsii/consumer/**/*.ts',
-];
-const isCdk =
-  JSON.parse(readFileSync('package.json', 'utf8')).name === 'cdk-iam-floyd';
 
 export default defineConfig(
   {
@@ -39,26 +24,10 @@ export default defineConfig(
   },
   {
     files: ['**/*.ts'],
-    extends: [
-      eslint.configs.recommended,
-      tseslint.configs.recommendedTypeChecked,
-      tseslint.configs.stylisticTypeChecked,
-    ],
-    languageOptions: {
-      parserOptions: isCdk
-        ? { project: 'tsconfig.lint-cdk.json' }
-        : { projectService: true },
-    },
+    languageOptions: { parser: tseslint.parser },
+    linterOptions: { reportUnusedDisableDirectives: 'off' },
+    plugins: { '@typescript-eslint': tseslint.plugin },
     rules: {
-      '@typescript-eslint/no-unused-vars': [
-        'error',
-        {
-          argsIgnorePattern: '^_',
-          varsIgnorePattern: '^_',
-          caughtErrorsIgnorePattern: '^_',
-        },
-      ],
-      '@typescript-eslint/no-deprecated': 'error',
       '@typescript-eslint/naming-convention': [
         'error',
         {
@@ -79,46 +48,6 @@ export default defineConfig(
         { selector: 'objectLiteralProperty', format: null },
         { selector: 'typeProperty', format: null },
       ],
-      'prefer-template': 'error',
-      // `@ts-expect-error` fails where the line is valid in the other variant
-      '@typescript-eslint/ban-ts-comment': [
-        'error',
-        { 'ts-ignore': 'allow-with-description' },
-      ],
     },
-  },
-  {
-    // The layers call methods of the base class of the variant, which the standalone variant
-    // doesn't have, and handle the JSON of statements, which is any in the CDK variant
-    files: ['lib/shared/policy-statement/*.ts', 'lib/shared/policy/*.ts'],
-    rules: {
-      '@typescript-eslint/no-explicit-any': 'off',
-      '@typescript-eslint/no-this-alias': 'off',
-      '@typescript-eslint/no-unsafe-assignment': 'off',
-      '@typescript-eslint/no-unsafe-call': 'off',
-      '@typescript-eslint/no-unsafe-member-access': 'off',
-      '@typescript-eslint/no-unsafe-return': 'off',
-    },
-  },
-  {
-    files: cdkFiles,
-    extends: isCdk ? [] : [tseslint.configs.disableTypeChecked],
-  },
-  {
-    files: ['**/*.js', '**/*.mjs'],
-    extends: [eslint.configs.recommended],
-    languageOptions: { globals: globals.node },
-  },
-  {
-    files: ['docs/source/_static/js/**/*.js'],
-    languageOptions: {
-      globals: { ...globals.browser, $: 'readonly' },
-      sourceType: 'script',
-    },
-  },
-  prettierRecommended,
-  {
-    // `mise run cdk` writes code that isn't formatted. The formatting is checked in the standalone variant.
-    rules: isCdk ? { 'prettier/prettier': 'off' } : {},
   },
 );
