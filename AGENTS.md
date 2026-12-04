@@ -194,7 +194,7 @@ qlty (`.qlty/qlty.toml`) runs most linters, in the job `qlty` of `test.yml` (par
 | dotnet format whitespace     | C# in `examples/`, `test/` and the runtime of `dotnet/`   |
 | checkstyle (Google style)    | Java in `examples/` and `test/jsii/` (`lint/pom.xml`)     |
 
-All rules of the former ESLint config are in `.oxlintrc.json`, except the naming convention, which oxlint has no rule for. oxlint needs the dependencies and the emitted service classes (`mise run emit`) for the types, so run those before `qlty check --all`. The files that import `cdk-iam-floyd` (`cdkFiles` in the override of `.oxlintrc.json`) are linted without the type-aware rules in the standalone variant. In the CDK variant, `bin/lint-cdk` drops that override and lints with `tsconfig.lint-cdk.json`, which resolves `cdk-iam-floyd` to `lib/`; prettier is not run there because `mkcdk` writes unformatted code.
+All rules of the former ESLint config are in `.oxlintrc.json`, except the naming convention, which oxlint has no rule for (<https://github.com/udondan/iam-floyd/issues/2519>). oxlint needs the dependencies and the emitted service classes (`mise run emit`) for the types, so run those before `qlty check --all`. The files that import `cdk-iam-floyd` (`cdkFiles` in the override of `.oxlintrc.json`) are linted without the type-aware rules in the standalone variant. In the CDK variant, `bin/lint-cdk` drops that override and lints with `tsconfig.lint-cdk.json`, which resolves `cdk-iam-floyd` to `lib/`; prettier is not run there because `mkcdk` writes unformatted code.
 
 The versions of the linters are pinned, so Renovate updates them: npm packages in `package.json`, doc8 in `lint/requirements.txt` (run with `uv`) and checkstyle in `lint/pom.xml`; the qlty plugins are not pinned, except oxlint and prettier, which take their version from `package.json`. Locally, linters whose runtime (uv, Go, .NET, Maven) is missing are skipped; in CI they fail.
 
@@ -277,7 +277,7 @@ target: ES2020, module: CommonJS
 - **No `any`**: Prefer explicit types or generics.
 - **Unused vars**: Prefix with `_` to suppress (`argsIgnorePattern: ^_`).
 - **Naming conventions**: Enforced via `@typescript-eslint/naming-convention` (the only rule that stays in ESLint). Use `camelCase` for variables/functions, `PascalCase` for classes/interfaces.
-- **Template literals**: Prefer `` `${x}` `` over `'a' + x` (`prefer-template: error` in `.oxlintrc.json`).
+- **Template literals**: Prefer `` `${x}` `` over `'a' + x` (`prefer-template: error` in `.oxlintrc.json` in `.oxlintrc.json`).
 - **Deprecated APIs**: `typescript/no-deprecated` rule of oxlint is set to `error` — do not use deprecated APIs.
 - **No `require()`**: Use ES `import`/`export`.
 
