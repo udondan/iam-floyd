@@ -61,7 +61,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Node.js and Bun
-        uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
 
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
@@ -114,7 +114,7 @@ jobs:
       # oxlint checks the TypeScript with types, which needs the dependencies and the emitted
       # service classes
       - name: Set up Node.js and Bun
-        uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
 
       - name: Install dependencies and emit the service classes
         run: |
@@ -415,7 +415,7 @@ jobs:
           fetch-depth: 0
 
       - name: Set up Node.js and Bun
-        uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
 
       - name: Configure AWS credentials
         id: aws-credentials
@@ -486,7 +486,7 @@ jobs:
           fetch-depth: 0
 
       - name: Set up Node.js and Bun
-        uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
 
       - name: Build CDK variant
         run: |
