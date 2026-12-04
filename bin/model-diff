@@ -13,16 +13,16 @@ REF="${1:-HEAD}"
 TMP=$(mktemp -d)
 trap 'rm -rf "${TMP}"' EXIT
 
-if ! git cat-file -e "${REF}:lib/generated/model" 2> /dev/null; then
-  echo "${REF} has no lib/generated/model" >&2
-  exit 1
+if ! git cat-file -e "${REF}:lib/generated/model" 2>/dev/null; then
+	echo "${REF} has no lib/generated/model" >&2
+	exit 1
 fi
 
 git archive "${REF}" lib/generated/model | tar -x -C "${TMP}"
 
 for kind in services actions resources conditions cdk-refs; do
-  bin/model-list "${kind}" "${TMP}/lib/generated/model" > "${TMP}/before"
-  bin/model-list "${kind}" > "${TMP}/after"
-  comm -3 "${TMP}/before" "${TMP}/after" |
-    awk '{ if (sub(/^\t/, "")) print "+" $0; else print "-" $0 }'
+	bin/model-list "${kind}" "${TMP}/lib/generated/model" >"${TMP}/before"
+	bin/model-list "${kind}" >"${TMP}/after"
+	comm -3 "${TMP}/before" "${TMP}/after" |
+		awk '{ if (sub(/^\t/, "")) print "+" $0; else print "-" $0 }'
 done

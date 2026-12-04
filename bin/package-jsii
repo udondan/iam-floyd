@@ -13,18 +13,18 @@ LANGUAGES="${LANGUAGES:-typescript python java dotnet go}"
 # TypeScript needs no package, it is the baseline of test-jsii
 targets=()
 for language in $LANGUAGES; do
-  [ "$language" != "typescript" ] && targets+=("$language")
+	[ "$language" != "typescript" ] && targets+=("$language")
 done
 
 bunx ts-node bin/jsii.ts
 rm -rf dist
 
 for target in "${targets[@]}"; do
-  bunx ts-node bin/readme.ts --jsii "$target"
-  bunx jsii-pacmak --targets "$target" --no-runtime-type-checking \
-    --pack-command "node $PWD/node_modules/ts-node/dist/bin.js $PWD/bin/jsii-pack.ts"
+	bunx ts-node bin/readme.ts --jsii "$target"
+	bunx jsii-pacmak --targets "$target" --no-runtime-type-checking \
+		--pack-command "node $PWD/node_modules/ts-node/dist/bin.js $PWD/bin/jsii-pack.ts"
 done
 
 if [ "${#targets[@]}" -gt 0 ]; then
-  bunx ts-node bin/readme.ts --jsii typescript
+	bunx ts-node bin/readme.ts --jsii typescript
 fi

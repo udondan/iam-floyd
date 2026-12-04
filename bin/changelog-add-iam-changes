@@ -13,10 +13,10 @@ CHANGELOG="CHANGELOG.md"
 TMP=$(mktemp -d)
 trap 'rm -rf "${TMP}"' EXIT
 
-bin/mkchangelog "${REF}" > "${TMP}/changes"
+bin/mkchangelog "${REF}" >"${TMP}/changes"
 if [[ ! -s "${TMP}/changes" ]]; then
-  echo "No IAM changes since ${REF}"
-  exit 0
+	echo "No IAM changes since ${REF}"
+	exit 0
 fi
 
 awk -v changes="${TMP}/changes" '
@@ -34,7 +34,7 @@ awk -v changes="${TMP}/changes" '
   /^##+ \[/ && ++headers == 2 { insert(0) }
   { if (done) print; else buf[n++] = $0 }
   END { if (!done) insert(1) }
-' "${CHANGELOG}" > "${TMP}/CHANGELOG.md"
+' "${CHANGELOG}" >"${TMP}/CHANGELOG.md"
 
-cat "${TMP}/CHANGELOG.md" > "${CHANGELOG}"
+cat "${TMP}/CHANGELOG.md" >"${CHANGELOG}"
 echo "Added the IAM changes since ${REF} to ${CHANGELOG}"

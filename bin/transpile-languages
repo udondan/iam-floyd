@@ -7,7 +7,7 @@ LANGUAGES="${LANGUAGES:-typescript python java dotnet go}"
 
 result=()
 for language in python java dotnet go; do
-  [[ " $LANGUAGES " == *" $language "* ]] && result+=("$language")
+	[[ " $LANGUAGES " == *" $language "* ]] && result+=("$language")
 done
 
 echo "${result[*]}"

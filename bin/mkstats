@@ -1,20 +1,20 @@
 #!/usr/bin/env bash
 
 function count() {
-  bin/model-list "$1" | wc -l | xargs
+	bin/model-list "$1" | wc -l | xargs
 }
 
 function getNoGlobalConditions() {
-  grep -R --include="*.ts" "public ifAws" lib/shared | wc -l | xargs
+	grep -R --include="*.ts" "public ifAws" lib/shared | wc -l | xargs
 }
 
 function getNoConditions() {
-  global="$(getNoGlobalConditions)"
-  service="$(count conditions)"
-  echo "$((global + service))"
+	global="$(getNoGlobalConditions)"
+	service="$(count conditions)"
+	echo "$((global + service))"
 }
 
-read -r -d '' stats << EOF
+read -r -d '' stats <<EOF
 Support for:
 
 - $(count services) Services

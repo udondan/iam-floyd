@@ -163,32 +163,42 @@ mise run regenerate-code-example-results
 ### Linting
 
 ```bash
-mise run lint            # emit + bin/lint: all linters, must pass in CI
+mise run lint            # emit + bin/lint: all linters (qlty included, locally), must pass in CI
 mise run lint-fix        # emit + bin/lint --fix: fixes what can be fixed
-mise run lint-cdk        # after `mise run cdk`: eslint on the CDK variant
+mise run lint-cdk        # after `mise run cdk`: eslint and oxlint on the CDK variant
+qlty check --all         # the qlty plugins only; --filter <plugin> runs one, `qlty fmt --all` formats
 ```
 
-`bin/lint` runs:
+qlty (`.qlty/qlty.toml`) runs most linters, in the job `qlty` of `test.yml` (part of `required`) and in the pre-commit hook:
 
-| Linter                       | Files                                                   |
-| ---------------------------- | ------------------------------------------------------- |
-| eslint (`eslint.config.mjs`) | TypeScript and JavaScript, with types                   |
-| prettier                     | everything prettier knows, except `.prettierignore`     |
-| markdownlint-cli2            | Markdown                                                |
-| exact versions               | the dependencies of all `package.json` files            |
-| ruff, ruff format            | Python (`ruff.toml`, the examples are not formatted)    |
-| yamllint                     | YAML (`.yamllint.yaml`)                                 |
-| doc8                         | reStructuredText in `docs/source` (`doc8.ini`)          |
-| zizmor, actionlint           | GitHub workflows (zizmor also the actions)              |
-| shellcheck, shfmt            | shell scripts, found by their shebang                   |
-| gofmt                        | Go (all tracked `.go` files, formatting only)           |
-| golangci-lint                | the hand-written Go module `go/iamfloyd/`               |
-| dotnet format whitespace     | C# in `examples/`, `test/` and the runtime of `dotnet/` |
-| checkstyle (Google style)    | Java in `examples/` and `test/jsii/` (`lint/pom.xml`)   |
+| Plugin                              | Files                                                                            |
+| ----------------------------------- | -------------------------------------------------------------------------------- |
+| oxc (`.oxlintrc.json`)              | TypeScript and JavaScript, type-aware; version of `oxlint` in `package.json`     |
+| prettier (`.prettierrc`)            | everything prettier knows, except `.prettierignore`; version from `package.json` |
+| markdownlint (`.markdownlint.json`) | Markdown, except `CHANGELOG.md`                                                  |
+| yamllint (`.yamllint.yaml`)         | YAML                                                                             |
+| actionlint, zizmor                  | GitHub workflows (zizmor also the actions)                                       |
+| shellcheck, shfmt                   | shell scripts: `*.sh` and `bin/*` (`[file_types.shell]`), shfmt with tabs        |
+| ruff (`ruff.toml`)                  | Python, with `ruff format` except `examples/`                                    |
+| golangci-lint                       | the hand-written Go module `go/iamfloyd/`                                        |
+| bandit, radarlint, gitleaks         | Python, Java, Go and secrets                                                     |
 
-The versions of the linters are pinned, so Renovate updates them: npm packages in `package.json`, Python tools in `lint/requirements.txt` (run with `uv`), Go tools in `lint/go.mod` (`go tool`) and checkstyle in `lint/pom.xml`. Locally, linters whose runtime (uv, Go, .NET, Maven) is missing are skipped; in CI they fail. In the CDK variant, eslint uses `tsconfig.lint-cdk.json`, which resolves `cdk-iam-floyd` to `lib/`, and prettier is off because `mkcdk` writes unformatted code.
+`bin/lint` runs what qlty has no plugin for, and locally also `qlty check --all`:
 
-qlty (`.qlty/qlty.toml`) checks the code smells (complexity of functions and files, many returns, nesting, duplicated code) with its default limits, and runs the plugins bandit, radarlint (Python, Java, Go) and gitleaks, which complement `bin/lint` and Trivy. Locally: `qlty smells --all` (no network) and `qlty check --all`. Restructure code with smells rather than raising the limits. Intended findings are excluded narrowly in `qlty.toml`, whole plugins per path with `[[exclude]]`, single rules with `[[triage]]`, each with a comment why. qlty doesn't scan the dependencies (no osv-scanner, which fails pull requests even over advisories without a fixed version): vulnerable dependencies are Dependabot alerts, which never block a pull request, and Trivy (`trivy.yml`). GitHub's dependency graph doesn't read `bun.lock`, so `dependency-submission.yml` submits the packages locked in `tooter/bun.lock`.
+| Linter                       | Files                                                     |
+| ---------------------------- | --------------------------------------------------------- |
+| eslint (`eslint.config.mjs`) | only `@typescript-eslint/naming-convention` in TypeScript |
+| exact versions               | the dependencies of all `package.json` files              |
+| doc8                         | reStructuredText in `docs/source` (`doc8.ini`)            |
+| gofmt                        | Go (all tracked `.go` files, formatting only)             |
+| dotnet format whitespace     | C# in `examples/`, `test/` and the runtime of `dotnet/`   |
+| checkstyle (Google style)    | Java in `examples/` and `test/jsii/` (`lint/pom.xml`)     |
+
+All rules of the former ESLint config are in `.oxlintrc.json`, except the naming convention, which oxlint has no rule for. oxlint needs the dependencies and the emitted service classes (`mise run emit`) for the types, so run those before `qlty check --all`. The files that import `cdk-iam-floyd` (`cdkFiles` in the override of `.oxlintrc.json`) are linted without the type-aware rules in the standalone variant. In the CDK variant, `bin/lint-cdk` drops that override and lints with `tsconfig.lint-cdk.json`, which resolves `cdk-iam-floyd` to `lib/`; prettier is not run there because `mkcdk` writes unformatted code.
+
+The versions of the linters are pinned, so Renovate updates them: npm packages in `package.json`, doc8 in `lint/requirements.txt` (run with `uv`) and checkstyle in `lint/pom.xml`; the qlty plugins are not pinned, except oxlint and prettier, which take their version from `package.json`. Locally, linters whose runtime (uv, Go, .NET, Maven) is missing are skipped; in CI they fail.
+
+qlty also checks the code smells (complexity of functions and files, many returns, nesting, duplicated code) with its default limits. Locally: `qlty smells --all` (no network). Restructure code with smells rather than raising the limits. Intended findings are excluded narrowly in `qlty.toml`, whole plugins per path with `[[exclude]]`, single rules with `[[triage]]`, each with a comment why. qlty doesn't scan the dependencies (no osv-scanner, which fails pull requests even over advisories without a fixed version): vulnerable dependencies are Dependabot alerts, which never block a pull request, and Trivy (`trivy.yml`). GitHub's dependency graph doesn't read `bun.lock`, so `dependency-submission.yml` submits the packages locked in `tooter/bun.lock`.
 
 ### CDK Variant
 
@@ -239,7 +249,7 @@ Each top-level key is the URL slug of a service's IAM docs page (e.g. `ec2`, `ss
 
 ## Code Style
 
-### Formatting (Prettier + ESLint)
+### Formatting (Prettier)
 
 - **Indentation**: 2 spaces (tabs only in Go, per `.editorconfig`)
 - **Quotes**: Single quotes in TypeScript/JS; double quotes in YAML/JSON
@@ -247,7 +257,7 @@ Each top-level key is the URL slug of a service's IAM docs page (e.g. `ec2`, `ss
 - **No trailing whitespace**
 - Line endings: LF (`\n`)
 
-Run `mise run lint` to check; Prettier is enforced via `eslint-plugin-prettier` and for the other files by `bin/lint`. `.editorconfig` sets 4 spaces for Python and C#, and tabs for Go.
+Run `mise run lint` to check; Prettier runs as qlty plugin. `.editorconfig` sets 4 spaces for Python and C#, and tabs for Go. Shell scripts are formatted by shfmt with tabs, which ignores `.editorconfig`.
 
 ### TypeScript
 
@@ -266,16 +276,16 @@ target: ES2020, module: CommonJS
 
 - **No `any`**: Prefer explicit types or generics.
 - **Unused vars**: Prefix with `_` to suppress (`argsIgnorePattern: ^_`).
-- **Naming conventions**: Enforced via `@typescript-eslint/naming-convention`. Use `camelCase` for variables/functions, `PascalCase` for classes/interfaces.
-- **Template literals**: Prefer `` `${x}` `` over `'a' + x` (`prefer-template: error`).
-- **Deprecated APIs**: `@typescript-eslint/no-deprecated` rule is set to `error` — do not use deprecated APIs.
+- **Naming conventions**: Enforced via `@typescript-eslint/naming-convention` (the only rule that stays in ESLint). Use `camelCase` for variables/functions, `PascalCase` for classes/interfaces.
+- **Template literals**: Prefer `` `${x}` `` over `'a' + x` (`prefer-template: error` in `.oxlintrc.json`).
+- **Deprecated APIs**: `typescript/no-deprecated` rule of oxlint is set to `error` — do not use deprecated APIs.
 - **No `require()`**: Use ES `import`/`export`.
 
 ### Imports
 
 - Use named imports where possible: `import { Foo } from './foo'`
 - Relative imports within `lib/`; absolute for `node_modules`
-- `lib/generated/` is excluded from ESLint entirely
+- `lib/generated/` is excluded from ESLint and oxlint entirely
 
 ### Fluent Interface Pattern
 
