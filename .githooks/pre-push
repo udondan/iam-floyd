@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Runs all linters of the job `lint` of CI before a push, including the slow
+# ones the pre-commit hook leaves out (doc8, gofmt, dotnet format, checkstyle).
+# Install with `mise run hooks`, skip once with `git push --no-verify`.
+set -euo pipefail
+
+if ! command -v mise >/dev/null; then
+	echo "mise is not installed, see https://mise.jdx.dev" >&2
+	exit 1
+fi
+
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+
+if [ ! -d node_modules ]; then
+	echo "node_modules is missing; run: bun install" >&2
+	exit 1
+fi
+
+# Emits the service classes, then runs bin/lint with all linters. Linters whose
+# runtime (uv, Go, .NET, Maven) is missing are skipped, as locally always.
+mise run lint

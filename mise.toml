@@ -179,6 +179,20 @@ description = "Emit, then fix what the linters can fix"
 depends = ["emit"]
 run = "bin/lint --fix"
 
+[tasks.hooks]
+description = "Install the git hooks from .githooks as symlinks"
+# The hooks directory is shared by all worktrees; the links point to the main
+# checkout's copies of the scripts.
+run = """
+hooks="$(git rev-parse --path-format=absolute --git-common-dir)/hooks"
+mkdir -p "$hooks"
+for hook in .githooks/*; do
+  name="$(basename "$hook")"
+  ln -sf "../../.githooks/$name" "$hooks/$name"
+  echo "installed $hooks/$name"
+done
+"""
+
 [tasks.lint-cdk]
 description = "After cdk: eslint on the CDK variant"
 run = "bin/lint-cdk"
