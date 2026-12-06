@@ -59,7 +59,7 @@
     "jsii-pacmak": "1.143.0",
     "oxlint": "1.96.0",
     "oxlint-tsgolint": "7.0.2009",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "regenerator-runtime": "0.14.1",
     "ts-morph": "28.0.0",
     "ts-node": "10.9.2",
