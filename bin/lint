@@ -10,9 +10,11 @@
 set -uo pipefail
 
 FIX=false
-if [[ ${1:-} == "--fix" ]]; then
-	FIX=true
-fi
+FAST=false
+case "${1:-}" in
+--fix) FIX=true ;;
+--fast) FAST=true ;; # only eslint, the exact versions and qlty, as the pre-commit hook runs them
+esac
 
 FAILED=()
 SKIPPED=()
@@ -79,29 +81,31 @@ DOTNET_FOLDERS=(examples test/jsii test/transpile/dotnet dotnet/src/IAM.Floyd/Js
 run eslint bunx eslint .
 run 'exact versions' exactVersions
 
-if has uv; then
-	run doc8 py doc8 --quiet docs/source
-fi
-
-if has go; then
-	if ${FIX}; then
-		run gofmt gofmt -w "${GO_FILES[@]}"
-	else
-		run gofmt gofmtCheck "${GO_FILES[@]}"
+if ! ${FAST}; then
+	if has uv; then
+		run doc8 py doc8 --quiet docs/source
 	fi
-fi
 
-if has dotnet; then
-	if ${FIX}; then
-		run 'dotnet format' dotnet format whitespace --folder . --include "${DOTNET_FOLDERS[@]}"
-	else
-		run 'dotnet format' dotnet format whitespace --folder . --include "${DOTNET_FOLDERS[@]}" \
-			--verify-no-changes
+	if has go; then
+		if ${FIX}; then
+			run gofmt gofmt -w "${GO_FILES[@]}"
+		else
+			run gofmt gofmtCheck "${GO_FILES[@]}"
+		fi
 	fi
-fi
 
-if has mvn; then
-	run checkstyle mvn --quiet --file lint/pom.xml checkstyle:check
+	if has dotnet; then
+		if ${FIX}; then
+			run 'dotnet format' dotnet format whitespace --folder . --include "${DOTNET_FOLDERS[@]}"
+		else
+			run 'dotnet format' dotnet format whitespace --folder . --include "${DOTNET_FOLDERS[@]}" \
+				--verify-no-changes
+		fi
+	fi
+
+	if has mvn; then
+		run checkstyle mvn --quiet --file lint/pom.xml checkstyle:check
+	fi
 fi
 
 # The other linters. In CI, the job `qlty` of test.yml runs them.
