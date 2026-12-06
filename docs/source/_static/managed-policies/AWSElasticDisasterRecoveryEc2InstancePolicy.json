@@ -74,6 +74,14 @@
           "sts:TransitiveTagKeys": "SourceInstanceARN"
         }
       }
+    },
+    {
+      "Sid": "DRSEc2InstancePolicy6",
+      "Effect": "Allow",
+      "Action": [
+        "drs:RebindSourceServer"
+      ],
+      "Resource": "arn:aws:drs:*:*:source-server/*"
     }
   ]
 }

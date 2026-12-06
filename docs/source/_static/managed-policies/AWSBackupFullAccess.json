@@ -516,6 +516,12 @@
           "iam:PassedToService": "malware-protection.guardduty.amazonaws.com"
         }
       }
+    },
+    {
+      "Sid": "AwsBackupExternalAllAccessPermissions",
+      "Effect": "Allow",
+      "Action": "backup-external:*",
+      "Resource": "*"
     }
   ]
 }

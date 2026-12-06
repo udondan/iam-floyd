@@ -11,6 +11,14 @@
       "Resource": "*"
     },
     {
+      "Sid": "ListAnalyzers",
+      "Effect": "Allow",
+      "Action": [
+        "access-analyzer:ListAnalyzers"
+      ],
+      "Resource": "*"
+    },
+    {
       "Sid": "CreateAccessAnalyzerServiceLinkedRole",
       "Effect": "Allow",
       "Action": "iam:CreateServiceLinkedRole",

@@ -34,7 +34,9 @@
       "Action": [
         "acm-pca:RevokeCertificate",
         "acm-pca:GetCertificate",
-        "acm-pca:ListPermissions"
+        "acm-pca:ListPermissions",
+        "acm-pca:ListCertificateAuthorityReplicas",
+        "acm-pca:ListCertificateAuthorityAssociations"
       ],
       "Resource": "arn:aws:acm-pca:*:*:certificate-authority/*"
     },

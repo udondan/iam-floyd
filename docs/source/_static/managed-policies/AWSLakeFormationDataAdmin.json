@@ -51,6 +51,31 @@
         "lakeformation:PutDataLakeSettings"
       ],
       "Resource": "*"
+    },
+    {
+      "Sid": "AWSLakeFormationIdentityStoreRead",
+      "Effect": "Allow",
+      "Action": [
+        "identitystore:GetUserId",
+        "identitystore:ListGroupMembershipsForMember",
+        "identitystore:DescribeGroup",
+        "identitystore:ListUsers",
+        "identitystore:ListGroups"
+      ],
+      "Resource": [
+        "arn:aws:identitystore::*:identitystore/*",
+        "arn:aws:identitystore:::user/*",
+        "arn:aws:identitystore:::group/*",
+        "arn:aws:identitystore:::membership/*"
+      ]
+    },
+    {
+      "Sid": "AWSLakeFormationIdentityCenterDiscovery",
+      "Effect": "Allow",
+      "Action": [
+        "sso:ListInstances"
+      ],
+      "Resource": "*"
     }
   ]
 }
