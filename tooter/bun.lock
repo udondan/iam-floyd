@@ -5,8 +5,8 @@
     "": {
       "name": "tooter",
       "dependencies": {
-        "@aws-sdk/client-secrets-manager": "3.1183.0",
-        "@aws-sdk/client-sqs": "3.1183.0",
+        "@aws-sdk/client-secrets-manager": "3.1184.0",
+        "@aws-sdk/client-sqs": "3.1184.0",
         "@types/node": "26.6.11",
         "aws-cdk-lib": "2.278.0",
         "constructs": "10.8.1",
@@ -26,9 +26,9 @@
 
     "@aws-cdk/cloud-assembly-schema": ["@aws-cdk/cloud-assembly-schema@55.7.0", "", { "dependencies": { "jsonschema": "^1.5.0", "semver": "^7.8.6" } }, "sha512-sgGkFDggs9mKQgUrpnMgCDq/suZ6mVpT1925rpemR1M8wempVtVtbT6WeEWsS15jZoxKY9a9xqSQbyG+BdT5aA=="],
 
-    "@aws-sdk/client-secrets-manager": ["@aws-sdk/client-secrets-manager@3.1183.0", "", { "dependencies": { "@aws-sdk/core": "^3.981.2", "@aws-sdk/credential-provider-node": "^3.972.100", "@aws-sdk/types": "^3.975.1", "@smithy/core": "^3.41.1", "@smithy/fetch-http-handler": "^5.8.1", "@smithy/node-http-handler": "^4.14.2", "@smithy/types": "^4.20.0", "tslib": "^2.6.2" } }, "sha512-NXbfMQ9IKTWdzvLe2QIO5UiSn8kMy/8ItAu12IiBrrQucw4jQhS3VBGnYqahgfN0YUtFUcZ3cDBK4mXecGAIIA=="],
+    "@aws-sdk/client-secrets-manager": ["@aws-sdk/client-secrets-manager@3.1184.0", "", { "dependencies": { "@aws-sdk/core": "^3.981.2", "@aws-sdk/credential-provider-node": "^3.972.100", "@aws-sdk/types": "^3.975.1", "@smithy/core": "^3.41.1", "@smithy/fetch-http-handler": "^5.8.1", "@smithy/node-http-handler": "^4.14.2", "@smithy/types": "^4.20.0", "tslib": "^2.6.2" } }, "sha512-p1RDPrPmtzvxedOGTrme4dtpDUUKu4dCzxFJQMr/1Zx50jJqtnnobireBheh1VBg1XZ1y7ZX1kXFva7ASVA8KA=="],
 
-    "@aws-sdk/client-sqs": ["@aws-sdk/client-sqs@3.1183.0", "", { "dependencies": { "@aws-sdk/core": "^3.981.2", "@aws-sdk/credential-provider-node": "^3.972.100", "@aws-sdk/middleware-sdk-sqs": "^3.972.51", "@aws-sdk/types": "^3.975.1", "@smithy/core": "^3.41.1", "@smithy/fetch-http-handler": "^5.8.1", "@smithy/node-http-handler": "^4.14.2", "@smithy/types": "^4.20.0", "tslib": "^2.6.2" } }, "sha512-lgRsRhBWbpDYNxoBAUhFW5L90FpXi00tjoU3ItcsJkNPhnmO3SIsinqKQJ1RVTJWytT9fmCrH4Bz8Qin6Y45OQ=="],
+    "@aws-sdk/client-sqs": ["@aws-sdk/client-sqs@3.1184.0", "", { "dependencies": { "@aws-sdk/core": "^3.981.2", "@aws-sdk/credential-provider-node": "^3.972.100", "@aws-sdk/middleware-sdk-sqs": "^3.972.51", "@aws-sdk/types": "^3.975.1", "@smithy/core": "^3.41.1", "@smithy/fetch-http-handler": "^5.8.1", "@smithy/node-http-handler": "^4.14.2", "@smithy/types": "^4.20.0", "tslib": "^2.6.2" } }, "sha512-NxFurslLYaYpze9kRsnn0vjScuUIa+bvbvxBTOTUCcuzyJEyzyhtJedFlj/CBk0YJy239AFcfCzvMVqeh/qS2Q=="],
 
     "@aws-sdk/core": ["@aws-sdk/core@3.981.2", "", { "dependencies": { "@aws-sdk/types": "^3.975.1", "@aws-sdk/xml-builder": "^3.972.43", "@aws/lambda-invoke-store": "^0.3.0", "@smithy/core": "^3.41.1", "@smithy/signature-v4": "^5.7.5", "@smithy/types": "^4.20.0", "bowser": "^2.11.0", "tslib": "^2.6.2" } }, "sha512-N3XKZdfa+Dcm7Kl8NJnaaHLx860Ts3QYHOraj/wuKOYHqqCApQBIKwzSxrpwZdwrqfbPt7BvJdYVhVMPpsRoGA=="],
 
