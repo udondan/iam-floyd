@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Builds and serves the Sphinx documentation in docs/, in a Python virtualenv under docs/.venv.
+# Subcommands:
+#   install     create the virtualenv and install docs/requirements.txt
+#   html        build the HTML documentation into docs/build
+#   clean-html  remove docs/build and build the HTML documentation
+#   serve       build and serve with live reload
+#   clean-venv  remove the virtualenv
+set -euo pipefail
+
+cd "$(dirname "$0")/../docs"
+
+venv=.venv
+sphinx_build="$venv/bin/sphinx-build"
+
+case "${1:-}" in
+install)
+	[ -d "$venv" ] || python3 -m venv "$venv"
+	"$venv/bin/pip" install -r requirements.txt
+	;;
+html)
+	"$sphinx_build" -M html source build
+	;;
+clean-html)
+	"$sphinx_build" -M clean source build
+	"$sphinx_build" -M html source build
+	;;
+serve)
+	"$venv/bin/sphinx-watch" source build html --httpd
+	;;
+clean-venv)
+	rm -rf "$venv"
+	;;
+*)
+	echo "Usage: $0 {install|html|clean-html|serve|clean-venv}" >&2
+	exit 1
+	;;
+esac

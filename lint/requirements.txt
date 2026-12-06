@@ -1,0 +1,2 @@
+# Linters used by bin/lint
+doc8==2.0.0

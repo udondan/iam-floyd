@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Prints the languages of the native packages (python java dotnet go) in LANGUAGES, in that order.
+# test-transpile and coverage-native pass the result to test/transpile/run.sh.
+set -euo pipefail
+
+LANGUAGES="${LANGUAGES:-typescript python java dotnet go}"
+
+result=()
+for language in python java dotnet go; do
+	[[ " $LANGUAGES " == *" $language "* ]] && result+=("$language")
+done
+
+echo "${result[*]}"

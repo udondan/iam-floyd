@@ -1,0 +1,57 @@
+---
+name: Test Documentation
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "docs/**"
+      - "examples/**"
+      - ".github/workflows/test-docs.yml"
+      - ".readthedocs.yaml"
+
+jobs:
+  test-docs:
+    name: Build Documentation
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read # checkout
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The Python of Read the Docs, which supports only some versions
+      - name: Read the Python version of Read the Docs
+        id: python
+        run: echo "version=$(yq '.build.tools.python' .readthedocs.yaml)" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ steps.python.outputs.version }}
+
+      # Only mise itself, for the tasks. The documentation is built with the Python of Read the Docs
+      # above, so the tasks must not install Node.js or Bun.
+      - name: Set up mise
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+        with:
+          install: false
+
+      - name: Build documentation
+        env:
+          MISE_TASK_RUN_AUTO_INSTALL: false
+        run: |
+          mise run docs:install
+          mise run docs:html
+
+      - name: Check for build errors
+        run: |
+          if [ -f docs/build/html/index.html ]; then
+            echo "Documentation built successfully"
+          else
+            echo "Documentation build failed - index.html not found"
+            exit 1
+          fi

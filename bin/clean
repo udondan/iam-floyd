@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Removes node_modules, the lock files, the build output and all emitted .js and .d.ts files.
+set -euo pipefail
+
+rm -rf node_modules bun.lock test/node_modules test/bun.lock dist .jsii .jsii.gz test/jsii/out
+find . -not -path "./docs/*" -type f \( -iname \*.js -o -iname \*.d.ts \) -delete
