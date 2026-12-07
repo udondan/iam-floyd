@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs all linters of the job `lint` of CI before a push, including the slow
 # ones the pre-commit hook leaves out (doc8, gofmt, dotnet format, checkstyle).
-# Install with `mise run hooks`, skip once with `git push --no-verify`.
+# Install with `mise run hooks`.
 set -euo pipefail
 
 if ! command -v mise >/dev/null; then
