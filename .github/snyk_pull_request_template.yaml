@@ -1,0 +1,5 @@
+---
+# Pull requests of Snyk with a Conventional Commits title, which pr-conventional-title.yml requires.
+# https://docs.snyk.io/scan-fix-and-prevent/fix/snyk-pull-or-merge-requests/customize-pr-templates
+title: "fix(deps): upgrade {{ package_name }} from {{ package_from }} to {{ package_to }}"
+commitMessage: "fix(deps): upgrade {{ package_name }} from {{ package_from }} to {{ package_to }}"
