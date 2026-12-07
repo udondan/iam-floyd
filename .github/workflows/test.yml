@@ -136,7 +136,11 @@ jobs:
       - name: Fail on new code smells
         if: github.event_name == 'pull_request'
         run: |
-          count=$(qlty smells --upstream origin/main --json --quiet 2>/dev/null | jq length)
+          count=$(qlty smells --upstream origin/main --json --quiet | jq length)
+          if ! [[ $count =~ ^[0-9]+$ ]]; then
+            echo "::error::qlty smells did not return a JSON array"
+            exit 1
+          fi
           if [ "$count" -gt 0 ]; then
             echo "::error::qlty found $count new code smell(s) compared to main"
             exit 1
