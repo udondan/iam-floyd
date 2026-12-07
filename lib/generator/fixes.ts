@@ -369,6 +369,9 @@ export function conditionFixer(
   } else if (type == 'arrayofnumeric') {
     fixed = 1;
     condition.type = 'numeric';
+  } else if (type == 'arrayofipaddress') {
+    fixed = 1;
+    condition.type = 'IPAddress';
   } else if (type == 'arrayofbool' || type == 'bool') {
     fixed = 1;
     condition.type = 'boolean';
