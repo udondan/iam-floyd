@@ -163,6 +163,15 @@ jobs:
       # npm authenticates with OIDC, there is no token
       - name: Publish to npm
         run: |
+          set -euo pipefail
+          # The package is built from the tag, which may predate a fix of bin/publish, so the
+          # check runs here: a version that is already on npm (re-run after a partly failed
+          # publish) is skipped.
+          PACKAGE="$(jq -r '.name + "@" + .version' package.json)"
+          if [[ "$(npm view "${PACKAGE}" version 2> /dev/null || true)" == "${PACKAGE#*@}" ]]; then
+            echo "${PACKAGE} is already published, skipping"
+            exit 0
+          fi
           mise run install
           mise run build
           mise run publish
@@ -189,6 +198,7 @@ jobs:
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
           packages-dir: dist/iam-floyd/python
+          skip-existing: true # re-run after a partly failed publish
 
   publish-iam-floyd-java:
     name: Publish iam-floyd to Maven Central
@@ -209,13 +219,22 @@ jobs:
           name: packages-iam-floyd-java
           path: dist/iam-floyd/java
 
+      # Optional: Maven Central blocks releases once the namespace reaches its monthly release
+      # limit, which must not hold back the other packages, the Go module proxy or the release.
       - name: Publish to Maven Central
+        id: maven
+        continue-on-error: true
         run: bin/publish-maven dist/iam-floyd/java
         env:
           MAVEN_GPG_PRIVATE_KEY: ${{ secrets.MAVEN_GPG_PRIVATE_KEY }}
           MAVEN_GPG_PRIVATE_KEY_PASSPHRASE: ${{ secrets.MAVEN_GPG_PRIVATE_KEY_PASSPHRASE }}
           MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
           MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+      - name: Report failed Maven Central publish
+        if: steps.maven.outcome == 'failure'
+        run: echo "::warning::Publishing ${TAG} to Maven Central failed, the other packages and the release are published anyway"
+        env:
+          TAG: ${{ inputs.tag }}
 
   publish-iam-floyd-dotnet:
     name: Publish iam-floyd to NuGet
@@ -248,7 +267,8 @@ jobs:
         run: |
           dotnet nuget push dist/iam-floyd/dotnet/*.nupkg \
             --api-key "$NUGET_API_KEY" \
-            --source https://api.nuget.org/v3/index.json
+            --source https://api.nuget.org/v3/index.json \
+            --skip-duplicate # re-run after a partly failed publish
         env:
           NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
 
@@ -304,6 +324,15 @@ jobs:
       # npm authenticates with OIDC, there is no token
       - name: Publish to npm
         run: |
+          set -euo pipefail
+          # The package is built from the tag, which may predate a fix of bin/publish, so the
+          # check runs here: a version that is already on npm (re-run after a partly failed
+          # publish) is skipped.
+          PACKAGE="$(jq -r '.name + "@" + .version' package.json)"
+          if [[ "$(npm view "${PACKAGE}" version 2> /dev/null || true)" == "${PACKAGE#*@}" ]]; then
+            echo "${PACKAGE} is already published, skipping"
+            exit 0
+          fi
           LANGUAGES=typescript mise run package-jsii
           mise run publish
         env:
@@ -329,6 +358,7 @@ jobs:
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
           packages-dir: dist/python
+          skip-existing: true # re-run after a partly failed publish
 
   publish-cdk-iam-floyd-java:
     name: Publish cdk-iam-floyd to Maven Central
@@ -349,13 +379,22 @@ jobs:
           name: packages-java
           path: dist/java
 
+      # Optional: Maven Central blocks releases once the namespace reaches its monthly release
+      # limit, which must not hold back the other packages, the Go module proxy or the release.
       - name: Publish to Maven Central
+        id: maven
+        continue-on-error: true
         run: bin/publish-maven
         env:
           MAVEN_GPG_PRIVATE_KEY: ${{ secrets.MAVEN_GPG_PRIVATE_KEY }}
           MAVEN_GPG_PRIVATE_KEY_PASSPHRASE: ${{ secrets.MAVEN_GPG_PRIVATE_KEY_PASSPHRASE }}
           MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
           MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+      - name: Report failed Maven Central publish
+        if: steps.maven.outcome == 'failure'
+        run: echo "::warning::Publishing ${TAG} to Maven Central failed, the other packages and the release are published anyway"
+        env:
+          TAG: ${{ inputs.tag }}
 
   publish-cdk-iam-floyd-dotnet:
     name: Publish cdk-iam-floyd to NuGet
@@ -389,7 +428,8 @@ jobs:
         run: |
           dotnet nuget push dist/dotnet/*.nupkg \
             --api-key "$NUGET_API_KEY" \
-            --source https://api.nuget.org/v3/index.json
+            --source https://api.nuget.org/v3/index.json \
+            --skip-duplicate # re-run after a partly failed publish
         env:
           NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
 
