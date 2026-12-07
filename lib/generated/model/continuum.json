@@ -13,15 +13,24 @@
       "CreateCollector",
       "CreateEnvironment",
       "CreateIntegration",
+      "CreatePackageDecision",
+      "CreateSupplyChainPolicy",
+      "CreateSupplyChainPolicyException",
       "DeleteCollector",
       "DeleteEnvironment",
       "DeleteIntegration",
+      "DeleteSupplyChainPolicy",
+      "DeleteSupplyChainPolicyException",
       "DisassociateCollector",
       "PutResourcePolicy",
       "StartIntegrationAuthorization",
+      "TagResource",
+      "UntagResource",
       "UpdateCollector",
       "UpdateEnvironment",
-      "UpdateIntegration"
+      "UpdateIntegration",
+      "UpdateSupplyChainPolicy",
+      "UpdateSupplyChainPolicyException"
     ],
     "Read": [
       "GetCodeFinding",
@@ -32,7 +41,15 @@
       "GetCollectorDataAccessAuthorization",
       "GetEnvironment",
       "GetIntegration",
-      "GetResourcePolicy"
+      "GetPackageDecision",
+      "GetResourcePolicy",
+      "GetSupplyChainManagedPolicy",
+      "GetSupplyChainPolicy",
+      "GetSupplyChainPolicyException",
+      "GetVulnerability",
+      "ListDecisionEvidence",
+      "ListPackageDecisions",
+      "ListTagsForResource"
     ],
     "List": [
       "ListAssociatedCollectors",
@@ -43,7 +60,13 @@
       "ListCodeScans",
       "ListCollectors",
       "ListEnvironments",
-      "ListIntegrations"
+      "ListIntegrations",
+      "ListSupplyChainPolicies",
+      "ListSupplyChainPolicyExceptions"
+    ],
+    "Tagging": [
+      "TagResource",
+      "UntagResource"
     ]
   },
   "actions": [
@@ -90,6 +113,27 @@
       "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreateIntegration.html"
     },
     {
+      "name": "CreatePackageDecision",
+      "methodName": "toCreatePackageDecision",
+      "description": "Grants permission to create a Supply Chain package decision",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreatePackageDecision.html"
+    },
+    {
+      "name": "CreateSupplyChainPolicy",
+      "methodName": "toCreateSupplyChainPolicy",
+      "description": "Grants permission to create a Supply Chain policy",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreateSupplyChainPolicy.html"
+    },
+    {
+      "name": "CreateSupplyChainPolicyException",
+      "methodName": "toCreateSupplyChainPolicyException",
+      "description": "Grants permission to create a Supply Chain policy exception",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreateSupplyChainPolicyException.html"
+    },
+    {
       "name": "DeleteCollector",
       "methodName": "toDeleteCollector",
       "description": "Grants permission to delete a collector",
@@ -109,6 +153,20 @@
       "description": "Grants permission to delete an integration",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_DeleteIntegration.html"
+    },
+    {
+      "name": "DeleteSupplyChainPolicy",
+      "methodName": "toDeleteSupplyChainPolicy",
+      "description": "Grants permission to delete a Supply Chain policy",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_DeleteSupplyChainPolicy.html"
+    },
+    {
+      "name": "DeleteSupplyChainPolicyException",
+      "methodName": "toDeleteSupplyChainPolicyException",
+      "description": "Grants permission to delete a Supply Chain policy exception",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_DeleteSupplyChainPolicyException.html"
     },
     {
       "name": "DisassociateCollector",
@@ -174,11 +232,46 @@
       "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetIntegration.html"
     },
     {
+      "name": "GetPackageDecision",
+      "methodName": "toGetPackageDecision",
+      "description": "Grants permission to retrieve a Supply Chain package decision",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetPackageDecision.html"
+    },
+    {
       "name": "GetResourcePolicy",
       "methodName": "toGetResourcePolicy",
       "description": "Grants permission to get the resource policy attached to a resource",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetResourcePolicy.html"
+    },
+    {
+      "name": "GetSupplyChainManagedPolicy",
+      "methodName": "toGetSupplyChainManagedPolicy",
+      "description": "Grants permission to retrieve a service-managed Supply Chain policy",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetSupplyChainManagedPolicy.html"
+    },
+    {
+      "name": "GetSupplyChainPolicy",
+      "methodName": "toGetSupplyChainPolicy",
+      "description": "Grants permission to retrieve a Supply Chain policy",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetSupplyChainPolicy.html"
+    },
+    {
+      "name": "GetSupplyChainPolicyException",
+      "methodName": "toGetSupplyChainPolicyException",
+      "description": "Grants permission to retrieve a Supply Chain policy exception",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetSupplyChainPolicyException.html"
+    },
+    {
+      "name": "GetVulnerability",
+      "methodName": "toGetVulnerability",
+      "description": "Grants permission to retrieve Supply Chain vulnerability metadata",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetVulnerability.html"
     },
     {
       "name": "ListAssociatedCollectors",
@@ -230,6 +323,13 @@
       "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListCollectors.html"
     },
     {
+      "name": "ListDecisionEvidence",
+      "methodName": "toListDecisionEvidence",
+      "description": "Grants permission to list the evidence recorded for a Supply Chain package decision",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListDecisionEvidence.html"
+    },
+    {
       "name": "ListEnvironments",
       "methodName": "toListEnvironments",
       "description": "Grants permission to list environments",
@@ -244,6 +344,34 @@
       "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListIntegrations.html"
     },
     {
+      "name": "ListPackageDecisions",
+      "methodName": "toListPackageDecisions",
+      "description": "Grants permission to list Supply Chain package decisions",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPackageDecisions.html"
+    },
+    {
+      "name": "ListSupplyChainPolicies",
+      "methodName": "toListSupplyChainPolicies",
+      "description": "Grants permission to list Supply Chain policies",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListSupplyChainPolicies.html"
+    },
+    {
+      "name": "ListSupplyChainPolicyExceptions",
+      "methodName": "toListSupplyChainPolicyExceptions",
+      "description": "Grants permission to list Supply Chain policy exceptions",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListSupplyChainPolicyExceptions.html"
+    },
+    {
+      "name": "ListTagsForResource",
+      "methodName": "toListTagsForResource",
+      "description": "Grants permission to list tags for a Continuum resource",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListTagsForResource.html"
+    },
+    {
       "name": "PutResourcePolicy",
       "methodName": "toPutResourcePolicy",
       "description": "Grants permission to attach a resource policy to a resource",
@@ -256,6 +384,20 @@
       "description": "Grants permission to start an OAuth authorization for a new integration",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_StartIntegrationAuthorization.html"
+    },
+    {
+      "name": "TagResource",
+      "methodName": "toTagResource",
+      "description": "Grants permission to add tags to a Continuum resource",
+      "accessLevel": "Tagging, Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_TagResource.html"
+    },
+    {
+      "name": "UntagResource",
+      "methodName": "toUntagResource",
+      "description": "Grants permission to remove tags from a Continuum resource",
+      "accessLevel": "Tagging, Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_UntagResource.html"
     },
     {
       "name": "UpdateCollector",
@@ -277,6 +419,20 @@
       "description": "Grants permission to update the IAM role of an Amazon S3 integration",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdateIntegration.html"
+    },
+    {
+      "name": "UpdateSupplyChainPolicy",
+      "methodName": "toUpdateSupplyChainPolicy",
+      "description": "Grants permission to update a Supply Chain policy",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdateSupplyChainPolicy.html"
+    },
+    {
+      "name": "UpdateSupplyChainPolicyException",
+      "methodName": "toUpdateSupplyChainPolicyException",
+      "description": "Grants permission to update a Supply Chain policy exception",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdateSupplyChainPolicyException.html"
     }
   ],
   "resources": [
@@ -468,9 +624,173 @@
         }
       ],
       "conditionMethods": []
+    },
+    {
+      "name": "supply-chain-managed-policy",
+      "methodName": "onSupplyChainManagedPolicy",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetSupplyChainManagedPolicy.html",
+      "arn": "arn:${Partition}:continuum:${Region}:${Account}:supply-chain-managed-policy/${ManagedPolicyId}",
+      "placeholders": [
+        {
+          "placeholder": "ManagedPolicyId",
+          "name": "managedPolicyId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": []
+    },
+    {
+      "name": "supply-chain-policy",
+      "methodName": "onSupplyChainPolicy",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetSupplyChainPolicy.html",
+      "arn": "arn:${Partition}:continuum:${Region}:${Account}:supply-chain-policy/${PolicyId}",
+      "placeholders": [
+        {
+          "placeholder": "PolicyId",
+          "name": "policyId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "supply-chain-policy-exception",
+      "methodName": "onSupplyChainPolicyException",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetSupplyChainPolicyException.html",
+      "arn": "arn:${Partition}:continuum:${Region}:${Account}:supply-chain-policy-exception/${PolicyExceptionId}",
+      "placeholders": [
+        {
+          "placeholder": "PolicyExceptionId",
+          "name": "policyExceptionId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
     }
   ],
   "conditions": [
+    {
+      "key": "aws:RequestTag/${TagKey}",
+      "methodName": "ifAwsRequestTag",
+      "description": "Filters access by a tag's key and value in a request",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag",
+      "relatedActionMethods": [
+        "toCreateSupplyChainPolicy",
+        "toCreateSupplyChainPolicyException",
+        "toTagResource"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "aws:RequestTag/",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "keyParam": "tagKey",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "aws:ResourceTag/${TagKey}",
+      "methodName": "ifAwsResourceTag",
+      "description": "Filters actions based on the presence of tag key-value pairs in the request",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag",
+      "relatedActionMethods": [
+        "toCreateSupplyChainPolicy",
+        "toCreateSupplyChainPolicyException",
+        "toDeleteSupplyChainPolicy",
+        "toDeleteSupplyChainPolicyException",
+        "toGetSupplyChainPolicy",
+        "toGetSupplyChainPolicyException",
+        "toListSupplyChainPolicies",
+        "toListSupplyChainPolicyExceptions",
+        "toListTagsForResource",
+        "toTagResource",
+        "toUntagResource",
+        "toUpdateSupplyChainPolicy",
+        "toUpdateSupplyChainPolicyException"
+      ],
+      "relatedResourceTypes": [
+        "supply-chain-policy",
+        "supply-chain-policy-exception"
+      ],
+      "keyLiteral": "aws:ResourceTag/",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "keyParam": "tagKey",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "aws:TagKeys",
+      "methodName": "ifAwsTagKeys",
+      "description": "Filters access by the tag keys in a request",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tagkeys",
+      "relatedActionMethods": [
+        "toCreateSupplyChainPolicy",
+        "toCreateSupplyChainPolicyException",
+        "toTagResource",
+        "toUntagResource"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "aws:TagKeys",
+      "valueKind": "string",
+      "defaultOperator": "ForAnyValue:StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
     {
       "key": "continuum:CollectorArn",
       "methodName": "ifCollectorArn",

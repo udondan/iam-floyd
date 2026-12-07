@@ -8,12 +8,21 @@
   "accessLevelList": {
     "Write": [
       "AcceptAccountLinkInvitation",
+      "AssociateAccountModels",
+      "AssociateAgentEnforcedPolicy",
       "AssociateConnectionAlias",
       "AssociateIpGroups",
+      "AssociateWorkspaceAgenticConnectors",
+      "AssociateWorkspaceAgenticContexts",
       "AssociateWorkspaceApplication",
+      "AssociateWorkspaceEnforcedPolicy",
+      "AssociateWorkspaceModels",
       "AuthorizeIpRules",
       "CopyWorkspaceImage",
       "CreateAccountLinkInvitation",
+      "CreateAgentEnforcedPolicy",
+      "CreateAgenticContext",
+      "CreateAgenticPersonaConfiguration",
       "CreateConnectClientAddIn",
       "CreateConnectionAlias",
       "CreateIpGroup",
@@ -21,22 +30,31 @@
       "CreateTags",
       "CreateUpdatedWorkspaceImage",
       "CreateWorkspaceBundle",
+      "CreateWorkspaceEnforcedPolicy",
       "CreateWorkspaceImage",
       "CreateWorkspaces",
       "CreateWorkspacesPool",
       "DeleteAccountLinkInvitation",
+      "DeleteAgentEnforcedPolicy",
+      "DeleteAgenticContext",
+      "DeleteAgenticPersonaConfiguration",
       "DeleteClientBranding",
       "DeleteConnectClientAddIn",
       "DeleteConnectionAlias",
       "DeleteIpGroup",
       "DeleteTags",
       "DeleteWorkspaceBundle",
+      "DeleteWorkspaceEnforcedPolicy",
       "DeleteWorkspaceImage",
       "DeployWorkspaceApplications",
       "DeregisterWorkspaceDirectory",
+      "DisassociateAccountModels",
       "DisassociateConnectionAlias",
       "DisassociateIpGroups",
+      "DisassociateWorkspaceAgenticConnectors",
+      "DisassociateWorkspaceAgenticContexts",
       "DisassociateWorkspaceApplication",
+      "DisassociateWorkspaceModels",
       "ImportClientBranding",
       "ImportCustomWorkspaceImage",
       "ImportWorkspaceImage",
@@ -58,6 +76,7 @@
       "RejectAccountLinkInvitation",
       "RestoreWorkspace",
       "RevokeIpRules",
+      "StartAgenticAccountSetup",
       "StartWorkspaces",
       "StartWorkspacesPool",
       "StopWorkspaces",
@@ -66,12 +85,14 @@
       "TerminateWorkspaces",
       "TerminateWorkspacesPool",
       "TerminateWorkspacesPoolSession",
+      "UpdateAgenticConnectorActivationStatus",
       "UpdateConnectClientAddIn",
       "UpdateConnectionAliasPermission",
       "UpdateRulesOfIpGroup",
       "UpdateWorkspaceBundle",
       "UpdateWorkspaceImagePermission",
       "UpdateWorkspacesPool",
+      "AllowVendedLogDeliveryForResource",
       "CreateRootClientCertificate",
       "DeleteRootClientCertificate",
       "InvokeOnboardingAgent",
@@ -79,11 +100,14 @@
       "UpdateConsent",
       "UpdateRootClientCertificate"
     ],
-    "Tagging": [
-      "CreateTags",
-      "DeleteTags"
-    ],
     "Read": [
+      "BatchGetAgentEnforcedPolicy",
+      "BatchGetAgentRuntime",
+      "BatchGetAgenticConnector",
+      "BatchGetAgenticContextMetadata",
+      "BatchGetAgenticPersonaConfiguration",
+      "BatchGetModel",
+      "BatchGetWorkspaceEnforcedPolicy",
       "DescribeAccount",
       "DescribeAccountModifications",
       "DescribeClientBranding",
@@ -96,6 +120,9 @@
       "DescribeWorkspaceImagePermissions",
       "DescribeWorkspacesConnectionStatus",
       "GetAccountLink",
+      "GetAgenticAccountSetup",
+      "GetAgenticContext",
+      "GetAgenticWorkspaceConfiguration",
       "DescribeConsent",
       "GetTroubleshootingRecommendation",
       "GetWorkspaceProactiveRecommendation",
@@ -103,6 +130,10 @@
       "ListTroubleshootingRecommendations",
       "ListWorkspaceProactiveRecommendationResources",
       "ListWorkspaceProactiveRecommendations"
+    ],
+    "Tagging": [
+      "CreateTags",
+      "DeleteTags"
     ],
     "List": [
       "DescribeApplicationAssociations",
@@ -119,13 +150,21 @@
       "DescribeWorkspacesPoolSessions",
       "DescribeWorkspacesPools",
       "ListAccountLinks",
+      "ListAccountModels",
+      "ListAgentEnforcedPolicies",
+      "ListAgenticConnectors",
+      "ListAgenticContexts",
+      "ListAgenticPersonaConfigurations",
       "ListAvailableManagementCidrRanges",
+      "ListSupportedModels",
+      "ListWorkspaceEnforcedPolicies",
       "DirectoryAccessManagement"
     ],
     "Permissions management": [
       "ModifySelfservicePermissions",
       "UpdateConnectionAliasPermission",
-      "UpdateWorkspaceImagePermission"
+      "UpdateWorkspaceImagePermission",
+      "AllowVendedLogDeliveryForResource"
     ]
   },
   "actions": [
@@ -135,6 +174,20 @@
       "description": "Grants permission to accept invitations from other AWS accounts to share the same configuration for WorkSpaces BYOL",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_AcceptAccountLinkInvitation.html"
+    },
+    {
+      "name": "AssociateAccountModels",
+      "methodName": "toAssociateAccountModels",
+      "description": "Grants permission to enable models for agentic WorkSpaces in your account",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_AssociateAccountModels.html"
+    },
+    {
+      "name": "AssociateAgentEnforcedPolicy",
+      "methodName": "toAssociateAgentEnforcedPolicy",
+      "description": "Grants permission to associate an agent-enforced policy with an agentic WorkSpace",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_AssociateAgentEnforcedPolicy.html"
     },
     {
       "name": "AssociateConnectionAlias",
@@ -151,6 +204,20 @@
       "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_AssociateIpGroups.html"
     },
     {
+      "name": "AssociateWorkspaceAgenticConnectors",
+      "methodName": "toAssociateWorkspaceAgenticConnectors",
+      "description": "Grants permission to associate agentic connectors with an agentic WorkSpace",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_AssociateWorkspaceAgenticConnectors.html"
+    },
+    {
+      "name": "AssociateWorkspaceAgenticContexts",
+      "methodName": "toAssociateWorkspaceAgenticContexts",
+      "description": "Grants permission to associate agentic contexts with an agentic WorkSpace",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_AssociateWorkspaceAgenticContexts.html"
+    },
+    {
       "name": "AssociateWorkspaceApplication",
       "methodName": "toAssociateWorkspaceApplication",
       "description": "Grants permission to associate a workspace application with a WorkSpace",
@@ -158,11 +225,74 @@
       "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_AssociateWorkspaceApplication.html"
     },
     {
+      "name": "AssociateWorkspaceEnforcedPolicy",
+      "methodName": "toAssociateWorkspaceEnforcedPolicy",
+      "description": "Grants permission to associate a WorkSpace-enforced policy with an agentic WorkSpace",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_AssociateWorkspaceEnforcedPolicy.html"
+    },
+    {
+      "name": "AssociateWorkspaceModels",
+      "methodName": "toAssociateWorkspaceModels",
+      "description": "Grants permission to associate models with an agentic WorkSpace",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_AssociateWorkspaceModels.html"
+    },
+    {
       "name": "AuthorizeIpRules",
       "methodName": "toAuthorizeIpRules",
       "description": "Grants permission to add rules to IP access control groups",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_AuthorizeIpRules.html"
+    },
+    {
+      "name": "BatchGetAgentEnforcedPolicy",
+      "methodName": "toBatchGetAgentEnforcedPolicy",
+      "description": "Grants permission to retrieve information about agent-enforced policies",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_BatchGetAgentEnforcedPolicy.html"
+    },
+    {
+      "name": "BatchGetAgentRuntime",
+      "methodName": "toBatchGetAgentRuntime",
+      "description": "Grants permission to retrieve information about agent runtimes for agentic WorkSpaces",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_BatchGetAgentRuntime.html"
+    },
+    {
+      "name": "BatchGetAgenticConnector",
+      "methodName": "toBatchGetAgenticConnector",
+      "description": "Grants permission to retrieve information about agentic connectors",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_BatchGetAgenticConnector.html"
+    },
+    {
+      "name": "BatchGetAgenticContextMetadata",
+      "methodName": "toBatchGetAgenticContextMetadata",
+      "description": "Grants permission to retrieve metadata about agentic contexts",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_BatchGetAgenticContextMetadata.html"
+    },
+    {
+      "name": "BatchGetAgenticPersonaConfiguration",
+      "methodName": "toBatchGetAgenticPersonaConfiguration",
+      "description": "Grants permission to retrieve information about agentic persona configurations",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_BatchGetAgenticPersonaConfiguration.html"
+    },
+    {
+      "name": "BatchGetModel",
+      "methodName": "toBatchGetModel",
+      "description": "Grants permission to retrieve information about models for agentic WorkSpaces",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_BatchGetModel.html"
+    },
+    {
+      "name": "BatchGetWorkspaceEnforcedPolicy",
+      "methodName": "toBatchGetWorkspaceEnforcedPolicy",
+      "description": "Grants permission to retrieve information about WorkSpace-enforced policies",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_BatchGetWorkspaceEnforcedPolicy.html"
     },
     {
       "name": "CopyWorkspaceImage",
@@ -177,6 +307,27 @@
       "description": "Grants permission to invite other AWS accounts to share the same configuration for WorkSpaces BYOL",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_CreateAccountLinkInvitation.html"
+    },
+    {
+      "name": "CreateAgentEnforcedPolicy",
+      "methodName": "toCreateAgentEnforcedPolicy",
+      "description": "Grants permission to create an agent-enforced policy",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_CreateAgentEnforcedPolicy.html"
+    },
+    {
+      "name": "CreateAgenticContext",
+      "methodName": "toCreateAgenticContext",
+      "description": "Grants permission to create an agentic context",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_CreateAgenticContext.html"
+    },
+    {
+      "name": "CreateAgenticPersonaConfiguration",
+      "methodName": "toCreateAgenticPersonaConfiguration",
+      "description": "Grants permission to create an agentic persona configuration",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_CreateAgenticPersonaConfiguration.html"
     },
     {
       "name": "CreateConnectClientAddIn",
@@ -219,11 +370,7 @@
       "methodName": "toCreateTags",
       "description": "Grants permission to create tags for WorkSpaces resources",
       "accessLevel": "Tagging, Write",
-      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_CreateTags.html",
-      "conditionMethods": [
-        "ifAwsRequestTag",
-        "ifAwsTagKeys"
-      ]
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_CreateTags.html"
     },
     {
       "name": "CreateUpdatedWorkspaceImage",
@@ -238,6 +385,13 @@
       "description": "Grants permission to create a WorkSpace bundle",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_CreateWorkspaceBundle.html"
+    },
+    {
+      "name": "CreateWorkspaceEnforcedPolicy",
+      "methodName": "toCreateWorkspaceEnforcedPolicy",
+      "description": "Grants permission to create a WorkSpace-enforced policy",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_CreateWorkspaceEnforcedPolicy.html"
     },
     {
       "name": "CreateWorkspaceImage",
@@ -266,6 +420,27 @@
       "description": "Grants permission to delete invitations to other AWS accounts to share the same configuration for WorkSpaces BYOL",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_DeleteAccountLinkInvitation.html"
+    },
+    {
+      "name": "DeleteAgentEnforcedPolicy",
+      "methodName": "toDeleteAgentEnforcedPolicy",
+      "description": "Grants permission to delete an agent-enforced policy",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_DeleteAgentEnforcedPolicy.html"
+    },
+    {
+      "name": "DeleteAgenticContext",
+      "methodName": "toDeleteAgenticContext",
+      "description": "Grants permission to delete an agentic context",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_DeleteAgenticContext.html"
+    },
+    {
+      "name": "DeleteAgenticPersonaConfiguration",
+      "methodName": "toDeleteAgenticPersonaConfiguration",
+      "description": "Grants permission to delete an agentic persona configuration",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_DeleteAgenticPersonaConfiguration.html"
     },
     {
       "name": "DeleteClientBranding",
@@ -300,11 +475,7 @@
       "methodName": "toDeleteTags",
       "description": "Grants permission to delete tags from WorkSpaces resources",
       "accessLevel": "Tagging, Write",
-      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_DeleteTags.html",
-      "conditionMethods": [
-        "ifAwsRequestTag",
-        "ifAwsTagKeys"
-      ]
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_DeleteTags.html"
     },
     {
       "name": "DeleteWorkspaceBundle",
@@ -312,6 +483,13 @@
       "description": "Grants permission to delete WorkSpace bundles",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_DeleteWorkspaceBundle.html"
+    },
+    {
+      "name": "DeleteWorkspaceEnforcedPolicy",
+      "methodName": "toDeleteWorkspaceEnforcedPolicy",
+      "description": "Grants permission to delete a WorkSpace-enforced policy",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_DeleteWorkspaceEnforcedPolicy.html"
     },
     {
       "name": "DeleteWorkspaceImage",
@@ -503,6 +681,13 @@
       "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_DescribeWorkspacesPools.html"
     },
     {
+      "name": "DisassociateAccountModels",
+      "methodName": "toDisassociateAccountModels",
+      "description": "Grants permission to disable models for agentic WorkSpaces in your account",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_DisassociateAccountModels.html"
+    },
+    {
       "name": "DisassociateConnectionAlias",
       "methodName": "toDisassociateConnectionAlias",
       "description": "Grants permission to disassociate connection aliases from directories",
@@ -517,6 +702,20 @@
       "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_DisassociateIpGroups.html"
     },
     {
+      "name": "DisassociateWorkspaceAgenticConnectors",
+      "methodName": "toDisassociateWorkspaceAgenticConnectors",
+      "description": "Grants permission to disassociate agentic connectors from an agentic WorkSpace",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_DisassociateWorkspaceAgenticConnectors.html"
+    },
+    {
+      "name": "DisassociateWorkspaceAgenticContexts",
+      "methodName": "toDisassociateWorkspaceAgenticContexts",
+      "description": "Grants permission to disassociate agentic contexts from an agentic WorkSpace",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_DisassociateWorkspaceAgenticContexts.html"
+    },
+    {
       "name": "DisassociateWorkspaceApplication",
       "methodName": "toDisassociateWorkspaceApplication",
       "description": "Grants permission to disassociate a workspace application from a WorkSpace",
@@ -524,11 +723,39 @@
       "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_DisassociateWorkspaceApplication.html"
     },
     {
+      "name": "DisassociateWorkspaceModels",
+      "methodName": "toDisassociateWorkspaceModels",
+      "description": "Grants permission to disassociate models from an agentic WorkSpace",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_DisassociateWorkspaceModels.html"
+    },
+    {
       "name": "GetAccountLink",
       "methodName": "toGetAccountLink",
       "description": "Grants permission to retrieve a link with another AWS Account for sharing configuration for WorkSpaces BYOL",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_GetAccountLink.html"
+    },
+    {
+      "name": "GetAgenticAccountSetup",
+      "methodName": "toGetAgenticAccountSetup",
+      "description": "Grants permission to retrieve the status of agentic account setup",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_GetAgenticAccountSetup.html"
+    },
+    {
+      "name": "GetAgenticContext",
+      "methodName": "toGetAgenticContext",
+      "description": "Grants permission to retrieve the content of an agentic context",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_GetAgenticContext.html"
+    },
+    {
+      "name": "GetAgenticWorkspaceConfiguration",
+      "methodName": "toGetAgenticWorkspaceConfiguration",
+      "description": "Grants permission to retrieve the agentic configuration of a WorkSpace",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_GetAgenticWorkspaceConfiguration.html"
     },
     {
       "name": "ImportClientBranding",
@@ -567,11 +794,60 @@
       "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_ListAccountLinks.html"
     },
     {
+      "name": "ListAccountModels",
+      "methodName": "toListAccountModels",
+      "description": "Grants permission to list the models enabled for agentic WorkSpaces in your account",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_ListAccountModels.html"
+    },
+    {
+      "name": "ListAgentEnforcedPolicies",
+      "methodName": "toListAgentEnforcedPolicies",
+      "description": "Grants permission to list agent-enforced policies",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_ListAgentEnforcedPolicies.html"
+    },
+    {
+      "name": "ListAgenticConnectors",
+      "methodName": "toListAgenticConnectors",
+      "description": "Grants permission to list agentic connectors",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_ListAgenticConnectors.html"
+    },
+    {
+      "name": "ListAgenticContexts",
+      "methodName": "toListAgenticContexts",
+      "description": "Grants permission to list agentic contexts",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_ListAgenticContexts.html"
+    },
+    {
+      "name": "ListAgenticPersonaConfigurations",
+      "methodName": "toListAgenticPersonaConfigurations",
+      "description": "Grants permission to list agentic persona configurations",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_ListAgenticPersonaConfigurations.html"
+    },
+    {
       "name": "ListAvailableManagementCidrRanges",
       "methodName": "toListAvailableManagementCidrRanges",
       "description": "Grants permission to list the available CIDR ranges for enabling Bring Your Own License (BYOL) for WorkSpaces accounts",
       "accessLevel": "List",
       "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_ListAvailableManagementCidrRanges.html"
+    },
+    {
+      "name": "ListSupportedModels",
+      "methodName": "toListSupportedModels",
+      "description": "Grants permission to list the models supported for agentic WorkSpaces",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_ListSupportedModels.html"
+    },
+    {
+      "name": "ListWorkspaceEnforcedPolicies",
+      "methodName": "toListWorkspaceEnforcedPolicies",
+      "description": "Grants permission to list WorkSpace-enforced policies",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_ListWorkspaceEnforcedPolicies.html"
     },
     {
       "name": "MigrateWorkspace",
@@ -700,6 +976,13 @@
       "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_RevokeIpRules.html"
     },
     {
+      "name": "StartAgenticAccountSetup",
+      "methodName": "toStartAgenticAccountSetup",
+      "description": "Grants permission to start agentic account setup",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_StartAgenticAccountSetup.html"
+    },
+    {
       "name": "StartWorkspaces",
       "methodName": "toStartWorkspaces",
       "description": "Grants permission to start AutoStop WorkSpaces",
@@ -756,6 +1039,13 @@
       "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_TerminateWorkspacesPoolSession.html"
     },
     {
+      "name": "UpdateAgenticConnectorActivationStatus",
+      "methodName": "toUpdateAgenticConnectorActivationStatus",
+      "description": "Grants permission to activate or deactivate an agentic connector in your account",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_UpdateAgenticConnectorActivationStatus.html"
+    },
+    {
       "name": "UpdateConnectClientAddIn",
       "methodName": "toUpdateConnectClientAddIn",
       "description": "Grants permission to update an Amazon Connect client add-in. Use this action to update the name and endpoint URL of an Amazon Connect client add-in",
@@ -796,6 +1086,13 @@
       "description": "Grants permission to update the WorkSpaces pool",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/workspaces/latest/api/API_UpdateWorkspacesPool.html"
+    },
+    {
+      "name": "AllowVendedLogDeliveryForResource",
+      "methodName": "toAllowVendedLogDeliveryForResource",
+      "description": "Grants permission to configure vended log delivery for a WorkSpaces resource",
+      "accessLevel": "Permissions management, Write",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/adminguide/workspaces-access-control.html"
     },
     {
       "name": "CreateRootClientCertificate",
@@ -897,6 +1194,128 @@
     }
   ],
   "resources": [
+    {
+      "name": "account",
+      "methodName": "onAccount",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/adminguide/workspaces-access-control.html",
+      "arn": "arn:${Partition}:workspaces:${Region}:${Account}:account/${AccountId}",
+      "placeholders": [
+        {
+          "placeholder": "AccountId",
+          "name": "accountId",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": []
+    },
+    {
+      "name": "agentenforcedpolicy",
+      "methodName": "onAgentenforcedpolicy",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/adminguide/workspaces-access-control.html",
+      "arn": "arn:${Partition}:workspaces:${Region}:${Account}:agent-enforced-policy/${AgentEnforcedPolicyId}",
+      "placeholders": [
+        {
+          "placeholder": "AgentEnforcedPolicyId",
+          "name": "agentEnforcedPolicyId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "agenticcontext",
+      "methodName": "onAgenticcontext",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/adminguide/workspaces-access-control.html",
+      "arn": "arn:${Partition}:workspaces:${Region}:${Account}:agenticcontext/${AgenticContextId}",
+      "placeholders": [
+        {
+          "placeholder": "AgenticContextId",
+          "name": "agenticContextId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "agenticpersonaconfiguration",
+      "methodName": "onAgenticpersonaconfiguration",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/adminguide/workspaces-access-control.html",
+      "arn": "arn:${Partition}:workspaces:${Region}:${Account}:agenticpersonaconfiguration/${AgenticPersonaConfigurationId}",
+      "placeholders": [
+        {
+          "placeholder": "AgenticPersonaConfigurationId",
+          "name": "agenticPersonaConfigurationId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
     {
       "name": "certificateid",
       "methodName": "onCertificateid",
@@ -1030,6 +1449,37 @@
         {
           "placeholder": "BundleId",
           "name": "bundleId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "workspaceenforcedpolicy",
+      "methodName": "onWorkspaceenforcedpolicy",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/adminguide/workspaces-access-control.html",
+      "arn": "arn:${Partition}:workspaces:${Region}:${Account}:workspace-enforced-policy/${WorkspaceEnforcedPolicyId}",
+      "placeholders": [
+        {
+          "placeholder": "WorkspaceEnforcedPolicyId",
+          "name": "workspaceEnforcedPolicyId",
           "kind": "required"
         },
         {
@@ -1197,12 +1647,16 @@
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag",
       "relatedActionMethods": [
         "toCopyWorkspaceImage",
+        "toCreateAgentEnforcedPolicy",
+        "toCreateAgenticContext",
+        "toCreateAgenticPersonaConfiguration",
         "toCreateConnectionAlias",
         "toCreateIpGroup",
         "toCreateStandbyWorkspaces",
         "toCreateTags",
         "toCreateUpdatedWorkspaceImage",
         "toCreateWorkspaceBundle",
+        "toCreateWorkspaceEnforcedPolicy",
         "toCreateWorkspaceImage",
         "toCreateWorkspaces",
         "toCreateWorkspacesPool",
@@ -1227,23 +1681,42 @@
       "description": "Filters access based on the tags associated with the resource",
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag",
       "relatedActionMethods": [
+        "toAssociateAgentEnforcedPolicy",
         "toAssociateConnectionAlias",
         "toAssociateIpGroups",
+        "toAssociateWorkspaceAgenticConnectors",
+        "toAssociateWorkspaceAgenticContexts",
         "toAssociateWorkspaceApplication",
+        "toAssociateWorkspaceEnforcedPolicy",
+        "toAssociateWorkspaceModels",
         "toAuthorizeIpRules",
+        "toBatchGetAgentEnforcedPolicy",
+        "toBatchGetAgenticContextMetadata",
+        "toBatchGetAgenticPersonaConfiguration",
+        "toBatchGetWorkspaceEnforcedPolicy",
         "toCopyWorkspaceImage",
+        "toCreateAgentEnforcedPolicy",
+        "toCreateAgenticContext",
+        "toCreateAgenticPersonaConfiguration",
         "toCreateConnectClientAddIn",
         "toCreateStandbyWorkspaces",
+        "toCreateTags",
         "toCreateUpdatedWorkspaceImage",
         "toCreateWorkspaceBundle",
+        "toCreateWorkspaceEnforcedPolicy",
         "toCreateWorkspaceImage",
         "toCreateWorkspaces",
         "toCreateWorkspacesPool",
+        "toDeleteAgentEnforcedPolicy",
+        "toDeleteAgenticContext",
+        "toDeleteAgenticPersonaConfiguration",
         "toDeleteClientBranding",
         "toDeleteConnectClientAddIn",
         "toDeleteConnectionAlias",
         "toDeleteIpGroup",
+        "toDeleteTags",
         "toDeleteWorkspaceBundle",
+        "toDeleteWorkspaceEnforcedPolicy",
         "toDeleteWorkspaceImage",
         "toDeployWorkspaceApplications",
         "toDeregisterWorkspaceDirectory",
@@ -1255,13 +1728,19 @@
         "toDescribeConnectionAliasPermissions",
         "toDescribeImageAssociations",
         "toDescribeIpGroups",
+        "toDescribeTags",
         "toDescribeWorkspaceAssociations",
         "toDescribeWorkspaceImagePermissions",
         "toDescribeWorkspaceSnapshots",
         "toDescribeWorkspacesPoolSessions",
         "toDisassociateConnectionAlias",
         "toDisassociateIpGroups",
+        "toDisassociateWorkspaceAgenticConnectors",
+        "toDisassociateWorkspaceAgenticContexts",
         "toDisassociateWorkspaceApplication",
+        "toDisassociateWorkspaceModels",
+        "toGetAgenticContext",
+        "toGetAgenticWorkspaceConfiguration",
         "toImportClientBranding",
         "toMigrateWorkspace",
         "toModifyCertificateBasedAuthProperties",
@@ -1292,6 +1771,7 @@
         "toUpdateWorkspaceBundle",
         "toUpdateWorkspaceImagePermission",
         "toUpdateWorkspacesPool",
+        "toAllowVendedLogDeliveryForResource",
         "toCreateRootClientCertificate",
         "toDeleteRootClientCertificate",
         "toDirectoryAccessManagement",
@@ -1301,11 +1781,15 @@
         "toUpdateRootClientCertificate"
       ],
       "relatedResourceTypes": [
+        "agentenforcedpolicy",
+        "agenticcontext",
+        "agenticpersonaconfiguration",
         "certificateid",
         "connectionalias",
         "directoryid",
         "workspaceapplication",
         "workspacebundle",
+        "workspaceenforcedpolicy",
         "workspaceid",
         "workspaceimage",
         "workspaceipgroup",
@@ -1327,12 +1811,16 @@
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tagkeys",
       "relatedActionMethods": [
         "toCopyWorkspaceImage",
+        "toCreateAgentEnforcedPolicy",
+        "toCreateAgenticContext",
+        "toCreateAgenticPersonaConfiguration",
         "toCreateConnectionAlias",
         "toCreateIpGroup",
         "toCreateStandbyWorkspaces",
         "toCreateTags",
         "toCreateUpdatedWorkspaceImage",
         "toCreateWorkspaceBundle",
+        "toCreateWorkspaceEnforcedPolicy",
         "toCreateWorkspaceImage",
         "toCreateWorkspaces",
         "toCreateWorkspacesPool",

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "filename": "catalog",
+  "className": "AwsCatalog",
+  "name": "aws-catalog",
+  "servicePrefix": "aws-catalog",
+  "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_aws-catalog.html",
+  "accessLevelList": {
+    "Read": [
+      "GetCatalogDiscovery"
+    ],
+    "Write": [
+      "PutCatalogDiscovery"
+    ]
+  },
+  "actions": [
+    {
+      "name": "GetCatalogDiscovery",
+      "methodName": "toGetCatalogDiscovery",
+      "description": "Grants permission to retrieve the catalog discovery settings",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-GetCatalogDiscovery"
+    },
+    {
+      "name": "PutCatalogDiscovery",
+      "methodName": "toPutCatalogDiscovery",
+      "description": "Grants permission to update the catalog discovery settings",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-PutCatalogDiscovery"
+    }
+  ],
+  "resources": [],
+  "conditions": []
+}

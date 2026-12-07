@@ -12,6 +12,7 @@
       "AssociateContextStore",
       "AssociateCustomerGateway",
       "AssociateLink",
+      "AssociateNetworkScopePrincipal",
       "AssociateTransitGatewayConnectPeer",
       "CreateConnectAttachment",
       "CreateConnectPeer",
@@ -23,8 +24,12 @@
       "CreateDirectConnectGatewayAttachment",
       "CreateGlobalNetwork",
       "CreateLink",
+      "CreateNetworkScope",
       "CreateSite",
       "CreateSiteToSiteVpnAttachment",
+      "CreateSseConnect",
+      "CreateSseConnectAttachment",
+      "CreateSseConnectTransitGatewayAttachment",
       "CreateTransitGatewayPeering",
       "CreateTransitGatewayRouteTableAttachment",
       "CreateVpcAttachment",
@@ -38,14 +43,18 @@
       "DeleteDevice",
       "DeleteGlobalNetwork",
       "DeleteLink",
+      "DeleteNetworkScope",
       "DeletePeering",
       "DeleteResourcePolicy",
       "DeleteSite",
+      "DeleteSseConnect",
+      "DeleteSseConnectTransitGatewayAttachment",
       "DeregisterTransitGateway",
       "DisassociateConnectPeer",
       "DisassociateContextStore",
       "DisassociateCustomerGateway",
       "DisassociateLink",
+      "DisassociateNetworkScopePrincipal",
       "DisassociateTransitGatewayConnectPeer",
       "ExecuteCoreNetworkChangeSet",
       "PutAttachmentRoutingPolicyLabel",
@@ -55,6 +64,7 @@
       "RejectAttachment",
       "RemoveAttachmentRoutingPolicyLabel",
       "RestoreCoreNetworkPolicyVersion",
+      "StartCoreNetworkPolicyDryRun",
       "StartOrganizationServiceAccessUpdate",
       "StartRouteAnalysis",
       "TagResource",
@@ -68,7 +78,9 @@
       "UpdateGlobalNetwork",
       "UpdateLink",
       "UpdateNetworkResourceMetadata",
+      "UpdateNetworkScope",
       "UpdateSite",
+      "UpdateSseConnect",
       "UpdateVpcAttachment"
     ],
     "Permissions management": [
@@ -92,12 +104,19 @@
       "ListConnectPeers",
       "ListContextStoreAssociations",
       "ListContextStores",
+      "ListCoreNetworkDryRunRoutes",
       "ListCoreNetworkPolicyVersions",
       "ListCoreNetworkPrefixListAssociations",
       "ListCoreNetworkRoutingInformation",
       "ListCoreNetworks",
+      "ListNetworkScopePrincipals",
+      "ListNetworkScopes",
       "ListOrganizationServiceAccessStatus",
-      "ListPeerings"
+      "ListPeerings",
+      "ListSSERegions",
+      "ListSseConnectTransitGatewayAttachments",
+      "ListSseConnects",
+      "ListFindings"
     ],
     "Read": [
       "GetConnectAttachment",
@@ -115,16 +134,22 @@
       "GetNetworkResourceRelationships",
       "GetNetworkResources",
       "GetNetworkRoutes",
+      "GetNetworkScope",
       "GetNetworkTelemetry",
       "GetResourcePolicy",
       "GetRouteAnalysis",
       "GetSiteToSiteVpnAttachment",
+      "GetSseConnect",
+      "GetSseConnectAttachment",
+      "GetSseConnectRoutes",
+      "GetSseConnectTransitGatewayAttachment",
       "GetTransitGatewayPeering",
       "GetTransitGatewayRouteTableAttachment",
       "GetVpcAttachment",
       "ListContextChanges",
       "ListContexts",
-      "ListTagsForResource"
+      "ListTagsForResource",
+      "QueryTopology"
     ],
     "Tagging": [
       "TagResource",
@@ -166,6 +191,13 @@
       "description": "Grants permission to associate a link to a device",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_AssociateLink.html"
+    },
+    {
+      "name": "AssociateNetworkScopePrincipal",
+      "methodName": "toAssociateNetworkScopePrincipal",
+      "description": "Grants permission to associate a principal with a network scope",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_AssociateNetworkScopePrincipal.html"
     },
     {
       "name": "AssociateTransitGatewayConnectPeer",
@@ -249,6 +281,17 @@
       "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_CreateLink.html"
     },
     {
+      "name": "CreateNetworkScope",
+      "methodName": "toCreateNetworkScope",
+      "description": "Grants permission to create a network scope",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_CreateNetworkScope.html",
+      "conditionMethods": [
+        "ifAwsRequestTag",
+        "ifAwsTagKeys"
+      ]
+    },
+    {
       "name": "CreateSite",
       "methodName": "toCreateSite",
       "description": "Grants permission to create a new site",
@@ -261,6 +304,31 @@
       "description": "Grants permission to create a site-to-site VPN attachment",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_CreateSiteToSiteVpnAttachment.html"
+    },
+    {
+      "name": "CreateSseConnect",
+      "methodName": "toCreateSseConnect",
+      "description": "Grants permission to create an SSE Connect",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_CreateSseConnect.html",
+      "conditionMethods": [
+        "ifAwsRequestTag",
+        "ifAwsTagKeys"
+      ]
+    },
+    {
+      "name": "CreateSseConnectAttachment",
+      "methodName": "toCreateSseConnectAttachment",
+      "description": "Grants permission to create an SSE Connect attachment",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_CreateSseConnectAttachment.html"
+    },
+    {
+      "name": "CreateSseConnectTransitGatewayAttachment",
+      "methodName": "toCreateSseConnectTransitGatewayAttachment",
+      "description": "Grants permission to create an SSE Connect transit gateway attachment",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_CreateSseConnectTransitGatewayAttachment.html"
     },
     {
       "name": "CreateTransitGatewayPeering",
@@ -354,6 +422,13 @@
       "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_DeleteLink.html"
     },
     {
+      "name": "DeleteNetworkScope",
+      "methodName": "toDeleteNetworkScope",
+      "description": "Grants permission to delete a network scope",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_DeleteNetworkScope.html"
+    },
+    {
       "name": "DeletePeering",
       "methodName": "toDeletePeering",
       "description": "Grants permission to delete a peering",
@@ -373,6 +448,20 @@
       "description": "Grants permission to delete a site",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_DeleteSite.html"
+    },
+    {
+      "name": "DeleteSseConnect",
+      "methodName": "toDeleteSseConnect",
+      "description": "Grants permission to delete an SSE Connect",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_DeleteSseConnect.html"
+    },
+    {
+      "name": "DeleteSseConnectTransitGatewayAttachment",
+      "methodName": "toDeleteSseConnectTransitGatewayAttachment",
+      "description": "Grants permission to delete an SSE Connect transit gateway attachment",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_DeleteSseConnectTransitGatewayAttachment.html"
     },
     {
       "name": "DeregisterTransitGateway",
@@ -415,6 +504,13 @@
       "description": "Grants permission to disassociate a link from a device",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_DisassociateLink.html"
+    },
+    {
+      "name": "DisassociateNetworkScopePrincipal",
+      "methodName": "toDisassociateNetworkScopePrincipal",
+      "description": "Grants permission to disassociate a principal from a network scope",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_DisassociateNetworkScopePrincipal.html"
     },
     {
       "name": "DisassociateTransitGatewayConnectPeer",
@@ -571,6 +667,13 @@
       "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_GetNetworkRoutes.html"
     },
     {
+      "name": "GetNetworkScope",
+      "methodName": "toGetNetworkScope",
+      "description": "Grants permission to retrieve a network scope",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_GetNetworkScope.html"
+    },
+    {
       "name": "GetNetworkTelemetry",
       "methodName": "toGetNetworkTelemetry",
       "description": "Grants permission to retrieve network telemetry objects for the global network",
@@ -604,6 +707,34 @@
       "description": "Grants permission to describe global networks",
       "accessLevel": "List",
       "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_GetSites.html"
+    },
+    {
+      "name": "GetSseConnect",
+      "methodName": "toGetSseConnect",
+      "description": "Grants permission to retrieve an SSE Connect",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_GetSseConnect.html"
+    },
+    {
+      "name": "GetSseConnectAttachment",
+      "methodName": "toGetSseConnectAttachment",
+      "description": "Grants permission to retrieve an SSE Connect attachment",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_GetSseConnectAttachment.html"
+    },
+    {
+      "name": "GetSseConnectRoutes",
+      "methodName": "toGetSseConnectRoutes",
+      "description": "Grants permission to retrieve routes for an SSE Connect in an SSE Region",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_GetSseConnectRoutes.html"
+    },
+    {
+      "name": "GetSseConnectTransitGatewayAttachment",
+      "methodName": "toGetSseConnectTransitGatewayAttachment",
+      "description": "Grants permission to retrieve an SSE Connect transit gateway attachment",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_GetSseConnectTransitGatewayAttachment.html"
     },
     {
       "name": "GetTransitGatewayConnectPeerAssociations",
@@ -697,6 +828,13 @@
       "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_ListContexts.html"
     },
     {
+      "name": "ListCoreNetworkDryRunRoutes",
+      "methodName": "toListCoreNetworkDryRunRoutes",
+      "description": "Grants permission to list core network dry run routes",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_ListCoreNetworkDryRunRoutes.html"
+    },
+    {
       "name": "ListCoreNetworkPolicyVersions",
       "methodName": "toListCoreNetworkPolicyVersions",
       "description": "Grants permission to list core network policy versions",
@@ -725,6 +863,20 @@
       "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_ListCoreNetworks.html"
     },
     {
+      "name": "ListNetworkScopePrincipals",
+      "methodName": "toListNetworkScopePrincipals",
+      "description": "Grants permission to list the principals associated with a network scope",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_ListNetworkScopePrincipals.html"
+    },
+    {
+      "name": "ListNetworkScopes",
+      "methodName": "toListNetworkScopes",
+      "description": "Grants permission to list network scopes",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_ListNetworkScopes.html"
+    },
+    {
       "name": "ListOrganizationServiceAccessStatus",
       "methodName": "toListOrganizationServiceAccessStatus",
       "description": "Grants permission to list organization service access status",
@@ -737,6 +889,27 @@
       "description": "Grants permission to describe peerings",
       "accessLevel": "List",
       "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_ListPeerings.html"
+    },
+    {
+      "name": "ListSSERegions",
+      "methodName": "toListSSERegions",
+      "description": "Grants permission to list the Regions available for an SSE vendor",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_ListSSERegions.html"
+    },
+    {
+      "name": "ListSseConnectTransitGatewayAttachments",
+      "methodName": "toListSseConnectTransitGatewayAttachments",
+      "description": "Grants permission to list SSE Connect transit gateway attachments",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_ListSseConnectTransitGatewayAttachments.html"
+    },
+    {
+      "name": "ListSseConnects",
+      "methodName": "toListSseConnects",
+      "description": "Grants permission to list SSE Connects",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_ListSseConnects.html"
     },
     {
       "name": "ListTagsForResource",
@@ -793,6 +966,13 @@
       "description": "Grants permission to restore the core network policy to a previous version",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_RestoreCoreNetworkPolicyVersion.html"
+    },
+    {
+      "name": "StartCoreNetworkPolicyDryRun",
+      "methodName": "toStartCoreNetworkPolicyDryRun",
+      "description": "Grants permission to start a core network dry run",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_StartCoreNetworkPolicyDryRun.html"
     },
     {
       "name": "StartOrganizationServiceAccessUpdate",
@@ -886,6 +1066,13 @@
       "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_UpdateNetworkResourceMetadata.html"
     },
     {
+      "name": "UpdateNetworkScope",
+      "methodName": "toUpdateNetworkScope",
+      "description": "Grants permission to update a network scope",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_UpdateNetworkScope.html"
+    },
+    {
       "name": "UpdateSite",
       "methodName": "toUpdateSite",
       "description": "Grants permission to update a site",
@@ -893,11 +1080,32 @@
       "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_UpdateSite.html"
     },
     {
+      "name": "UpdateSseConnect",
+      "methodName": "toUpdateSseConnect",
+      "description": "Grants permission to update an SSE Connect",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_UpdateSseConnect.html"
+    },
+    {
       "name": "UpdateVpcAttachment",
       "methodName": "toUpdateVpcAttachment",
       "description": "Grants permission to update a VPC attachment",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_UpdateVpcAttachment.html"
+    },
+    {
+      "name": "ListFindings",
+      "methodName": "toListFindings",
+      "description": "Grants permission to list the findings for a network scope",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/network-manager/latest/ops-agent-networking/ops-agent-networking-security.html#ops-agent-networking-security-roles"
+    },
+    {
+      "name": "QueryTopology",
+      "methodName": "toQueryTopology",
+      "description": "Grants permission to query the network topology of a network scope",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/network-manager/latest/ops-agent-networking/ops-agent-networking-security.html#ops-agent-networking-security-roles"
     }
   ],
   "resources": [
@@ -1145,7 +1353,7 @@
     {
       "name": "network-scope",
       "methodName": "onNetworkScope",
-      "url": "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-network-manager.html",
+      "url": "https://docs.aws.amazon.com/network-manager/latest/ops-agent-networking/ops-agent-networking-network-scopes.html#ops-agent-networking-network-scopes-concepts",
       "arn": "arn:${Partition}:networkmanager:${Region}:${Account}:network-scope/${ResourceId}",
       "placeholders": [
         {
@@ -1230,6 +1438,58 @@
       "conditionMethods": [
         "ifAwsResourceTag"
       ]
+    },
+    {
+      "name": "sse-connect",
+      "methodName": "onSseConnect",
+      "url": "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-network-manager.html",
+      "arn": "arn:${Partition}:networkmanager::${Account}:sse-connect/${ResourceId}",
+      "placeholders": [
+        {
+          "placeholder": "ResourceId",
+          "name": "resourceId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "sse-connect-tgw-attachment",
+      "methodName": "onSseConnectTgwAttachment",
+      "url": "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-network-manager.html",
+      "arn": "arn:${Partition}:networkmanager::${Account}:sse-connect-tgw-attachment/${ResourceId}",
+      "placeholders": [
+        {
+          "placeholder": "ResourceId",
+          "name": "resourceId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
     }
   ],
   "conditions": [
@@ -1248,8 +1508,12 @@
         "toCreateDirectConnectGatewayAttachment",
         "toCreateGlobalNetwork",
         "toCreateLink",
+        "toCreateNetworkScope",
         "toCreateSite",
         "toCreateSiteToSiteVpnAttachment",
+        "toCreateSseConnect",
+        "toCreateSseConnectAttachment",
+        "toCreateSseConnectTransitGatewayAttachment",
         "toCreateTransitGatewayPeering",
         "toCreateTransitGatewayRouteTableAttachment",
         "toCreateVpcAttachment",
@@ -1278,6 +1542,7 @@
         "toAssociateContextStore",
         "toAssociateCustomerGateway",
         "toAssociateLink",
+        "toAssociateNetworkScopePrincipal",
         "toAssociateTransitGatewayConnectPeer",
         "toCreateConnectAttachment",
         "toCreateConnectPeer",
@@ -1290,6 +1555,8 @@
         "toCreateLink",
         "toCreateSite",
         "toCreateSiteToSiteVpnAttachment",
+        "toCreateSseConnectAttachment",
+        "toCreateSseConnectTransitGatewayAttachment",
         "toCreateTransitGatewayPeering",
         "toCreateTransitGatewayRouteTableAttachment",
         "toCreateVpcAttachment",
@@ -1303,15 +1570,19 @@
         "toDeleteDevice",
         "toDeleteGlobalNetwork",
         "toDeleteLink",
+        "toDeleteNetworkScope",
         "toDeletePeering",
         "toDeleteResourcePolicy",
         "toDeleteSite",
+        "toDeleteSseConnect",
+        "toDeleteSseConnectTransitGatewayAttachment",
         "toDeregisterTransitGateway",
         "toDescribeGlobalNetworks",
         "toDisassociateConnectPeer",
         "toDisassociateContextStore",
         "toDisassociateCustomerGateway",
         "toDisassociateLink",
+        "toDisassociateNetworkScopePrincipal",
         "toDisassociateTransitGatewayConnectPeer",
         "toExecuteCoreNetworkChangeSet",
         "toGetConnectAttachment",
@@ -1334,11 +1605,16 @@
         "toGetNetworkResourceRelationships",
         "toGetNetworkResources",
         "toGetNetworkRoutes",
+        "toGetNetworkScope",
         "toGetNetworkTelemetry",
         "toGetResourcePolicy",
         "toGetRouteAnalysis",
         "toGetSiteToSiteVpnAttachment",
         "toGetSites",
+        "toGetSseConnect",
+        "toGetSseConnectAttachment",
+        "toGetSseConnectRoutes",
+        "toGetSseConnectTransitGatewayAttachment",
         "toGetTransitGatewayConnectPeerAssociations",
         "toGetTransitGatewayPeering",
         "toGetTransitGatewayRegistrations",
@@ -1355,6 +1631,8 @@
         "toListCoreNetworkPolicyVersions",
         "toListCoreNetworkPrefixListAssociations",
         "toListCoreNetworkRoutingInformation",
+        "toListNetworkScopePrincipals",
+        "toListNetworkScopes",
         "toListTagsForResource",
         "toPutAttachmentRoutingPolicyLabel",
         "toPutCoreNetworkPolicy",
@@ -1363,6 +1641,7 @@
         "toRejectAttachment",
         "toRemoveAttachmentRoutingPolicyLabel",
         "toRestoreCoreNetworkPolicyVersion",
+        "toStartCoreNetworkPolicyDryRun",
         "toStartRouteAnalysis",
         "toTagResource",
         "toUntagResource",
@@ -1375,8 +1654,12 @@
         "toUpdateGlobalNetwork",
         "toUpdateLink",
         "toUpdateNetworkResourceMetadata",
+        "toUpdateNetworkScope",
         "toUpdateSite",
-        "toUpdateVpcAttachment"
+        "toUpdateSseConnect",
+        "toUpdateVpcAttachment",
+        "toListFindings",
+        "toQueryTopology"
       ],
       "relatedResourceTypes": [
         "attachment",
@@ -1389,7 +1672,9 @@
         "link",
         "network-scope",
         "peering",
-        "site"
+        "site",
+        "sse-connect",
+        "sse-connect-tgw-attachment"
       ],
       "keyLiteral": "aws:ResourceTag/",
       "valueKind": "string",
@@ -1415,8 +1700,12 @@
         "toCreateDirectConnectGatewayAttachment",
         "toCreateGlobalNetwork",
         "toCreateLink",
+        "toCreateNetworkScope",
         "toCreateSite",
         "toCreateSiteToSiteVpnAttachment",
+        "toCreateSseConnect",
+        "toCreateSseConnectAttachment",
+        "toCreateSseConnectTransitGatewayAttachment",
         "toCreateTransitGatewayPeering",
         "toCreateTransitGatewayRouteTableAttachment",
         "toCreateVpcAttachment",
@@ -1438,11 +1727,20 @@
       "key": "networkmanager:ManagedBy",
       "methodName": "ifManagedBy",
       "description": "Filters access by the service that manages the network scope",
-      "url": "https://docs.aws.amazon.com/vpc/latest/tgw/nm-security-iam.html",
+      "url": "https://docs.aws.amazon.com/network-manager/latest/ops-agent-networking/ops-agent-networking-security.html#ops-agent-networking-security-iam",
       "relatedActionMethods": [
+        "toAssociateNetworkScopePrincipal",
+        "toDeleteNetworkScope",
+        "toDisassociateNetworkScopePrincipal",
+        "toGetNetworkScope",
+        "toListNetworkScopePrincipals",
+        "toListNetworkScopes",
         "toListTagsForResource",
         "toTagResource",
-        "toUntagResource"
+        "toUntagResource",
+        "toUpdateNetworkScope",
+        "toListFindings",
+        "toQueryTopology"
       ],
       "relatedResourceTypes": [
         "network-scope"
@@ -1533,6 +1831,7 @@
       "url": "https://docs.aws.amazon.com/vpc/latest/tgw/nm-security-iam.html",
       "relatedActionMethods": [
         "toAssociateContextStore",
+        "toCreateSseConnectTransitGatewayAttachment",
         "toCreateTransitGatewayPeering",
         "toDeregisterTransitGateway",
         "toDisassociateContextStore",

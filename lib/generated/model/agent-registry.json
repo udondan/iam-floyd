@@ -16,8 +16,10 @@
       "DeleteRegistry",
       "DeleteRegistryRecord",
       "DisassociatePublisher",
+      "QuarantineRegisteredWorkload",
       "SubmitRegistryRecordForApproval",
       "TagResource",
+      "UnquarantineRegisteredWorkload",
       "UntagResource",
       "UpdatePublisherAssociationApprovalStatus",
       "UpdateRegistry",
@@ -25,6 +27,7 @@
       "UpdateRegistryRecordStatus",
       "ValidatePublisher",
       "DeleteResourcePolicy",
+      "PutRecordVisibilityConfiguration",
       "PutResourcePolicy"
     ],
     "Read": [
@@ -47,6 +50,9 @@
     "Tagging": [
       "TagResource",
       "UntagResource"
+    ],
+    "Permissions management": [
+      "PutRecordVisibilityConfiguration"
     ]
   },
   "actions": [
@@ -195,6 +201,13 @@
       "url": "https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_ListTagsForResource.html"
     },
     {
+      "name": "QuarantineRegisteredWorkload",
+      "methodName": "toQuarantineRegisteredWorkload",
+      "description": "Grants permission to quarantine the workload that a registry record describes, denying its invocation until the quarantine is lifted",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_QuarantineRegisteredWorkload.html"
+    },
+    {
       "name": "SearchDiscoverableRegistryRecords",
       "methodName": "toSearchDiscoverableRegistryRecords",
       "description": "Grants permission to search for registry records",
@@ -214,6 +227,13 @@
       "description": "Grants permission to tag an Agent Registry resource",
       "accessLevel": "Tagging, Write",
       "url": "https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_TagResource.html"
+    },
+    {
+      "name": "UnquarantineRegisteredWorkload",
+      "methodName": "toUnquarantineRegisteredWorkload",
+      "description": "Grants permission to lift the quarantine on the workload that a registry record describes, restoring its invocation",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_UnquarantineRegisteredWorkload.html"
     },
     {
       "name": "UntagResource",
@@ -270,6 +290,13 @@
       "description": "Grants permission to retrieve the resource-based policy for a specified resource",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-cross-account-sharing.html"
+    },
+    {
+      "name": "PutRecordVisibilityConfiguration",
+      "methodName": "toPutRecordVisibilityConfiguration",
+      "description": "Grants permission to set, replace, or remove a registry's record visibility configuration through CreateRegistry or UpdateRegistry",
+      "accessLevel": "Permissions management, Write",
+      "url": "https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/API_UpdateRegistry.html"
     },
     {
       "name": "PutResourcePolicy",
@@ -465,9 +492,11 @@
         "toListPublisherAssociations",
         "toListRegistryRecords",
         "toListTagsForResource",
+        "toQuarantineRegisteredWorkload",
         "toSearchDiscoverableRegistryRecords",
         "toSubmitRegistryRecordForApproval",
         "toTagResource",
+        "toUnquarantineRegisteredWorkload",
         "toUntagResource",
         "toUpdatePublisherAssociationApprovalStatus",
         "toUpdateRegistry",
@@ -476,6 +505,7 @@
         "toValidatePublisher",
         "toDeleteResourcePolicy",
         "toGetResourcePolicy",
+        "toPutRecordVisibilityConfiguration",
         "toPutResourcePolicy"
       ],
       "relatedResourceTypes": [

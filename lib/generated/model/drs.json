@@ -68,6 +68,7 @@
       "NotifyConsistencyAttainedForDrs",
       "NotifyReplicationServerAuthenticationForDrs",
       "NotifyVolumeEventForDrs",
+      "RebindSourceServer",
       "SendAgentLogsForDrs",
       "SendAgentMetricsForDrs",
       "SendChannelCommandResultForDrs",
@@ -823,6 +824,13 @@
       "url": "https://docs.aws.amazon.com/drs/latest/userguide/drs-apis.html"
     },
     {
+      "name": "RebindSourceServer",
+      "methodName": "toRebindSourceServer",
+      "description": "Grants permission to rebind a source server to a new instance after an availability zone failover",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/drs/latest/userguide/drs-apis.html"
+    },
+    {
       "name": "SendAgentLogsForDrs",
       "methodName": "toSendAgentLogsForDrs",
       "description": "Grants permission to send agent logs",
@@ -1287,6 +1295,7 @@
         "toNotifyConsistencyAttainedForDrs",
         "toNotifyReplicationServerAuthenticationForDrs",
         "toNotifyVolumeEventForDrs",
+        "toRebindSourceServer",
         "toSendAgentLogsForDrs",
         "toSendAgentMetricsForDrs",
         "toSendVolumeStatsForDrs",

@@ -86,7 +86,7 @@
     {
       "name": "CreateAgentSpace",
       "methodName": "toCreateAgentSpace",
-      "description": "Grants permission to create a new FinOps Agent workspace",
+      "description": "Grants permission to create a new Ops Agent for FinOps workspace",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/finops-agent/"
     },
@@ -107,7 +107,7 @@
     {
       "name": "CreateConversation",
       "methodName": "toCreateConversation",
-      "description": "Grants permission to create a new conversation with the FinOps Agent",
+      "description": "Grants permission to create a new conversation with the agent",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/finops-agent/"
     },
@@ -128,7 +128,7 @@
     {
       "name": "CreateOneTimeLoginSession",
       "methodName": "toCreateOneTimeLoginSession",
-      "description": "Grants permission to create a one-time login session for the FinOps Agent web application",
+      "description": "Grants permission to create a one-time login session for the Ops Agent for FinOps web application",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/finops-agent/"
     },
@@ -149,7 +149,7 @@
     {
       "name": "DeleteAgentSpace",
       "methodName": "toDeleteAgentSpace",
-      "description": "Grants permission to delete a FinOps Agent workspace",
+      "description": "Grants permission to delete an Ops Agent for FinOps workspace",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/finops-agent/"
     },
@@ -198,7 +198,7 @@
     {
       "name": "GetAgentSpace",
       "methodName": "toGetAgentSpace",
-      "description": "Grants permission to view details of a FinOps Agent workspace",
+      "description": "Grants permission to view details of an Ops Agent for FinOps workspace",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/finops-agent/"
     },
@@ -254,7 +254,7 @@
     {
       "name": "GetOrganizationAccess",
       "methodName": "toGetOrganizationAccess",
-      "description": "Grants permission to view the organization-wide access setting for FinOps Agent",
+      "description": "Grants permission to view the organization-wide access setting in AWS Ops Agent for FinOps",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/finops-agent/"
     },
@@ -275,7 +275,7 @@
     {
       "name": "ListAgentSpaces",
       "methodName": "toListAgentSpaces",
-      "description": "Grants permission to list all FinOps Agent workspaces in the account",
+      "description": "Grants permission to list all Ops Agent for FinOps workspaces in the account",
       "accessLevel": "List",
       "url": "https://docs.aws.amazon.com/finops-agent/"
     },
@@ -366,7 +366,7 @@
     {
       "name": "UpdateAgentSpace",
       "methodName": "toUpdateAgentSpace",
-      "description": "Grants permission to update a FinOps Agent workspace configuration",
+      "description": "Grants permission to update an Ops Agent for FinOps workspace configuration",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/finops-agent/"
     },
@@ -394,7 +394,7 @@
     {
       "name": "UpdateOrganizationAccess",
       "methodName": "toUpdateOrganizationAccess",
-      "description": "Grants permission to enable or disable organization-wide access for FinOps Agent",
+      "description": "Grants permission to enable or disable organization-wide access in AWS Ops Agent for FinOps",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/finops-agent/"
     }

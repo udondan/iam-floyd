@@ -16,7 +16,8 @@
       "GetFinancingLine",
       "GetFinancingLineWithdrawal",
       "GetFinancingOption",
-      "GetPaymentStatus"
+      "GetPaymentStatus",
+      "GetPaymentsManagerIntegration"
     ],
     "List": [
       "ListFinancialRecords",
@@ -28,6 +29,8 @@
       "ListPaymentPreferences",
       "ListPaymentProgramOptions",
       "ListPaymentProgramStatus",
+      "ListPaymentsManagerIntegrationUsers",
+      "ListPaymentsManagerIntegrations",
       "ListTagsForResource"
     ],
     "Write": [
@@ -35,14 +38,19 @@
       "CreateConnectedAccount",
       "CreateFinancingApplication",
       "CreatePaymentInstrument",
+      "CreatePaymentsManagerIntegration",
+      "CreatePaymentsManagerIntegrationUser",
       "DeleteConnectedAccount",
       "DeletePaymentInstrument",
+      "DeletePaymentsManagerIntegration",
+      "DeletePaymentsManagerIntegrationUser",
       "MakePayment",
       "TagResource",
       "UntagResource",
       "UpdateFinancingApplication",
       "UpdatePaymentInstrument",
-      "UpdatePaymentPreferences"
+      "UpdatePaymentPreferences",
+      "UpdatePaymentsManagerIntegration"
     ],
     "Tagging": [
       "TagResource",
@@ -129,6 +137,24 @@
       ]
     },
     {
+      "name": "CreatePaymentsManagerIntegration",
+      "methodName": "toCreatePaymentsManagerIntegration",
+      "description": "Grants permission to create an AWS Payments Manager integration",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html",
+      "conditionMethods": [
+        "ifAwsRequestTag",
+        "ifAwsTagKeys"
+      ]
+    },
+    {
+      "name": "CreatePaymentsManagerIntegrationUser",
+      "methodName": "toCreatePaymentsManagerIntegrationUser",
+      "description": "Grants permission to add a user to an AWS Payments Manager integration",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html"
+    },
+    {
       "name": "DeleteConnectedAccount",
       "methodName": "toDeleteConnectedAccount",
       "description": "Grants permission to delete a connected account",
@@ -139,6 +165,20 @@
       "name": "DeletePaymentInstrument",
       "methodName": "toDeletePaymentInstrument",
       "description": "Grants permission to delete a payment instrument",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html"
+    },
+    {
+      "name": "DeletePaymentsManagerIntegration",
+      "methodName": "toDeletePaymentsManagerIntegration",
+      "description": "Grants permission to delete an AWS Payments Manager integration",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html"
+    },
+    {
+      "name": "DeletePaymentsManagerIntegrationUser",
+      "methodName": "toDeletePaymentsManagerIntegrationUser",
+      "description": "Grants permission to remove a user from an AWS Payments Manager integration",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html"
     },
@@ -181,6 +221,13 @@
       "name": "GetPaymentStatus",
       "methodName": "toGetPaymentStatus",
       "description": "Grants permission to view payment information, such as payment status, payment history, payments due, financing details, financial records and account balances, including through the GetFinancialRecord, BatchGetFinancialRecord, ListFinancialRecords, and GetAccountBalance APIs",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html"
+    },
+    {
+      "name": "GetPaymentsManagerIntegration",
+      "methodName": "toGetPaymentsManagerIntegration",
+      "description": "Grants permission to get information about an AWS Payments Manager integration",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html"
     },
@@ -234,6 +281,20 @@
       "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/security_iam_id-based-policy-examples.html#billing-permissions-ref"
     },
     {
+      "name": "ListPaymentsManagerIntegrationUsers",
+      "methodName": "toListPaymentsManagerIntegrationUsers",
+      "description": "Grants permission to list users of an AWS Payments Manager integration",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html"
+    },
+    {
+      "name": "ListPaymentsManagerIntegrations",
+      "methodName": "toListPaymentsManagerIntegrations",
+      "description": "Grants permission to list AWS Payments Manager integrations",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html"
+    },
+    {
       "name": "ListTagsForResource",
       "methodName": "toListTagsForResource",
       "description": "Grants permission to list tags on a payment resource",
@@ -279,6 +340,13 @@
       "name": "UpdatePaymentPreferences",
       "methodName": "toUpdatePaymentPreferences",
       "description": "Grants permission to update payment preferences (preferred payment currency, preferred payment method, etc.)",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html"
+    },
+    {
+      "name": "UpdatePaymentsManagerIntegration",
+      "methodName": "toUpdatePaymentsManagerIntegration",
+      "description": "Grants permission to update an AWS Payments Manager integration",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html"
     }
@@ -335,6 +403,32 @@
       "conditionMethods": [
         "ifAwsResourceTag"
       ]
+    },
+    {
+      "name": "payments-manager-integration",
+      "methodName": "onPaymentsManagerIntegration",
+      "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions",
+      "arn": "arn:${Partition}:payments::${Account}:payments-manager-integration/${IntegrationId}",
+      "placeholders": [
+        {
+          "placeholder": "IntegrationId",
+          "name": "integrationId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
     }
   ],
   "conditions": [
@@ -346,6 +440,7 @@
       "relatedActionMethods": [
         "toCreateConnectedAccount",
         "toCreatePaymentInstrument",
+        "toCreatePaymentsManagerIntegration",
         "toTagResource"
       ],
       "relatedResourceTypes": [],
@@ -365,15 +460,22 @@
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag",
       "relatedActionMethods": [
         "toGetPaymentInstrument",
+        "toCreatePaymentsManagerIntegrationUser",
         "toDeleteConnectedAccount",
+        "toDeletePaymentsManagerIntegration",
+        "toDeletePaymentsManagerIntegrationUser",
         "toGetConnectedAccount",
+        "toGetPaymentsManagerIntegration",
+        "toListPaymentsManagerIntegrationUsers",
         "toListTagsForResource",
         "toTagResource",
-        "toUntagResource"
+        "toUntagResource",
+        "toUpdatePaymentsManagerIntegration"
       ],
       "relatedResourceTypes": [
         "connectedaccount",
-        "payment-instrument"
+        "payment-instrument",
+        "payments-manager-integration"
       ],
       "keyLiteral": "aws:ResourceTag/",
       "valueKind": "string",
@@ -392,6 +494,7 @@
       "relatedActionMethods": [
         "toCreateConnectedAccount",
         "toCreatePaymentInstrument",
+        "toCreatePaymentsManagerIntegration",
         "toTagResource",
         "toUntagResource"
       ],

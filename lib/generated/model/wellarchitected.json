@@ -123,7 +123,8 @@
       "ListShareInvitations",
       "ListTemplateShares",
       "ListWorkloadShares",
-      "ListWorkloads"
+      "ListWorkloads",
+      "ListAgentContextSuggestions"
     ],
     "Tagging": [
       "TagResource",
@@ -953,6 +954,13 @@
       "description": "Grants permission to configure the integration",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/wellarchitected/latest/userguide/setting-up-jira.html"
+    },
+    {
+      "name": "ListAgentContextSuggestions",
+      "methodName": "toListAgentContextSuggestions",
+      "description": "Grants permission to list application context suggestions for the calling account in the AWS Well-Architected Agent console",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/userguide/security-iam-agent.html"
     }
   ],
   "resources": [

@@ -51,16 +51,8 @@
       "UpdateTableObjects",
       "UpdateTableStorageOptimizer"
     ],
-    "Permissions management": [
-      "AttachRLSPolicy",
-      "BatchGrantPermissions",
-      "BatchRevokePermissions",
-      "DetachRLSPolicy",
-      "GrantPermissions",
-      "PutDataLakeSettings",
-      "RevokePermissions"
-    ],
     "Read": [
+      "AnalyzeAccess",
       "DescribeLakeFormationIdentityCenterConfiguration",
       "DescribeResource",
       "DescribeTransaction",
@@ -75,6 +67,7 @@
       "GetRLSPolicy",
       "GetResourceLFTags",
       "GetTableObjects",
+      "GetTemporaryGlueFunctionCredentials",
       "GetTemporaryGluePartitionCredentials",
       "GetTemporaryGlueTableCredentials",
       "GetWorkUnitResults",
@@ -83,6 +76,15 @@
       "ListLFTags",
       "SearchDatabasesByLFTags",
       "SearchTablesByLFTags"
+    ],
+    "Permissions management": [
+      "AttachRLSPolicy",
+      "BatchGrantPermissions",
+      "BatchRevokePermissions",
+      "DetachRLSPolicy",
+      "GrantPermissions",
+      "PutDataLakeSettings",
+      "RevokePermissions"
     ],
     "List": [
       "ListDataCellsFilter",
@@ -102,6 +104,13 @@
       "description": "Grants permission to attach Lake Formation tags to catalog resources",
       "accessLevel": "Tagging, Write",
       "url": "https://docs.aws.amazon.com/lake-formation/latest/APIReference/API_AddLFTagsToResource.html"
+    },
+    {
+      "name": "AnalyzeAccess",
+      "methodName": "toAnalyzeAccess",
+      "description": "Grants permission to analyze a principal's effective Lake Formation permissions on a resource",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/lake-formation/latest/APIReference/API_AnalyzeAccess.html"
     },
     {
       "name": "AttachRLSPolicy",
@@ -357,6 +366,13 @@
       "description": "Grants permission to retrieve objects from a table",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/lake-formation/latest/APIReference/API_GetTableObjects.html"
+    },
+    {
+      "name": "GetTemporaryGlueFunctionCredentials",
+      "methodName": "toGetTemporaryGlueFunctionCredentials",
+      "description": "Grants permission to get temporary credentials to download the artifacts of a Glue user-defined function through Lake Formation",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/lake-formation/latest/APIReference/API_GetTemporaryGlueFunctionCredentials.html"
     },
     {
       "name": "GetTemporaryGluePartitionCredentials",

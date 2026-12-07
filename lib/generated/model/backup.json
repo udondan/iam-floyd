@@ -15,6 +15,7 @@
       "CreateBackupVault",
       "CreateFramework",
       "CreateLegalHold",
+      "CreateLocalBackupVault",
       "CreateLogicallyAirGappedBackupVault",
       "CreateReportPlan",
       "CreateRestoreAccessBackupVault",
@@ -203,6 +204,13 @@
       "description": "Grants permission to create a new legal hold",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/API_CreateLegalHold.html"
+    },
+    {
+      "name": "CreateLocalBackupVault",
+      "methodName": "toCreateLocalBackupVault",
+      "description": "Grants permission to create a new local backup vault for a backup appliance",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/API_CreateLocalBackupVault.html"
     },
     {
       "name": "CreateLogicallyAirGappedBackupVault",
@@ -1340,6 +1348,7 @@
         "toCreateBackupVault",
         "toCreateFramework",
         "toCreateLegalHold",
+        "toCreateLocalBackupVault",
         "toCreateLogicallyAirGappedBackupVault",
         "toCreateReportPlan",
         "toCreateRestoreAccessBackupVault",
@@ -1372,6 +1381,7 @@
         "toCreateBackupVault",
         "toCreateFramework",
         "toCreateLegalHold",
+        "toCreateLocalBackupVault",
         "toCreateLogicallyAirGappedBackupVault",
         "toCreateReportPlan",
         "toCreateRestoreAccessBackupVault",
@@ -1475,6 +1485,7 @@
         "toCreateBackupVault",
         "toCreateFramework",
         "toCreateLegalHold",
+        "toCreateLocalBackupVault",
         "toCreateLogicallyAirGappedBackupVault",
         "toCreateReportPlan",
         "toCreateRestoreAccessBackupVault",

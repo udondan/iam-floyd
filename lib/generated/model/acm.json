@@ -22,21 +22,30 @@
       "DeleteAcmeEndpoint",
       "DeleteAcmeExternalAccountBinding",
       "DeleteCertificate",
+      "DeleteMemberCertificate",
+      "DeleteMemberCertificateAuthority",
       "ImportCertificate",
       "PutAccountConfiguration",
+      "PutInventoryConfiguration",
       "RemoveTagsFromCertificate",
       "RenewCertificate",
+      "RenewMemberCertificate",
       "RequestCertificate",
       "ResendValidationEmail",
+      "RestoreMemberCertificateAuthority",
       "RevokeAcmeAccount",
       "RevokeAcmeExternalAccountBinding",
       "RevokeCertificate",
+      "RevokeMemberCertificate",
+      "RevokeMemberIssuedCertificate",
       "TagResource",
       "UntagResource",
       "UpdateAcmeDomainValidation",
       "UpdateAcmeEndpoint",
       "UpdateCertificate",
-      "UpdateCertificateOptions"
+      "UpdateCertificateOptions",
+      "UpdateMemberCertificateAuthority",
+      "UpdateMemberCertificateOptions"
     ],
     "Read": [
       "DescribeAcmeAccount",
@@ -48,6 +57,9 @@
       "GetAccountConfiguration",
       "GetAcmeExternalAccountBindingCredentials",
       "GetCertificate",
+      "GetInventoryConfiguration",
+      "GetInventoryInsights",
+      "ListInventoryFindings",
       "ListTagsForCertificate",
       "ListTagsForResource"
     ],
@@ -58,7 +70,10 @@
       "ListAcmeExternalAccountBindings",
       "ListCertificateDomainValidations",
       "ListCertificates",
-      "SearchCertificates"
+      "ListInventoryRelatedResources",
+      "ListInventoryUsages",
+      "SearchCertificates",
+      "SearchInventory"
     ]
   },
   "actions": [
@@ -130,6 +145,30 @@
       "url": "https://docs.aws.amazon.com/acm/latest/APIReference/API_DeleteCertificate.html"
     },
     {
+      "name": "DeleteMemberCertificate",
+      "methodName": "toDeleteMemberCertificate",
+      "description": "Grants permission to delete a certificate in a member account",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/acm/latest/APIReference/API_DeleteMemberCertificate.html",
+      "conditionMethods": [
+        "ifMemberAccountId",
+        "ifMemberRegion",
+        "ifMemberResourceArn"
+      ]
+    },
+    {
+      "name": "DeleteMemberCertificateAuthority",
+      "methodName": "toDeleteMemberCertificateAuthority",
+      "description": "Grants permission to delete a certificate authority in a member account",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/acm/latest/APIReference/API_DeleteMemberCertificateAuthority.html",
+      "conditionMethods": [
+        "ifMemberAccountId",
+        "ifMemberRegion",
+        "ifMemberResourceArn"
+      ]
+    },
+    {
       "name": "DescribeAcmeAccount",
       "methodName": "toDescribeAcmeAccount",
       "description": "Grants permission to retrieve details of an ACME account",
@@ -193,6 +232,20 @@
       "url": "https://docs.aws.amazon.com/acm/latest/APIReference/API_GetCertificate.html"
     },
     {
+      "name": "GetInventoryConfiguration",
+      "methodName": "toGetInventoryConfiguration",
+      "description": "Grants permission to retrieve the certificate inventory configuration for the organization",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/acm/latest/APIReference/API_GetInventoryConfiguration.html"
+    },
+    {
+      "name": "GetInventoryInsights",
+      "methodName": "toGetInventoryInsights",
+      "description": "Grants permission to retrieve certificate inventory insights for the organization",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/acm/latest/APIReference/API_GetInventoryInsights.html"
+    },
+    {
       "name": "ImportCertificate",
       "methodName": "toImportCertificate",
       "description": "Grants permission to import a 3rd party certificate into AWS Certificate Manager (ACM)",
@@ -242,6 +295,27 @@
       "url": "https://docs.aws.amazon.com/acm/latest/APIReference/API_ListCertificates.html"
     },
     {
+      "name": "ListInventoryFindings",
+      "methodName": "toListInventoryFindings",
+      "description": "Grants permission to retrieve certificate inventory health findings for the organization",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/acm/latest/APIReference/API_ListInventoryFindings.html"
+    },
+    {
+      "name": "ListInventoryRelatedResources",
+      "methodName": "toListInventoryRelatedResources",
+      "description": "Grants permission to list related resources for a certificate in the organization inventory",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/acm/latest/APIReference/API_ListInventoryRelatedResources.html"
+    },
+    {
+      "name": "ListInventoryUsages",
+      "methodName": "toListInventoryUsages",
+      "description": "Grants permission to list certificate usages in the organization inventory",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/acm/latest/APIReference/API_ListInventoryUsages.html"
+    },
+    {
       "name": "ListTagsForCertificate",
       "methodName": "toListTagsForCertificate",
       "description": "Grants permission to lists the tags that have been associated with a certificate",
@@ -263,6 +337,13 @@
       "url": "https://docs.aws.amazon.com/acm/latest/APIReference/API_PutAccountConfiguration.html"
     },
     {
+      "name": "PutInventoryConfiguration",
+      "methodName": "toPutInventoryConfiguration",
+      "description": "Grants permission to update the certificate inventory configuration for the organization",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/acm/latest/APIReference/API_PutInventoryConfiguration.html"
+    },
+    {
       "name": "RemoveTagsFromCertificate",
       "methodName": "toRemoveTagsFromCertificate",
       "description": "Grants permission to remove one or more tags from a certificate",
@@ -275,6 +356,18 @@
       "description": "Grants permission to renew an eligible private certificate",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/acm/latest/APIReference/API_RenewCertificate.html"
+    },
+    {
+      "name": "RenewMemberCertificate",
+      "methodName": "toRenewMemberCertificate",
+      "description": "Grants permission to renew a certificate in a member account",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/acm/latest/APIReference/API_RenewMemberCertificate.html",
+      "conditionMethods": [
+        "ifMemberAccountId",
+        "ifMemberRegion",
+        "ifMemberResourceArn"
+      ]
     },
     {
       "name": "RequestCertificate",
@@ -302,6 +395,18 @@
       "url": "https://docs.aws.amazon.com/acm/latest/APIReference/API_ResendValidationEmail.html"
     },
     {
+      "name": "RestoreMemberCertificateAuthority",
+      "methodName": "toRestoreMemberCertificateAuthority",
+      "description": "Grants permission to restore a certificate authority in a member account",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/acm/latest/APIReference/API_RestoreMemberCertificateAuthority.html",
+      "conditionMethods": [
+        "ifMemberAccountId",
+        "ifMemberRegion",
+        "ifMemberResourceArn"
+      ]
+    },
+    {
       "name": "RevokeAcmeAccount",
       "methodName": "toRevokeAcmeAccount",
       "description": "Grants permission to revoke an ACME account",
@@ -323,11 +428,42 @@
       "url": "https://docs.aws.amazon.com/acm/latest/APIReference/API_RevokeCertificate.html"
     },
     {
+      "name": "RevokeMemberCertificate",
+      "methodName": "toRevokeMemberCertificate",
+      "description": "Grants permission to revoke a certificate in a member account",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/acm/latest/APIReference/API_RevokeMemberCertificate.html",
+      "conditionMethods": [
+        "ifMemberAccountId",
+        "ifMemberRegion",
+        "ifMemberResourceArn"
+      ]
+    },
+    {
+      "name": "RevokeMemberIssuedCertificate",
+      "methodName": "toRevokeMemberIssuedCertificate",
+      "description": "Grants permission to revoke a certificate issued by a certificate authority in a member account",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/acm/latest/APIReference/API_RevokeMemberIssuedCertificate.html",
+      "conditionMethods": [
+        "ifMemberAccountId",
+        "ifMemberRegion",
+        "ifMemberResourceArn"
+      ]
+    },
+    {
       "name": "SearchCertificates",
       "methodName": "toSearchCertificates",
       "description": "Grants permission to retrieve a list of certificates matching search criteria",
       "accessLevel": "List",
       "url": "https://docs.aws.amazon.com/acm/latest/APIReference/API_SearchCertificates.html"
+    },
+    {
+      "name": "SearchInventory",
+      "methodName": "toSearchInventory",
+      "description": "Grants permission to search certificate inventory across the organization",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/acm/latest/APIReference/API_SearchInventory.html"
     },
     {
       "name": "TagResource",
@@ -370,6 +506,30 @@
       "description": "Grants permission to update a certificate configuration. Use this to specify whether to opt in to or out of certificate transparency logging or to update the certificate domain validation method",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/acm/latest/APIReference/API_UpdateCertificateOptions.html"
+    },
+    {
+      "name": "UpdateMemberCertificateAuthority",
+      "methodName": "toUpdateMemberCertificateAuthority",
+      "description": "Grants permission to update a certificate authority in a member account",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/acm/latest/APIReference/API_UpdateMemberCertificateAuthority.html",
+      "conditionMethods": [
+        "ifMemberAccountId",
+        "ifMemberRegion",
+        "ifMemberResourceArn"
+      ]
+    },
+    {
+      "name": "UpdateMemberCertificateOptions",
+      "methodName": "toUpdateMemberCertificateOptions",
+      "description": "Grants permission to update certificate options in a member account",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/acm/latest/APIReference/API_UpdateMemberCertificateOptions.html",
+      "conditionMethods": [
+        "ifMemberAccountId",
+        "ifMemberRegion",
+        "ifMemberResourceArn"
+      ]
     }
   ],
   "resources": [
@@ -628,6 +788,78 @@
         "string"
       ],
       "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "acm:MemberAccountId",
+      "methodName": "ifMemberAccountId",
+      "description": "Filters access by the account ID of the member account that owns the resource",
+      "url": "https://docs.aws.amazon.com/acm/latest/userguide/security-iam.html",
+      "relatedActionMethods": [
+        "toDeleteMemberCertificate",
+        "toDeleteMemberCertificateAuthority",
+        "toRenewMemberCertificate",
+        "toRestoreMemberCertificateAuthority",
+        "toRevokeMemberCertificate",
+        "toRevokeMemberIssuedCertificate",
+        "toUpdateMemberCertificateAuthority",
+        "toUpdateMemberCertificateOptions"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "MemberAccountId",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "acm:MemberRegion",
+      "methodName": "ifMemberRegion",
+      "description": "Filters access by the AWS Region of the resource in the member account",
+      "url": "https://docs.aws.amazon.com/acm/latest/userguide/security-iam.html",
+      "relatedActionMethods": [
+        "toDeleteMemberCertificate",
+        "toDeleteMemberCertificateAuthority",
+        "toRenewMemberCertificate",
+        "toRestoreMemberCertificateAuthority",
+        "toRevokeMemberCertificate",
+        "toRevokeMemberIssuedCertificate",
+        "toUpdateMemberCertificateAuthority",
+        "toUpdateMemberCertificateOptions"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "MemberRegion",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "acm:MemberResourceArn",
+      "methodName": "ifMemberResourceArn",
+      "description": "Filters access by the ARN of the resource in the member account",
+      "url": "https://docs.aws.amazon.com/acm/latest/userguide/security-iam.html",
+      "relatedActionMethods": [
+        "toDeleteMemberCertificate",
+        "toDeleteMemberCertificateAuthority",
+        "toRenewMemberCertificate",
+        "toRestoreMemberCertificateAuthority",
+        "toRevokeMemberCertificate",
+        "toRevokeMemberIssuedCertificate",
+        "toUpdateMemberCertificateAuthority",
+        "toUpdateMemberCertificateOptions"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "MemberResourceArn",
+      "valueKind": "arn",
+      "defaultOperator": "ArnLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_ARN"
     },
     {
       "key": "acm:ValidationMethod",

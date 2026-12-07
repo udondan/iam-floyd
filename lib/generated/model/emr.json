@@ -32,6 +32,7 @@
       "PutAutoTerminationPolicy",
       "PutBlockPublicAccessConfiguration",
       "PutManagedScalingPolicy",
+      "PutSystemTablesConfiguration",
       "RemoveAutoScalingPolicy",
       "RemoveAutoTerminationPolicy",
       "RemoveManagedScalingPolicy",
@@ -82,6 +83,7 @@
       "GetManagedScalingPolicy",
       "GetSession",
       "GetStudioSessionMapping",
+      "GetSystemTablesConfiguration",
       "ListBootstrapActions",
       "ListInstanceFleets",
       "ListInstanceGroups",
@@ -334,6 +336,13 @@
       "url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-studio.html"
     },
     {
+      "name": "GetSystemTablesConfiguration",
+      "methodName": "toGetSystemTablesConfiguration",
+      "description": "Grants permission to retrieve the Amazon EMR system tables configuration for the AWS account in the Region",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/emr/latest/APIReference/API_GetSystemTablesConfiguration.html"
+    },
+    {
       "name": "ListBootstrapActions",
       "methodName": "toListBootstrapActions",
       "description": "Grants permission to get details about the bootstrap actions associated with a cluster",
@@ -472,6 +481,13 @@
       "description": "Grants permission to create or update the managed scaling policy associated with a cluster",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/emr/latest/APIReference/API_PutManagedScalingPolicy.html"
+    },
+    {
+      "name": "PutSystemTablesConfiguration",
+      "methodName": "toPutSystemTablesConfiguration",
+      "description": "Grants permission to enable or disable Amazon EMR system tables for the AWS account in the Region",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/emr/latest/APIReference/API_PutSystemTablesConfiguration.html"
     },
     {
       "name": "RemoveAutoScalingPolicy",
