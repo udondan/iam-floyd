@@ -21,12 +21,8 @@ if [ "$(node -p "require('./package.json').name")" == "cdk-iam-floyd" ] && ! gre
 fi
 rm publish_output.txt
 
-# A version that is already on npm (re-run after a partly failed publish) is skipped.
-package="$(node -p "require('./package.json').name + '@' + require('./package.json').version")"
 if [ "${NPM_PUBLISH:-}" != "true" ]; then
 	echo "⚠️ NPM_PUBLISH is not true. Skipping publish"
-elif [ "$(npm view "$package" version 2>/dev/null || true)" == "${package##*@}" ]; then
-	echo "$package is already published, skipping"
 else
 	bin/npm-with-readme npm publish
 fi
