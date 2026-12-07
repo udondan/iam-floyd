@@ -98,6 +98,7 @@ describe('conditionFixer', () => {
     ['ArrayOfString', 'string'],
     ['ArrayOfARN', 'ARN'],
     ['ArrayOfNumeric', 'numeric'],
+    ['ArrayOfIPAddress', 'IPAddress'],
     ['ArrayOfBool', 'boolean'],
     ['Bool', 'boolean'],
     ['Long', 'numeric'],

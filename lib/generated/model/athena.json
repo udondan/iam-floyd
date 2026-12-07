@@ -27,6 +27,7 @@
       "GetPreparedStatement",
       "GetQueryExecution",
       "GetQueryExecutions",
+      "GetQueryResultStream",
       "GetQueryResults",
       "GetQueryResultsStream",
       "GetQueryRuntimeStatistics",
@@ -369,6 +370,13 @@
       "description": "Grants permission to get query executions. Deprecated. Applies only to AWS services and principals that use Athena JDBC driver earlier than 1.1.0. Use ListQueryExecutions otherwise",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/athena/latest/APIReference/API_ListQueryExecutions.html"
+    },
+    {
+      "name": "GetQueryResultStream",
+      "methodName": "toGetQueryResultStream",
+      "description": "Grants permission to get the query results stream",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/athena/latest/APIReference/API_GetQueryResultStream.html"
     },
     {
       "name": "GetQueryResults",
@@ -949,6 +957,7 @@
         "toGetNotebookMetadata",
         "toGetPreparedStatement",
         "toGetQueryExecution",
+        "toGetQueryResultStream",
         "toGetQueryResults",
         "toGetQueryResultsStream",
         "toGetQueryRuntimeStatistics",

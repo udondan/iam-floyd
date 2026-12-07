@@ -16,7 +16,7 @@
       "methodName": "toPutCertificateTelemetry",
       "description": "Grants permission to put certificate discovery and automation telemetry from the AWS Workload Credentials Provider agent",
       "accessLevel": "Write",
-      "url": "https://docs.aws.amazon.com/acm/latest/userguide/acm-certificate-automation.html"
+      "url": "https://docs.aws.amazon.com/acm/latest/userguide/acm-cert-automation-telemetry.html"
     }
   ],
   "resources": [],

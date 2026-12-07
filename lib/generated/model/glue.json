@@ -7,6 +7,7 @@
   "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_glue.html",
   "accessLevelList": {
     "Write": [
+      "AssociateGlossaryTerms",
       "BatchCreatePartition",
       "BatchDeleteConnection",
       "BatchDeletePartition",
@@ -30,6 +31,8 @@
       "CreateDataQualityRuleset",
       "CreateDatabase",
       "CreateDevEndpoint",
+      "CreateGlossary",
+      "CreateGlossaryTerm",
       "CreateGlueIdentityCenterConfiguration",
       "CreateIntegration",
       "CreateIntegrationResourceProperty",
@@ -49,6 +52,8 @@
       "CreateUsageProfile",
       "CreateUserDefinedFunction",
       "CreateWorkflow",
+      "DeleteAsset",
+      "DeleteAttachment",
       "DeleteBlueprint",
       "DeleteCatalog",
       "DeleteClassifier",
@@ -63,6 +68,9 @@
       "DeleteDataQualityRuleset",
       "DeleteDatabase",
       "DeleteDevEndpoint",
+      "DeleteFormType",
+      "DeleteGlossary",
+      "DeleteGlossaryTerm",
       "DeleteGlueIdentityCenterConfiguration",
       "DeleteIntegration",
       "DeleteIntegrationResourceProperty",
@@ -87,6 +95,7 @@
       "DeregisterDataPreview",
       "DescribeConnectionType",
       "DescribeEntity",
+      "DisassociateGlossaryTerms",
       "FederateAuthorization",
       "GetDataPreviewStatement",
       "GetEnvironment",
@@ -113,9 +122,14 @@
       "ManagedConnector",
       "ModifyIntegration",
       "NotifyEvent",
+      "PostLineageEvent",
+      "PutAsset",
+      "PutAttachment",
       "PutDataCatalogEncryptionSettings",
+      "PutDataCatalogExportConfiguration",
       "PutDataQualityProfileAnnotation",
       "PutDataQualityStatisticAnnotation",
+      "PutFormType",
       "PutResourcePolicy",
       "PutSchemaVersionMetadata",
       "PutWorkflowRunProperties",
@@ -145,6 +159,7 @@
       "StartJobUpgradeAnalysis",
       "StartMLEvaluationTaskRun",
       "StartMLLabelingSetGenerationTaskRun",
+      "StartMaterializedViewRefreshTaskRun",
       "StartNotebook",
       "StartTrigger",
       "StartWorkflowRun",
@@ -153,6 +168,7 @@
       "StopCrawler",
       "StopCrawlerSchedule",
       "StopJobUpgradeAnalysis",
+      "StopMaterializedViewRefreshTaskRun",
       "StopSession",
       "StopTrigger",
       "StopWorkflowRun",
@@ -160,6 +176,7 @@
       "TerminateNotebook",
       "TestConnection",
       "UntagResource",
+      "UpdateAsset",
       "UpdateBlueprint",
       "UpdateCatalog",
       "UpdateClassifier",
@@ -173,6 +190,8 @@
       "UpdateDataQualityRuleset",
       "UpdateDatabase",
       "UpdateDevEndpoint",
+      "UpdateGlossary",
+      "UpdateGlossaryTerm",
       "UpdateGlueIdentityCenterConfiguration",
       "UpdateIntegrationResourceProperty",
       "UpdateIntegrationTableProperties",
@@ -183,6 +202,7 @@
       "UpdateRegistry",
       "UpdateSchema",
       "UpdateSourceControlFromJob",
+      "UpdateSystemTable",
       "UpdateTable",
       "UpdateTableOptimizer",
       "UpdateTrigger",
@@ -202,12 +222,15 @@
       "BatchGetCrawlers",
       "BatchGetCustomEntityTypes",
       "BatchGetDevEndpoints",
+      "BatchGetIterableForms",
       "BatchGetJobs",
       "BatchGetPartition",
       "BatchGetTableOptimizer",
       "BatchGetTriggers",
       "BatchGetWorkflows",
       "CheckSchemaVersionValidity",
+      "GetAsset",
+      "GetAssetType",
       "GetBlueprint",
       "GetBlueprintRun",
       "GetBlueprintRuns",
@@ -230,6 +253,7 @@
       "GetCustomEntityType",
       "GetDashboardUrl",
       "GetDataCatalogEncryptionSettings",
+      "GetDataCatalogExportConfiguration",
       "GetDataQualityEvaluationConfig",
       "GetDataQualityModel",
       "GetDataQualityModelResult",
@@ -243,7 +267,10 @@
       "GetDevEndpoint",
       "GetDevEndpoints",
       "GetEntityRecords",
+      "GetFormType",
       "GetGeneratedCode",
+      "GetGlossary",
+      "GetGlossaryTerm",
       "GetGlueIdentityCenterConfiguration",
       "GetIntegrationResourceProperty",
       "GetIntegrationTableProperties",
@@ -253,9 +280,11 @@
       "GetJobRuns",
       "GetJobUpgradeAnalysis",
       "GetJobs",
+      "GetLineageNode",
       "GetMLTaskRun",
       "GetMLTransform",
       "GetMapping",
+      "GetMaterializedViewRefreshTaskRun",
       "GetPartition",
       "GetPartitionIndexes",
       "GetPartitions",
@@ -274,6 +303,7 @@
       "GetStatement",
       "GetSystemLogsForJobRun",
       "GetSystemLogsForSession",
+      "GetSystemTable",
       "GetTable",
       "GetTableOptimizer",
       "GetTableVersion",
@@ -290,6 +320,7 @@
       "GetWorkflowRunProperties",
       "GetWorkflowRuns",
       "ListColumnStatisticsTaskRuns",
+      "SearchAssets",
       "SearchTables",
       "AccessDataQualityRuntimeConfiguration"
     ],
@@ -336,6 +367,7 @@
       "DescribeIntegrations",
       "GetMLTaskRuns",
       "GetMLTransforms",
+      "ListAssetTypes",
       "ListBlueprints",
       "ListCrawlers",
       "ListCrawls",
@@ -346,11 +378,16 @@
       "ListDataQualityRulesetEvaluationRuns",
       "ListDataQualityRulesets",
       "ListDevEndpoints",
+      "ListFormTypes",
+      "ListGlossaries",
+      "ListGlossaryTerms",
       "ListIntegrationResourceProperties",
       "ListIntegrationTableProperties",
+      "ListIterableForms",
       "ListJobUpgradeAnalyses",
       "ListJobs",
       "ListMLTransforms",
+      "ListMaterializedViewRefreshTaskRuns",
       "ListRegistries",
       "ListSchemaVersions",
       "ListSchemas",
@@ -368,6 +405,13 @@
     ]
   },
   "actions": [
+    {
+      "name": "AssociateGlossaryTerms",
+      "methodName": "toAssociateGlossaryTerms",
+      "description": "Grants permission to associate glossary terms with an asset",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-AssociateGlossaryTerms"
+    },
     {
       "name": "BatchCreatePartition",
       "methodName": "toBatchCreatePartition",
@@ -430,6 +474,13 @@
       "description": "Grants permission to retrieve one or more development endpoints",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-dev-endpoint.html#aws-glue-api-dev-endpoint-BatchGetDevEndpoints"
+    },
+    {
+      "name": "BatchGetIterableForms",
+      "methodName": "toBatchGetIterableForms",
+      "description": "Grants permission to retrieve one or more items of an iterable form on an asset",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-BatchGetIterableForms"
     },
     {
       "name": "BatchGetJobs",
@@ -616,6 +667,20 @@
       ]
     },
     {
+      "name": "CreateGlossary",
+      "methodName": "toCreateGlossary",
+      "description": "Grants permission to create a glossary",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-CreateGlossary"
+    },
+    {
+      "name": "CreateGlossaryTerm",
+      "methodName": "toCreateGlossaryTerm",
+      "description": "Grants permission to create a glossary term",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-CreateGlossaryTerm"
+    },
+    {
       "name": "CreateGlueIdentityCenterConfiguration",
       "methodName": "toCreateGlueIdentityCenterConfiguration",
       "description": "Grants permission to connect Glue with Identity Center",
@@ -753,6 +818,20 @@
       "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-workflow.html#aws-glue-api-workflow-CreateWorkflow"
     },
     {
+      "name": "DeleteAsset",
+      "methodName": "toDeleteAsset",
+      "description": "Grants permission to delete an asset",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-DeleteAsset"
+    },
+    {
+      "name": "DeleteAttachment",
+      "methodName": "toDeleteAttachment",
+      "description": "Grants permission to delete a business metadata form attached to an asset",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-DeleteAttachment"
+    },
+    {
       "name": "DeleteBlueprint",
       "methodName": "toDeleteBlueprint",
       "description": "Grants permission to delete a blueprint",
@@ -849,6 +928,27 @@
       "description": "Grants permission to delete a development endpoint",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-dev-endpoint.html#aws-glue-api-dev-endpoint-DeleteDevEndpoint"
+    },
+    {
+      "name": "DeleteFormType",
+      "methodName": "toDeleteFormType",
+      "description": "Grants permission to delete a form type",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-DeleteFormType"
+    },
+    {
+      "name": "DeleteGlossary",
+      "methodName": "toDeleteGlossary",
+      "description": "Grants permission to delete a glossary",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-DeleteGlossary"
+    },
+    {
+      "name": "DeleteGlossaryTerm",
+      "methodName": "toDeleteGlossaryTerm",
+      "description": "Grants permission to delete a glossary term",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-DeleteGlossaryTerm"
     },
     {
       "name": "DeleteGlueIdentityCenterConfiguration",
@@ -1033,11 +1133,32 @@
       "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-integrations.html#aws-glue-api-integrations-DescribeIntegrations"
     },
     {
+      "name": "DisassociateGlossaryTerms",
+      "methodName": "toDisassociateGlossaryTerms",
+      "description": "Grants permission to disassociate glossary terms from an asset",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-DisassociateGlossaryTerms"
+    },
+    {
       "name": "FederateAuthorization",
       "methodName": "toFederateAuthorization",
       "description": "Grants permission to read and write redshift federated resources",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog.html"
+    },
+    {
+      "name": "GetAsset",
+      "methodName": "toGetAsset",
+      "description": "Grants permission to retrieve an asset",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-GetAsset"
+    },
+    {
+      "name": "GetAssetType",
+      "methodName": "toGetAssetType",
+      "description": "Grants permission to retrieve an asset type",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-GetAssetType"
     },
     {
       "name": "GetBlueprint",
@@ -1194,6 +1315,13 @@
       "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-jobs-security.html#aws-glue-api-jobs-security-GetDataCatalogEncryptionSettings"
     },
     {
+      "name": "GetDataCatalogExportConfiguration",
+      "methodName": "toGetDataCatalogExportConfiguration",
+      "description": "Grants permission to retrieve the Data Catalog export configuration",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-GetDataCatalogExportConfiguration"
+    },
+    {
       "name": "GetDataPreviewStatement",
       "methodName": "toGetDataPreviewStatement",
       "description": "Grants permission to get Data Preview Statement",
@@ -1313,11 +1441,32 @@
       "url": "https://docs.aws.amazon.com/glue/latest/dg/monitor-spark-ui.html"
     },
     {
+      "name": "GetFormType",
+      "methodName": "toGetFormType",
+      "description": "Grants permission to retrieve a form type",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-GetFormType"
+    },
+    {
       "name": "GetGeneratedCode",
       "methodName": "toGetGeneratedCode",
       "description": "Transforms a directed acyclic graph (DAG) into code",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-etl-script-generation.html#aws-glue-api-etl-script-generation-GetGeneratedCode"
+    },
+    {
+      "name": "GetGlossary",
+      "methodName": "toGetGlossary",
+      "description": "Grants permission to retrieve a glossary",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-GetGlossary"
+    },
+    {
+      "name": "GetGlossaryTerm",
+      "methodName": "toGetGlossaryTerm",
+      "description": "Grants permission to retrieve a glossary term",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-GetGlossaryTerm"
     },
     {
       "name": "GetGlueIdentityCenterConfiguration",
@@ -1383,6 +1532,13 @@
       "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-jobs-job.html#aws-glue-api-jobs-job-GetJobs"
     },
     {
+      "name": "GetLineageNode",
+      "methodName": "toGetLineageNode",
+      "description": "Grants permission to retrieve a lineage node",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-GetLineageNode"
+    },
+    {
       "name": "GetLogParsingStatus",
       "methodName": "toGetLogParsingStatus",
       "description": "Grants permission to get log parsing status for SparkUI",
@@ -1423,6 +1579,13 @@
       "description": "Grants permission to create a mapping",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-etl-script-generation.html#aws-glue-api-etl-script-generation-GetMapping"
+    },
+    {
+      "name": "GetMaterializedViewRefreshTaskRun",
+      "methodName": "toGetMaterializedViewRefreshTaskRun",
+      "description": "Grants permission to retrieve information about a materialized view refresh task run",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-materialized-views.html#aws-glue-api-catalog-materialized-views-GetMaterializedViewRefreshTaskRun"
     },
     {
       "name": "GetNotebookInstanceStatus",
@@ -1635,6 +1798,13 @@
       "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-interactive-sessions.html"
     },
     {
+      "name": "GetSystemTable",
+      "methodName": "toGetSystemTable",
+      "description": "Grants permission to retrieve the provisioning state and configuration of a system table",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-system-tables.html#aws-glue-api-system-tables-GetSystemTable"
+    },
+    {
       "name": "GetTable",
       "methodName": "toGetTable",
       "description": "Grants permission to retrieve a table",
@@ -1761,6 +1931,13 @@
       "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-migration.html#aws-glue-api-catalog-migration-ImportCatalogToGlue"
     },
     {
+      "name": "ListAssetTypes",
+      "methodName": "toListAssetTypes",
+      "description": "Grants permission to list asset types",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-ListAssetTypes"
+    },
+    {
       "name": "ListBlueprints",
       "methodName": "toListBlueprints",
       "description": "Grants permission to retrieve all blueprints",
@@ -1852,6 +2029,27 @@
       "url": "https://docs.aws.amazon.com/glue/latest/dg/glue-connections.html#connection-type-permissions-operations"
     },
     {
+      "name": "ListFormTypes",
+      "methodName": "toListFormTypes",
+      "description": "Grants permission to list form types",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-ListFormTypes"
+    },
+    {
+      "name": "ListGlossaries",
+      "methodName": "toListGlossaries",
+      "description": "Grants permission to list glossaries",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-ListGlossaries"
+    },
+    {
+      "name": "ListGlossaryTerms",
+      "methodName": "toListGlossaryTerms",
+      "description": "Grants permission to list glossary terms",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-ListGlossaryTerms"
+    },
+    {
       "name": "ListIntegrationResourceProperties",
       "methodName": "toListIntegrationResourceProperties",
       "description": "Grants permission to list zero-ETL integration resource properties",
@@ -1864,6 +2062,13 @@
       "description": "Grants permission to list zero-ETL integration table properties",
       "accessLevel": "List",
       "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-integrations.html#aws-glue-api-integrations-ListIntegrationTableProperties"
+    },
+    {
+      "name": "ListIterableForms",
+      "methodName": "toListIterableForms",
+      "description": "Grants permission to list the items of an iterable form on an asset",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-ListIterableForms"
     },
     {
       "name": "ListJobUpgradeAnalyses",
@@ -1885,6 +2090,13 @@
       "description": "Grants permission to retrieve all ML Transforms",
       "accessLevel": "List",
       "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-machine-learning-api.html#aws-glue-api-machine-learning-api-ListMLTransforms"
+    },
+    {
+      "name": "ListMaterializedViewRefreshTaskRuns",
+      "methodName": "toListMaterializedViewRefreshTaskRuns",
+      "description": "Grants permission to list materialized view refresh task runs for the account",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-materialized-views.html#aws-glue-api-catalog-materialized-views-ListMaterializedViewRefreshTaskRuns"
     },
     {
       "name": "ListRegistries",
@@ -1971,11 +2183,39 @@
       "url": "https://docs.aws.amazon.com/glue/latest/dg/starting-workflow-eventbridge.html"
     },
     {
+      "name": "PostLineageEvent",
+      "methodName": "toPostLineageEvent",
+      "description": "Grants permission to post a lineage event",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-PostLineageEvent"
+    },
+    {
+      "name": "PutAsset",
+      "methodName": "toPutAsset",
+      "description": "Grants permission to create or replace an asset",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-PutAsset"
+    },
+    {
+      "name": "PutAttachment",
+      "methodName": "toPutAttachment",
+      "description": "Grants permission to attach a business metadata form to an asset",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-PutAttachment"
+    },
+    {
       "name": "PutDataCatalogEncryptionSettings",
       "methodName": "toPutDataCatalogEncryptionSettings",
       "description": "Grants permission to update catalog encryption settings",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-jobs-security.html#aws-glue-api-jobs-security-PutDataCatalogEncryptionSettings"
+    },
+    {
+      "name": "PutDataCatalogExportConfiguration",
+      "methodName": "toPutDataCatalogExportConfiguration",
+      "description": "Grants permission to create or update the Data Catalog export configuration",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-PutDataCatalogExportConfiguration"
     },
     {
       "name": "PutDataQualityProfileAnnotation",
@@ -1990,6 +2230,13 @@
       "description": "Grants permission to annotate datapoints over time for a specific data quality statistic",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-data-quality-api.html#aws-glue-api-data-quality-api-BatchPutDataQualityStatisticAnnotation"
+    },
+    {
+      "name": "PutFormType",
+      "methodName": "toPutFormType",
+      "description": "Grants permission to create or update a form type",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-PutFormType"
     },
     {
       "name": "PutResourcePolicy",
@@ -2088,6 +2335,13 @@
       "description": "Grants permission to run a code or statement in an interactive session",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-interactive-sessions.html#aws-glue-interactive-sessions-RunStatement"
+    },
+    {
+      "name": "SearchAssets",
+      "methodName": "toSearchAssets",
+      "description": "Grants permission to search assets",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-SearchAssets"
     },
     {
       "name": "SearchTables",
@@ -2209,6 +2463,13 @@
       "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-machine-learning-api.html#aws-glue-api-machine-learning-api-StartMLLabelingSetGenerationTaskRun"
     },
     {
+      "name": "StartMaterializedViewRefreshTaskRun",
+      "methodName": "toStartMaterializedViewRefreshTaskRun",
+      "description": "Grants permission to start a materialized view refresh task run for a specified materialized view",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-materialized-views.html#aws-glue-api-catalog-materialized-views-StartMaterializedViewRefreshTaskRun"
+    },
+    {
       "name": "StartNotebook",
       "methodName": "toStartNotebook",
       "description": "Grants permission to start Glue Studio Notebooks",
@@ -2265,6 +2526,13 @@
       "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-upgrade-analysis.html#aws-glue-api-upgrade-analysis-StopJobUpgradeAnalysis"
     },
     {
+      "name": "StopMaterializedViewRefreshTaskRun",
+      "methodName": "toStopMaterializedViewRefreshTaskRun",
+      "description": "Grants permission to stop a materialized view refresh task run for a specified materialized view",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-materialized-views.html#aws-glue-api-catalog-materialized-views-StopMaterializedViewRefreshTaskRun"
+    },
+    {
       "name": "StopSession",
       "methodName": "toStopSession",
       "description": "Grants permission to stop an interactive session",
@@ -2312,6 +2580,13 @@
       "description": "Grants permission to remove tags associated with a resource",
       "accessLevel": "Tagging, Write",
       "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-tags.html#aws-glue-api-tags-UntagResource"
+    },
+    {
+      "name": "UpdateAsset",
+      "methodName": "toUpdateAsset",
+      "description": "Grants permission to update an asset",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html"
     },
     {
       "name": "UpdateBlueprint",
@@ -2405,6 +2680,20 @@
       "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-dev-endpoint.html#aws-glue-api-dev-endpoint-UpdateDevEndpoint"
     },
     {
+      "name": "UpdateGlossary",
+      "methodName": "toUpdateGlossary",
+      "description": "Grants permission to update a glossary",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-UpdateGlossary"
+    },
+    {
+      "name": "UpdateGlossaryTerm",
+      "methodName": "toUpdateGlossaryTerm",
+      "description": "Grants permission to update a glossary term",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-aws-glue-api-semantics.html#aws-glue-api-catalog-aws-glue-api-semantics-UpdateGlossaryTerm"
+    },
+    {
       "name": "UpdateGlueIdentityCenterConfiguration",
       "methodName": "toUpdateGlueIdentityCenterConfiguration",
       "description": "Grants permission to update the managed Idc application",
@@ -2473,6 +2762,13 @@
       "description": "Grants permission to update source control provider from a job",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-jobs-job.html#aws-glue-api-jobs-job-UpdateSourceControlFromJob"
+    },
+    {
+      "name": "UpdateSystemTable",
+      "methodName": "toUpdateSystemTable",
+      "description": "Grants permission to enable or disable a system table",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-system-tables.html#aws-glue-api-system-tables-UpdateSystemTable"
     },
     {
       "name": "UpdateTable",

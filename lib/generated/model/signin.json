@@ -423,19 +423,6 @@
         "string"
       ],
       "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_ARN"
-    },
-    {
-      "key": "signin:PutSignInDurationBlock",
-      "methodName": "ifPutSignInDurationBlock",
-      "description": "Filters access by whether the token request uses an extended sign-in session",
-      "url": "https://docs.aws.amazon.com/signin/latest/userguide/reference-signin-condition-keys.html",
-      "relatedActionMethods": [
-        "toCreateOAuth2Token"
-      ],
-      "relatedResourceTypes": [],
-      "keyLiteral": "PutSignInDurationBlock",
-      "valueKind": "boolean",
-      "defaultOperator": "Bool"
     }
   ]
 }

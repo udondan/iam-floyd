@@ -11,6 +11,19 @@ mise run emit      # emits the service classes from the model
 mise run build     # emit, then compiles lib/ into .js and .d.ts files
 ```
 
+For the git hooks you also need [qlty](https://docs.qlty.sh/cli/quickstart) and [jq](https://jqlang.org/download/). Install the hooks once per clone, before your first commit (`bun install --cwd tooter --frozen-lockfile` installs the dependencies qlty needs for `tooter/`):
+
+```sh
+mise run hooks
+```
+
+`mise run hooks` links the scripts of `.githooks/` into the hooks directory shared by all worktrees. Run it again in the main checkout after a hook was added. Never bypass them with `--no-verify`, and never set a repository-local `core.hooksPath`. Two hooks are installed:
+
+- pre-commit: what CI checks fast, in the versions of CI: eslint (naming convention), the exact versions of the dependencies and `qlty check --all` (`bin/lint --fast`), then the qlty smells that are new against `origin/main`. It emits the service classes first when they are missing or the commit changes `lib/generated/model/` or `lib/generator/`. It aborts with a message when `node_modules`, `tooter/node_modules`, qlty or jq is missing.
+- pre-push: `mise run lint`, all linters of the `lint` job of CI, which adds the slow ones (doc8, gofmt, `dotnet format`, checkstyle) to the pre-commit checks.
+
+Tests, coverage, CodeQL and Trivy run only in CI.
+
 `mise tasks` lists all tasks. `mise run lint` and the packages of the other languages also need uv, Go, the .NET SDK, Java and Maven. Every dependency in a `package.json` has an exact version, without `^` or `~`, and `mise run lint` checks that. The root and `test/` have no lock file. The actions in the workflows are pinned to commit SHAs with the version as comment.
 
 ## Generated code
@@ -65,7 +78,7 @@ mise run lint       # all linters, as in CI
 mise run lint-fix   # fixes what can be fixed
 ```
 
-qlty (`.qlty/qlty.toml`) runs most linters: oxlint with types (`.oxlintrc.json`), prettier, markdownlint, yamllint, actionlint, zizmor, shellcheck, shfmt, ruff, golangci-lint, bandit, radarlint and gitleaks, in the `qlty` CI job and in the pre-commit hook. `qlty check --all` runs them (`--filter <plugin>` one, `qlty fmt --all` formats); install the dependencies and run `mise run emit` before, as oxlint needs the types. `bin/lint` runs the rest: eslint, which runs only `@typescript-eslint/naming-convention` (oxlint does not have it), a check of the exact versions, doc8, gofmt, `dotnet format` and checkstyle, and locally also `qlty check --all`. Locally, linters whose runtime (uv, Go, .NET, Maven) is missing are skipped; in CI they fail. The versions of the linters are pinned in `package.json` and `lint/`.
+qlty (`.qlty/qlty.toml`) runs most linters: oxlint with types (`.oxlintrc.json`), prettier, markdownlint, yamllint, actionlint, zizmor, shellcheck, shfmt, ruff, golangci-lint, bandit, radarlint and gitleaks, in the `qlty` CI job and in the pre-commit hook (`mise run hooks`, see Setup). `qlty check --all` runs them (`--filter <plugin>` one, `qlty fmt --all` formats); install the dependencies and run `mise run emit` before, as oxlint needs the types. `bin/lint` runs the rest: eslint, which runs only `@typescript-eslint/naming-convention` (oxlint does not have it), a check of the exact versions, doc8, gofmt, `dotnet format` and checkstyle, and locally also `qlty check --all`. Locally, linters whose runtime (uv, Go, .NET, Maven) is missing are skipped; in CI they fail. The versions of the linters are pinned in `package.json` and `lint/`.
 
 qlty also checks code smells, and the `qlty` CI job fails a pull request that adds new ones. Run `qlty smells --all` locally. Restructure code with smells rather than raising the limits.
 

@@ -10,10 +10,16 @@
       "AssociateFeed",
       "CreateDictionary",
       "CreateFeed",
+      "CreateFunction",
+      "CreateQuestionSet",
+      "CreateQuestionSetVersion",
       "CreateScheduleAction",
       "DeleteDictionary",
       "DeleteFeed",
       "DeleteFeedPolicy",
+      "DeleteFunction",
+      "DeleteQuestionSet",
+      "DeleteQuestionSetVersion",
       "DeleteScheduleAction",
       "DisassociateFeed",
       "PutFeedPolicy",
@@ -21,20 +27,27 @@
       "TagResource",
       "UntagResource",
       "UpdateDictionary",
-      "UpdateFeed"
+      "UpdateFeed",
+      "UpdateFunction",
+      "UpdateQuestionSet"
     ],
     "Read": [
       "ExportDictionaryEntries",
       "GetDictionary",
       "GetFeed",
       "GetFeedPolicy",
+      "GetFunction",
       "GetMetadata",
+      "GetQuestionSet",
+      "ListQuestionSetVersions",
       "ListScheduleActions",
       "ListTagsForResource"
     ],
     "List": [
       "ListDictionaries",
-      "ListFeeds"
+      "ListFeeds",
+      "ListFunctions",
+      "ListQuestionSets"
     ],
     "Tagging": [
       "TagResource",
@@ -72,6 +85,35 @@
       ]
     },
     {
+      "name": "CreateFunction",
+      "methodName": "toCreateFunction",
+      "description": "Grants permission to create a new inference function",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_CreateFunction.html",
+      "conditionMethods": [
+        "ifAwsRequestTag",
+        "ifAwsTagKeys"
+      ]
+    },
+    {
+      "name": "CreateQuestionSet",
+      "methodName": "toCreateQuestionSet",
+      "description": "Grants permission to create a new question set",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_CreateQuestionSet.html",
+      "conditionMethods": [
+        "ifAwsRequestTag",
+        "ifAwsTagKeys"
+      ]
+    },
+    {
+      "name": "CreateQuestionSetVersion",
+      "methodName": "toCreateQuestionSetVersion",
+      "description": "Grants permission to create a version of a question set",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_CreateQuestionSetVersion.html"
+    },
+    {
       "name": "CreateScheduleAction",
       "methodName": "toCreateScheduleAction",
       "description": "Grants permission to create a schedule action for a feed",
@@ -98,6 +140,27 @@
       "description": "Grants permission to delete the resource-based policy of a feed",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_DeleteFeedPolicy.html"
+    },
+    {
+      "name": "DeleteFunction",
+      "methodName": "toDeleteFunction",
+      "description": "Grants permission to delete an inference function",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_DeleteFunction.html"
+    },
+    {
+      "name": "DeleteQuestionSet",
+      "methodName": "toDeleteQuestionSet",
+      "description": "Grants permission to delete a question set",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_DeleteQuestionSet.html"
+    },
+    {
+      "name": "DeleteQuestionSetVersion",
+      "methodName": "toDeleteQuestionSetVersion",
+      "description": "Grants permission to delete a version of a question set",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_DeleteQuestionSetVersion.html"
     },
     {
       "name": "DeleteScheduleAction",
@@ -142,11 +205,25 @@
       "url": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_GetFeedPolicy.html"
     },
     {
+      "name": "GetFunction",
+      "methodName": "toGetFunction",
+      "description": "Grants permission to get inference function details",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_GetFunction.html"
+    },
+    {
       "name": "GetMetadata",
       "methodName": "toGetMetadata",
       "description": "Grants permission to retrieve metadata for a specific feed output",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_GetMetadata.html"
+    },
+    {
+      "name": "GetQuestionSet",
+      "methodName": "toGetQuestionSet",
+      "description": "Grants permission to get question set details",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_GetQuestionSet.html"
     },
     {
       "name": "ListDictionaries",
@@ -161,6 +238,27 @@
       "description": "Grants permission to list feeds in the account",
       "accessLevel": "List",
       "url": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_ListFeeds.html"
+    },
+    {
+      "name": "ListFunctions",
+      "methodName": "toListFunctions",
+      "description": "Grants permission to list inference functions in the account",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_ListFunctions.html"
+    },
+    {
+      "name": "ListQuestionSetVersions",
+      "methodName": "toListQuestionSetVersions",
+      "description": "Grants permission to list the versions of a question set",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_ListQuestionSetVersions.html"
+    },
+    {
+      "name": "ListQuestionSets",
+      "methodName": "toListQuestionSets",
+      "description": "Grants permission to list question sets in the account",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_ListQuestionSets.html"
     },
     {
       "name": "ListScheduleActions",
@@ -217,6 +315,20 @@
       "description": "Grants permission to update feed configuration",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_UpdateFeed.html"
+    },
+    {
+      "name": "UpdateFunction",
+      "methodName": "toUpdateFunction",
+      "description": "Grants permission to update inference function configuration",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_UpdateFunction.html"
+    },
+    {
+      "name": "UpdateQuestionSet",
+      "methodName": "toUpdateQuestionSet",
+      "description": "Grants permission to update a question set",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_UpdateQuestionSet.html"
     }
   ],
   "resources": [
@@ -293,6 +405,68 @@
         "property": "feedRef",
         "arn": "feedArn"
       }
+    },
+    {
+      "name": "function",
+      "methodName": "onFunction",
+      "url": "https://docs.aws.amazon.com/elemental-inference/latest/userguide/elemental-inference-configuration.html",
+      "arn": "arn:${Partition}:elemental-inference:${Region}:${Account}:function/${Id}",
+      "placeholders": [
+        {
+          "placeholder": "Id",
+          "name": "id",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "question-set",
+      "methodName": "onQuestionSet",
+      "url": "https://docs.aws.amazon.com/elemental-inference/latest/userguide/elemental-inference-configuration.html",
+      "arn": "arn:${Partition}:elemental-inference:${Region}:${Account}:question-set/${Id}",
+      "placeholders": [
+        {
+          "placeholder": "Id",
+          "name": "id",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
     }
   ],
   "conditions": [
@@ -304,6 +478,8 @@
       "relatedActionMethods": [
         "toCreateDictionary",
         "toCreateFeed",
+        "toCreateFunction",
+        "toCreateQuestionSet",
         "toTagResource"
       ],
       "relatedResourceTypes": [],
@@ -323,28 +499,39 @@
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag",
       "relatedActionMethods": [
         "toAssociateFeed",
+        "toCreateQuestionSetVersion",
         "toCreateScheduleAction",
         "toDeleteDictionary",
         "toDeleteFeed",
         "toDeleteFeedPolicy",
+        "toDeleteFunction",
+        "toDeleteQuestionSet",
+        "toDeleteQuestionSetVersion",
         "toDeleteScheduleAction",
         "toDisassociateFeed",
         "toExportDictionaryEntries",
         "toGetDictionary",
         "toGetFeed",
         "toGetFeedPolicy",
+        "toGetFunction",
         "toGetMetadata",
+        "toGetQuestionSet",
+        "toListQuestionSetVersions",
         "toListScheduleActions",
         "toPutFeedPolicy",
         "toPutMedia",
         "toTagResource",
         "toUntagResource",
         "toUpdateDictionary",
-        "toUpdateFeed"
+        "toUpdateFeed",
+        "toUpdateFunction",
+        "toUpdateQuestionSet"
       ],
       "relatedResourceTypes": [
         "dictionary",
-        "feed"
+        "feed",
+        "function",
+        "question-set"
       ],
       "keyLiteral": "aws:ResourceTag/",
       "valueKind": "string",
@@ -363,6 +550,8 @@
       "relatedActionMethods": [
         "toCreateDictionary",
         "toCreateFeed",
+        "toCreateFunction",
+        "toCreateQuestionSet",
         "toTagResource",
         "toUntagResource"
       ],

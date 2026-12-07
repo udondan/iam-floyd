@@ -25,6 +25,20 @@
       "GetAgentKnowledgeBase",
       "GetAgentMemory",
       "GetAgentVersion",
+      "GetAnthropicAgent",
+      "GetAnthropicEncryptionConfiguration",
+      "GetAnthropicMemories",
+      "GetAnthropicMemory",
+      "GetAnthropicMemoryStore",
+      "GetAnthropicMemoryVersion",
+      "GetAnthropicMemoryVersions",
+      "GetAnthropicSession",
+      "GetAnthropicSessionEvents",
+      "GetAnthropicSessionEventsWithResponseStream",
+      "GetAnthropicSessionThread",
+      "GetAnthropicSessionThreadEvents",
+      "GetAnthropicSessionThreadEventsWithResponseStream",
+      "GetAnthropicSessionThreads",
       "GetAsyncInvoke",
       "GetAutomatedReasoningPolicy",
       "GetAutomatedReasoningPolicyAnnotations",
@@ -77,6 +91,7 @@
       "GetProvisionedModelThroughput",
       "GetRetrievalInstruction",
       "GetSession",
+      "GetSmartRouter",
       "GetTrustedAccessProgram",
       "GetTrustedAccessProgramAccountEnrollment",
       "GetTrustedAccessProgramOrganizationEnrollment",
@@ -97,9 +112,14 @@
       "GetBlueprintRecommendation",
       "GetResourcePolicy",
       "InvokeAutomatedReasoningPolicy",
-      "RenderPrompt"
+      "RenderPrompt",
+      "SelectModel"
     ],
     "Write": [
+      "ArchiveAnthropicAgent",
+      "ArchiveAnthropicMemoryStore",
+      "ArchiveAnthropicSession",
+      "ArchiveAnthropicSessionThread",
       "ArchiveProject",
       "AssociateAgentCollaborator",
       "AssociateAgentKnowledgeBase",
@@ -112,6 +132,12 @@
       "CreateAgent",
       "CreateAgentActionGroup",
       "CreateAgentAlias",
+      "CreateAnthropicAgent",
+      "CreateAnthropicMemory",
+      "CreateAnthropicMemoryStore",
+      "CreateAnthropicSession",
+      "CreateAnthropicSessionAttachment",
+      "CreateAnthropicSessionConnection",
       "CreateAutomatedReasoningPolicy",
       "CreateAutomatedReasoningPolicyTestCase",
       "CreateAutomatedReasoningPolicyVersion",
@@ -147,12 +173,16 @@
       "CreateRetrievalInstruction",
       "CreateRetrievalInstructionVersion",
       "CreateSession",
+      "CreateSmartRouter",
       "DeleteAccountDataRetentionStorage",
       "DeleteAgent",
       "DeleteAgentActionGroup",
       "DeleteAgentAlias",
       "DeleteAgentMemory",
       "DeleteAgentVersion",
+      "DeleteAnthropicMemory",
+      "DeleteAnthropicMemoryStore",
+      "DeleteAnthropicSession",
       "DeleteAutomatedReasoningPolicy",
       "DeleteAutomatedReasoningPolicyBuildWorkflow",
       "DeleteAutomatedReasoningPolicyTestCase",
@@ -183,6 +213,7 @@
       "DeleteProvisionedModelThroughput",
       "DeleteRetrievalInstruction",
       "DeleteSession",
+      "DeleteSmartRouter",
       "DeregisterMarketplaceModelEndpoint",
       "DisassociateAgentCollaborator",
       "DisassociateAgentKnowledgeBase",
@@ -196,6 +227,7 @@
       "PrepareFlow",
       "PutAccountDataRetention",
       "PutAccountDataRetentionStorage",
+      "PutAnthropicEncryptionConfiguration",
       "PutEnforcedGuardrailConfiguration",
       "PutFoundationModelEntitlement",
       "PutInvocationStep",
@@ -206,9 +238,11 @@
       "PutTrustedAccessProgramOrganizationEnrollment",
       "PutTrustedAccessProgramProjectEnrollment",
       "PutUseCaseForModelAccess",
+      "RedactAnthropicMemoryVersion",
       "RegisterMarketplaceModelEndpoint",
       "Rerank",
       "RetrieveAndGenerate",
+      "SendAnthropicSessionEvents",
       "StartAutomatedReasoningPolicyBuildWorkflow",
       "StartAutomatedReasoningPolicyTestWorkflow",
       "StartFlowExecution",
@@ -229,6 +263,10 @@
       "UpdateAgentAlias",
       "UpdateAgentCollaborator",
       "UpdateAgentKnowledgeBase",
+      "UpdateAnthropicAgent",
+      "UpdateAnthropicMemory",
+      "UpdateAnthropicMemoryStore",
+      "UpdateAnthropicSession",
       "UpdateAutomatedReasoningPolicy",
       "UpdateAutomatedReasoningPolicyAnnotations",
       "UpdateAutomatedReasoningPolicyTestCase",
@@ -247,12 +285,14 @@
       "UpdateProvisionedModelThroughput",
       "UpdateRetrievalInstruction",
       "UpdateSession",
+      "UpdateSmartRouter",
       "AllowVendedLogDeliveryForResource",
       "AssociateThirdPartyKnowledgeBase",
       "DeleteResourcePolicy",
       "InvokeBlueprintRecommendationAsync",
       "InvokeBuilder",
-      "PutResourcePolicy"
+      "PutResourcePolicy",
+      "SendKnowledgeBaseEntities"
     ],
     "List": [
       "ListAdvancedPromptOptimizationJobs",
@@ -262,6 +302,10 @@
       "ListAgentKnowledgeBases",
       "ListAgentVersions",
       "ListAgents",
+      "ListAnthropicAgentVersions",
+      "ListAnthropicAgents",
+      "ListAnthropicMemoryStores",
+      "ListAnthropicSessions",
       "ListAsyncInvokes",
       "ListAutomatedReasoningPolicies",
       "ListAutomatedReasoningPolicyBuildWorkflows",
@@ -304,6 +348,7 @@
       "ListRetrievalInstructionVersions",
       "ListRetrievalInstructions",
       "ListSessions",
+      "ListSmartRouters",
       "ListTrustedAccessPrograms"
     ],
     "Tagging": [
@@ -327,6 +372,34 @@
       "methodName": "toApplyGuardrail",
       "description": "Grants permission to apply a guardrail",
       "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "ArchiveAnthropicAgent",
+      "methodName": "toArchiveAnthropicAgent",
+      "description": "Grants permission to archive an Anthropic managed agent",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "ArchiveAnthropicMemoryStore",
+      "methodName": "toArchiveAnthropicMemoryStore",
+      "description": "Grants permission to archive a memory store",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "ArchiveAnthropicSession",
+      "methodName": "toArchiveAnthropicSession",
+      "description": "Grants permission to archive an Anthropic managed agent session",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "ArchiveAnthropicSessionThread",
+      "methodName": "toArchiveAnthropicSessionThread",
+      "description": "Grants permission to archive a thread of an Anthropic managed agent session",
+      "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
     },
     {
@@ -440,6 +513,48 @@
       "description": "Grants permission to create a new alias for an agent",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_CreateAgentAlias.html"
+    },
+    {
+      "name": "CreateAnthropicAgent",
+      "methodName": "toCreateAnthropicAgent",
+      "description": "Grants permission to create an Anthropic managed agent",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "CreateAnthropicMemory",
+      "methodName": "toCreateAnthropicMemory",
+      "description": "Grants permission to create a memory in a memory store",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "CreateAnthropicMemoryStore",
+      "methodName": "toCreateAnthropicMemoryStore",
+      "description": "Grants permission to create a memory store in a project",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "CreateAnthropicSession",
+      "methodName": "toCreateAnthropicSession",
+      "description": "Grants permission to create an Anthropic managed agent session from an agent, with its environment, memory stores and overrides",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "CreateAnthropicSessionAttachment",
+      "methodName": "toCreateAnthropicSessionAttachment",
+      "description": "Grants permission to attach a self-hosted tool runner to an Anthropic managed agent session and get the activation it starts with",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "CreateAnthropicSessionConnection",
+      "methodName": "toCreateAnthropicSessionConnection",
+      "description": "Grants permission to connect a tool runner to an Anthropic managed agent session, to run the session's tool calls",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
     },
     {
       "name": "CreateAutomatedReasoningPolicy",
@@ -727,6 +842,13 @@
       ]
     },
     {
+      "name": "CreateSmartRouter",
+      "methodName": "toCreateSmartRouter",
+      "description": "Grants permission to create a Bedrock smart router",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateSmartRouter.html"
+    },
+    {
       "name": "DeleteAccountDataRetentionStorage",
       "methodName": "toDeleteAccountDataRetentionStorage",
       "description": "Grants permission to delete the data retention storage configuration for an account",
@@ -767,6 +889,27 @@
       "description": "Grants permission to delete an Agent Version that you created earlier",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_DeleteAgentVersion.html"
+    },
+    {
+      "name": "DeleteAnthropicMemory",
+      "methodName": "toDeleteAnthropicMemory",
+      "description": "Grants permission to delete a memory in a memory store",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "DeleteAnthropicMemoryStore",
+      "methodName": "toDeleteAnthropicMemoryStore",
+      "description": "Grants permission to delete a memory store",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "DeleteAnthropicSession",
+      "methodName": "toDeleteAnthropicSession",
+      "description": "Grants permission to delete an Anthropic managed agent session",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
     },
     {
       "name": "DeleteAutomatedReasoningPolicy",
@@ -979,6 +1122,13 @@
       "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_DeleteSession.html"
     },
     {
+      "name": "DeleteSmartRouter",
+      "methodName": "toDeleteSmartRouter",
+      "description": "Grants permission to delete a Bedrock smart router",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteSmartRouter.html"
+    },
+    {
       "name": "DeregisterMarketplaceModelEndpoint",
       "methodName": "toDeregisterMarketplaceModelEndpoint",
       "description": "Grants permission to deregister a marketplace model endpoint to make it unusable in Bedrock Marketplace",
@@ -1096,6 +1246,104 @@
       "description": "Grants permission to retrieve an existing version of an agent",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_GetAgentVersion.html"
+    },
+    {
+      "name": "GetAnthropicAgent",
+      "methodName": "toGetAnthropicAgent",
+      "description": "Grants permission to get an Anthropic managed agent",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "GetAnthropicEncryptionConfiguration",
+      "methodName": "toGetAnthropicEncryptionConfiguration",
+      "description": "Grants permission to get the encryption configuration of a project for Anthropic managed agents: its customer managed KMS key and key role",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "GetAnthropicMemories",
+      "methodName": "toGetAnthropicMemories",
+      "description": "Grants permission to read the memories in a memory store",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "GetAnthropicMemory",
+      "methodName": "toGetAnthropicMemory",
+      "description": "Grants permission to get a memory in a memory store",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "GetAnthropicMemoryStore",
+      "methodName": "toGetAnthropicMemoryStore",
+      "description": "Grants permission to get a memory store",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "GetAnthropicMemoryVersion",
+      "methodName": "toGetAnthropicMemoryVersion",
+      "description": "Grants permission to get a memory version in a memory store",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "GetAnthropicMemoryVersions",
+      "methodName": "toGetAnthropicMemoryVersions",
+      "description": "Grants permission to read the memory versions in a memory store",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "GetAnthropicSession",
+      "methodName": "toGetAnthropicSession",
+      "description": "Grants permission to get an Anthropic managed agent session",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "GetAnthropicSessionEvents",
+      "methodName": "toGetAnthropicSessionEvents",
+      "description": "Grants permission to read the events of an Anthropic managed agent session",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "GetAnthropicSessionEventsWithResponseStream",
+      "methodName": "toGetAnthropicSessionEventsWithResponseStream",
+      "description": "Grants permission to stream the events of an Anthropic managed agent session",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "GetAnthropicSessionThread",
+      "methodName": "toGetAnthropicSessionThread",
+      "description": "Grants permission to get a thread of an Anthropic managed agent session",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "GetAnthropicSessionThreadEvents",
+      "methodName": "toGetAnthropicSessionThreadEvents",
+      "description": "Grants permission to read the events of a thread of an Anthropic managed agent session",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "GetAnthropicSessionThreadEventsWithResponseStream",
+      "methodName": "toGetAnthropicSessionThreadEventsWithResponseStream",
+      "description": "Grants permission to stream the events of a thread of an Anthropic managed agent session",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "GetAnthropicSessionThreads",
+      "methodName": "toGetAnthropicSessionThreads",
+      "description": "Grants permission to read the threads of an Anthropic managed agent session",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
     },
     {
       "name": "GetAsyncInvoke",
@@ -1462,6 +1710,13 @@
       "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_GetSession.html"
     },
     {
+      "name": "GetSmartRouter",
+      "methodName": "toGetSmartRouter",
+      "description": "Grants permission to get the properties associated with a Bedrock smart router",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetSmartRouter.html"
+    },
+    {
       "name": "GetTrustedAccessProgram",
       "methodName": "toGetTrustedAccessProgram",
       "description": "Grants permission to get a trusted access program",
@@ -1631,6 +1886,34 @@
       "description": "Grants permission to list existing agents",
       "accessLevel": "List",
       "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_ListAgents.html"
+    },
+    {
+      "name": "ListAnthropicAgentVersions",
+      "methodName": "toListAnthropicAgentVersions",
+      "description": "Grants permission to list the versions of an Anthropic managed agent",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "ListAnthropicAgents",
+      "methodName": "toListAnthropicAgents",
+      "description": "Grants permission to list the Anthropic managed agents in a project",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "ListAnthropicMemoryStores",
+      "methodName": "toListAnthropicMemoryStores",
+      "description": "Grants permission to list the memory stores in a project",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "ListAnthropicSessions",
+      "methodName": "toListAnthropicSessions",
+      "description": "Grants permission to list the Anthropic managed agent sessions in a project",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
     },
     {
       "name": "ListAsyncInvokes",
@@ -1937,6 +2220,13 @@
       "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_ListSessions.html"
     },
     {
+      "name": "ListSmartRouters",
+      "methodName": "toListSmartRouters",
+      "description": "Grants permission to list Bedrock smart routers that you can use",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListSmartRouters.html"
+    },
+    {
       "name": "ListTagsForResource",
       "methodName": "toListTagsForResource",
       "description": "Grants permission to list tags for a Bedrock resource",
@@ -1987,6 +2277,13 @@
       "description": "Grants permission to set the data retention storage configuration for an account",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_PutAccountDataRetentionStorage.html"
+    },
+    {
+      "name": "PutAnthropicEncryptionConfiguration",
+      "methodName": "toPutAnthropicEncryptionConfiguration",
+      "description": "Grants permission to set or switch the customer managed KMS key and key role of a project for Anthropic managed agents",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
     },
     {
       "name": "PutEnforcedGuardrailConfiguration",
@@ -2059,6 +2356,13 @@
       "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html"
     },
     {
+      "name": "RedactAnthropicMemoryVersion",
+      "methodName": "toRedactAnthropicMemoryVersion",
+      "description": "Grants permission to redact a memory version in a memory store",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
       "name": "RegisterMarketplaceModelEndpoint",
       "methodName": "toRegisterMarketplaceModelEndpoint",
       "description": "Grants permission to register a sagemaker endpoint as a marketplace model endpoint",
@@ -2083,6 +2387,13 @@
       "name": "RetrieveAndGenerate",
       "methodName": "toRetrieveAndGenerate",
       "description": "Grants permission to send user input to perform retrieval and generation",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "SendAnthropicSessionEvents",
+      "methodName": "toSendAnthropicSessionEvents",
+      "description": "Grants permission to send events, such as a message or a tool result, to an Anthropic managed agent session",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
     },
@@ -2227,6 +2538,34 @@
       "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_UpdateAgentKnowledgeBase.html"
     },
     {
+      "name": "UpdateAnthropicAgent",
+      "methodName": "toUpdateAnthropicAgent",
+      "description": "Grants permission to update an Anthropic managed agent",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "UpdateAnthropicMemory",
+      "methodName": "toUpdateAnthropicMemory",
+      "description": "Grants permission to update or rename a memory in a memory store",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "UpdateAnthropicMemoryStore",
+      "methodName": "toUpdateAnthropicMemoryStore",
+      "description": "Grants permission to update a memory store",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "UpdateAnthropicSession",
+      "methodName": "toUpdateAnthropicSession",
+      "description": "Grants permission to update an Anthropic managed agent session",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
       "name": "UpdateAutomatedReasoningPolicy",
       "methodName": "toUpdateAutomatedReasoningPolicy",
       "description": "Grants permission to update an automated reasoning policy",
@@ -2353,6 +2692,13 @@
       "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_UpdateSession.html"
     },
     {
+      "name": "UpdateSmartRouter",
+      "methodName": "toUpdateSmartRouter",
+      "description": "Grants permission to update a Bedrock smart router",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_UpdateSmartRouter.html"
+    },
+    {
       "name": "ValidateFlowDefinition",
       "methodName": "toValidateFlowDefinition",
       "description": "Grants permission to validate prompt flow definitions",
@@ -2431,6 +2777,20 @@
       "description": "Grants permission to render an existing prompt or its version",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "SelectModel",
+      "methodName": "toSelectModel",
+      "description": "Grants permission to select a foundation model for a request using the specified Bedrock smart router",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "SendKnowledgeBaseEntities",
+      "methodName": "toSendKnowledgeBaseEntities",
+      "description": "Grants permission to send entities from a knowledge base to AWS services like Context",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-managed-kb-context.html"
     }
   ],
   "resources": [
@@ -2536,6 +2896,231 @@
       ],
       "conditionMethods": [
         "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "agentcore-gateway",
+      "methodName": "onAgentcoreGateway",
+      "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrockagentcore.html#amazonbedrockagentcore-resources-for-iam-policies",
+      "arn": "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:gateway/${GatewayId}",
+      "placeholders": [
+        {
+          "placeholder": "GatewayId",
+          "name": "gatewayId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": []
+    },
+    {
+      "name": "agentcore-runtime",
+      "methodName": "onAgentcoreRuntime",
+      "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrockagentcore.html#amazonbedrockagentcore-resources-for-iam-policies",
+      "arn": "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:runtime/${RuntimeId}",
+      "placeholders": [
+        {
+          "placeholder": "RuntimeId",
+          "name": "runtimeId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": []
+    },
+    {
+      "name": "anthropic-agent",
+      "methodName": "onAnthropicAgent",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html",
+      "arn": "arn:${Partition}:bedrock:${Region}:${Account}:project/${ProjectId}/anthropic-agent/${AgentId}",
+      "placeholders": [
+        {
+          "placeholder": "ProjectId",
+          "name": "projectId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "AgentId",
+          "name": "agentId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "anthropic-encryption-configuration",
+      "methodName": "onAnthropicEncryptionConfiguration",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html",
+      "arn": "arn:${Partition}:bedrock:${Region}:${Account}:project/${ProjectId}/anthropic-encryption-configuration/default",
+      "placeholders": [
+        {
+          "placeholder": "ProjectId",
+          "name": "projectId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": []
+    },
+    {
+      "name": "anthropic-memory-store",
+      "methodName": "onAnthropicMemoryStore",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html",
+      "arn": "arn:${Partition}:bedrock:${Region}:${Account}:project/${ProjectId}/anthropic-memory-store/${MemoryStoreId}",
+      "placeholders": [
+        {
+          "placeholder": "ProjectId",
+          "name": "projectId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "MemoryStoreId",
+          "name": "memoryStoreId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "anthropic-self-hosted",
+      "methodName": "onAnthropicSelfHosted",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html",
+      "arn": "arn:${Partition}:bedrock:${Region}:${Account}:project/${ProjectId}/anthropic-self-hosted",
+      "placeholders": [
+        {
+          "placeholder": "ProjectId",
+          "name": "projectId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": []
+    },
+    {
+      "name": "anthropic-session",
+      "methodName": "onAnthropicSession",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html",
+      "arn": "arn:${Partition}:bedrock:${Region}:${Account}:project/${ProjectId}/anthropic-session/${SessionId}",
+      "placeholders": [
+        {
+          "placeholder": "ProjectId",
+          "name": "projectId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "SessionId",
+          "name": "sessionId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag",
+        "ifAnthropicAgentsCreatorRoleArn"
       ]
     },
     {
@@ -3710,6 +4295,30 @@
       }
     },
     {
+      "name": "s3-object",
+      "methodName": "onS3Object",
+      "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3.html#amazons3-resources-for-iam-policies",
+      "arn": "arn:${Partition}:s3:::${BucketName}/${ObjectName}",
+      "placeholders": [
+        {
+          "placeholder": "BucketName",
+          "name": "bucketName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "ObjectName",
+          "name": "objectName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": []
+    },
+    {
       "name": "session",
       "methodName": "onSession",
       "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html",
@@ -3745,6 +4354,37 @@
         "property": "sessionRef",
         "arn": "sessionArn"
       }
+    },
+    {
+      "name": "smart-router",
+      "methodName": "onSmartRouter",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html",
+      "arn": "arn:${Partition}:bedrock:${Region}:${Account}:smart-router/${ResourceId}",
+      "placeholders": [
+        {
+          "placeholder": "ResourceId",
+          "name": "resourceId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
     },
     {
       "name": "system-tool",
@@ -3801,6 +4441,9 @@
         "toCreateAgent",
         "toCreateAgentActionGroup",
         "toCreateAgentAlias",
+        "toCreateAnthropicAgent",
+        "toCreateAnthropicMemoryStore",
+        "toCreateAnthropicSession",
         "toCreateAutomatedReasoningPolicy",
         "toCreateAutomatedReasoningPolicyVersion",
         "toCreateBlueprint",
@@ -3826,6 +4469,7 @@
         "toCreateProvisionedModelThroughput",
         "toCreateRetrievalInstruction",
         "toCreateSession",
+        "toCreateSmartRouter",
         "toInvokeBlueprintOptimizationAsync",
         "toInvokeDataAutomationAsync",
         "toInvokeDataAutomationLibraryIngestionJob",
@@ -3850,6 +4494,10 @@
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-globally-available",
       "relatedActionMethods": [
         "toApplyGuardrail",
+        "toArchiveAnthropicAgent",
+        "toArchiveAnthropicMemoryStore",
+        "toArchiveAnthropicSession",
+        "toArchiveAnthropicSessionThread",
         "toArchiveProject",
         "toAssociateAgentCollaborator",
         "toAssociateAgentKnowledgeBase",
@@ -3861,6 +4509,12 @@
         "toCreateAdvancedPromptOptimizationJob",
         "toCreateAgentActionGroup",
         "toCreateAgentAlias",
+        "toCreateAnthropicAgent",
+        "toCreateAnthropicMemory",
+        "toCreateAnthropicMemoryStore",
+        "toCreateAnthropicSession",
+        "toCreateAnthropicSessionAttachment",
+        "toCreateAnthropicSessionConnection",
         "toCreateAutomatedReasoningPolicyTestCase",
         "toCreateAutomatedReasoningPolicyVersion",
         "toCreateBlueprintVersion",
@@ -3883,11 +4537,15 @@
         "toCreatePromptVersion",
         "toCreateProvisionedModelThroughput",
         "toCreateRetrievalInstructionVersion",
+        "toCreateSmartRouter",
         "toDeleteAgent",
         "toDeleteAgentActionGroup",
         "toDeleteAgentAlias",
         "toDeleteAgentMemory",
         "toDeleteAgentVersion",
+        "toDeleteAnthropicMemory",
+        "toDeleteAnthropicMemoryStore",
+        "toDeleteAnthropicSession",
         "toDeleteAutomatedReasoningPolicy",
         "toDeleteAutomatedReasoningPolicyBuildWorkflow",
         "toDeleteAutomatedReasoningPolicyTestCase",
@@ -3912,6 +4570,7 @@
         "toDeleteProvisionedModelThroughput",
         "toDeleteRetrievalInstruction",
         "toDeleteSession",
+        "toDeleteSmartRouter",
         "toDisassociateAgentCollaborator",
         "toDisassociateAgentKnowledgeBase",
         "toEndSession",
@@ -3924,6 +4583,19 @@
         "toGetAgentKnowledgeBase",
         "toGetAgentMemory",
         "toGetAgentVersion",
+        "toGetAnthropicAgent",
+        "toGetAnthropicMemories",
+        "toGetAnthropicMemory",
+        "toGetAnthropicMemoryStore",
+        "toGetAnthropicMemoryVersion",
+        "toGetAnthropicMemoryVersions",
+        "toGetAnthropicSession",
+        "toGetAnthropicSessionEvents",
+        "toGetAnthropicSessionEventsWithResponseStream",
+        "toGetAnthropicSessionThread",
+        "toGetAnthropicSessionThreadEvents",
+        "toGetAnthropicSessionThreadEventsWithResponseStream",
+        "toGetAnthropicSessionThreads",
         "toGetAsyncInvoke",
         "toGetAutomatedReasoningPolicy",
         "toGetAutomatedReasoningPolicyAnnotations",
@@ -3968,6 +4640,7 @@
         "toGetProvisionedModelThroughput",
         "toGetRetrievalInstruction",
         "toGetSession",
+        "toGetSmartRouter",
         "toGetTrustedAccessProgram",
         "toGetTrustedAccessProgramProjectEnrollment",
         "toIngestKnowledgeBaseDocuments",
@@ -3984,6 +4657,10 @@
         "toListAgentCollaborators",
         "toListAgentKnowledgeBases",
         "toListAgentVersions",
+        "toListAnthropicAgentVersions",
+        "toListAnthropicAgents",
+        "toListAnthropicMemoryStores",
+        "toListAnthropicSessions",
         "toListAutomatedReasoningPolicies",
         "toListAutomatedReasoningPolicyBuildWorkflows",
         "toListAutomatedReasoningPolicyTestCases",
@@ -4014,7 +4691,9 @@
         "toPutInvocationStep",
         "toPutProjectDataRetentionStorage",
         "toPutTrustedAccessProgramProjectEnrollment",
+        "toRedactAnthropicMemoryVersion",
         "toRetrieve",
+        "toSendAnthropicSessionEvents",
         "toStartAutomatedReasoningPolicyBuildWorkflow",
         "toStartAutomatedReasoningPolicyTestWorkflow",
         "toStartFlowExecution",
@@ -4033,6 +4712,10 @@
         "toUpdateAgentAlias",
         "toUpdateAgentCollaborator",
         "toUpdateAgentKnowledgeBase",
+        "toUpdateAnthropicAgent",
+        "toUpdateAnthropicMemory",
+        "toUpdateAnthropicMemoryStore",
+        "toUpdateAnthropicSession",
         "toUpdateAutomatedReasoningPolicy",
         "toUpdateAutomatedReasoningPolicyAnnotations",
         "toUpdateAutomatedReasoningPolicyTestCase",
@@ -4050,17 +4733,23 @@
         "toUpdateProvisionedModelThroughput",
         "toUpdateRetrievalInstruction",
         "toUpdateSession",
+        "toUpdateSmartRouter",
         "toAllowVendedLogDeliveryForResource",
         "toDeleteResourcePolicy",
         "toGetResourcePolicy",
         "toInvokeAutomatedReasoningPolicy",
         "toPutResourcePolicy",
-        "toRenderPrompt"
+        "toRenderPrompt",
+        "toSelectModel",
+        "toSendKnowledgeBaseEntities"
       ],
       "relatedResourceTypes": [
         "advanced-prompt-optimization-job",
         "agent",
         "agent-alias",
+        "anthropic-agent",
+        "anthropic-memory-store",
+        "anthropic-session",
         "application-inference-profile",
         "async-invoke",
         "automated-reasoning-policy",
@@ -4090,7 +4779,8 @@
         "prompt-version",
         "provisioned-model",
         "retrieval-instruction",
-        "session"
+        "session",
+        "smart-router"
       ],
       "keyLiteral": "aws:ResourceTag/",
       "valueKind": "string",
@@ -4111,6 +4801,9 @@
         "toCreateAgent",
         "toCreateAgentActionGroup",
         "toCreateAgentAlias",
+        "toCreateAnthropicAgent",
+        "toCreateAnthropicMemoryStore",
+        "toCreateAnthropicSession",
         "toCreateAutomatedReasoningPolicy",
         "toCreateAutomatedReasoningPolicyVersion",
         "toCreateBlueprint",
@@ -4136,6 +4829,7 @@
         "toCreateProvisionedModelThroughput",
         "toCreateRetrievalInstruction",
         "toCreateSession",
+        "toCreateSmartRouter",
         "toInvokeBlueprintOptimizationAsync",
         "toInvokeDataAutomationAsync",
         "toInvokeDataAutomationLibraryIngestionJob",
@@ -4148,6 +4842,127 @@
       "keyLiteral": "aws:TagKeys",
       "valueKind": "string",
       "defaultOperator": "ForAnyValue:StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "bedrock:AnthropicAgentsCreatorRoleArn",
+      "methodName": "ifAnthropicAgentsCreatorRoleArn",
+      "description": "Filters access by the ARN of the IAM role that created the session, as aws:PrincipalArn names a role",
+      "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html#amazonbedrock-policy-keys",
+      "relatedActionMethods": [
+        "toArchiveAnthropicSession",
+        "toArchiveAnthropicSessionThread",
+        "toCreateAnthropicSession",
+        "toCreateAnthropicSessionAttachment",
+        "toCreateAnthropicSessionConnection",
+        "toDeleteAnthropicSession",
+        "toGetAnthropicSession",
+        "toGetAnthropicSessionEvents",
+        "toGetAnthropicSessionEventsWithResponseStream",
+        "toGetAnthropicSessionThread",
+        "toGetAnthropicSessionThreadEvents",
+        "toGetAnthropicSessionThreadEventsWithResponseStream",
+        "toGetAnthropicSessionThreads",
+        "toListTagsForResource",
+        "toSendAnthropicSessionEvents",
+        "toTagResource",
+        "toUntagResource",
+        "toUpdateAnthropicSession"
+      ],
+      "relatedResourceTypes": [
+        "anthropic-session"
+      ],
+      "keyLiteral": "AnthropicAgentsCreatorRoleArn",
+      "valueKind": "arn",
+      "defaultOperator": "ArnLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_ARN"
+    },
+    {
+      "key": "bedrock:AnthropicAgentsOverrideMcpServers",
+      "methodName": "ifAnthropicAgentsOverrideMcpServers",
+      "description": "Filters access by whether a session request includes MCP servers for its agent, even null or an empty list",
+      "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html#amazonbedrock-policy-keys",
+      "relatedActionMethods": [
+        "toCreateAnthropicSession",
+        "toUpdateAnthropicSession"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "AnthropicAgentsOverrideMcpServers",
+      "valueKind": "boolean",
+      "defaultOperator": "Bool"
+    },
+    {
+      "key": "bedrock:AnthropicAgentsOverrideModel",
+      "methodName": "ifAnthropicAgentsOverrideModel",
+      "description": "Filters access by whether a session create includes a model for its agent; the model itself is authorized as an inference-profile resource",
+      "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html#amazonbedrock-policy-keys",
+      "relatedActionMethods": [
+        "toCreateAnthropicSession"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "AnthropicAgentsOverrideModel",
+      "valueKind": "boolean",
+      "defaultOperator": "Bool"
+    },
+    {
+      "key": "bedrock:AnthropicAgentsOverrideSkills",
+      "methodName": "ifAnthropicAgentsOverrideSkills",
+      "description": "Filters access by whether a session request includes skills for its agent, even null or an empty list; always false on UpdateAnthropicSession, which cannot change skills",
+      "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html#amazonbedrock-policy-keys",
+      "relatedActionMethods": [
+        "toCreateAnthropicSession",
+        "toUpdateAnthropicSession"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "AnthropicAgentsOverrideSkills",
+      "valueKind": "boolean",
+      "defaultOperator": "Bool"
+    },
+    {
+      "key": "bedrock:AnthropicAgentsOverrideSystem",
+      "methodName": "ifAnthropicAgentsOverrideSystem",
+      "description": "Filters access by whether a session create includes a system prompt for its agent, even null or an empty prompt",
+      "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html#amazonbedrock-policy-keys",
+      "relatedActionMethods": [
+        "toCreateAnthropicSession"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "AnthropicAgentsOverrideSystem",
+      "valueKind": "boolean",
+      "defaultOperator": "Bool"
+    },
+    {
+      "key": "bedrock:AnthropicAgentsOverrideTools",
+      "methodName": "ifAnthropicAgentsOverrideTools",
+      "description": "Filters access by whether a session request includes tools for its agent, even null or an empty list",
+      "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html#amazonbedrock-policy-keys",
+      "relatedActionMethods": [
+        "toCreateAnthropicSession",
+        "toUpdateAnthropicSession"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "AnthropicAgentsOverrideTools",
+      "valueKind": "boolean",
+      "defaultOperator": "Bool"
+    },
+    {
+      "key": "bedrock:AnthropicMemoryStoreAccess",
+      "methodName": "ifAnthropicMemoryStoreAccess",
+      "description": "Filters access by the requested memory store attachment mode for CreateSession, ReadOnly or ReadWrite, evaluated separately for each store",
+      "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html#amazonbedrock-policy-keys",
+      "relatedActionMethods": [
+        "toCreateAnthropicSession"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "AnthropicMemoryStoreAccess",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
       "valueTypes": [
         "string"
       ],
@@ -4343,6 +5158,24 @@
         "string"
       ],
       "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "bedrock:SmartRouterArn",
+      "methodName": "ifSmartRouterArn",
+      "description": "Filters access by the specified smart router",
+      "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html#amazonbedrock-policy-keys",
+      "relatedActionMethods": [
+        "toInvokeModel",
+        "toInvokeModelWithResponseStream"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "SmartRouterArn",
+      "valueKind": "arn",
+      "defaultOperator": "ArnLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_ARN"
     },
     {
       "key": "bedrock:ThirdPartyKnowledgeBaseCredentialsSecretArn",

@@ -12,10 +12,12 @@
       "AssumeRoleWithWebIdentity",
       "AssumeRoot",
       "DecodeAuthorizationMessage",
+      "GetCertificate",
       "GetDelegatedAccessToken",
       "GetFederationToken",
       "GetScopedCredentials",
       "GetWebIdentityToken",
+      "IssueWorkloadIdentityContext",
       "SetContext",
       "SetSourceIdentity",
       "SetWebIdentityTokenScope",
@@ -26,6 +28,7 @@
       "GetAccessKeyInfo",
       "GetCallerIdentity",
       "GetSessionToken",
+      "GetTrustBundles",
       "GetServiceBearerToken"
     ],
     "Tagging": [
@@ -84,6 +87,13 @@
       "url": "https://docs.aws.amazon.com/STS/latest/APIReference/API_GetCallerIdentity.html"
     },
     {
+      "name": "GetCertificate",
+      "methodName": "toGetCertificate",
+      "description": "Grants permission to obtain an X.509 SPIFFE Verifiable Identity Document (X.509-SVID) for the agent or workload identity that the calling session carries",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/STS/latest/APIReference/API_GetCertificate.html"
+    },
+    {
       "name": "GetDelegatedAccessToken",
       "methodName": "toGetDelegatedAccessToken",
       "description": "Returns temporary security credentials for accessing an AWS account after temporary delegation request approval. This API requires the tradeInToken provided upon request delegation approval and is intended to be used only by Amazon or AWS Partners",
@@ -115,6 +125,13 @@
       "url": "https://docs.aws.amazon.com/STS/latest/APIReference/API_GetSessionToken.html"
     },
     {
+      "name": "GetTrustBundles",
+      "methodName": "toGetTrustBundles",
+      "description": "Grants permission to retrieve the trust bundles of a workload identity provider",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/STS/latest/APIReference/API_GetTrustBundles.html"
+    },
+    {
       "name": "GetWebIdentityToken",
       "methodName": "toGetWebIdentityToken",
       "description": "Grants permission to obtain a short-lived, publicly verifiable JSON Web Token (JWT) that represents the calling IAM principal's identity",
@@ -127,8 +144,16 @@
         "ifIdentityTokenAudience",
         "ifIdentityTokenScope",
         "ifSigningAlgorithm",
-        "ifSubjectMode"
+        "ifSubjectMode",
+        "ifTokenType"
       ]
+    },
+    {
+      "name": "IssueWorkloadIdentityContext",
+      "methodName": "toIssueWorkloadIdentityContext",
+      "description": "Grants permission to issue a context that attaches an agent or workload identity to a role session",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/STS/latest/APIReference/API_IssueWorkloadIdentityContext.html"
     },
     {
       "name": "GetServiceBearerToken",
@@ -2059,6 +2084,23 @@
         "string"
       ],
       "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_ARN"
+    },
+    {
+      "key": "sts:TokenType",
+      "methodName": "ifTokenType",
+      "description": "Filters access by the token type that is passed in the request",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_tokentype",
+      "relatedActionMethods": [
+        "toGetWebIdentityToken"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "TokenType",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
     },
     {
       "key": "sts:TransitiveTagKeys",

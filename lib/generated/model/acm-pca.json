@@ -8,9 +8,12 @@
   "accessLevelList": {
     "Write": [
       "CreateCertificateAuthority",
+      "CreateCertificateAuthorityAssociation",
       "CreateCertificateAuthorityAuditReport",
+      "CreateCertificateAuthorityReplica",
       "CreatePermission",
       "DeleteCertificateAuthority",
+      "DeleteCertificateAuthorityAssociation",
       "DeletePermission",
       "DeletePolicy",
       "ImportCertificateAuthorityCertificate",
@@ -39,7 +42,9 @@
       "ListTags"
     ],
     "List": [
-      "ListCertificateAuthorities"
+      "ListCertificateAuthorities",
+      "ListCertificateAuthorityAssociations",
+      "ListCertificateAuthorityReplicas"
     ],
     "Tagging": [
       "TagCertificateAuthority",
@@ -60,11 +65,25 @@
       ]
     },
     {
+      "name": "CreateCertificateAuthorityAssociation",
+      "methodName": "toCreateCertificateAuthorityAssociation",
+      "description": "Grants permission to associate a service-affiliated AWS Private CA with a resource of the affiliated service",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthorityAssociation.html"
+    },
+    {
       "name": "CreateCertificateAuthorityAuditReport",
       "methodName": "toCreateCertificateAuthorityAuditReport",
       "description": "Grants permission to create an audit report for an AWS Private CA",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthorityAuditReport.html"
+    },
+    {
+      "name": "CreateCertificateAuthorityReplica",
+      "methodName": "toCreateCertificateAuthorityReplica",
+      "description": "Grants permission to create a replica of a multi-Region AWS Private CA in another Region, including each replica that BatchCreateCertificateAuthorityReplica creates",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthorityReplica.html"
     },
     {
       "name": "CreatePermission",
@@ -79,6 +98,13 @@
       "description": "Grants permission to delete an AWS Private CA and its associated private key and configuration",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/privateca/latest/APIReference/API_DeleteCertificateAuthority.html"
+    },
+    {
+      "name": "DeleteCertificateAuthorityAssociation",
+      "methodName": "toDeleteCertificateAuthorityAssociation",
+      "description": "Grants permission to delete an association between a service-affiliated AWS Private CA and a resource of the affiliated service",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/privateca/latest/APIReference/API_DeleteCertificateAuthorityAssociation.html"
     },
     {
       "name": "DeletePermission",
@@ -156,6 +182,20 @@
       "description": "Grants permission to retrieve a list of the AWS Private CA certificate authority ARNs, and a summary of the status of each CA in the calling account",
       "accessLevel": "List",
       "url": "https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListCertificateAuthorities.html"
+    },
+    {
+      "name": "ListCertificateAuthorityAssociations",
+      "methodName": "toListCertificateAuthorityAssociations",
+      "description": "Grants permission to list the associations of a service-affiliated AWS Private CA",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListCertificateAuthorityAssociations.html"
+    },
+    {
+      "name": "ListCertificateAuthorityReplicas",
+      "methodName": "toListCertificateAuthorityReplicas",
+      "description": "Grants permission to list the replicas of a multi-Region AWS Private CA",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListCertificateAuthorityReplicas.html"
     },
     {
       "name": "ListPermissions",
@@ -255,6 +295,23 @@
   ],
   "conditions": [
     {
+      "key": "acm-pca:ReplicaRegion",
+      "methodName": "ifReplicaRegion",
+      "description": "Filters access by the AWS Region in which a replica of a multi-Region CA is created",
+      "url": "https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthorityReplica.html",
+      "relatedActionMethods": [
+        "toCreateCertificateAuthorityReplica"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "ReplicaRegion",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
       "key": "acm-pca:TemplateArn",
       "methodName": "ifTemplateArn",
       "description": "Filters access by the arn of the certificate template used in Issue Certificate request",
@@ -270,6 +327,543 @@
         "string"
       ],
       "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_ARN"
+    },
+    {
+      "key": "acm-pca:x509Ext/BasicConstraints/CA",
+      "methodName": "ifX509ExtBasicConstraintsCA",
+      "description": "Filters access by the CA flag in the Basic Constraints extension of the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Ext-BasicConstraints-CA",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509Ext/BasicConstraints/CA",
+      "valueKind": "boolean",
+      "defaultOperator": "Bool"
+    },
+    {
+      "key": "acm-pca:x509Ext/BasicConstraints/critical",
+      "methodName": "ifX509ExtBasicConstraintsCritical",
+      "description": "Filters access by whether the Basic Constraints extension is marked critical in the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Ext-BasicConstraints-critical",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509Ext/BasicConstraints/critical",
+      "valueKind": "boolean",
+      "defaultOperator": "Bool"
+    },
+    {
+      "key": "acm-pca:x509Ext/BasicConstraints/pathLen",
+      "methodName": "ifX509ExtBasicConstraintsPathLen",
+      "description": "Filters access by the path length constraint in the Basic Constraints extension of the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Ext-BasicConstraints-pathLen",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509Ext/BasicConstraints/pathLen",
+      "valueKind": "numeric",
+      "defaultOperator": "NumericEquals",
+      "valueTypes": [
+        "number"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_Numeric"
+    },
+    {
+      "key": "acm-pca:x509Ext/BasicConstraints/present",
+      "methodName": "ifX509ExtBasicConstraintsPresent",
+      "description": "Filters access by whether the Basic Constraints extension is present in the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Ext-BasicConstraints-present",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509Ext/BasicConstraints/present",
+      "valueKind": "boolean",
+      "defaultOperator": "Bool"
+    },
+    {
+      "key": "acm-pca:x509Ext/ExtendedKeyUsage",
+      "methodName": "ifX509ExtExtendedKeyUsage",
+      "description": "Filters access by the Extended Key Usage purposes, as OIDs and RFC 5280 names, in the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Ext-ExtendedKeyUsage",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509Ext/ExtendedKeyUsage",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "acm-pca:x509Ext/ExtendedKeyUsage/count",
+      "methodName": "ifX509ExtExtendedKeyUsageCount",
+      "description": "Filters access by the number of Extended Key Usage purposes in the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Ext-ExtendedKeyUsage-count",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509Ext/ExtendedKeyUsage/count",
+      "valueKind": "numeric",
+      "defaultOperator": "NumericEquals",
+      "valueTypes": [
+        "number"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_Numeric"
+    },
+    {
+      "key": "acm-pca:x509Ext/ExtendedKeyUsage/critical",
+      "methodName": "ifX509ExtExtendedKeyUsageCritical",
+      "description": "Filters access by whether the Extended Key Usage extension is marked critical in the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Ext-ExtendedKeyUsage-critical",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509Ext/ExtendedKeyUsage/critical",
+      "valueKind": "boolean",
+      "defaultOperator": "Bool"
+    },
+    {
+      "key": "acm-pca:x509Ext/ExtendedKeyUsage/present",
+      "methodName": "ifX509ExtExtendedKeyUsagePresent",
+      "description": "Filters access by whether the Extended Key Usage extension is present in the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Ext-ExtendedKeyUsage-present",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509Ext/ExtendedKeyUsage/present",
+      "valueKind": "boolean",
+      "defaultOperator": "Bool"
+    },
+    {
+      "key": "acm-pca:x509Ext/KeyUsage",
+      "methodName": "ifX509ExtKeyUsage",
+      "description": "Filters access by the Key Usage values in the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Ext-KeyUsage",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509Ext/KeyUsage",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "acm-pca:x509Ext/KeyUsage/critical",
+      "methodName": "ifX509ExtKeyUsageCritical",
+      "description": "Filters access by whether the Key Usage extension is marked critical in the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Ext-KeyUsage-critical",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509Ext/KeyUsage/critical",
+      "valueKind": "boolean",
+      "defaultOperator": "Bool"
+    },
+    {
+      "key": "acm-pca:x509Ext/KeyUsage/present",
+      "methodName": "ifX509ExtKeyUsagePresent",
+      "description": "Filters access by whether the Key Usage extension is present in the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Ext-KeyUsage-present",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509Ext/KeyUsage/present",
+      "valueKind": "boolean",
+      "defaultOperator": "Bool"
+    },
+    {
+      "key": "acm-pca:x509Key/algorithm",
+      "methodName": "ifX509KeyAlgorithm",
+      "description": "Filters access by the public key algorithm in the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Key-algorithm",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509Key/algorithm",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "acm-pca:x509Key/curve",
+      "methodName": "ifX509KeyCurve",
+      "description": "Filters access by the elliptic curve name for EC and SM2 keys in the To-Be-Signed certificate, whether the curve is designated by OID or by explicit parameters that match a named curve",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Key-curve",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509Key/curve",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "acm-pca:x509Key/namedCurve",
+      "methodName": "ifX509KeyNamedCurve",
+      "description": "Filters access by whether the EC or SM2 public key in the To-Be-Signed certificate designates its curve by a named curve OID rather than by explicit parameters",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Key-namedCurve",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509Key/namedCurve",
+      "valueKind": "boolean",
+      "defaultOperator": "Bool"
+    },
+    {
+      "key": "acm-pca:x509Key/size",
+      "methodName": "ifX509KeySize",
+      "description": "Filters access by the public key size in bits in the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Key-size",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509Key/size",
+      "valueKind": "numeric",
+      "defaultOperator": "NumericEquals",
+      "valueTypes": [
+        "number"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_Numeric"
+    },
+    {
+      "key": "acm-pca:x509SAN/DNS",
+      "methodName": "ifX509SANDNS",
+      "description": "Filters access by the DNS names in the Subject Alternative Name extension of the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509SAN-DNS",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509SAN/DNS",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "acm-pca:x509SAN/IP",
+      "methodName": "ifX509SANIP",
+      "description": "Filters access by the IP addresses in the Subject Alternative Name extension of the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509SAN-IP",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509SAN/IP",
+      "valueKind": "ipaddress",
+      "defaultOperator": "IpAddress",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_IPAddress"
+    },
+    {
+      "key": "acm-pca:x509SAN/Name/CN",
+      "methodName": "ifX509SANNameCN",
+      "description": "Filters access by the Directory Name Common Name in the Subject Alternative Name extension of the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509SAN-Name-CN",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509SAN/Name/CN",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "acm-pca:x509SAN/OtherName/${OID}",
+      "methodName": "ifX509SANOtherName",
+      "description": "Filters access by the OtherName values keyed by type-id OID in the Subject Alternative Name extension of the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509SAN-OtherName",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509SAN/OtherName/",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "keyParam": "oID",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "acm-pca:x509SAN/RFC822",
+      "methodName": "ifX509SANRFC822",
+      "description": "Filters access by the email addresses in the Subject Alternative Name extension of the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509SAN-RFC822",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509SAN/RFC822",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "acm-pca:x509SAN/URI",
+      "methodName": "ifX509SANURI",
+      "description": "Filters access by the URIs in the Subject Alternative Name extension of the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509SAN-URI",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509SAN/URI",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "acm-pca:x509SAN/count",
+      "methodName": "ifX509SANCount",
+      "description": "Filters access by the number of Subject Alternative Name entries in the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509SAN-count",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509SAN/count",
+      "valueKind": "numeric",
+      "defaultOperator": "NumericEquals",
+      "valueTypes": [
+        "number"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_Numeric"
+    },
+    {
+      "key": "acm-pca:x509SAN/critical",
+      "methodName": "ifX509SANCritical",
+      "description": "Filters access by whether the Subject Alternative Name extension is marked critical in the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509SAN-critical",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509SAN/critical",
+      "valueKind": "boolean",
+      "defaultOperator": "Bool"
+    },
+    {
+      "key": "acm-pca:x509SAN/present",
+      "methodName": "ifX509SANPresent",
+      "description": "Filters access by whether the Subject Alternative Name extension is present in the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509SAN-present",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509SAN/present",
+      "valueKind": "boolean",
+      "defaultOperator": "Bool"
+    },
+    {
+      "key": "acm-pca:x509Signature/algorithm",
+      "methodName": "ifX509SignatureAlgorithm",
+      "description": "Filters access by the signature algorithm in the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Signature-algorithm",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509Signature/algorithm",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "acm-pca:x509Subject/C",
+      "methodName": "ifX509SubjectC",
+      "description": "Filters access by the Subject Country in the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Subject-C",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509Subject/C",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "acm-pca:x509Subject/CN",
+      "methodName": "ifX509SubjectCN",
+      "description": "Filters access by the Subject Common Name in the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Subject-CN",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509Subject/CN",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "acm-pca:x509Subject/O",
+      "methodName": "ifX509SubjectO",
+      "description": "Filters access by the Subject Organization in the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Subject-O",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509Subject/O",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "acm-pca:x509Subject/OU",
+      "methodName": "ifX509SubjectOU",
+      "description": "Filters access by the Subject Organizational Unit in the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Subject-OU",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509Subject/OU",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "acm-pca:x509Subject/empty",
+      "methodName": "ifX509SubjectEmpty",
+      "description": "Filters access by whether the Subject has no populated relative distinguished name in the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Subject-empty",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509Subject/empty",
+      "valueKind": "boolean",
+      "defaultOperator": "Bool"
+    },
+    {
+      "key": "acm-pca:x509Validity/durationDays",
+      "methodName": "ifX509ValidityDurationDays",
+      "description": "Filters access by the validity period duration in days of the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Validity-durationDays",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509Validity/durationDays",
+      "valueKind": "numeric",
+      "defaultOperator": "NumericEquals",
+      "valueTypes": [
+        "number"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_Numeric"
+    },
+    {
+      "key": "acm-pca:x509Validity/durationHours",
+      "methodName": "ifX509ValidityDurationHours",
+      "description": "Filters access by the validity period duration in hours of the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Validity-durationHours",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509Validity/durationHours",
+      "valueKind": "numeric",
+      "defaultOperator": "NumericEquals",
+      "valueTypes": [
+        "number"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_Numeric"
+    },
+    {
+      "key": "acm-pca:x509Validity/notAfter",
+      "methodName": "ifX509ValidityNotAfter",
+      "description": "Filters access by the validity end date in the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Validity-notAfter",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509Validity/notAfter",
+      "valueKind": "date",
+      "defaultOperator": "DateEquals",
+      "valueTypes": [
+        "Date",
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_Date"
+    },
+    {
+      "key": "acm-pca:x509Validity/notBefore",
+      "methodName": "ifX509ValidityNotBefore",
+      "description": "Filters access by the validity start date in the To-Be-Signed certificate",
+      "url": "https://docs.aws.amazon.com/privateca/latest/userguide/certguard-condition-keys.html#certguard-x509Validity-notBefore",
+      "relatedActionMethods": [
+        "toIssueCertificate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "x509Validity/notBefore",
+      "valueKind": "date",
+      "defaultOperator": "DateEquals",
+      "valueTypes": [
+        "Date",
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_Date"
     },
     {
       "key": "aws:RequestTag/${TagKey}",
@@ -298,9 +892,12 @@
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag",
       "relatedActionMethods": [
         "toCreateCertificateAuthority",
+        "toCreateCertificateAuthorityAssociation",
         "toCreateCertificateAuthorityAuditReport",
+        "toCreateCertificateAuthorityReplica",
         "toCreatePermission",
         "toDeleteCertificateAuthority",
+        "toDeleteCertificateAuthorityAssociation",
         "toDeletePermission",
         "toDeletePolicy",
         "toDescribeCertificateAuthority",
@@ -311,6 +908,8 @@
         "toGetPolicy",
         "toImportCertificateAuthorityCertificate",
         "toIssueCertificate",
+        "toListCertificateAuthorityAssociations",
+        "toListCertificateAuthorityReplicas",
         "toListPermissions",
         "toListTags",
         "toPutPolicy",

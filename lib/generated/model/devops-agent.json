@@ -12,6 +12,7 @@
       "BatchDeleteAccessProfileAssignment",
       "BatchDeleteAccessProfileEntitlement",
       "BatchPutAccessProfileEntitlement",
+      "CompleteUserAssociation",
       "CreateAccessProfile",
       "CreateAccessToken",
       "CreateAgentSpace",
@@ -30,6 +31,7 @@
       "DeleteKnowledgeItem",
       "DeletePrivateConnection",
       "DeleteTrigger",
+      "DeleteUserAssociation",
       "DeregisterService",
       "DescribeSupportLevel",
       "DisableOperatorApp",
@@ -38,6 +40,8 @@
       "EnableOperatorApp",
       "EndChatForCase",
       "InitiateChatForCase",
+      "InitiateServiceRegistration",
+      "InitiateUserAssociation",
       "RegisterService",
       "RevokeAccessToken",
       "RotateAccessToken",
@@ -60,6 +64,7 @@
       "UpdatePrivateConnectionCertificate",
       "UpdateRecommendation",
       "UpdateTrigger",
+      "UpdateUserAssociation",
       "ValidateAwsAssociations",
       "AllowVendedLogDeliveryForResource"
     ],
@@ -84,6 +89,7 @@
       "GetRecommendation",
       "GetService",
       "GetTrigger",
+      "GetUserAssociation",
       "ListAgentSpaceMetrics",
       "ListTagsForResource",
       "SearchAssets",
@@ -116,6 +122,7 @@
       "ListRecommendations",
       "ListServices",
       "ListTriggers",
+      "ListUserAssociations",
       "ListWebhooks"
     ],
     "Tagging": [
@@ -161,6 +168,13 @@
       "description": "Grants permission to put entitlements on an access profile",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_BatchPutAccessProfileEntitlement.html"
+    },
+    {
+      "name": "CompleteUserAssociation",
+      "methodName": "toCompleteUserAssociation",
+      "description": "Grants permission to complete the caller's per-user association connection",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/devopsagent/latest/APIReference/what-is.html"
     },
     {
       "name": "CreateAccessProfile",
@@ -287,6 +301,13 @@
       "description": "Grants permission to delete a trigger",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_DeleteTrigger.html"
+    },
+    {
+      "name": "DeleteUserAssociation",
+      "methodName": "toDeleteUserAssociation",
+      "description": "Grants permission to delete the caller's per-user association connection",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/devopsagent/latest/APIReference/what-is.html"
     },
     {
       "name": "DeregisterService",
@@ -478,9 +499,30 @@
       "url": "https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_GetTrigger.html"
     },
     {
+      "name": "GetUserAssociation",
+      "methodName": "toGetUserAssociation",
+      "description": "Grants permission to get the caller's per-user association connection",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/devopsagent/latest/APIReference/what-is.html"
+    },
+    {
       "name": "InitiateChatForCase",
       "methodName": "toInitiateChatForCase",
       "description": "Grants permission to initiate a chat for a case",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/devopsagent/latest/APIReference/what-is.html"
+    },
+    {
+      "name": "InitiateServiceRegistration",
+      "methodName": "toInitiateServiceRegistration",
+      "description": "Grants permission to initiate the OAuth registration flow for a third-party service",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/devopsagent/latest/userguide/aws-devops-agent-security-devops-agent-iam-permissions.html"
+    },
+    {
+      "name": "InitiateUserAssociation",
+      "methodName": "toInitiateUserAssociation",
+      "description": "Grants permission to initiate the caller's per-user association connection",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/devopsagent/latest/APIReference/what-is.html"
     },
@@ -681,6 +723,13 @@
       "url": "https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_ListTriggers.html"
     },
     {
+      "name": "ListUserAssociations",
+      "methodName": "toListUserAssociations",
+      "description": "Grants permission to list the caller's per-user association connections",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/devopsagent/latest/APIReference/what-is.html"
+    },
+    {
       "name": "ListWebhooks",
       "methodName": "toListWebhooks",
       "description": "Grants permission to list webhooks for association",
@@ -854,6 +903,13 @@
       "description": "Grants permission to update a trigger",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_UpdateTrigger.html"
+    },
+    {
+      "name": "UpdateUserAssociation",
+      "methodName": "toUpdateUserAssociation",
+      "description": "Grants permission to update the caller's per-user association connection",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/devopsagent/latest/APIReference/what-is.html"
     },
     {
       "name": "ValidateAwsAssociations",

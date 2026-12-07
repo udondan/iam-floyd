@@ -51,6 +51,7 @@
         "s3:PutBucketAbac",
         "s3:PutBucketAcl",
         "s3:PutBucketCORS",
+        "s3:PutBucketDefaultStorageClass",
         "s3:PutBucketLogging",
         "s3:PutBucketNotification",
         "s3:PutBucketObjectLockConfiguration",

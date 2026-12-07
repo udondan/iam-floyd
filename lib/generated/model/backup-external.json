@@ -1,0 +1,518 @@
+{
+  "schemaVersion": 1,
+  "filename": "backup-external",
+  "className": "BackupExternal",
+  "name": "backup-external",
+  "servicePrefix": "backup-external",
+  "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_backup-external.html",
+  "accessLevelList": {
+    "Write": [
+      "AssociateDisk",
+      "CreateAppliance",
+      "CreateResourceProvider",
+      "DeleteAppliance",
+      "DeleteNode",
+      "DeleteResourceProvider",
+      "DeleteResourceTarget",
+      "PutAgentUpgradeSettings",
+      "StartResourceProviderAgentUpgrade",
+      "StartResourceProviderMigration",
+      "StartResourceProviderSync",
+      "TagResource",
+      "UntagResource",
+      "UpdateAppliance",
+      "UpdateResourceProvider",
+      "UpdateResourceTarget",
+      "VerifyNodes",
+      "AppliancePlatform",
+      "StartBackupJob",
+      "StartCopyJob",
+      "StartRestoreJob"
+    ],
+    "Read": [
+      "GetActivationCredentials",
+      "GetAgentDownload",
+      "GetAgentUpgradeSettings",
+      "GetAppliance",
+      "GetApplianceSizingRecommendation",
+      "GetNode",
+      "GetResourceProvider",
+      "GetResourceTarget",
+      "ListAppliances",
+      "ListDisks",
+      "ListNodes",
+      "ListResourceProviders",
+      "ListResourceTargets",
+      "ListTags"
+    ],
+    "Tagging": [
+      "TagResource",
+      "UntagResource"
+    ]
+  },
+  "actions": [
+    {
+      "name": "AssociateDisk",
+      "methodName": "toAssociateDisk",
+      "description": "Grants permission to associate a disk with a node of an appliance",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_AssociateDisk.html"
+    },
+    {
+      "name": "CreateAppliance",
+      "methodName": "toCreateAppliance",
+      "description": "Grants permission to create an appliance, optionally tagging it on create",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_CreateAppliance.html"
+    },
+    {
+      "name": "CreateResourceProvider",
+      "methodName": "toCreateResourceProvider",
+      "description": "Grants permission to create a resource provider, optionally tagging it on create",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_CreateResourceProvider.html"
+    },
+    {
+      "name": "DeleteAppliance",
+      "methodName": "toDeleteAppliance",
+      "description": "Grants permission to delete an appliance",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_DeleteAppliance.html"
+    },
+    {
+      "name": "DeleteNode",
+      "methodName": "toDeleteNode",
+      "description": "Grants permission to delete a node from an appliance",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_DeleteNode.html"
+    },
+    {
+      "name": "DeleteResourceProvider",
+      "methodName": "toDeleteResourceProvider",
+      "description": "Grants permission to delete a resource provider",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_DeleteResourceProvider.html"
+    },
+    {
+      "name": "DeleteResourceTarget",
+      "methodName": "toDeleteResourceTarget",
+      "description": "Grants permission to delete a resource target",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_DeleteResourceTarget.html"
+    },
+    {
+      "name": "GetActivationCredentials",
+      "methodName": "toGetActivationCredentials",
+      "description": "Grants permission to retrieve activation credentials for an appliance",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_GetActivationCredentials.html"
+    },
+    {
+      "name": "GetAgentDownload",
+      "methodName": "toGetAgentDownload",
+      "description": "Grants permission to retrieve the agent installer download for an appliance",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_GetAgentDownload.html"
+    },
+    {
+      "name": "GetAgentUpgradeSettings",
+      "methodName": "toGetAgentUpgradeSettings",
+      "description": "Grants permission to retrieve agent auto-upgrade settings for an appliance",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_GetAgentUpgradeSettings.html"
+    },
+    {
+      "name": "GetAppliance",
+      "methodName": "toGetAppliance",
+      "description": "Grants permission to retrieve an appliance",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_GetAppliance.html"
+    },
+    {
+      "name": "GetApplianceSizingRecommendation",
+      "methodName": "toGetApplianceSizingRecommendation",
+      "description": "Grants permission to calculate appliance sizing for a set of workloads",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_GetApplianceSizingRecommendation.html"
+    },
+    {
+      "name": "GetNode",
+      "methodName": "toGetNode",
+      "description": "Grants permission to retrieve a node of an appliance",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_GetNode.html"
+    },
+    {
+      "name": "GetResourceProvider",
+      "methodName": "toGetResourceProvider",
+      "description": "Grants permission to retrieve a resource provider",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_GetResourceProvider.html"
+    },
+    {
+      "name": "GetResourceTarget",
+      "methodName": "toGetResourceTarget",
+      "description": "Grants permission to retrieve a resource target",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_GetResourceTarget.html"
+    },
+    {
+      "name": "ListAppliances",
+      "methodName": "toListAppliances",
+      "description": "Grants permission to list the appliances in the account",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_ListAppliances.html"
+    },
+    {
+      "name": "ListDisks",
+      "methodName": "toListDisks",
+      "description": "Grants permission to list the disks attached to a node of an appliance",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_ListDisks.html"
+    },
+    {
+      "name": "ListNodes",
+      "methodName": "toListNodes",
+      "description": "Grants permission to list the nodes belonging to an appliance",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_ListNodes.html"
+    },
+    {
+      "name": "ListResourceProviders",
+      "methodName": "toListResourceProviders",
+      "description": "Grants permission to list the resource providers in the account",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_ListResourceProviders.html"
+    },
+    {
+      "name": "ListResourceTargets",
+      "methodName": "toListResourceTargets",
+      "description": "Grants permission to list the resource targets in the account",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_ListResourceTargets.html"
+    },
+    {
+      "name": "ListTags",
+      "methodName": "toListTags",
+      "description": "Grants permission to list the tags on a resource",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_ListTags.html"
+    },
+    {
+      "name": "PutAgentUpgradeSettings",
+      "methodName": "toPutAgentUpgradeSettings",
+      "description": "Grants permission to configure agent auto-upgrade settings for an appliance",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_PutAgentUpgradeSettings.html"
+    },
+    {
+      "name": "StartResourceProviderAgentUpgrade",
+      "methodName": "toStartResourceProviderAgentUpgrade",
+      "description": "Grants permission to start an agent upgrade for a resource provider",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_StartResourceProviderAgentUpgrade.html"
+    },
+    {
+      "name": "StartResourceProviderMigration",
+      "methodName": "toStartResourceProviderMigration",
+      "description": "Grants permission to migrate a resource provider to another appliance",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_StartResourceProviderMigration.html"
+    },
+    {
+      "name": "StartResourceProviderSync",
+      "methodName": "toStartResourceProviderSync",
+      "description": "Grants permission to start a sync of the resources under a resource provider",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_StartResourceProviderSync.html"
+    },
+    {
+      "name": "TagResource",
+      "methodName": "toTagResource",
+      "description": "Grants permission to add or overwrite tags on a resource",
+      "accessLevel": "Tagging, Write",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_TagResource.html"
+    },
+    {
+      "name": "UntagResource",
+      "methodName": "toUntagResource",
+      "description": "Grants permission to remove tags from a resource",
+      "accessLevel": "Tagging, Write",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_UntagResource.html"
+    },
+    {
+      "name": "UpdateAppliance",
+      "methodName": "toUpdateAppliance",
+      "description": "Grants permission to update an appliance",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_UpdateAppliance.html"
+    },
+    {
+      "name": "UpdateResourceProvider",
+      "methodName": "toUpdateResourceProvider",
+      "description": "Grants permission to update a resource provider",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_UpdateResourceProvider.html"
+    },
+    {
+      "name": "UpdateResourceTarget",
+      "methodName": "toUpdateResourceTarget",
+      "description": "Grants permission to update a resource target",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_UpdateResourceTarget.html"
+    },
+    {
+      "name": "VerifyNodes",
+      "methodName": "toVerifyNodes",
+      "description": "Grants permission to verify the nodes of an appliance",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_VerifyNodes.html"
+    },
+    {
+      "name": "AppliancePlatform",
+      "methodName": "toAppliancePlatform",
+      "description": "Grants permission to a backup appliance to call appliance platform operations",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/userguide/security-iam.html"
+    },
+    {
+      "name": "StartBackupJob",
+      "methodName": "toStartBackupJob",
+      "description": "Grants permission to start a backup job for a resource target",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/userguide/security-iam.html"
+    },
+    {
+      "name": "StartCopyJob",
+      "methodName": "toStartCopyJob",
+      "description": "Grants permission to copy a recovery point",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/userguide/security-iam.html"
+    },
+    {
+      "name": "StartRestoreJob",
+      "methodName": "toStartRestoreJob",
+      "description": "Grants permission to restore a recovery point",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/userguide/security-iam.html"
+    }
+  ],
+  "resources": [
+    {
+      "name": "Appliance",
+      "methodName": "onAppliance",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_Appliance.html",
+      "arn": "arn:${Partition}:backup-external:${Region}:${Account}:appliance:${ApplianceId}",
+      "placeholders": [
+        {
+          "placeholder": "ApplianceId",
+          "name": "applianceId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "ApplianceNode",
+      "methodName": "onApplianceNode",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_ApplianceNode.html",
+      "arn": "arn:${Partition}:backup-external:${Region}:${Account}:appliance-node:${ApplianceNodeId}",
+      "placeholders": [
+        {
+          "placeholder": "ApplianceNodeId",
+          "name": "applianceNodeId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "ResourceProvider",
+      "methodName": "onResourceProvider",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_ResourceProvider.html",
+      "arn": "arn:${Partition}:backup-external:${Region}:${Account}:resource-provider:${ResourceProviderId}",
+      "placeholders": [
+        {
+          "placeholder": "ResourceProviderId",
+          "name": "resourceProviderId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "ResourceTarget",
+      "methodName": "onResourceTarget",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/api/API_ResourceTarget.html",
+      "arn": "arn:${Partition}:backup-external:${Region}:${Account}:resource-target:${ResourceTargetId}",
+      "placeholders": [
+        {
+          "placeholder": "ResourceTargetId",
+          "name": "resourceTargetId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "key": "aws:RequestTag/${TagKey}",
+      "methodName": "ifAwsRequestTag",
+      "description": "Filters access by the tags passed in the request",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/userguide/security-iam-service-with-iam.htmlreference_policies_condition-keys.html#condition-keys-requesttag",
+      "relatedActionMethods": [
+        "toCreateAppliance",
+        "toCreateResourceProvider",
+        "toTagResource"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "aws:RequestTag/",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "keyParam": "tagKey",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "aws:ResourceTag/${TagKey}",
+      "methodName": "ifAwsResourceTag",
+      "description": "Filters access by the tags attached to the resource",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/userguide/security-iam-service-with-iam.htmlreference_policies_condition-keys.html#condition-keys-resourcetag",
+      "relatedActionMethods": [
+        "toAssociateDisk",
+        "toCreateAppliance",
+        "toCreateResourceProvider",
+        "toDeleteAppliance",
+        "toDeleteNode",
+        "toDeleteResourceProvider",
+        "toDeleteResourceTarget",
+        "toGetActivationCredentials",
+        "toGetAgentDownload",
+        "toGetAgentUpgradeSettings",
+        "toGetAppliance",
+        "toGetNode",
+        "toGetResourceProvider",
+        "toGetResourceTarget",
+        "toListDisks",
+        "toListNodes",
+        "toListTags",
+        "toPutAgentUpgradeSettings",
+        "toStartResourceProviderAgentUpgrade",
+        "toStartResourceProviderMigration",
+        "toStartResourceProviderSync",
+        "toTagResource",
+        "toUntagResource",
+        "toUpdateAppliance",
+        "toUpdateResourceProvider",
+        "toUpdateResourceTarget",
+        "toVerifyNodes",
+        "toStartBackupJob"
+      ],
+      "relatedResourceTypes": [
+        "Appliance",
+        "ApplianceNode",
+        "ResourceProvider",
+        "ResourceTarget"
+      ],
+      "keyLiteral": "aws:ResourceTag/",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "keyParam": "tagKey",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "aws:TagKeys",
+      "methodName": "ifAwsTagKeys",
+      "description": "Filters access by the tag keys passed in the request",
+      "url": "https://docs.aws.amazon.com/backup-external/latest/userguide/security-iam-service-with-iam.htmlreference_policies_condition-keys.html#condition-keys-tagkeys",
+      "relatedActionMethods": [
+        "toCreateAppliance",
+        "toCreateResourceProvider",
+        "toTagResource",
+        "toUntagResource"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "aws:TagKeys",
+      "valueKind": "string",
+      "defaultOperator": "ForAnyValue:StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    }
+  ]
+}
