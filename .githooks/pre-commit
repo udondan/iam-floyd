@@ -51,6 +51,10 @@ if ! smells_json=$(qlty smells --upstream "$upstream" --json --quiet); then
 	exit 1
 fi
 smells=$(jq length <<<"$smells_json")
+if ! [[ $smells =~ ^[0-9]+$ ]]; then
+	echo "qlty smells did not return a JSON array" >&2
+	exit 1
+fi
 if [ "$smells" -gt 0 ]; then
 	qlty smells --upstream "$upstream" --no-snippets
 	echo "qlty found $smells new code smell(s) compared to $upstream" >&2
