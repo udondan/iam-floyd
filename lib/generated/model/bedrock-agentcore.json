@@ -8,16 +8,20 @@
   "accessLevelList": {
     "Write": [
       "AddDatasetExamples",
+      "AuthorizePaymentIntent",
       "BatchCreateMemoryRecords",
       "BatchDeleteMemoryRecords",
       "BatchPutGatewayRateLimits",
       "BatchUpdateMemoryRecords",
+      "CancelPaymentIntent",
+      "CapturePaymentIntent",
       "CreateABTest",
       "CreateAgentRuntime",
       "CreateAgentRuntimeEndpoint",
       "CreateApiKeyCredentialProvider",
       "CreateBrowser",
       "CreateBrowserProfile",
+      "CreateBuyerApprovalUrl",
       "CreateCapacityProvider",
       "CreateCodeInterpreter",
       "CreateConfigurationBundle",
@@ -38,6 +42,7 @@
       "CreatePaymentConnector",
       "CreatePaymentCredentialProvider",
       "CreatePaymentInstrument",
+      "CreatePaymentIntent",
       "CreatePaymentManager",
       "CreatePaymentSession",
       "CreatePolicy",
@@ -89,6 +94,7 @@
       "GetWorkloadAccessTokenForJWT",
       "GetWorkloadAccessTokenForUserId",
       "IngestData",
+      "InitiatePaymentIntent",
       "InvokeAgentRuntime",
       "InvokeAgentRuntimeCommand",
       "InvokeAgentRuntimeCommandShell",
@@ -100,6 +106,7 @@
       "ProcessPayment",
       "PutResourcePolicy",
       "ResetTokenVaultKeyMaterial",
+      "RotatePaymentConnectorCredentials",
       "SaveBrowserSessionProfile",
       "SetTokenVaultCMK",
       "StartBatchEvaluation",
@@ -159,7 +166,9 @@
       "PartiallyAuthorizeActions",
       "PassCapacityProvider",
       "PutSystemLogEvents",
+      "QuarantineAgentRuntime",
       "SynchronizeGatewayTargets",
+      "UnquarantineAgentRuntime",
       "UpdateMemoryRecordExpirySpecification"
     ],
     "Read": [
@@ -201,6 +210,7 @@
       "GetPaymentCredentialProvider",
       "GetPaymentInstrument",
       "GetPaymentInstrumentBalance",
+      "GetPaymentIntent",
       "GetPaymentManager",
       "GetPaymentSession",
       "GetPolicy",
@@ -305,6 +315,13 @@
       "url": "https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_AddDatasetExamples.html"
     },
     {
+      "name": "AuthorizePaymentIntent",
+      "methodName": "toAuthorizePaymentIntent",
+      "description": "Grants permission to authorize a payment intent with its payment connector",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_AuthorizePaymentIntent.html"
+    },
+    {
       "name": "BatchCreateMemoryRecords",
       "methodName": "toBatchCreateMemoryRecords",
       "description": "Grants permission to create one or more memory records",
@@ -331,6 +348,20 @@
       "description": "Grants permission to update one or more memory records",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_BatchUpdateMemoryRecords.html"
+    },
+    {
+      "name": "CancelPaymentIntent",
+      "methodName": "toCancelPaymentIntent",
+      "description": "Grants permission to cancel a payment intent",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_CancelPaymentIntent.html"
+    },
+    {
+      "name": "CapturePaymentIntent",
+      "methodName": "toCapturePaymentIntent",
+      "description": "Grants permission to capture the authorized funds of a payment intent",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_CapturePaymentIntent.html"
     },
     {
       "name": "CompleteResourceTokenAuth",
@@ -411,6 +442,13 @@
         "ifAwsRequestTag",
         "ifAwsTagKeys"
       ]
+    },
+    {
+      "name": "CreateBuyerApprovalUrl",
+      "methodName": "toCreateBuyerApprovalUrl",
+      "description": "Grants permission to create a URL that collects buyer approval of a payment intent",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_CreateBuyerApprovalUrl.html"
     },
     {
       "name": "CreateCapacityProvider",
@@ -589,7 +627,14 @@
       "methodName": "toCreatePaymentInstrument",
       "description": "Grants permission to create a new payment instrument",
       "accessLevel": "Write",
-      "url": "https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_CreatePaymentInstrument.html"
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_CreatePaymentInstrument.html"
+    },
+    {
+      "name": "CreatePaymentIntent",
+      "methodName": "toCreatePaymentIntent",
+      "description": "Grants permission to create a payment intent",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_CreatePaymentIntent.html"
     },
     {
       "name": "CreatePaymentManager",
@@ -608,7 +653,7 @@
       "methodName": "toCreatePaymentSession",
       "description": "Grants permission to create a new payment session",
       "accessLevel": "Write",
-      "url": "https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_CreatePaymentSession.html"
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_CreatePaymentSession.html"
     },
     {
       "name": "CreatePolicy",
@@ -857,7 +902,7 @@
       "methodName": "toDeletePaymentInstrument",
       "description": "Grants permission to delete a payment instrument",
       "accessLevel": "Write",
-      "url": "https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_DeletePaymentInstrument.html"
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_DeletePaymentInstrument.html"
     },
     {
       "name": "DeletePaymentManager",
@@ -871,7 +916,7 @@
       "methodName": "toDeletePaymentSession",
       "description": "Grants permission to delete a payment session",
       "accessLevel": "Write",
-      "url": "https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_DeletePaymentSession.html"
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_DeletePaymentSession.html"
     },
     {
       "name": "DeletePolicy",
@@ -1165,14 +1210,21 @@
       "methodName": "toGetPaymentInstrument",
       "description": "Grants permission to retrieve details of a payment instrument",
       "accessLevel": "Read",
-      "url": "https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_GetPaymentInstrument.html"
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetPaymentInstrument.html"
     },
     {
       "name": "GetPaymentInstrumentBalance",
       "methodName": "toGetPaymentInstrumentBalance",
       "description": "Grants permission to retrieve the balance of a payment instrument",
       "accessLevel": "Read",
-      "url": "https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_GetPaymentInstrumentBalance.html"
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetPaymentInstrumentBalance.html"
+    },
+    {
+      "name": "GetPaymentIntent",
+      "methodName": "toGetPaymentIntent",
+      "description": "Grants permission to retrieve details of a payment intent",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetPaymentIntent.html"
     },
     {
       "name": "GetPaymentManager",
@@ -1186,7 +1238,7 @@
       "methodName": "toGetPaymentSession",
       "description": "Grants permission to retrieve details of a payment session",
       "accessLevel": "Read",
-      "url": "https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_GetPaymentSession.html"
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetPaymentSession.html"
     },
     {
       "name": "GetPolicy",
@@ -1270,7 +1322,7 @@
       "methodName": "toGetResourcePaymentToken",
       "description": "Grants permission to retrieve a payment authentication token associated with a Payment Credential Provider",
       "accessLevel": "Read",
-      "url": "https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_GetResourcePaymentToken.html"
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetResourcePaymentToken.html"
     },
     {
       "name": "GetResourcePolicy",
@@ -1320,6 +1372,13 @@
       "description": "Grants permission to ingest content to generate long-term memory records",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_IngestData.html"
+    },
+    {
+      "name": "InitiatePaymentIntent",
+      "methodName": "toInitiatePaymentIntent",
+      "description": "Grants permission to initiate an approved payment intent with its payment connector",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_InitiatePaymentIntent.html"
     },
     {
       "name": "InvokeAgentRuntime",
@@ -1662,7 +1721,7 @@
       "methodName": "toListPaymentInstruments",
       "description": "Grants permission to list payment instruments",
       "accessLevel": "List",
-      "url": "https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_ListPaymentInstruments.html"
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_ListPaymentInstruments.html"
     },
     {
       "name": "ListPaymentManagers",
@@ -1676,7 +1735,7 @@
       "methodName": "toListPaymentSessions",
       "description": "Grants permission to list payment sessions",
       "accessLevel": "List",
-      "url": "https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_ListPaymentSessions.html"
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_ListPaymentSessions.html"
     },
     {
       "name": "ListPolicies",
@@ -1774,7 +1833,7 @@
       "methodName": "toProcessPayment",
       "description": "Grants permission to process a payment transaction",
       "accessLevel": "Write",
-      "url": "https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_ProcessPayment.html"
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_ProcessPayment.html"
     },
     {
       "name": "PutResourcePolicy",
@@ -1796,6 +1855,13 @@
       "description": "Grants permission to retrieve memory records through sematic query",
       "accessLevel": "List",
       "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_RetrieveMemoryRecords.html"
+    },
+    {
+      "name": "RotatePaymentConnectorCredentials",
+      "methodName": "toRotatePaymentConnectorCredentials",
+      "description": "Grants permission to rotate the service-managed credentials of a payment connector",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_RotatePaymentConnectorCredentials.html"
     },
     {
       "name": "SaveBrowserSessionProfile",
@@ -2232,10 +2298,24 @@
       "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/welcome.html"
     },
     {
+      "name": "QuarantineAgentRuntime",
+      "methodName": "toQuarantineAgentRuntime",
+      "description": "Grants permission to quarantine an agent runtime",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/welcome.html"
+    },
+    {
       "name": "SynchronizeGatewayTargets",
       "methodName": "toSynchronizeGatewayTargets",
       "description": "Grants permission to enable search on gateways",
       "accessLevel": "Permissions management, Write",
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/welcome.html"
+    },
+    {
+      "name": "UnquarantineAgentRuntime",
+      "methodName": "toUnquarantineAgentRuntime",
+      "description": "Grants permission to lift the quarantine of an agent runtime",
+      "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/welcome.html"
     },
     {
@@ -3471,13 +3551,17 @@
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-globally-available",
       "relatedActionMethods": [
         "toAddDatasetExamples",
+        "toAuthorizePaymentIntent",
         "toBatchCreateMemoryRecords",
         "toBatchDeleteMemoryRecords",
         "toBatchPutGatewayRateLimits",
         "toBatchUpdateMemoryRecords",
+        "toCancelPaymentIntent",
+        "toCapturePaymentIntent",
         "toCompleteResourceTokenAuth",
         "toCreateAgentRuntimeEndpoint",
         "toCreateApiKeyCredentialProvider",
+        "toCreateBuyerApprovalUrl",
         "toCreateCapacityProvider",
         "toCreateConsentPortal",
         "toCreateDataset",
@@ -3493,6 +3577,7 @@
         "toCreatePaymentConnector",
         "toCreatePaymentCredentialProvider",
         "toCreatePaymentInstrument",
+        "toCreatePaymentIntent",
         "toCreatePaymentSession",
         "toCreatePolicy",
         "toCreateWorkloadIdentity",
@@ -3567,6 +3652,7 @@
         "toGetPaymentCredentialProvider",
         "toGetPaymentInstrument",
         "toGetPaymentInstrumentBalance",
+        "toGetPaymentIntent",
         "toGetPaymentManager",
         "toGetPaymentSession",
         "toGetPolicy",
@@ -3586,6 +3672,7 @@
         "toGetWorkloadAccessTokenForUserId",
         "toGetWorkloadIdentity",
         "toIngestData",
+        "toInitiatePaymentIntent",
         "toInvokeAgentRuntime",
         "toInvokeAgentRuntimeCommand",
         "toInvokeAgentRuntimeCommandShell",
@@ -3624,6 +3711,7 @@
         "toPutResourcePolicy",
         "toResetTokenVaultKeyMaterial",
         "toRetrieveMemoryRecords",
+        "toRotatePaymentConnectorCredentials",
         "toSaveBrowserSessionProfile",
         "toSetTokenVaultCMK",
         "toStartBrowserSession",
@@ -3673,7 +3761,9 @@
         "toPartiallyAuthorizeActions",
         "toPassCapacityProvider",
         "toPutSystemLogEvents",
+        "toQuarantineAgentRuntime",
         "toSynchronizeGatewayTargets",
+        "toUnquarantineAgentRuntime",
         "toUpdateMemoryRecordExpirySpecification"
       ],
       "relatedResourceTypes": [
@@ -3829,7 +3919,7 @@
     {
       "key": "bedrock-agentcore:DiscoveryUrl",
       "methodName": "ifDiscoveryUrl",
-      "description": "Filters access by the authorizerConfiguration.customJWTAuthorizer.discoveryUrl attribute of a Gateway",
+      "description": "Filters access by the authorizerConfiguration.customJWTAuthorizer.discoveryUrl attribute of a Gateway or a Payment Manager",
       "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/#condition-keys-discoveryUrl",
       "relatedActionMethods": [
         "toCreatePaymentManager",

@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "filename": "elasticfilesystem-endpoint",
+  "className": "ElasticfilesystemEndpoint",
+  "name": "elasticfilesystem-endpoint",
+  "servicePrefix": "elasticfilesystem-endpoint",
+  "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_elasticfilesystem-endpoint.html",
+  "accessLevelList": {
+    "Read": [
+      "ClientMount"
+    ],
+    "Write": [
+      "ClientRootAccess",
+      "ClientWrite"
+    ]
+  },
+  "actions": [
+    {
+      "name": "ClientMount",
+      "methodName": "toClientMount",
+      "description": "Grants permission to allow an NFS client read-access to a file system using an endpoint",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/efs/latest/ug/iam-access-control-nfs-efs.html"
+    },
+    {
+      "name": "ClientRootAccess",
+      "methodName": "toClientRootAccess",
+      "description": "Grants permission to allow an NFS client root-access to a file system using an endpoint",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/efs/latest/ug/iam-access-control-nfs-efs.html"
+    },
+    {
+      "name": "ClientWrite",
+      "methodName": "toClientWrite",
+      "description": "Grants permission to allow an NFS client write-access to a file system using an endpoint",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/efs/latest/ug/iam-access-control-nfs-efs.html"
+    }
+  ],
+  "resources": [
+    {
+      "name": "access-point",
+      "methodName": "onAccessPoint",
+      "url": "https://docs.aws.amazon.com/efs/latest/ug/efs-access-points.html",
+      "arn": "arn:${Partition}:elasticfilesystem:${Region}:${Account}:access-point/${AccessPointId}",
+      "placeholders": [
+        {
+          "placeholder": "AccessPointId",
+          "name": "accessPointId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "file-system",
+      "methodName": "onFileSystem",
+      "url": "https://docs.aws.amazon.com/efs/latest/ug/creating-using-create-fs.html",
+      "arn": "arn:${Partition}:elasticfilesystem:${Region}:${Account}:file-system/${FileSystemId}",
+      "placeholders": [
+        {
+          "placeholder": "FileSystemId",
+          "name": "fileSystemId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "key": "aws:ResourceTag/${TagKey}",
+      "methodName": "ifAwsResourceTag",
+      "description": "Filters access by a tag key and value pair of a resource",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag",
+      "relatedActionMethods": [
+        "toClientMount",
+        "toClientRootAccess",
+        "toClientWrite"
+      ],
+      "relatedResourceTypes": [
+        "access-point",
+        "file-system"
+      ],
+      "keyLiteral": "aws:ResourceTag/",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "keyParam": "tagKey",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "elasticfilesystem:AccessPointArn",
+      "methodName": "ifElasticfilesystemAccessPointArn",
+      "description": "Filters access by the ARN of the access point used to mount the file system",
+      "url": "https://docs.aws.amazon.com/efs/latest/ug/efs-access-points.html",
+      "relatedActionMethods": [
+        "toClientMount",
+        "toClientRootAccess",
+        "toClientWrite"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "elasticfilesystem:AccessPointArn",
+      "valueKind": "arn",
+      "defaultOperator": "ArnLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_ARN"
+    },
+    {
+      "key": "elasticfilesystem:AccessedViaMountTarget",
+      "methodName": "ifElasticfilesystemAccessedViaMountTarget",
+      "description": "Filters access by whether the file system is accessed via mount targets",
+      "url": "https://docs.aws.amazon.com/efs/latest/ug/iam-access-control-nfs-efs.html#efs-condition-keys-for-nfs",
+      "relatedActionMethods": [
+        "toClientMount",
+        "toClientRootAccess",
+        "toClientWrite"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "elasticfilesystem:AccessedViaMountTarget",
+      "valueKind": "boolean",
+      "defaultOperator": "Bool"
+    },
+    {
+      "key": "elasticfilesystem:AccessedViaRegionalEndpoint",
+      "methodName": "ifElasticfilesystemAccessedViaRegionalEndpoint",
+      "description": "Filters access by whether the file system is accessed via an endpoint",
+      "url": "https://docs.aws.amazon.com/efs/latest/ug/iam-access-control-nfs-efs.html#efs-condition-keys-for-nfs",
+      "relatedActionMethods": [
+        "toClientMount",
+        "toClientRootAccess",
+        "toClientWrite"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "elasticfilesystem:AccessedViaRegionalEndpoint",
+      "valueKind": "boolean",
+      "defaultOperator": "Bool"
+    }
+  ]
+}

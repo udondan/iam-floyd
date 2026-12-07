@@ -7,6 +7,7 @@
   "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds.html",
   "accessLevelList": {
     "Write": [
+      "AddDBClusterToDBClusterGroup",
       "AddRoleToDBCluster",
       "AddRoleToDBInstance",
       "AddSourceIdentifierToSubscription",
@@ -22,10 +23,13 @@
       "CopyDBSnapshot",
       "CopyOptionGroup",
       "CreateBlueGreenDeployment",
+      "CreateBranch",
       "CreateCustomDBEngineVersion",
       "CreateDBCapacityReservation",
       "CreateDBCluster",
       "CreateDBClusterEndpoint",
+      "CreateDBClusterGroup",
+      "CreateDBClusterGroupSnapshot",
       "CreateDBClusterParameterGroup",
       "CreateDBClusterSnapshot",
       "CreateDBInstance",
@@ -37,16 +41,21 @@
       "CreateDBShardGroup",
       "CreateDBSnapshot",
       "CreateDBSubnetGroup",
+      "CreateDataGroup",
       "CreateEventSubscription",
       "CreateGlobalCluster",
       "CreateIntegration",
       "CreateOptionGroup",
       "CreateTenantDatabase",
       "DeleteBlueGreenDeployment",
+      "DeleteBranch",
       "DeleteCustomDBEngineVersion",
       "DeleteDBCluster",
       "DeleteDBClusterAutomatedBackup",
       "DeleteDBClusterEndpoint",
+      "DeleteDBClusterGroup",
+      "DeleteDBClusterGroupAutomatedBackup",
+      "DeleteDBClusterGroupSnapshot",
       "DeleteDBClusterParameterGroup",
       "DeleteDBClusterSnapshot",
       "DeleteDBInstance",
@@ -58,6 +67,7 @@
       "DeleteDBShardGroup",
       "DeleteDBSnapshot",
       "DeleteDBSubnetGroup",
+      "DeleteDataGroup",
       "DeleteEventSubscription",
       "DeleteGlobalCluster",
       "DeleteIntegration",
@@ -75,6 +85,7 @@
       "ModifyDBCapacityReservation",
       "ModifyDBCluster",
       "ModifyDBClusterEndpoint",
+      "ModifyDBClusterGroup",
       "ModifyDBClusterParameterGroup",
       "ModifyDBClusterSnapshotAttribute",
       "ModifyDBInstance",
@@ -87,11 +98,13 @@
       "ModifyDBSnapshot",
       "ModifyDBSnapshotAttribute",
       "ModifyDBSubnetGroup",
+      "ModifyDataGroup",
       "ModifyEventSubscription",
       "ModifyGlobalCluster",
       "ModifyIntegration",
       "ModifyOptionGroup",
       "ModifyTenantDatabase",
+      "MoveDataGroup",
       "PromoteReadReplica",
       "PromoteReadReplicaDBCluster",
       "PurchaseReservedDBInstancesOffering",
@@ -99,6 +112,7 @@
       "RebootDBInstance",
       "RebootDBShardGroup",
       "RegisterDBProxyTargets",
+      "RemoveDBClusterFromDBClusterGroup",
       "RemoveFromGlobalCluster",
       "RemoveRoleFromDBCluster",
       "RemoveRoleFromDBInstance",
@@ -108,10 +122,13 @@
       "ResetDBParameterGroup",
       "RestoreDBClusterFromS3",
       "RestoreDBClusterFromSnapshot",
+      "RestoreDBClusterGroupFromSnapshot",
+      "RestoreDBClusterGroupToPointInTime",
       "RestoreDBClusterToPointInTime",
       "RestoreDBInstanceFromDBSnapshot",
       "RestoreDBInstanceFromS3",
       "RestoreDBInstanceToPointInTime",
+      "ResyncIntegration",
       "RevokeDBSecurityGroupIngress",
       "StartActivityStream",
       "StartDBCluster",
@@ -125,17 +142,22 @@
       "SwitchoverBlueGreenDeployment",
       "SwitchoverGlobalCluster",
       "SwitchoverReadReplica",
+      "AddTagsToDataGroup",
       "CopyCustomDBEngineVersion",
+      "CreateDBClusterGroupAutomatedBackup",
       "CrossRegionCommunication",
       "DisableInternetAccessGateway",
       "DisableVpcNetworking",
       "EnableInternetAccessGateway",
       "EnableVpcNetworking",
-      "ModifyRecommendation"
+      "ModifyRecommendation",
+      "RemoveTagsFromDataGroup"
     ],
     "Tagging": [
       "AddTagsToResource",
-      "RemoveTagsFromResource"
+      "RemoveTagsFromResource",
+      "AddTagsToDataGroup",
+      "RemoveTagsFromDataGroup"
     ],
     "Permissions management": [
       "AuthorizeDBSecurityGroupIngress"
@@ -143,14 +165,20 @@
     "List": [
       "DescribeAccountAttributes",
       "DescribeBlueGreenDeployments",
+      "DescribeBranches",
       "DescribeCertificates",
       "DescribeDBCapacityReservations",
       "DescribeDBClusterAutomatedBackups",
       "DescribeDBClusterBacktracks",
       "DescribeDBClusterEndpoints",
+      "DescribeDBClusterGroupAutomatedBackupMembers",
+      "DescribeDBClusterGroupAutomatedBackups",
+      "DescribeDBClusterGroupSnapshots",
+      "DescribeDBClusterGroups",
       "DescribeDBClusterParameterGroups",
       "DescribeDBClusterParameters",
       "DescribeDBClusterSnapshotAttributes",
+      "DescribeDBClusterSnapshotDataGroups",
       "DescribeDBClusterSnapshots",
       "DescribeDBClusters",
       "DescribeDBEngineVersions",
@@ -171,6 +199,8 @@
       "DescribeDBSnapshotTenantDatabases",
       "DescribeDBSnapshots",
       "DescribeDBSubnetGroups",
+      "DescribeDataGroupRestoreWindows",
+      "DescribeDataGroups",
       "DescribeEngineDefaultClusterParameters",
       "DescribeEngineDefaultParameters",
       "DescribeEventCategories",
@@ -199,6 +229,13 @@
     ]
   },
   "actions": [
+    {
+      "name": "AddDBClusterToDBClusterGroup",
+      "methodName": "toAddDBClusterToDBClusterGroup",
+      "description": "Grants permission to add an Aurora DB cluster to a DB cluster group",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_AddDBClusterToDBClusterGroup.html"
+    },
     {
       "name": "AddRoleToDBCluster",
       "methodName": "toAddRoleToDBCluster",
@@ -305,6 +342,13 @@
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateBlueGreenDeployment.html"
     },
     {
+      "name": "CreateBranch",
+      "methodName": "toCreateBranch",
+      "description": "Grants permission to create an Aurora branch from a DB cluster or from another branch",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateBranch.html"
+    },
+    {
       "name": "CreateCustomDBEngineVersion",
       "methodName": "toCreateCustomDBEngineVersion",
       "description": "Grants permission to create a custom engine version",
@@ -331,6 +375,20 @@
       "description": "Grants permission to create a new custom endpoint and associates it with an Amazon Aurora DB cluster or Amazon DocumentDB cluster",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBClusterEndpoint.html"
+    },
+    {
+      "name": "CreateDBClusterGroup",
+      "methodName": "toCreateDBClusterGroup",
+      "description": "Grants permission to create a DB cluster group",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBClusterGroup.html"
+    },
+    {
+      "name": "CreateDBClusterGroupSnapshot",
+      "methodName": "toCreateDBClusterGroupSnapshot",
+      "description": "Grants permission to create a snapshot of a DB cluster group",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBClusterGroupSnapshot.html"
     },
     {
       "name": "CreateDBClusterParameterGroup",
@@ -414,6 +472,13 @@
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBSubnetGroup.html"
     },
     {
+      "name": "CreateDataGroup",
+      "methodName": "toCreateDataGroup",
+      "description": "Grants permission to create a data group in a DB cluster",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDataGroup.html"
+    },
+    {
       "name": "CreateEventSubscription",
       "methodName": "toCreateEventSubscription",
       "description": "Grants permission to create an RDS event notification subscription",
@@ -456,6 +521,13 @@
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DeleteBlueGreenDeployment.html"
     },
     {
+      "name": "DeleteBranch",
+      "methodName": "toDeleteBranch",
+      "description": "Grants permission to delete an Aurora branch",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DeleteBranch.html"
+    },
+    {
       "name": "DeleteCustomDBEngineVersion",
       "methodName": "toDeleteCustomDBEngineVersion",
       "description": "Grants permission to delete an existing custom engine version",
@@ -482,6 +554,27 @@
       "description": "Grants permission to delete a custom endpoint and removes it from an Amazon Aurora DB cluster or Amazon DocumentDB cluster",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DeleteDBClusterEndpoint.html"
+    },
+    {
+      "name": "DeleteDBClusterGroup",
+      "methodName": "toDeleteDBClusterGroup",
+      "description": "Grants permission to delete a DB cluster group",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DeleteDBClusterGroup.html"
+    },
+    {
+      "name": "DeleteDBClusterGroupAutomatedBackup",
+      "methodName": "toDeleteDBClusterGroupAutomatedBackup",
+      "description": "Grants permission to delete the automated backup of a DB cluster group",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DeleteDBClusterGroupAutomatedBackup.html"
+    },
+    {
+      "name": "DeleteDBClusterGroupSnapshot",
+      "methodName": "toDeleteDBClusterGroupSnapshot",
+      "description": "Grants permission to delete a DB cluster group snapshot",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DeleteDBClusterGroupSnapshot.html"
     },
     {
       "name": "DeleteDBClusterParameterGroup",
@@ -561,6 +654,13 @@
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DeleteDBSubnetGroup.html"
     },
     {
+      "name": "DeleteDataGroup",
+      "methodName": "toDeleteDataGroup",
+      "description": "Grants permission to delete a data group",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DeleteDataGroup.html"
+    },
+    {
       "name": "DeleteEventSubscription",
       "methodName": "toDeleteEventSubscription",
       "description": "Grants permission to delete an RDS event notification subscription",
@@ -617,6 +717,13 @@
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeBlueGreenDeployments.html"
     },
     {
+      "name": "DescribeBranches",
+      "methodName": "toDescribeBranches",
+      "description": "Grants permission to return information about Aurora branches",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeBranches.html"
+    },
+    {
       "name": "DescribeCertificates",
       "methodName": "toDescribeCertificates",
       "description": "Grants permission to list the set of CA certificates provided by Amazon RDS for this AWS account",
@@ -652,6 +759,34 @@
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeDBClusterEndpoints.html"
     },
     {
+      "name": "DescribeDBClusterGroupAutomatedBackupMembers",
+      "methodName": "toDescribeDBClusterGroupAutomatedBackupMembers",
+      "description": "Grants permission to return information about the member DB cluster automated backups of DB cluster group automated backups",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeDBClusterGroupAutomatedBackupMembers.html"
+    },
+    {
+      "name": "DescribeDBClusterGroupAutomatedBackups",
+      "methodName": "toDescribeDBClusterGroupAutomatedBackups",
+      "description": "Grants permission to return information about automated backups for current and deleted DB cluster groups",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeDBClusterGroupAutomatedBackups.html"
+    },
+    {
+      "name": "DescribeDBClusterGroupSnapshots",
+      "methodName": "toDescribeDBClusterGroupSnapshots",
+      "description": "Grants permission to return information about DB cluster group snapshots",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeDBClusterGroupSnapshots.html"
+    },
+    {
+      "name": "DescribeDBClusterGroups",
+      "methodName": "toDescribeDBClusterGroups",
+      "description": "Grants permission to return information about DB cluster groups",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeDBClusterGroups.html"
+    },
+    {
       "name": "DescribeDBClusterParameterGroups",
       "methodName": "toDescribeDBClusterParameterGroups",
       "description": "Grants permission to return a list of DBClusterParameterGroup descriptions",
@@ -671,6 +806,13 @@
       "description": "Grants permission to return a list of DB cluster snapshot attribute names and values for a manual DB cluster snapshot",
       "accessLevel": "List",
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeDBClusterSnapshotAttributes.html"
+    },
+    {
+      "name": "DescribeDBClusterSnapshotDataGroups",
+      "methodName": "toDescribeDBClusterSnapshotDataGroups",
+      "description": "Grants permission to list the data groups contained in a DB cluster snapshot",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeDBClusterSnapshotDataGroups.html"
     },
     {
       "name": "DescribeDBClusterSnapshots",
@@ -811,6 +953,20 @@
       "description": "Grants permission to return a list of DBSubnetGroup descriptions",
       "accessLevel": "List",
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeDBSubnetGroups.html"
+    },
+    {
+      "name": "DescribeDataGroupRestoreWindows",
+      "methodName": "toDescribeDataGroupRestoreWindows",
+      "description": "Grants permission to list restore windows for a data group",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeDataGroupRestoreWindows.html"
+    },
+    {
+      "name": "DescribeDataGroups",
+      "methodName": "toDescribeDataGroups",
+      "description": "Grants permission to list data groups",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeDataGroups.html"
     },
     {
       "name": "DescribeEngineDefaultClusterParameters",
@@ -1030,6 +1186,13 @@
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_ModifyDBClusterEndpoint.html"
     },
     {
+      "name": "ModifyDBClusterGroup",
+      "methodName": "toModifyDBClusterGroup",
+      "description": "Grants permission to modify the settings of a DB cluster group",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_ModifyDBClusterGroup.html"
+    },
+    {
       "name": "ModifyDBClusterParameterGroup",
       "methodName": "toModifyDBClusterParameterGroup",
       "description": "Grants permission to modify the parameters of a DB cluster parameter group",
@@ -1114,6 +1277,13 @@
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_ModifyDBSubnetGroup.html"
     },
     {
+      "name": "ModifyDataGroup",
+      "methodName": "toModifyDataGroup",
+      "description": "Grants permission to modify a data group",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_ModifyDataGroup.html"
+    },
+    {
       "name": "ModifyEventSubscription",
       "methodName": "toModifyEventSubscription",
       "description": "Grants permission to modify an existing RDS event notification subscription",
@@ -1147,6 +1317,13 @@
       "description": "Grants permission to modify a tenant database",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_ModifyTenantDatabase.html"
+    },
+    {
+      "name": "MoveDataGroup",
+      "methodName": "toMoveDataGroup",
+      "description": "Grants permission to move a data group to another DB cluster",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_MoveDataGroup.html"
     },
     {
       "name": "PromoteReadReplica",
@@ -1196,6 +1373,13 @@
       "description": "Grants permission to add targets to a database proxy target group",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_RegisterDBProxyTargets.html"
+    },
+    {
+      "name": "RemoveDBClusterFromDBClusterGroup",
+      "methodName": "toRemoveDBClusterFromDBClusterGroup",
+      "description": "Grants permission to remove an Aurora DB cluster from a DB cluster group",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_RemoveDBClusterFromDBClusterGroup.html"
     },
     {
       "name": "RemoveFromGlobalCluster",
@@ -1261,6 +1445,20 @@
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_RestoreDBClusterFromSnapshot.html"
     },
     {
+      "name": "RestoreDBClusterGroupFromSnapshot",
+      "methodName": "toRestoreDBClusterGroupFromSnapshot",
+      "description": "Grants permission to create a DB cluster group from a DB cluster group snapshot",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_RestoreDBClusterGroupFromSnapshot.html"
+    },
+    {
+      "name": "RestoreDBClusterGroupToPointInTime",
+      "methodName": "toRestoreDBClusterGroupToPointInTime",
+      "description": "Grants permission to restore a DB cluster group to a point in time",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_RestoreDBClusterGroupToPointInTime.html"
+    },
+    {
       "name": "RestoreDBClusterToPointInTime",
       "methodName": "toRestoreDBClusterToPointInTime",
       "description": "Grants permission to restore a DB cluster to an arbitrary point in time",
@@ -1287,6 +1485,13 @@
       "description": "Grants permission to restore a DB instance to an arbitrary point in time",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_RestoreDBInstanceToPointInTime.html"
+    },
+    {
+      "name": "ResyncIntegration",
+      "methodName": "toResyncIntegration",
+      "description": "Grants permission to resynchronize the data in an integration",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_ResyncIntegration.html"
     },
     {
       "name": "RevokeDBSecurityGroupIngress",
@@ -1380,9 +1585,23 @@
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_SwitchoverReadReplica.html"
     },
     {
+      "name": "AddTagsToDataGroup",
+      "methodName": "toAddTagsToDataGroup",
+      "description": "Grants permission to add tags to a data group",
+      "accessLevel": "Tagging, Write",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-data-groups.html"
+    },
+    {
       "name": "CopyCustomDBEngineVersion",
       "methodName": "toCopyCustomDBEngineVersion",
       "description": "Grants permission to copy a custom engine version",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonrds.html"
+    },
+    {
+      "name": "CreateDBClusterGroupAutomatedBackup",
+      "methodName": "toCreateDBClusterGroupAutomatedBackup",
+      "description": "Grants permission to create the automated backup of a DB cluster group when the DB cluster group is created or restored",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonrds.html"
     },
@@ -1448,6 +1667,13 @@
       "description": "Grants permission to modify recommendation",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/USER_Recommendations.html"
+    },
+    {
+      "name": "RemoveTagsFromDataGroup",
+      "methodName": "toRemoveTagsFromDataGroup",
+      "description": "Grants permission to remove tags from a data group",
+      "accessLevel": "Tagging, Write",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-data-groups.html"
     }
   ],
   "resources": [
@@ -1460,6 +1686,42 @@
         {
           "placeholder": "DbInstanceAutomatedBackupId",
           "name": "dbInstanceAutomatedBackupId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "branch",
+      "methodName": "onBranch",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-branching.html",
+      "arn": "arn:${Partition}:rds:${Region}:${Account}:branch:${DbClusterResourceId}/${BranchResourceId}",
+      "placeholders": [
+        {
+          "placeholder": "DbClusterResourceId",
+          "name": "dbClusterResourceId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "BranchResourceId",
+          "name": "branchResourceId",
           "kind": "required"
         },
         {
@@ -1618,6 +1880,99 @@
       ]
     },
     {
+      "name": "cluster-group",
+      "methodName": "onClusterGroup",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Aurora.html",
+      "arn": "arn:${Partition}:rds:${Region}:${Account}:cluster-group:${DbClusterGroupResourceId}",
+      "placeholders": [
+        {
+          "placeholder": "DbClusterGroupResourceId",
+          "name": "dbClusterGroupResourceId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "cluster-group-auto-backup",
+      "methodName": "onClusterGroupAutoBackup",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Aurora.html",
+      "arn": "arn:${Partition}:rds:${Region}:${Account}:cluster-group-auto-backup:${DbClusterGroupAutomatedBackupId}",
+      "placeholders": [
+        {
+          "placeholder": "DbClusterGroupAutomatedBackupId",
+          "name": "dbClusterGroupAutomatedBackupId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "cluster-group-snapshot",
+      "methodName": "onClusterGroupSnapshot",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Aurora.html",
+      "arn": "arn:${Partition}:rds:${Region}:${Account}:cluster-group-snapshot:${DbClusterGroupSnapshotResourceId}",
+      "placeholders": [
+        {
+          "placeholder": "DbClusterGroupSnapshotResourceId",
+          "name": "dbClusterGroupSnapshotResourceId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
       "name": "cluster-pg",
       "methodName": "onClusterPg",
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_WorkingWithParamGroups.html",
@@ -1686,6 +2041,35 @@
         "property": "clusterSnapshotRef",
         "arn": "dbClusterSnapshotArn"
       }
+    },
+    {
+      "name": "data-group",
+      "methodName": "onDataGroup",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-data-groups.html",
+      "arn": "arn:${Partition}:rds:${Region}:${Account}:data-group:${DataGroupId}",
+      "placeholders": [
+        {
+          "placeholder": "DataGroupId",
+          "name": "dataGroupId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": []
     },
     {
       "name": "db",
@@ -2288,10 +2672,13 @@
         "toCopyDBSnapshot",
         "toCopyOptionGroup",
         "toCreateBlueGreenDeployment",
+        "toCreateBranch",
         "toCreateCustomDBEngineVersion",
         "toCreateDBCapacityReservation",
         "toCreateDBCluster",
         "toCreateDBClusterEndpoint",
+        "toCreateDBClusterGroup",
+        "toCreateDBClusterGroupSnapshot",
         "toCreateDBClusterParameterGroup",
         "toCreateDBClusterSnapshot",
         "toCreateDBInstance",
@@ -2303,6 +2690,7 @@
         "toCreateDBShardGroup",
         "toCreateDBSnapshot",
         "toCreateDBSubnetGroup",
+        "toCreateDataGroup",
         "toCreateEventSubscription",
         "toCreateGlobalCluster",
         "toCreateIntegration",
@@ -2312,6 +2700,8 @@
         "toRemoveTagsFromResource",
         "toRestoreDBClusterFromS3",
         "toRestoreDBClusterFromSnapshot",
+        "toRestoreDBClusterGroupFromSnapshot",
+        "toRestoreDBClusterGroupToPointInTime",
         "toRestoreDBClusterToPointInTime",
         "toRestoreDBInstanceFromDBSnapshot",
         "toRestoreDBInstanceFromS3",
@@ -2334,6 +2724,7 @@
       "description": "Filters access by the set of tag key-value pairs attached to the resource",
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag",
       "relatedActionMethods": [
+        "toAddDBClusterToDBClusterGroup",
         "toAddRoleToDBCluster",
         "toAddRoleToDBInstance",
         "toAddSourceIdentifierToSubscription",
@@ -2348,10 +2739,13 @@
         "toCopyDBSnapshot",
         "toCopyOptionGroup",
         "toCreateBlueGreenDeployment",
+        "toCreateBranch",
         "toCreateCustomDBEngineVersion",
         "toCreateDBCapacityReservation",
         "toCreateDBCluster",
         "toCreateDBClusterEndpoint",
+        "toCreateDBClusterGroup",
+        "toCreateDBClusterGroupSnapshot",
         "toCreateDBClusterParameterGroup",
         "toCreateDBClusterSnapshot",
         "toCreateDBInstance",
@@ -2362,16 +2756,21 @@
         "toCreateDBShardGroup",
         "toCreateDBSnapshot",
         "toCreateDBSubnetGroup",
+        "toCreateDataGroup",
         "toCreateEventSubscription",
         "toCreateGlobalCluster",
         "toCreateIntegration",
         "toCreateOptionGroup",
         "toCreateTenantDatabase",
         "toDeleteBlueGreenDeployment",
+        "toDeleteBranch",
         "toDeleteCustomDBEngineVersion",
         "toDeleteDBCluster",
         "toDeleteDBClusterAutomatedBackup",
         "toDeleteDBClusterEndpoint",
+        "toDeleteDBClusterGroup",
+        "toDeleteDBClusterGroupAutomatedBackup",
+        "toDeleteDBClusterGroupSnapshot",
         "toDeleteDBClusterParameterGroup",
         "toDeleteDBClusterSnapshot",
         "toDeleteDBInstance",
@@ -2383,6 +2782,7 @@
         "toDeleteDBShardGroup",
         "toDeleteDBSnapshot",
         "toDeleteDBSubnetGroup",
+        "toDeleteDataGroup",
         "toDeleteEventSubscription",
         "toDeleteGlobalCluster",
         "toDeleteIntegration",
@@ -2390,13 +2790,19 @@
         "toDeleteTenantDatabase",
         "toDeregisterDBProxyTargets",
         "toDescribeBlueGreenDeployments",
+        "toDescribeBranches",
         "toDescribeDBCapacityReservations",
         "toDescribeDBClusterAutomatedBackups",
         "toDescribeDBClusterBacktracks",
         "toDescribeDBClusterEndpoints",
+        "toDescribeDBClusterGroupAutomatedBackupMembers",
+        "toDescribeDBClusterGroupAutomatedBackups",
+        "toDescribeDBClusterGroupSnapshots",
+        "toDescribeDBClusterGroups",
         "toDescribeDBClusterParameterGroups",
         "toDescribeDBClusterParameters",
         "toDescribeDBClusterSnapshotAttributes",
+        "toDescribeDBClusterSnapshotDataGroups",
         "toDescribeDBClusterSnapshots",
         "toDescribeDBClusters",
         "toDescribeDBInstanceAutomatedBackups",
@@ -2414,6 +2820,8 @@
         "toDescribeDBSnapshotTenantDatabases",
         "toDescribeDBSnapshots",
         "toDescribeDBSubnetGroups",
+        "toDescribeDataGroupRestoreWindows",
+        "toDescribeDataGroups",
         "toDescribeEventSubscriptions",
         "toDescribeExportTasks",
         "toDescribeGlobalClusters",
@@ -2436,6 +2844,7 @@
         "toModifyDBCapacityReservation",
         "toModifyDBCluster",
         "toModifyDBClusterEndpoint",
+        "toModifyDBClusterGroup",
         "toModifyDBClusterParameterGroup",
         "toModifyDBClusterSnapshotAttribute",
         "toModifyDBInstance",
@@ -2447,11 +2856,13 @@
         "toModifyDBSnapshot",
         "toModifyDBSnapshotAttribute",
         "toModifyDBSubnetGroup",
+        "toModifyDataGroup",
         "toModifyEventSubscription",
         "toModifyGlobalCluster",
         "toModifyIntegration",
         "toModifyOptionGroup",
         "toModifyTenantDatabase",
+        "toMoveDataGroup",
         "toPromoteReadReplica",
         "toPromoteReadReplicaDBCluster",
         "toPurchaseReservedDBInstancesOffering",
@@ -2459,6 +2870,7 @@
         "toRebootDBInstance",
         "toRebootDBShardGroup",
         "toRegisterDBProxyTargets",
+        "toRemoveDBClusterFromDBClusterGroup",
         "toRemoveFromGlobalCluster",
         "toRemoveRoleFromDBCluster",
         "toRemoveRoleFromDBInstance",
@@ -2468,10 +2880,13 @@
         "toResetDBParameterGroup",
         "toRestoreDBClusterFromS3",
         "toRestoreDBClusterFromSnapshot",
+        "toRestoreDBClusterGroupFromSnapshot",
+        "toRestoreDBClusterGroupToPointInTime",
         "toRestoreDBClusterToPointInTime",
         "toRestoreDBInstanceFromDBSnapshot",
         "toRestoreDBInstanceFromS3",
         "toRestoreDBInstanceToPointInTime",
+        "toResyncIntegration",
         "toRevokeDBSecurityGroupIngress",
         "toStartActivityStream",
         "toStartDBCluster",
@@ -2486,6 +2901,7 @@
         "toSwitchoverGlobalCluster",
         "toSwitchoverReadReplica",
         "toCopyCustomDBEngineVersion",
+        "toCreateDBClusterGroupAutomatedBackup",
         "toCrossRegionCommunication",
         "toDisableInternetAccessGateway",
         "toDisableVpcNetworking",
@@ -2494,10 +2910,14 @@
       ],
       "relatedResourceTypes": [
         "auto-backup",
+        "branch",
         "cev",
         "cluster",
         "cluster-auto-backup",
         "cluster-endpoint",
+        "cluster-group",
+        "cluster-group-auto-backup",
+        "cluster-group-snapshot",
         "cluster-pg",
         "cluster-snapshot",
         "db",
@@ -2541,10 +2961,13 @@
         "toCopyDBSnapshot",
         "toCopyOptionGroup",
         "toCreateBlueGreenDeployment",
+        "toCreateBranch",
         "toCreateCustomDBEngineVersion",
         "toCreateDBCapacityReservation",
         "toCreateDBCluster",
         "toCreateDBClusterEndpoint",
+        "toCreateDBClusterGroup",
+        "toCreateDBClusterGroupSnapshot",
         "toCreateDBClusterParameterGroup",
         "toCreateDBClusterSnapshot",
         "toCreateDBInstance",
@@ -2556,6 +2979,7 @@
         "toCreateDBShardGroup",
         "toCreateDBSnapshot",
         "toCreateDBSubnetGroup",
+        "toCreateDataGroup",
         "toCreateEventSubscription",
         "toCreateGlobalCluster",
         "toCreateIntegration",
@@ -2565,6 +2989,8 @@
         "toRemoveTagsFromResource",
         "toRestoreDBClusterFromS3",
         "toRestoreDBClusterFromSnapshot",
+        "toRestoreDBClusterGroupFromSnapshot",
+        "toRestoreDBClusterGroupToPointInTime",
         "toRestoreDBClusterToPointInTime",
         "toRestoreDBInstanceFromDBSnapshot",
         "toRestoreDBInstanceFromS3",
@@ -2579,6 +3005,24 @@
         "string"
       ],
       "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "rds:BackupRetentionPeriod",
+      "methodName": "ifBackupRetentionPeriod",
+      "description": "Filters access by the number of days for which automated backups of the DB cluster group are retained. Evaluates to the BackupRetentionPeriod request parameter when it is specified. When it isn't specified, evaluates to 7 for CreateDBClusterGroup and to the current retention period of the DB cluster group for ModifyDBClusterGroup",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/security_iam_service-with-iam.html#UsingWithRDS.IAM.Conditions",
+      "relatedActionMethods": [
+        "toCreateDBClusterGroup",
+        "toModifyDBClusterGroup"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "BackupRetentionPeriod",
+      "valueKind": "numeric",
+      "defaultOperator": "NumericEquals",
+      "valueTypes": [
+        "number"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_Numeric"
     },
     {
       "key": "rds:BackupTarget",
@@ -2805,6 +3249,22 @@
       "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
     },
     {
+      "key": "rds:DeletionProtection",
+      "methodName": "ifDeletionProtection",
+      "description": "Filters access by whether deletion protection is enabled on the DB cluster group. Evaluates to the DeletionProtection request parameter when it is specified. When it isn't specified, evaluates to false for create and restore requests and to the current setting of the DB cluster group for ModifyDBClusterGroup",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/security_iam_service-with-iam.html#UsingWithRDS.IAM.Conditions",
+      "relatedActionMethods": [
+        "toCreateDBClusterGroup",
+        "toModifyDBClusterGroup",
+        "toRestoreDBClusterGroupFromSnapshot",
+        "toRestoreDBClusterGroupToPointInTime"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "DeletionProtection",
+      "valueKind": "boolean",
+      "defaultOperator": "Bool"
+    },
+    {
       "key": "rds:EndpointType",
       "methodName": "ifEndpointType",
       "description": "Filters access by the type of the endpoint. One of: READER, WRITER, CUSTOM",
@@ -2814,6 +3274,23 @@
       ],
       "relatedResourceTypes": [],
       "keyLiteral": "EndpointType",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "rds:EngineVersion",
+      "methodName": "ifEngineVersion",
+      "description": "Filters access by the target engine version specified in the EngineVersion request parameter of ModifyDBClusterGroup. The key isn't present when EngineVersion isn't specified",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/security_iam_service-with-iam.html#UsingWithRDS.IAM.Conditions",
+      "relatedActionMethods": [
+        "toModifyDBClusterGroup"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "EngineVersion",
       "valueKind": "string",
       "defaultOperator": "StringLike",
       "valueTypes": [
@@ -3260,6 +3737,7 @@
         "toDeleteDBCluster",
         "toDeleteDBClusterSnapshot",
         "toDescribeDBClusterSnapshotAttributes",
+        "toDescribeDBClusterSnapshotDataGroups",
         "toDescribeDBClusterSnapshots",
         "toDescribeExportTasks",
         "toListTagsForResource",
@@ -3288,26 +3766,34 @@
       "description": "Filters access by the tag attached to a DB cluster",
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/security_iam_service-with-iam.html#UsingWithRDS.IAM.Conditions",
       "relatedActionMethods": [
+        "toAddDBClusterToDBClusterGroup",
         "toAddRoleToDBCluster",
         "toAddTagsToResource",
         "toApplyPendingMaintenanceAction",
         "toBacktrackDBCluster",
         "toCreateBlueGreenDeployment",
+        "toCreateBranch",
         "toCreateDBCluster",
         "toCreateDBClusterEndpoint",
         "toCreateDBClusterSnapshot",
         "toCreateDBInstance",
         "toCreateDBInstanceReadReplica",
         "toCreateDBShardGroup",
+        "toCreateDataGroup",
         "toCreateGlobalCluster",
         "toCreateIntegration",
+        "toDeleteBranch",
         "toDeleteDBCluster",
+        "toDeleteDataGroup",
         "toDeregisterDBProxyTargets",
+        "toDescribeBranches",
         "toDescribeDBClusterAutomatedBackups",
         "toDescribeDBClusterBacktracks",
         "toDescribeDBClusterEndpoints",
         "toDescribeDBClusterSnapshots",
         "toDescribeDBClusters",
+        "toDescribeDataGroupRestoreWindows",
+        "toDescribeDataGroups",
         "toDescribeExportTasks",
         "toDescribePendingMaintenanceActions",
         "toDisableHttpEndpoint",
@@ -3317,8 +3803,11 @@
         "toListTagsForResource",
         "toModifyCurrentDBClusterCapacity",
         "toModifyDBCluster",
+        "toModifyDataGroup",
+        "toMoveDataGroup",
         "toPromoteReadReplicaDBCluster",
         "toRebootDBCluster",
+        "toRemoveDBClusterFromDBClusterGroup",
         "toRemoveFromGlobalCluster",
         "toRemoveRoleFromDBCluster",
         "toRemoveTagsFromResource",
@@ -3528,10 +4017,13 @@
         "toCopyDBSnapshot",
         "toCopyOptionGroup",
         "toCreateBlueGreenDeployment",
+        "toCreateBranch",
         "toCreateCustomDBEngineVersion",
         "toCreateDBCapacityReservation",
         "toCreateDBCluster",
         "toCreateDBClusterEndpoint",
+        "toCreateDBClusterGroup",
+        "toCreateDBClusterGroupSnapshot",
         "toCreateDBClusterParameterGroup",
         "toCreateDBClusterSnapshot",
         "toCreateDBInstance",
@@ -3541,6 +4033,7 @@
         "toCreateDBShardGroup",
         "toCreateDBSnapshot",
         "toCreateDBSubnetGroup",
+        "toCreateDataGroup",
         "toCreateEventSubscription",
         "toCreateGlobalCluster",
         "toCreateIntegration",
@@ -3550,6 +4043,8 @@
         "toRemoveTagsFromResource",
         "toRestoreDBClusterFromS3",
         "toRestoreDBClusterFromSnapshot",
+        "toRestoreDBClusterGroupFromSnapshot",
+        "toRestoreDBClusterGroupToPointInTime",
         "toRestoreDBClusterToPointInTime",
         "toRestoreDBInstanceFromDBSnapshot",
         "toRestoreDBInstanceFromS3",

@@ -31,6 +31,9 @@
       "CreateServiceSpecificCredential",
       "CreateUser",
       "CreateVirtualMFADevice",
+      "CreateWorkloadIdentityProvider",
+      "CreateWorkloadIdentityProviderOutboundSigner",
+      "CreateWorkloadIdentityTemplate",
       "DeactivateMFADevice",
       "DeleteAccessKey",
       "DeleteAccountAlias",
@@ -56,22 +59,33 @@
       "DeleteUserPermissionsBoundary",
       "DeleteUserPolicy",
       "DeleteVirtualMFADevice",
+      "DeleteWorkloadIdentityProvider",
+      "DeleteWorkloadIdentityProviderOutboundSigner",
+      "DeleteWorkloadIdentityProviderResourcePolicy",
+      "DeleteWorkloadIdentityTemplate",
+      "DeleteWorkloadIdentityTemplateAttestationPolicy",
       "DetachGroupPolicy",
       "DetachRolePolicy",
       "DetachUserPolicy",
+      "DisableOrganizationLevelResources",
       "DisableOrganizationsRootCredentialsManagement",
       "DisableOrganizationsRootSessions",
       "DisableOutboundWebIdentityFederation",
+      "DisableWorkloadIdentityProviderOutboundSigner",
       "EnableMFADevice",
+      "EnableOrganizationLevelResources",
       "EnableOrganizationsRootCredentialsManagement",
       "EnableOrganizationsRootSessions",
       "EnableOutboundWebIdentityFederation",
+      "EnableWorkloadIdentityProviderOutboundSigner",
       "PutAccountProperties",
       "PutGroupPolicy",
       "PutRolePermissionsBoundary",
       "PutRolePolicy",
       "PutUserPermissionsBoundary",
       "PutUserPolicy",
+      "PutWorkloadIdentityProviderResourcePolicy",
+      "PutWorkloadIdentityTemplateAttestationPolicy",
       "RejectDelegationRequest",
       "RemoveClientIDFromOpenIDConnectProvider",
       "RemoveRoleFromInstanceProfile",
@@ -90,6 +104,8 @@
       "TagSAMLProvider",
       "TagServerCertificate",
       "TagUser",
+      "TagWorkloadIdentityProvider",
+      "TagWorkloadIdentityTemplate",
       "UntagInstanceProfile",
       "UntagMFADevice",
       "UntagOpenIDConnectProvider",
@@ -98,6 +114,8 @@
       "UntagSAMLProvider",
       "UntagServerCertificate",
       "UntagUser",
+      "UntagWorkloadIdentityProvider",
+      "UntagWorkloadIdentityTemplate",
       "UpdateAccessKey",
       "UpdateAccountEmailAddress",
       "UpdateAccountName",
@@ -116,11 +134,15 @@
       "UpdateServiceSpecificCredential",
       "UpdateSigningCertificate",
       "UpdateUser",
+      "UpdateWorkloadIdentityProviderOutboundSigner",
       "UploadCloudFrontPublicKey",
       "UploadSSHPublicKey",
       "UploadServerCertificate",
       "UploadSigningCertificate",
-      "PassRole"
+      "AssociateWorkloadIdentityTemplate",
+      "DisassociateWorkloadIdentityTemplate",
+      "PassRole",
+      "PassWorkloadIdentityTemplate"
     ],
     "Permissions management": [
       "AttachGroupPolicy",
@@ -136,6 +158,8 @@
       "DeleteRolePolicy",
       "DeleteUserPermissionsBoundary",
       "DeleteUserPolicy",
+      "DeleteWorkloadIdentityProviderResourcePolicy",
+      "DeleteWorkloadIdentityTemplateAttestationPolicy",
       "DetachGroupPolicy",
       "DetachRolePolicy",
       "DetachUserPolicy",
@@ -144,6 +168,8 @@
       "PutRolePolicy",
       "PutUserPermissionsBoundary",
       "PutUserPolicy",
+      "PutWorkloadIdentityProviderResourcePolicy",
+      "PutWorkloadIdentityTemplateAttestationPolicy",
       "SetDefaultPolicyVersion",
       "UpdateAssumeRolePolicy"
     ],
@@ -185,6 +211,11 @@
       "GetServiceLinkedRoleDeletionStatus",
       "GetUser",
       "GetUserPolicy",
+      "GetWorkloadIdentityProvider",
+      "GetWorkloadIdentityProviderDeletionStatus",
+      "GetWorkloadIdentityProviderResourcePolicy",
+      "GetWorkloadIdentityTemplate",
+      "GetWorkloadIdentityTemplateAttestationPolicy",
       "SimulateCustomPolicy",
       "SimulatePrincipalPolicy"
     ],
@@ -228,7 +259,12 @@
       "ListUserPolicies",
       "ListUserTags",
       "ListUsers",
-      "ListVirtualMFADevices"
+      "ListVirtualMFADevices",
+      "ListWorkloadIdentityProviderOutboundSigners",
+      "ListWorkloadIdentityProviderTags",
+      "ListWorkloadIdentityProviders",
+      "ListWorkloadIdentityTemplateTags",
+      "ListWorkloadIdentityTemplates"
     ],
     "Tagging": [
       "TagInstanceProfile",
@@ -239,6 +275,8 @@
       "TagSAMLProvider",
       "TagServerCertificate",
       "TagUser",
+      "TagWorkloadIdentityProvider",
+      "TagWorkloadIdentityTemplate",
       "UntagInstanceProfile",
       "UntagMFADevice",
       "UntagOpenIDConnectProvider",
@@ -246,7 +284,9 @@
       "UntagRole",
       "UntagSAMLProvider",
       "UntagServerCertificate",
-      "UntagUser"
+      "UntagUser",
+      "UntagWorkloadIdentityProvider",
+      "UntagWorkloadIdentityTemplate"
     ]
   },
   "actions": [
@@ -417,6 +457,27 @@
       "description": "Grants permission to create a new virtual MFA device",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateVirtualMFADevice.html"
+    },
+    {
+      "name": "CreateWorkloadIdentityProvider",
+      "methodName": "toCreateWorkloadIdentityProvider",
+      "description": "Grants permission to create a workload identity provider",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProvider.html"
+    },
+    {
+      "name": "CreateWorkloadIdentityProviderOutboundSigner",
+      "methodName": "toCreateWorkloadIdentityProviderOutboundSigner",
+      "description": "Grants permission to create an outbound signer for a workload identity provider",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProviderOutboundSigner.html"
+    },
+    {
+      "name": "CreateWorkloadIdentityTemplate",
+      "methodName": "toCreateWorkloadIdentityTemplate",
+      "description": "Grants permission to create a workload identity template",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityTemplate.html"
     },
     {
       "name": "DeactivateMFADevice",
@@ -594,6 +655,41 @@
       "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteVirtualMFADevice.html"
     },
     {
+      "name": "DeleteWorkloadIdentityProvider",
+      "methodName": "toDeleteWorkloadIdentityProvider",
+      "description": "Grants permission to delete a workload identity provider",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProvider.html"
+    },
+    {
+      "name": "DeleteWorkloadIdentityProviderOutboundSigner",
+      "methodName": "toDeleteWorkloadIdentityProviderOutboundSigner",
+      "description": "Grants permission to delete an outbound signer from a workload identity provider",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProviderOutboundSigner.html"
+    },
+    {
+      "name": "DeleteWorkloadIdentityProviderResourcePolicy",
+      "methodName": "toDeleteWorkloadIdentityProviderResourcePolicy",
+      "description": "Grants permission to delete the resource policy of an organization-scoped workload identity provider",
+      "accessLevel": "Permissions management, Write",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProviderResourcePolicy.html"
+    },
+    {
+      "name": "DeleteWorkloadIdentityTemplate",
+      "methodName": "toDeleteWorkloadIdentityTemplate",
+      "description": "Grants permission to delete a workload identity template",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityTemplate.html"
+    },
+    {
+      "name": "DeleteWorkloadIdentityTemplateAttestationPolicy",
+      "methodName": "toDeleteWorkloadIdentityTemplateAttestationPolicy",
+      "description": "Grants permission to delete the attestation policy of a workload identity template",
+      "accessLevel": "Permissions management, Write",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityTemplateAttestationPolicy.html"
+    },
+    {
       "name": "DetachGroupPolicy",
       "methodName": "toDetachGroupPolicy",
       "description": "Grants permission to detach a managed policy from the specified IAM group",
@@ -613,6 +709,13 @@
       "description": "Grants permission to detach a managed policy from the specified IAM user",
       "accessLevel": "Permissions management, Write",
       "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_DetachUserPolicy.html"
+    },
+    {
+      "name": "DisableOrganizationLevelResources",
+      "methodName": "toDisableOrganizationLevelResources",
+      "description": "Grants permission to disable organization-level workload identity resources",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableOrganizationLevelResources.html"
     },
     {
       "name": "DisableOrganizationsRootCredentialsManagement",
@@ -636,11 +739,25 @@
       "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_AddClientIDToOpenIDConnectProvider.html"
     },
     {
+      "name": "DisableWorkloadIdentityProviderOutboundSigner",
+      "methodName": "toDisableWorkloadIdentityProviderOutboundSigner",
+      "description": "Grants permission to disable an outbound signer for a workload identity provider",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableWorkloadIdentityProviderOutboundSigner.html"
+    },
+    {
       "name": "EnableMFADevice",
       "methodName": "toEnableMFADevice",
       "description": "Grants permission to enable an MFA device and associate it with the specified IAM user",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_EnableMFADevice.html"
+    },
+    {
+      "name": "EnableOrganizationLevelResources",
+      "methodName": "toEnableOrganizationLevelResources",
+      "description": "Grants permission to enable organization-level workload identity resources",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_EnableOrganizationLevelResources.html"
     },
     {
       "name": "EnableOrganizationsRootCredentialsManagement",
@@ -662,6 +779,13 @@
       "description": "Enables the outbound identity federation feature for the callers account",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_EnableOutboundWebIdentityFederation.html"
+    },
+    {
+      "name": "EnableWorkloadIdentityProviderOutboundSigner",
+      "methodName": "toEnableWorkloadIdentityProviderOutboundSigner",
+      "description": "Grants permission to enable an outbound signer for a workload identity provider",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_EnableWorkloadIdentityProviderOutboundSigner.html"
     },
     {
       "name": "GenerateCredentialReport",
@@ -940,6 +1064,41 @@
       "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetUserPolicy.html"
     },
     {
+      "name": "GetWorkloadIdentityProvider",
+      "methodName": "toGetWorkloadIdentityProvider",
+      "description": "Grants permission to retrieve a workload identity provider",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProvider.html"
+    },
+    {
+      "name": "GetWorkloadIdentityProviderDeletionStatus",
+      "methodName": "toGetWorkloadIdentityProviderDeletionStatus",
+      "description": "Grants permission to retrieve the deletion status of a workload identity provider",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProviderDeletionStatus.html"
+    },
+    {
+      "name": "GetWorkloadIdentityProviderResourcePolicy",
+      "methodName": "toGetWorkloadIdentityProviderResourcePolicy",
+      "description": "Grants permission to retrieve the resource policy of an organization-scoped workload identity provider",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProviderResourcePolicy.html"
+    },
+    {
+      "name": "GetWorkloadIdentityTemplate",
+      "methodName": "toGetWorkloadIdentityTemplate",
+      "description": "Grants permission to retrieve a workload identity template",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityTemplate.html"
+    },
+    {
+      "name": "GetWorkloadIdentityTemplateAttestationPolicy",
+      "methodName": "toGetWorkloadIdentityTemplateAttestationPolicy",
+      "description": "Grants permission to retrieve the attestation policy of a workload identity template",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityTemplateAttestationPolicy.html"
+    },
+    {
       "name": "ListAccessKeys",
       "methodName": "toListAccessKeys",
       "description": "Grants permission to list information about the access key IDs that are associated with the specified IAM user",
@@ -1209,6 +1368,44 @@
       "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListVirtualMFADevices.html"
     },
     {
+      "name": "ListWorkloadIdentityProviderOutboundSigners",
+      "methodName": "toListWorkloadIdentityProviderOutboundSigners",
+      "description": "Grants permission to list the outbound signers of a workload identity provider",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityProviderOutboundSigners.html"
+    },
+    {
+      "name": "ListWorkloadIdentityProviderTags",
+      "methodName": "toListWorkloadIdentityProviderTags",
+      "description": "Grants permission to list the tags attached to a workload identity provider",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityProviderTags.html"
+    },
+    {
+      "name": "ListWorkloadIdentityProviders",
+      "methodName": "toListWorkloadIdentityProviders",
+      "description": "Grants permission to list workload identity providers",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityProviders.html",
+      "conditionMethods": [
+        "ifWorkloadIdentityProviderScope"
+      ]
+    },
+    {
+      "name": "ListWorkloadIdentityTemplateTags",
+      "methodName": "toListWorkloadIdentityTemplateTags",
+      "description": "Grants permission to list the tags attached to a workload identity template",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityTemplateTags.html"
+    },
+    {
+      "name": "ListWorkloadIdentityTemplates",
+      "methodName": "toListWorkloadIdentityTemplates",
+      "description": "Grants permission to list the workload identity templates of a workload identity provider",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityTemplates.html"
+    },
+    {
       "name": "PutAccountProperties",
       "methodName": "toPutAccountProperties",
       "description": "Grants permission to set account-level properties for IAM features",
@@ -1252,6 +1449,20 @@
       "description": "Grants permission to create or update an inline policy document that is embedded in the specified IAM user",
       "accessLevel": "Permissions management, Write",
       "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutUserPolicy.html"
+    },
+    {
+      "name": "PutWorkloadIdentityProviderResourcePolicy",
+      "methodName": "toPutWorkloadIdentityProviderResourcePolicy",
+      "description": "Grants permission to create or update the resource policy of an organization-scoped workload identity provider",
+      "accessLevel": "Permissions management, Write",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutWorkloadIdentityProviderResourcePolicy.html"
+    },
+    {
+      "name": "PutWorkloadIdentityTemplateAttestationPolicy",
+      "methodName": "toPutWorkloadIdentityTemplateAttestationPolicy",
+      "description": "Grants permission to create or update the attestation policy of a workload identity template",
+      "accessLevel": "Permissions management, Write",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutWorkloadIdentityTemplateAttestationPolicy.html"
     },
     {
       "name": "RejectDelegationRequest",
@@ -1394,6 +1605,20 @@
       "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_TagUser.html"
     },
     {
+      "name": "TagWorkloadIdentityProvider",
+      "methodName": "toTagWorkloadIdentityProvider",
+      "description": "Grants permission to add tags to a workload identity provider",
+      "accessLevel": "Tagging, Write",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_TagWorkloadIdentityProvider.html"
+    },
+    {
+      "name": "TagWorkloadIdentityTemplate",
+      "methodName": "toTagWorkloadIdentityTemplate",
+      "description": "Grants permission to add tags to a workload identity template",
+      "accessLevel": "Tagging, Write",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_TagWorkloadIdentityTemplate.html"
+    },
+    {
       "name": "UntagInstanceProfile",
       "methodName": "toUntagInstanceProfile",
       "description": "Grants permission to remove the specified tags from the instance profile",
@@ -1448,6 +1673,20 @@
       "description": "Grants permission to remove the specified tags from the user",
       "accessLevel": "Tagging, Write",
       "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_UntagUser.html"
+    },
+    {
+      "name": "UntagWorkloadIdentityProvider",
+      "methodName": "toUntagWorkloadIdentityProvider",
+      "description": "Grants permission to remove tags from a workload identity provider",
+      "accessLevel": "Tagging, Write",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_UntagWorkloadIdentityProvider.html"
+    },
+    {
+      "name": "UntagWorkloadIdentityTemplate",
+      "methodName": "toUntagWorkloadIdentityTemplate",
+      "description": "Grants permission to remove tags from a workload identity template",
+      "accessLevel": "Tagging, Write",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_UntagWorkloadIdentityTemplate.html"
     },
     {
       "name": "UpdateAccessKey",
@@ -1576,6 +1815,13 @@
       "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateUser.html"
     },
     {
+      "name": "UpdateWorkloadIdentityProviderOutboundSigner",
+      "methodName": "toUpdateWorkloadIdentityProviderOutboundSigner",
+      "description": "Grants permission to update an outbound signer for a workload identity provider",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateWorkloadIdentityProviderOutboundSigner.html"
+    },
+    {
       "name": "UploadCloudFrontPublicKey",
       "methodName": "toUploadCloudFrontPublicKey",
       "description": "Grants permission to upload a CloudFront public key",
@@ -1604,11 +1850,32 @@
       "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_UploadSigningCertificate.html"
     },
     {
+      "name": "AssociateWorkloadIdentityTemplate",
+      "methodName": "toAssociateWorkloadIdentityTemplate",
+      "description": "Grants permission to associate a workload identity template with an organization-scoped workload identity provider",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_workload-identities.html#associate-workload-identity-template"
+    },
+    {
+      "name": "DisassociateWorkloadIdentityTemplate",
+      "methodName": "toDisassociateWorkloadIdentityTemplate",
+      "description": "Grants permission to disassociate a workload identity template from an organization-scoped workload identity provider",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_workload-identities.html#disassociate-workload-identity-template"
+    },
+    {
       "name": "PassRole",
       "methodName": "toPassRole",
       "description": "Grants permission to pass a role to a service",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html"
+    },
+    {
+      "name": "PassWorkloadIdentityTemplate",
+      "methodName": "toPassWorkloadIdentityTemplate",
+      "description": "Grants permission to pass a workload identity template to a service",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_workload-identities.html#pass-workload-identity-template"
     }
   ],
   "resources": [
@@ -2043,6 +2310,58 @@
         "property": "userRef",
         "arn": "userArn"
       }
+    },
+    {
+      "name": "workload-identity-provider",
+      "methodName": "onWorkloadIdentityProvider",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_workload-identities.html#workload-identity-provider",
+      "arn": "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-provider/${WorkloadIdentityProviderName}",
+      "placeholders": [
+        {
+          "placeholder": "AccountOrOrganizationId",
+          "name": "accountOrOrganizationId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "WorkloadIdentityProviderName",
+          "name": "workloadIdentityProviderName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "workload-identity-template",
+      "methodName": "onWorkloadIdentityTemplate",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_workload-identities.html#workload-identity-template",
+      "arn": "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-template/${WorkloadIdentityTemplateName}",
+      "placeholders": [
+        {
+          "placeholder": "AccountOrOrganizationId",
+          "name": "accountOrOrganizationId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "WorkloadIdentityTemplateName",
+          "name": "workloadIdentityTemplateName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
     }
   ],
   "conditions": [
@@ -2059,6 +2378,8 @@
         "toCreateSAMLProvider",
         "toCreateUser",
         "toCreateVirtualMFADevice",
+        "toCreateWorkloadIdentityProvider",
+        "toCreateWorkloadIdentityTemplate",
         "toTagInstanceProfile",
         "toTagMFADevice",
         "toTagOpenIDConnectProvider",
@@ -2067,6 +2388,8 @@
         "toTagSAMLProvider",
         "toTagServerCertificate",
         "toTagUser",
+        "toTagWorkloadIdentityProvider",
+        "toTagWorkloadIdentityTemplate",
         "toUploadServerCertificate"
       ],
       "relatedResourceTypes": [],
@@ -2102,6 +2425,9 @@
         "toCreateServiceSpecificCredential",
         "toCreateUser",
         "toCreateVirtualMFADevice",
+        "toCreateWorkloadIdentityProvider",
+        "toCreateWorkloadIdentityProviderOutboundSigner",
+        "toCreateWorkloadIdentityTemplate",
         "toDeactivateMFADevice",
         "toDeleteAccessKey",
         "toDeleteInstanceProfile",
@@ -2122,9 +2448,16 @@
         "toDeleteUserPermissionsBoundary",
         "toDeleteUserPolicy",
         "toDeleteVirtualMFADevice",
+        "toDeleteWorkloadIdentityProvider",
+        "toDeleteWorkloadIdentityProviderOutboundSigner",
+        "toDeleteWorkloadIdentityProviderResourcePolicy",
+        "toDeleteWorkloadIdentityTemplate",
+        "toDeleteWorkloadIdentityTemplateAttestationPolicy",
         "toDetachRolePolicy",
         "toDetachUserPolicy",
+        "toDisableWorkloadIdentityProviderOutboundSigner",
         "toEnableMFADevice",
+        "toEnableWorkloadIdentityProviderOutboundSigner",
         "toGenerateServiceLastAccessedDetails",
         "toGetAccessKeyLastUsed",
         "toGetContextKeysForPrincipalPolicy",
@@ -2142,6 +2475,11 @@
         "toGetServiceLinkedRoleDeletionStatus",
         "toGetUser",
         "toGetUserPolicy",
+        "toGetWorkloadIdentityProvider",
+        "toGetWorkloadIdentityProviderDeletionStatus",
+        "toGetWorkloadIdentityProviderResourcePolicy",
+        "toGetWorkloadIdentityTemplate",
+        "toGetWorkloadIdentityTemplateAttestationPolicy",
         "toListAccessKeys",
         "toListAttachedRolePolicies",
         "toListAttachedUserPolicies",
@@ -2164,10 +2502,16 @@
         "toListSigningCertificates",
         "toListUserPolicies",
         "toListUserTags",
+        "toListWorkloadIdentityProviderOutboundSigners",
+        "toListWorkloadIdentityProviderTags",
+        "toListWorkloadIdentityTemplateTags",
+        "toListWorkloadIdentityTemplates",
         "toPutRolePermissionsBoundary",
         "toPutRolePolicy",
         "toPutUserPermissionsBoundary",
         "toPutUserPolicy",
+        "toPutWorkloadIdentityProviderResourcePolicy",
+        "toPutWorkloadIdentityTemplateAttestationPolicy",
         "toRemoveClientIDFromOpenIDConnectProvider",
         "toRemoveRoleFromInstanceProfile",
         "toResetServiceSpecificCredential",
@@ -2182,6 +2526,8 @@
         "toTagSAMLProvider",
         "toTagServerCertificate",
         "toTagUser",
+        "toTagWorkloadIdentityProvider",
+        "toTagWorkloadIdentityTemplate",
         "toUntagInstanceProfile",
         "toUntagMFADevice",
         "toUntagOpenIDConnectProvider",
@@ -2190,6 +2536,8 @@
         "toUntagSAMLProvider",
         "toUntagServerCertificate",
         "toUntagUser",
+        "toUntagWorkloadIdentityProvider",
+        "toUntagWorkloadIdentityTemplate",
         "toUpdateAccessKey",
         "toUpdateAssumeRolePolicy",
         "toUpdateLoginProfile",
@@ -2203,10 +2551,14 @@
         "toUpdateServiceSpecificCredential",
         "toUpdateSigningCertificate",
         "toUpdateUser",
+        "toUpdateWorkloadIdentityProviderOutboundSigner",
         "toUploadSSHPublicKey",
         "toUploadServerCertificate",
         "toUploadSigningCertificate",
-        "toPassRole"
+        "toAssociateWorkloadIdentityTemplate",
+        "toDisassociateWorkloadIdentityTemplate",
+        "toPassRole",
+        "toPassWorkloadIdentityTemplate"
       ],
       "relatedResourceTypes": [
         "instance-profile",
@@ -2216,7 +2568,9 @@
         "role",
         "saml-provider",
         "server-certificate",
-        "user"
+        "user",
+        "workload-identity-provider",
+        "workload-identity-template"
       ],
       "keyLiteral": "aws:ResourceTag/",
       "valueKind": "string",
@@ -2240,6 +2594,8 @@
         "toCreateSAMLProvider",
         "toCreateUser",
         "toCreateVirtualMFADevice",
+        "toCreateWorkloadIdentityProvider",
+        "toCreateWorkloadIdentityTemplate",
         "toTagInstanceProfile",
         "toTagMFADevice",
         "toTagOpenIDConnectProvider",
@@ -2248,6 +2604,8 @@
         "toTagSAMLProvider",
         "toTagServerCertificate",
         "toTagUser",
+        "toTagWorkloadIdentityProvider",
+        "toTagWorkloadIdentityTemplate",
         "toUntagInstanceProfile",
         "toUntagMFADevice",
         "toUntagOpenIDConnectProvider",
@@ -2256,6 +2614,8 @@
         "toUntagSAMLProvider",
         "toUntagServerCertificate",
         "toUntagUser",
+        "toUntagWorkloadIdentityProvider",
+        "toUntagWorkloadIdentityTemplate",
         "toUploadServerCertificate"
       ],
       "relatedResourceTypes": [],
@@ -2318,6 +2678,25 @@
         "string"
       ],
       "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_ARN"
+    },
+    {
+      "key": "iam:CertificateAuthorityAccount",
+      "methodName": "ifCertificateAuthorityAccount",
+      "description": "Filters access by the account that owns the certificate authority for the outbound signer",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_CertificateAuthorityAccount",
+      "relatedActionMethods": [
+        "toCreateWorkloadIdentityProviderOutboundSigner",
+        "toDeleteWorkloadIdentityProviderOutboundSigner",
+        "toUpdateWorkloadIdentityProviderOutboundSigner"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "CertificateAuthorityAccount",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
     },
     {
       "key": "iam:DelegationDuration",
@@ -2485,7 +2864,8 @@
       "description": "Filters access by the AWS service to which this role is passed",
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_PassedToService",
       "relatedActionMethods": [
-        "toPassRole"
+        "toPassRole",
+        "toPassWorkloadIdentityTemplate"
       ],
       "relatedResourceTypes": [],
       "keyLiteral": "PassedToService",
@@ -2608,6 +2988,26 @@
         "string"
       ],
       "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "iam:RequestSigninSessionDuration",
+      "methodName": "ifRequestSigninSessionDuration",
+      "description": "Filters access by the maximum sign-in session duration, in seconds, that the request sets on a role or login profile",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestSigninSessionDuration",
+      "relatedActionMethods": [
+        "toCreateLoginProfile",
+        "toCreateRole",
+        "toUpdateLoginProfile",
+        "toUpdateRole"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "RequestSigninSessionDuration",
+      "valueKind": "numeric",
+      "defaultOperator": "NumericEquals",
+      "valueTypes": [
+        "number"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_Numeric"
     },
     {
       "key": "iam:ResourceIdentityCenterInstanceArn",
@@ -2817,6 +3217,147 @@
         "string"
       ],
       "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_ARN"
+    },
+    {
+      "key": "iam:WorkloadIdentityPathPattern",
+      "methodName": "ifWorkloadIdentityPathPattern",
+      "description": "Filters access by the path pattern of the workload identity template",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_WorkloadIdentityPathPattern",
+      "relatedActionMethods": [
+        "toCreateWorkloadIdentityTemplate",
+        "toAssociateWorkloadIdentityTemplate",
+        "toDisassociateWorkloadIdentityTemplate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "WorkloadIdentityPathPattern",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "iam:WorkloadIdentityPathPrefix",
+      "methodName": "ifWorkloadIdentityPathPrefix",
+      "description": "Filters access by the path prefix of the workload identity resource",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_WorkloadIdentityPathPrefix",
+      "relatedActionMethods": [
+        "toCreateWorkloadIdentityTemplate",
+        "toDeleteWorkloadIdentityTemplate",
+        "toDeleteWorkloadIdentityTemplateAttestationPolicy",
+        "toGetWorkloadIdentityTemplate",
+        "toGetWorkloadIdentityTemplateAttestationPolicy",
+        "toListWorkloadIdentityTemplateTags",
+        "toPutWorkloadIdentityTemplateAttestationPolicy",
+        "toTagWorkloadIdentityTemplate",
+        "toUntagWorkloadIdentityTemplate",
+        "toAssociateWorkloadIdentityTemplate",
+        "toDisassociateWorkloadIdentityTemplate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "WorkloadIdentityPathPrefix",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "iam:WorkloadIdentityProviderDomain",
+      "methodName": "ifWorkloadIdentityProviderDomain",
+      "description": "Filters access by the domain of the workload identity provider",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_WorkloadIdentityProviderDomain",
+      "relatedActionMethods": [
+        "toCreateWorkloadIdentityProvider",
+        "toCreateWorkloadIdentityProviderOutboundSigner",
+        "toDeleteWorkloadIdentityProvider",
+        "toDeleteWorkloadIdentityProviderOutboundSigner",
+        "toDeleteWorkloadIdentityProviderResourcePolicy",
+        "toDisableWorkloadIdentityProviderOutboundSigner",
+        "toEnableWorkloadIdentityProviderOutboundSigner",
+        "toGetWorkloadIdentityProvider",
+        "toGetWorkloadIdentityProviderResourcePolicy",
+        "toListWorkloadIdentityProviderOutboundSigners",
+        "toListWorkloadIdentityProviderTags",
+        "toPutWorkloadIdentityProviderResourcePolicy",
+        "toTagWorkloadIdentityProvider",
+        "toUntagWorkloadIdentityProvider",
+        "toUpdateWorkloadIdentityProviderOutboundSigner"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "WorkloadIdentityProviderDomain",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "iam:WorkloadIdentityProviderScope",
+      "methodName": "ifWorkloadIdentityProviderScope",
+      "description": "Filters access by whether the workload identity provider is scoped to an account or organization",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_WorkloadIdentityProviderScope",
+      "relatedActionMethods": [
+        "toCreateWorkloadIdentityProvider",
+        "toCreateWorkloadIdentityProviderOutboundSigner",
+        "toDeleteWorkloadIdentityProvider",
+        "toDeleteWorkloadIdentityProviderOutboundSigner",
+        "toDeleteWorkloadIdentityProviderResourcePolicy",
+        "toDisableWorkloadIdentityProviderOutboundSigner",
+        "toEnableWorkloadIdentityProviderOutboundSigner",
+        "toGetWorkloadIdentityProvider",
+        "toGetWorkloadIdentityProviderDeletionStatus",
+        "toGetWorkloadIdentityProviderResourcePolicy",
+        "toListWorkloadIdentityProviderOutboundSigners",
+        "toListWorkloadIdentityProviderTags",
+        "toListWorkloadIdentityProviders",
+        "toListWorkloadIdentityTemplates",
+        "toPutWorkloadIdentityProviderResourcePolicy",
+        "toTagWorkloadIdentityProvider",
+        "toUntagWorkloadIdentityProvider",
+        "toUpdateWorkloadIdentityProviderOutboundSigner",
+        "toAssociateWorkloadIdentityTemplate",
+        "toDisassociateWorkloadIdentityTemplate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "WorkloadIdentityProviderScope",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "iam:WorkloadIdentityResourceScope",
+      "methodName": "ifWorkloadIdentityResourceScope",
+      "description": "Filters access by whether the workload identity resource is scoped to an account or organization",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_WorkloadIdentityResourceScope",
+      "relatedActionMethods": [
+        "toCreateWorkloadIdentityTemplate",
+        "toDeleteWorkloadIdentityTemplate",
+        "toDeleteWorkloadIdentityTemplateAttestationPolicy",
+        "toGetWorkloadIdentityTemplate",
+        "toGetWorkloadIdentityTemplateAttestationPolicy",
+        "toListWorkloadIdentityTemplateTags",
+        "toListWorkloadIdentityTemplates",
+        "toPutWorkloadIdentityTemplateAttestationPolicy",
+        "toTagWorkloadIdentityTemplate",
+        "toUntagWorkloadIdentityTemplate",
+        "toAssociateWorkloadIdentityTemplate",
+        "toDisassociateWorkloadIdentityTemplate"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "WorkloadIdentityResourceScope",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
     }
   ]
 }

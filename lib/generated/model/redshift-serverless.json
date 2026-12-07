@@ -12,6 +12,7 @@
       "CreateEndpointAccess",
       "CreateNamespace",
       "CreateReservation",
+      "CreateRoleAssociation",
       "CreateScheduledAction",
       "CreateSnapshot",
       "CreateSnapshotCopyConfiguration",
@@ -21,6 +22,7 @@
       "DeleteEndpointAccess",
       "DeleteNamespace",
       "DeleteResourcePolicy",
+      "DeleteRoleAssociation",
       "DeleteScheduledAction",
       "DeleteSnapshot",
       "DeleteSnapshotCopyConfiguration",
@@ -36,6 +38,7 @@
       "UntagResource",
       "UpdateCustomDomainAssociation",
       "UpdateEndpointAccess",
+      "UpdateExpressConfiguration",
       "UpdateLakehouseConfiguration",
       "UpdateNamespace",
       "UpdateScheduledAction",
@@ -43,11 +46,13 @@
       "UpdateSnapshotCopyConfiguration",
       "UpdateUsageLimit",
       "UpdateWorkgroup",
+      "DbConnect",
       "UpdateAutonomicsDenylist"
     ],
     "Read": [
       "GetCustomDomainAssociation",
       "GetEndpointAccess",
+      "GetExpressConfiguration",
       "GetIdentityCenterAuthToken",
       "GetManagedWorkgroup",
       "GetNamespace",
@@ -72,6 +77,7 @@
       "ListRecoveryPoints",
       "ListReservationOfferings",
       "ListReservations",
+      "ListRoleAssociations",
       "ListScheduledActions",
       "ListSnapshotCopyConfigurations",
       "ListSnapshots",
@@ -121,6 +127,13 @@
       "description": "Grants permission to purchase a capacity reservation according to a specific reservation offering, for a specified number of RPUs",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_CreateReservation.html"
+    },
+    {
+      "name": "CreateRoleAssociation",
+      "methodName": "toCreateRoleAssociation",
+      "description": "Grants permission to associate an IAM principal with an Amazon Redshift system-defined role on Amazon Redshift Serverless with express configuration",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_CreateRoleAssociation.html"
     },
     {
       "name": "CreateScheduledAction",
@@ -186,6 +199,13 @@
       "url": "https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_DeleteResourcePolicy.html"
     },
     {
+      "name": "DeleteRoleAssociation",
+      "methodName": "toDeleteRoleAssociation",
+      "description": "Grants permission to remove the association between an IAM principal and an Amazon Redshift system-defined role on Amazon Redshift Serverless with express configuration",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_DeleteRoleAssociation.html"
+    },
+    {
       "name": "DeleteScheduledAction",
       "methodName": "toDeleteScheduledAction",
       "description": "Grants permission to delete a scheduled action from Amazon Redshift Serverless",
@@ -240,6 +260,13 @@
       "description": "Grants permission to create an Amazon Redshift Serverless managed VPC endpoint",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_GetEndpointAccess.html"
+    },
+    {
+      "name": "GetExpressConfiguration",
+      "methodName": "toGetExpressConfiguration",
+      "description": "Grants permission to get the configuration of Amazon Redshift Serverless with express configuration",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_GetExpressConfiguration.html"
     },
     {
       "name": "GetIdentityCenterAuthToken",
@@ -382,6 +409,13 @@
       "url": "https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_ListReservations.html"
     },
     {
+      "name": "ListRoleAssociations",
+      "methodName": "toListRoleAssociations",
+      "description": "Grants permission to list the role associations on Amazon Redshift Serverless with express configuration",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_ListRoleAssociations.html"
+    },
+    {
       "name": "ListScheduledActions",
       "methodName": "toListScheduledActions",
       "description": "Grants permission to list scheduled actions",
@@ -501,6 +535,13 @@
       "url": "https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_UpdateEndpointAccess.html"
     },
     {
+      "name": "UpdateExpressConfiguration",
+      "methodName": "toUpdateExpressConfiguration",
+      "description": "Grants permission to update the configuration of Amazon Redshift Serverless with express configuration",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_UpdateExpressConfiguration.html"
+    },
+    {
       "name": "UpdateLakehouseConfiguration",
       "methodName": "toUpdateLakehouseConfiguration",
       "description": "Grants permission to manage Amazon Redshift federated permissions",
@@ -548,6 +589,13 @@
       "description": "Grants permission to update an Amazon Redshift Serverless workgroup with the specified configuration settings",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_UpdateWorkgroup.html"
+    },
+    {
+      "name": "DbConnect",
+      "methodName": "toDbConnect",
+      "description": "Grants permission to connect to Amazon Redshift Serverless with express configuration through the regional endpoint",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-express-permissions.html"
     },
     {
       "name": "DescribeOneTimeCredit",
@@ -600,6 +648,32 @@
         }
       ],
       "conditionMethods": []
+    },
+    {
+      "name": "expressConfiguration",
+      "methodName": "onExpressConfiguration",
+      "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-express-configuration.html",
+      "arn": "arn:${Partition}:redshift-serverless:${Region}:${Account}:workgroup/express/express-default",
+      "placeholders": [
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
     },
     {
       "name": "managed-workgroup",
@@ -787,12 +861,14 @@
         "toConvertRecoveryPointToSnapshot",
         "toCreateCustomDomainAssociation",
         "toCreateNamespace",
+        "toCreateRoleAssociation",
         "toCreateScheduledAction",
         "toCreateSnapshot",
         "toCreateSnapshotCopyConfiguration",
         "toCreateWorkgroup",
         "toDeleteCustomDomainAssociation",
         "toDeleteNamespace",
+        "toDeleteRoleAssociation",
         "toDeleteSnapshot",
         "toDeleteWorkgroup",
         "toGetCredentials",
@@ -803,6 +879,7 @@
         "toGetSnapshot",
         "toGetWorkgroup",
         "toListRecoveryPoints",
+        "toListRoleAssociations",
         "toListSnapshotCopyConfigurations",
         "toListSnapshots",
         "toListTagsForResource",
@@ -817,10 +894,12 @@
         "toUpdateNamespace",
         "toUpdateSnapshot",
         "toUpdateWorkgroup",
+        "toDbConnect",
         "toListAutonomicsDenylist",
         "toUpdateAutonomicsDenylist"
       ],
       "relatedResourceTypes": [
+        "expressConfiguration",
         "namespace",
         "recoveryPoint",
         "snapshot",
@@ -910,6 +989,24 @@
       "relatedActionMethods": [],
       "relatedResourceTypes": [],
       "keyLiteral": "recoveryPointId",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "redshift-serverless:roleType",
+      "methodName": "ifRoleType",
+      "description": "Filters access by the system-defined role in a role association request",
+      "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-policy-resources.resource-permissions.html",
+      "relatedActionMethods": [
+        "toCreateRoleAssociation",
+        "toDeleteRoleAssociation"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "roleType",
       "valueKind": "string",
       "defaultOperator": "StringLike",
       "valueTypes": [

@@ -22,11 +22,8 @@
       "ClientRootAccess",
       "ClientWrite"
     ],
-    "Permissions management": [
-      "DeleteFileSystemPolicy",
-      "PutFileSystemPolicy"
-    ],
     "Read": [
+      "CreateMountSession",
       "GetAccessPoint",
       "GetFileSystem",
       "GetFileSystemPolicy",
@@ -34,6 +31,10 @@
       "GetSynchronizationConfiguration",
       "ListTagsForResource",
       "ClientMount"
+    ],
+    "Permissions management": [
+      "DeleteFileSystemPolicy",
+      "PutFileSystemPolicy"
     ],
     "List": [
       "ListAccessPoints",
@@ -63,6 +64,13 @@
         "ifAwsRequestTag",
         "ifAwsTagKeys"
       ]
+    },
+    {
+      "name": "CreateMountSession",
+      "methodName": "toCreateMountSession",
+      "description": "Grants permission to create a mount session to mount a file system using an endpoint",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3Files_CreateMountSession.html"
     },
     {
       "name": "CreateMountTarget",
@@ -202,28 +210,28 @@
       "methodName": "toClientMount",
       "description": "Grants permission to allow an NFS client read-access to a file system",
       "accessLevel": "Read",
-      "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/s3files-client-authorization.html"
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-security-iam.html"
     },
     {
       "name": "ClientRootAccess",
       "methodName": "toClientRootAccess",
       "description": "Grants permission to allow an NFS client root-access to a file system",
       "accessLevel": "Write",
-      "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/s3files-client-authorization.html"
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-security-iam.html"
     },
     {
       "name": "ClientWrite",
       "methodName": "toClientWrite",
       "description": "Grants permission to allow an NFS client write-access to a file system",
       "accessLevel": "Write",
-      "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/s3files-client-authorization.html"
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-security-iam.html"
     }
   ],
   "resources": [
     {
       "name": "access-point",
       "methodName": "onAccessPoint",
-      "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/s3files-access-points.html",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-access-points-creating.html",
       "arn": "arn:${Partition}:s3files:${Region}:${Account}:file-system/${FileSystemId}/access-point/${AccessPointId}",
       "placeholders": [
         {
@@ -259,7 +267,7 @@
     {
       "name": "file-system",
       "methodName": "onFileSystem",
-      "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/creating-using-create-fs.html",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-file-systems-creating.html",
       "arn": "arn:${Partition}:s3files:${Region}:${Account}:file-system/${FileSystemId}",
       "placeholders": [
         {
@@ -322,6 +330,7 @@
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag",
       "relatedActionMethods": [
         "toCreateAccessPoint",
+        "toCreateMountSession",
         "toCreateMountTarget",
         "toDeleteAccessPoint",
         "toDeleteFileSystem",
@@ -382,7 +391,7 @@
       "key": "s3files:AccessPointArn",
       "methodName": "ifAccessPointArn",
       "description": "Filters access by the ARN of the access point used to mount the file system",
-      "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/s3files-access-points.html",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-security-iam.html#s3-files-security-iam-condition-keys",
       "relatedActionMethods": [
         "toClientMount",
         "toClientRootAccess",
@@ -398,10 +407,40 @@
       "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_ARN"
     },
     {
+      "key": "s3files:AccessedViaMountTarget",
+      "methodName": "ifAccessedViaMountTarget",
+      "description": "Filters access by whether the file system is accessed via mount targets",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-security-iam.html#s3-files-security-iam-condition-keys",
+      "relatedActionMethods": [
+        "toClientMount",
+        "toClientRootAccess",
+        "toClientWrite"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "AccessedViaMountTarget",
+      "valueKind": "boolean",
+      "defaultOperator": "Bool"
+    },
+    {
+      "key": "s3files:AccessedViaRegionalEndpoint",
+      "methodName": "ifAccessedViaRegionalEndpoint",
+      "description": "Filters access by whether the file system is accessed via an endpoint",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-security-iam.html#s3-files-security-iam-condition-keys",
+      "relatedActionMethods": [
+        "toClientMount",
+        "toClientRootAccess",
+        "toClientWrite"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "AccessedViaRegionalEndpoint",
+      "valueKind": "boolean",
+      "defaultOperator": "Bool"
+    },
+    {
       "key": "s3files:CreateAction",
       "methodName": "ifCreateAction",
       "description": "Filters access by the name of a resource-creating API action",
-      "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/using-tags-s3files.html",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-tagging.html",
       "relatedActionMethods": [
         "toTagResource"
       ],

@@ -12,6 +12,7 @@
       "CreateCalculatedAttributeDefinition",
       "CreateDomain",
       "CreateDomainLayout",
+      "CreateDomainReplicaDefinition",
       "CreateEventStream",
       "CreateEventTrigger",
       "CreateIntegrationWorkflow",
@@ -30,6 +31,7 @@
       "DeleteEventStream",
       "DeleteEventTrigger",
       "DeleteIntegration",
+      "DeleteIntentDefinition",
       "DeleteProfile",
       "DeleteProfileKey",
       "DeleteProfileObject",
@@ -44,6 +46,7 @@
       "MergeProfiles",
       "PutDomainObjectType",
       "PutIntegration",
+      "PutIntentDefinition",
       "PutProfileObject",
       "PutProfileObjectType",
       "PutSegmentSubscription",
@@ -56,6 +59,7 @@
       "UpdateCalculatedAttributeDefinition",
       "UpdateDomain",
       "UpdateDomainLayout",
+      "UpdateDomainReplicaDefinition",
       "UpdateEventTrigger",
       "UpdateProfile",
       "UpdateRecommender",
@@ -63,6 +67,7 @@
     ],
     "Read": [
       "BatchGetCalculatedAttributeForProfile",
+      "BatchGetIntentForProfile",
       "BatchGetProfile",
       "DetectProfileObjectType",
       "GetAutoMergingPreview",
@@ -71,10 +76,12 @@
       "GetDomain",
       "GetDomainLayout",
       "GetDomainObjectType",
+      "GetDomainReplicaDefinition",
       "GetEventStream",
       "GetEventTrigger",
       "GetIdentityResolutionJob",
       "GetIntegration",
+      "GetIntentDefinition",
       "GetObjectTypeAttributeStatistics",
       "GetProfileHistoryRecord",
       "GetProfileInsights",
@@ -108,11 +115,13 @@
       "ListDomainLayouts",
       "ListDomainObjectTypes",
       "ListDomainObjects",
+      "ListDomainReplicaDefinitions",
       "ListDomains",
       "ListEventStreams",
       "ListEventTriggers",
       "ListIdentityResolutionJobs",
       "ListIntegrations",
+      "ListIntentTypes",
       "ListObjectTypeAttributeValues",
       "ListObjectTypeAttributes",
       "ListProfileAttributeValues",
@@ -157,6 +166,13 @@
       "url": "https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_BatchGetCalculatedAttributeForProfile.html"
     },
     {
+      "name": "BatchGetIntentForProfile",
+      "methodName": "toBatchGetIntentForProfile",
+      "description": "Grants permission to get predicted intents for a profile in a domain",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_BatchGetIntentForProfile.html"
+    },
+    {
       "name": "BatchGetProfile",
       "methodName": "toBatchGetProfile",
       "description": "Grants permission to get profiles in the domain",
@@ -183,6 +199,13 @@
       "description": "Grants permission to create a layout in the domain",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_CreateDomainLayout.html"
+    },
+    {
+      "name": "CreateDomainReplicaDefinition",
+      "methodName": "toCreateDomainReplicaDefinition",
+      "description": "Grants permission to create a domain replica definition for cross-region replication",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_CreateDomainReplicaDefinition.html"
     },
     {
       "name": "CreateEventStream",
@@ -311,6 +334,13 @@
       "url": "https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_DeleteIntegration.html"
     },
     {
+      "name": "DeleteIntentDefinition",
+      "methodName": "toDeleteIntentDefinition",
+      "description": "Grants permission to delete the intent definition for a domain",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_DeleteIntentDefinition.html"
+    },
+    {
       "name": "DeleteProfile",
       "methodName": "toDeleteProfile",
       "description": "Grants permission to delete a profile",
@@ -437,6 +467,13 @@
       "url": "https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetDomainObjectType.html"
     },
     {
+      "name": "GetDomainReplicaDefinition",
+      "methodName": "toGetDomainReplicaDefinition",
+      "description": "Grants permission to get a domain replica definition",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetDomainReplicaDefinition.html"
+    },
+    {
       "name": "GetEventStream",
       "methodName": "toGetEventStream",
       "description": "Grants permission to get a specific event stream in a domain",
@@ -463,6 +500,13 @@
       "description": "Grants permission to get a specific integrations in a domain",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetIntegration.html"
+    },
+    {
+      "name": "GetIntentDefinition",
+      "methodName": "toGetIntentDefinition",
+      "description": "Grants permission to get the intent definition for a domain",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetIntentDefinition.html"
     },
     {
       "name": "GetMatches",
@@ -654,6 +698,13 @@
       "url": "https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_ListDomainObjects.html"
     },
     {
+      "name": "ListDomainReplicaDefinitions",
+      "methodName": "toListDomainReplicaDefinitions",
+      "description": "Grants permission to list the domain replica definitions in a domain",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_ListDomainReplicaDefinitions.html"
+    },
+    {
       "name": "ListDomains",
       "methodName": "toListDomains",
       "description": "Grants permission to list all the domains in an account",
@@ -687,6 +738,13 @@
       "description": "Grants permission to list all the integrations in a specific domain",
       "accessLevel": "List",
       "url": "https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_ListIntegrations.html"
+    },
+    {
+      "name": "ListIntentTypes",
+      "methodName": "toListIntentTypes",
+      "description": "Grants permission to list the intent types available in Customer Profiles",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_ListIntentTypes.html"
     },
     {
       "name": "ListObjectTypeAttributeValues",
@@ -829,6 +887,13 @@
       "url": "https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_PutIntegration.html"
     },
     {
+      "name": "PutIntentDefinition",
+      "methodName": "toPutIntentDefinition",
+      "description": "Grants permission to create or update the intent definition for a domain",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_PutIntentDefinition.html"
+    },
+    {
       "name": "PutProfileObject",
       "methodName": "toPutProfileObject",
       "description": "Grants permission to put an object for a profile",
@@ -918,6 +983,13 @@
       "description": "Grants permission to update a layout in the domain",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UpdateDomainLayout.html"
+    },
+    {
+      "name": "UpdateDomainReplicaDefinition",
+      "methodName": "toUpdateDomainReplicaDefinition",
+      "description": "Grants permission to update a domain replica definition",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UpdateDomainReplicaDefinition.html"
     },
     {
       "name": "UpdateEventTrigger",
@@ -1145,6 +1217,42 @@
         {
           "placeholder": "Uri",
           "name": "uri",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "intents",
+      "methodName": "onIntents",
+      "url": "https://docs.aws.amazon.com/customerprofiles/latest/APIReference/",
+      "arn": "arn:${Partition}:profile:${Region}:${Account}:domains/${DomainName}/intents/${IntentDomain}",
+      "placeholders": [
+        {
+          "placeholder": "DomainName",
+          "name": "domainName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "IntentDomain",
+          "name": "intentDomain",
           "kind": "required"
         },
         {
@@ -1403,6 +1511,7 @@
         "toCreateSegmentDefinition",
         "toPutDomainObjectType",
         "toPutIntegration",
+        "toPutIntentDefinition",
         "toPutProfileObjectType",
         "toTagResource"
       ],
@@ -1425,10 +1534,12 @@
         "toAddProfileKey",
         "toAssociateStreamForSegments",
         "toBatchGetCalculatedAttributeForProfile",
+        "toBatchGetIntentForProfile",
         "toBatchGetProfile",
         "toCreateCalculatedAttributeDefinition",
         "toCreateDomain",
         "toCreateDomainLayout",
+        "toCreateDomainReplicaDefinition",
         "toCreateEventStream",
         "toCreateEventTrigger",
         "toCreateIntegrationWorkflow",
@@ -1447,6 +1558,7 @@
         "toDeleteEventStream",
         "toDeleteEventTrigger",
         "toDeleteIntegration",
+        "toDeleteIntentDefinition",
         "toDeleteProfile",
         "toDeleteProfileKey",
         "toDeleteProfileObject",
@@ -1465,10 +1577,12 @@
         "toGetDomain",
         "toGetDomainLayout",
         "toGetDomainObjectType",
+        "toGetDomainReplicaDefinition",
         "toGetEventStream",
         "toGetEventTrigger",
         "toGetIdentityResolutionJob",
         "toGetIntegration",
+        "toGetIntentDefinition",
         "toGetMatches",
         "toGetObjectTypeAttributeStatistics",
         "toGetProfileHistoryRecord",
@@ -1494,6 +1608,7 @@
         "toListDomainLayouts",
         "toListDomainObjectTypes",
         "toListDomainObjects",
+        "toListDomainReplicaDefinitions",
         "toListEventStreams",
         "toListEventTriggers",
         "toListIdentityResolutionJobs",
@@ -1516,6 +1631,7 @@
         "toMergeProfiles",
         "toPutDomainObjectType",
         "toPutIntegration",
+        "toPutIntentDefinition",
         "toPutProfileObject",
         "toPutProfileObjectType",
         "toPutSegmentSubscription",
@@ -1529,6 +1645,7 @@
         "toUpdateCalculatedAttributeDefinition",
         "toUpdateDomain",
         "toUpdateDomainLayout",
+        "toUpdateDomainReplicaDefinition",
         "toUpdateEventTrigger",
         "toUpdateProfile",
         "toUpdateRecommender",
@@ -1542,6 +1659,7 @@
         "event-streams",
         "event-triggers",
         "integrations",
+        "intents",
         "layouts",
         "object-types",
         "recommender-filters",
@@ -1576,6 +1694,7 @@
         "toCreateSegmentDefinition",
         "toPutDomainObjectType",
         "toPutIntegration",
+        "toPutIntentDefinition",
         "toPutProfileObjectType",
         "toTagResource",
         "toUntagResource"

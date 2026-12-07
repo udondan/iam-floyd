@@ -8,6 +8,7 @@
   "accessLevelList": {
     "Write": [
       "AddAssociation",
+      "AddCandidate",
       "AddInferenceGateway",
       "AddTags",
       "AssociateTrialComponent",
@@ -63,6 +64,7 @@
       "CreateInferenceRouter",
       "CreateJob",
       "CreateLabelingJob",
+      "CreateLeaderboard",
       "CreateLineageGroupPolicy",
       "CreateMlflowApp",
       "CreateMlflowTrackingServer",
@@ -71,6 +73,7 @@
       "CreateModelCard",
       "CreateModelCardExportJob",
       "CreateModelExplainabilityJobDefinition",
+      "CreateModelMonitorConfig",
       "CreateModelPackage",
       "CreateModelPackageGroup",
       "CreateModelQualityJobDefinition",
@@ -107,6 +110,7 @@
       "DeleteAppImageConfig",
       "DeleteArtifact",
       "DeleteAssociation",
+      "DeleteCandidate",
       "DeleteCluster",
       "DeleteClusterExtension",
       "DeleteClusterSchedulerConfig",
@@ -138,6 +142,7 @@
       "DeleteInferenceExperiment",
       "DeleteInferenceRouter",
       "DeleteJob",
+      "DeleteLeaderboard",
       "DeleteLineageGroupPolicy",
       "DeleteMlflowApp",
       "DeleteMlflowTrackingServer",
@@ -145,6 +150,7 @@
       "DeleteModelBiasJobDefinition",
       "DeleteModelCard",
       "DeleteModelExplainabilityJobDefinition",
+      "DeleteModelMonitorConfig",
       "DeleteModelPackage",
       "DeleteModelPackageGroup",
       "DeleteModelPackageGroupPolicy",
@@ -254,6 +260,7 @@
       "UpdateMlflowApp",
       "UpdateMlflowTrackingServer",
       "UpdateModelCard",
+      "UpdateModelMonitorConfig",
       "UpdateModelPackage",
       "UpdateMonitoringAlert",
       "UpdateMonitoringSchedule",
@@ -272,12 +279,21 @@
       "UpdateUserProfile",
       "UpdateWorkforce",
       "UpdateWorkteam",
+      "CreateConversation",
       "CreateReservedCapacity",
       "CreateSharedModel",
+      "DeleteConversation",
       "DeleteResourcePolicy",
+      "InvokeAgent",
+      "MoveClusterNodesFrom",
+      "MoveClusterNodesTo",
       "PutResourcePolicy",
       "SendSharedModelEvent",
+      "SendTurnAction",
+      "StartAgentSession",
+      "UpdateAgentSession",
       "UpdateClusterInference",
+      "UpdateConversation",
       "UpdateSharedModel"
     ],
     "Tagging": [
@@ -372,12 +388,16 @@
       "DescribeUserProfile",
       "DescribeWorkforce",
       "DescribeWorkteam",
+      "GetCandidate",
       "GetCapacityReservationUsage",
       "GetDeployments",
       "GetDeviceFleetReport",
       "GetDeviceRegistration",
       "GetEndpointPolicy",
+      "GetLeaderboard",
       "GetLineageGroupPolicy",
+      "GetModelMonitorConfig",
+      "GetModelMonitorExecution",
       "GetModelPackageGroupPolicy",
       "GetRecord",
       "GetSagemakerServicecatalogPortfolioStatus",
@@ -399,6 +419,8 @@
       "CallWithBearerToken",
       "DescribeClusterInference",
       "DescribeSharedModel",
+      "GetAgentSession",
+      "GetConversation",
       "GetResourcePolicy"
     ],
     "Permissions management": [
@@ -417,6 +439,7 @@
       "ListArtifacts",
       "ListAssociations",
       "ListAutoMLJobs",
+      "ListCandidates",
       "ListCandidatesForAutoMLJob",
       "ListCapacityReservations",
       "ListClusterEvents",
@@ -459,6 +482,7 @@
       "ListJobs",
       "ListLabelingJobs",
       "ListLabelingJobsForWorkteam",
+      "ListLeaderboards",
       "ListLineageGroups",
       "ListMlflowApps",
       "ListMlflowTrackingServers",
@@ -468,6 +492,8 @@
       "ListModelCards",
       "ListModelExplainabilityJobDefinitions",
       "ListModelMetadata",
+      "ListModelMonitorConfigs",
+      "ListModelMonitorExecutions",
       "ListModelPackageGroups",
       "ListModelPackages",
       "ListModelQualityJobDefinitions",
@@ -506,6 +532,7 @@
       "ListWorkforces",
       "ListWorkteams",
       "QueryLineage",
+      "ListConversations",
       "ListSharedModelEvents",
       "ListSharedModelVersions",
       "ListSharedModels"
@@ -518,6 +545,13 @@
       "description": "Grants permission to associate a lineage entity (artifact, context, action, experiment, experiment-trial-component) to each other",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_AddAssociation.html"
+    },
+    {
+      "name": "AddCandidate",
+      "methodName": "toAddCandidate",
+      "description": "Grants permission to add a candidate and its evaluation results to a leaderboard",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_AddCandidate.html"
     },
     {
       "name": "AddInferenceGateway",
@@ -933,6 +967,13 @@
       "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateLabelingJob.html"
     },
     {
+      "name": "CreateLeaderboard",
+      "methodName": "toCreateLeaderboard",
+      "description": "Grants permission to create a leaderboard",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateLeaderboard.html"
+    },
+    {
       "name": "CreateLineageGroupPolicy",
       "methodName": "toCreateLineageGroupPolicy",
       "description": "Grants permission to create a lineage group policy",
@@ -987,6 +1028,13 @@
       "description": "Grants permission to create a model explainability job definition",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateModelExplainabilityJobDefinition.html"
+    },
+    {
+      "name": "CreateModelMonitorConfig",
+      "methodName": "toCreateModelMonitorConfig",
+      "description": "Grants permission to create an online model monitoring configuration",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateModelMonitorConfig.html"
     },
     {
       "name": "CreateModelPackage",
@@ -1241,6 +1289,13 @@
       "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteAssociation.html"
     },
     {
+      "name": "DeleteCandidate",
+      "methodName": "toDeleteCandidate",
+      "description": "Grants permission to delete a candidate from a leaderboard",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteCandidate.html"
+    },
+    {
       "name": "DeleteCluster",
       "methodName": "toDeleteCluster",
       "description": "Grants permission to delete a SageMaker HyperPod cluster",
@@ -1458,6 +1513,13 @@
       "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteJob.html"
     },
     {
+      "name": "DeleteLeaderboard",
+      "methodName": "toDeleteLeaderboard",
+      "description": "Grants permission to delete a leaderboard",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteLeaderboard.html"
+    },
+    {
       "name": "DeleteLineageGroupPolicy",
       "methodName": "toDeleteLineageGroupPolicy",
       "description": "Grants permission to delete a lineage group policy",
@@ -1505,6 +1567,13 @@
       "description": "Grants permission to delete the model explainability job definition created using the CreateModelExplainabilityJobDefinition API",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteModelExplainabilityJobDefinition.html"
+    },
+    {
+      "name": "DeleteModelMonitorConfig",
+      "methodName": "toDeleteModelMonitorConfig",
+      "description": "Grants permission to delete an online model monitoring configuration",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteModelMonitorConfig.html"
     },
     {
       "name": "DeleteModelPackage",
@@ -2312,6 +2381,13 @@
       "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ExtendTrainingPlan.html"
     },
     {
+      "name": "GetCandidate",
+      "methodName": "toGetCandidate",
+      "description": "Grants permission to return information about a candidate on a leaderboard",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_GetCandidate.html"
+    },
+    {
       "name": "GetCapacityReservationUsage",
       "methodName": "toGetCapacityReservationUsage",
       "description": "Grants permission to return the in-use instance counts of a specified capacity reservation",
@@ -2347,11 +2423,32 @@
       "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_GetEndpointPolicy.html"
     },
     {
+      "name": "GetLeaderboard",
+      "methodName": "toGetLeaderboard",
+      "description": "Grants permission to return information about a leaderboard",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_GetLeaderboard.html"
+    },
+    {
       "name": "GetLineageGroupPolicy",
       "methodName": "toGetLineageGroupPolicy",
       "description": "Grants permission to retreive a lineage group policy",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_GetLineageGroupPolicy.html"
+    },
+    {
+      "name": "GetModelMonitorConfig",
+      "methodName": "toGetModelMonitorConfig",
+      "description": "Grants permission to return information about an online model monitoring configuration",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_GetModelMonitorConfig.html"
+    },
+    {
+      "name": "GetModelMonitorExecution",
+      "methodName": "toGetModelMonitorExecution",
+      "description": "Grants permission to return information about an execution of an online model monitoring configuration",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_GetModelMonitorExecution.html"
     },
     {
       "name": "GetModelPackageGroupPolicy",
@@ -2534,6 +2631,13 @@
       "description": "Grants permission to list AutoML jobs",
       "accessLevel": "List",
       "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ListAutoMLJobs.html"
+    },
+    {
+      "name": "ListCandidates",
+      "methodName": "toListCandidates",
+      "description": "Grants permission to list the candidates on a leaderboard",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ListCandidates.html"
     },
     {
       "name": "ListCandidatesForAutoMLJob",
@@ -2830,6 +2934,13 @@
       "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ListLabelingJobs.html"
     },
     {
+      "name": "ListLeaderboards",
+      "methodName": "toListLeaderboards",
+      "description": "Grants permission to list the leaderboards in the account",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ListLeaderboards.html"
+    },
+    {
       "name": "ListLineageGroups",
       "methodName": "toListLineageGroups",
       "description": "Grants permission to list lineage groups",
@@ -2891,6 +3002,20 @@
       "description": "Grants permission to list model metadata for inference recommendations jobs",
       "accessLevel": "List",
       "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ListModelMetadata.html"
+    },
+    {
+      "name": "ListModelMonitorConfigs",
+      "methodName": "toListModelMonitorConfigs",
+      "description": "Grants permission to list online model monitoring configurations",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ListModelMonitorConfigs.html"
+    },
+    {
+      "name": "ListModelMonitorExecutions",
+      "methodName": "toListModelMonitorExecutions",
+      "description": "Grants permission to list the executions of an online model monitoring configuration",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ListModelMonitorExecutions.html"
     },
     {
       "name": "ListModelPackageGroups",
@@ -3715,6 +3840,13 @@
       "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateModelCard.html"
     },
     {
+      "name": "UpdateModelMonitorConfig",
+      "methodName": "toUpdateModelMonitorConfig",
+      "description": "Grants permission to update an online model monitoring configuration",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateModelMonitorConfig.html"
+    },
+    {
       "name": "UpdateModelPackage",
       "methodName": "toUpdateModelPackage",
       "description": "Grants permission to update a ModelPackage",
@@ -3858,6 +3990,13 @@
       ]
     },
     {
+      "name": "CreateConversation",
+      "methodName": "toCreateConversation",
+      "description": "Grants permission to create an agent conversation",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/"
+    },
+    {
       "name": "CreateReservedCapacity",
       "methodName": "toCreateReservedCapacity",
       "description": "Grants permission to create a reserved capacity",
@@ -3870,6 +4009,13 @@
       "description": "Grants permission to create a shared model in a SageMaker Studio application",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas-collaborate-permissions.html"
+    },
+    {
+      "name": "DeleteConversation",
+      "methodName": "toDeleteConversation",
+      "description": "Grants permission to delete an agent conversation",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/"
     },
     {
       "name": "DeleteResourcePolicy",
@@ -3893,11 +4039,39 @@
       "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas-collaborate-permissions.html"
     },
     {
+      "name": "GetAgentSession",
+      "methodName": "toGetAgentSession",
+      "description": "Grants permission to return information about an agent session",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/"
+    },
+    {
+      "name": "GetConversation",
+      "methodName": "toGetConversation",
+      "description": "Grants permission to return information about an agent conversation",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/"
+    },
+    {
       "name": "GetResourcePolicy",
       "methodName": "toGetResourcePolicy",
       "description": "Grants AWS Resource Access Manager permission to retrieve a resource policy on a SageMaker resource that supports cross-account sharing",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_GetResourcePolicy.html"
+    },
+    {
+      "name": "InvokeAgent",
+      "methodName": "toInvokeAgent",
+      "description": "Grants permission to invoke an agent",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/"
+    },
+    {
+      "name": "ListConversations",
+      "methodName": "toListConversations",
+      "description": "Grants permission to list agent conversations",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/"
     },
     {
       "name": "ListSharedModelEvents",
@@ -3921,6 +4095,20 @@
       "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas-collaborate-permissions.html"
     },
     {
+      "name": "MoveClusterNodesFrom",
+      "methodName": "toMoveClusterNodesFrom",
+      "description": "Grants permission to move nodes out of a SageMaker HyperPod cluster",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_MoveClusterNodes.html"
+    },
+    {
+      "name": "MoveClusterNodesTo",
+      "methodName": "toMoveClusterNodesTo",
+      "description": "Grants permission to move nodes into a SageMaker HyperPod cluster",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_MoveClusterNodes.html"
+    },
+    {
       "name": "PutResourcePolicy",
       "methodName": "toPutResourcePolicy",
       "description": "Grants AWS Resource Access Manager permission to create a resource policy on a SageMaker resource that supports cross-account sharing",
@@ -3935,11 +4123,39 @@
       "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas-collaborate-permissions.html"
     },
     {
+      "name": "SendTurnAction",
+      "methodName": "toSendTurnAction",
+      "description": "Grants permission to send an action to an agent",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/"
+    },
+    {
+      "name": "StartAgentSession",
+      "methodName": "toStartAgentSession",
+      "description": "Grants permission to start an agent session",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/"
+    },
+    {
+      "name": "UpdateAgentSession",
+      "methodName": "toUpdateAgentSession",
+      "description": "Grants permission to update an agent session",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/"
+    },
+    {
       "name": "UpdateClusterInference",
       "methodName": "toUpdateClusterInference",
       "description": "Grants permission to update the inference operator for a SageMaker HyperPod cluster",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-inference.html"
+    },
+    {
+      "name": "UpdateConversation",
+      "methodName": "toUpdateConversation",
+      "description": "Grants permission to update an agent conversation",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/"
     },
     {
       "name": "UpdateSharedModel",
@@ -5512,6 +5728,38 @@
       ]
     },
     {
+      "name": "leaderboard",
+      "methodName": "onLeaderboard",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-customer-leaderboard.html",
+      "arn": "arn:${Partition}:sagemaker:${Region}:${Account}:leaderboard/${LeaderboardName}",
+      "placeholders": [
+        {
+          "placeholder": "LeaderboardName",
+          "name": "leaderboardName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag",
+        "ifResourceTag"
+      ]
+    },
+    {
       "name": "lineage-group",
       "methodName": "onLineageGroup",
       "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_LineageGroupSummary.html",
@@ -5798,6 +6046,38 @@
         "property": "modelExplainabilityJobDefinitionRef",
         "arn": "jobDefinitionArn"
       }
+    },
+    {
+      "name": "model-monitor-config",
+      "methodName": "onModelMonitorConfig",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/agentic-studio-monitoring.html",
+      "arn": "arn:${Partition}:sagemaker:${Region}:${Account}:model-monitor-config/${ModelMonitorConfigName}",
+      "placeholders": [
+        {
+          "placeholder": "ModelMonitorConfigName",
+          "name": "modelMonitorConfigName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag",
+        "ifResourceTag"
+      ]
     },
     {
       "name": "model-package",
@@ -6801,12 +7081,14 @@
         "toCreateInferenceRouter",
         "toCreateJob",
         "toCreateLabelingJob",
+        "toCreateLeaderboard",
         "toCreateMlflowApp",
         "toCreateMlflowTrackingServer",
         "toCreateModel",
         "toCreateModelBiasJobDefinition",
         "toCreateModelCard",
         "toCreateModelExplainabilityJobDefinition",
+        "toCreateModelMonitorConfig",
         "toCreateModelPackage",
         "toCreateModelPackageGroup",
         "toCreateModelQualityJobDefinition",
@@ -6852,6 +7134,7 @@
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/list_amazonsagemaker.html#amazonsagemaker-policy-keys",
       "relatedActionMethods": [
         "toAddAssociation",
+        "toAddCandidate",
         "toAddInferenceGateway",
         "toAddTags",
         "toAssociateTrialComponent",
@@ -6911,6 +7194,7 @@
         "toCreateInferenceRouter",
         "toCreateJob",
         "toCreateLabelingJob",
+        "toCreateLeaderboard",
         "toCreateMlflowApp",
         "toCreateMlflowTrackingServer",
         "toCreateModel",
@@ -6918,6 +7202,7 @@
         "toCreateModelCard",
         "toCreateModelCardExportJob",
         "toCreateModelExplainabilityJobDefinition",
+        "toCreateModelMonitorConfig",
         "toCreateModelPackage",
         "toCreateModelPackageGroup",
         "toCreateModelQualityJobDefinition",
@@ -6954,6 +7239,7 @@
         "toDeleteAppImageConfig",
         "toDeleteArtifact",
         "toDeleteAssociation",
+        "toDeleteCandidate",
         "toDeleteCluster",
         "toDeleteClusterExtension",
         "toDeleteClusterSchedulerConfig",
@@ -6984,12 +7270,14 @@
         "toDeleteInferenceExperiment",
         "toDeleteInferenceRouter",
         "toDeleteJob",
+        "toDeleteLeaderboard",
         "toDeleteMlflowApp",
         "toDeleteMlflowTrackingServer",
         "toDeleteModel",
         "toDeleteModelBiasJobDefinition",
         "toDeleteModelCard",
         "toDeleteModelExplainabilityJobDefinition",
+        "toDeleteModelMonitorConfig",
         "toDeleteModelPackage",
         "toDeleteModelPackageGroup",
         "toDeleteModelPackageGroupPolicy",
@@ -7099,11 +7387,15 @@
         "toDisassociateTrialComponent",
         "toExecuteSamplingOperation",
         "toExecuteTrainingOperation",
+        "toGetCandidate",
         "toGetCapacityReservationUsage",
         "toGetDeployments",
         "toGetDeviceFleetReport",
         "toGetDeviceRegistration",
         "toGetEndpointPolicy",
+        "toGetLeaderboard",
+        "toGetModelMonitorConfig",
+        "toGetModelMonitorExecution",
         "toGetModelPackageGroupPolicy",
         "toGetRecord",
         "toGetSamplingOperationResult",
@@ -7118,6 +7410,7 @@
         "toInvokeInferenceRouter",
         "toInvokeInferenceRouterAsync",
         "toListAliases",
+        "toListCandidates",
         "toListClusterEvents",
         "toListClusterExtensions",
         "toListClusterNodes",
@@ -7128,6 +7421,7 @@
         "toListLabelingJobsForWorkteam",
         "toListModelCardExportJobs",
         "toListModelCardVersions",
+        "toListModelMonitorExecutions",
         "toListModelPackages",
         "toListPipelineExecutionSteps",
         "toListPipelineExecutions",
@@ -7211,6 +7505,7 @@
         "toUpdateMlflowApp",
         "toUpdateMlflowTrackingServer",
         "toUpdateModelCard",
+        "toUpdateModelMonitorConfig",
         "toUpdateModelPackage",
         "toUpdateMonitoringAlert",
         "toUpdateMonitoringSchedule",
@@ -7230,9 +7525,20 @@
         "toUpdateWorkforce",
         "toUpdateWorkteam",
         "toAccessModelPackage",
+        "toCreateConversation",
         "toCreateReservedCapacity",
+        "toDeleteConversation",
         "toDescribeClusterInference",
-        "toUpdateClusterInference"
+        "toGetAgentSession",
+        "toGetConversation",
+        "toInvokeAgent",
+        "toMoveClusterNodesFrom",
+        "toMoveClusterNodesTo",
+        "toSendTurnAction",
+        "toStartAgentSession",
+        "toUpdateAgentSession",
+        "toUpdateClusterInference",
+        "toUpdateConversation"
       ],
       "relatedResourceTypes": [
         "action",
@@ -7277,6 +7583,7 @@
         "inference-router",
         "job",
         "labeling-job",
+        "leaderboard",
         "lineage-group",
         "mlflow-app",
         "model",
@@ -7284,6 +7591,7 @@
         "model-card",
         "model-card-export-job",
         "model-explainability-job-definition",
+        "model-monitor-config",
         "model-package",
         "model-package-group",
         "model-quality-job-definition",
@@ -7364,12 +7672,14 @@
         "toCreateInferenceRouter",
         "toCreateJob",
         "toCreateLabelingJob",
+        "toCreateLeaderboard",
         "toCreateMlflowApp",
         "toCreateMlflowTrackingServer",
         "toCreateModel",
         "toCreateModelBiasJobDefinition",
         "toCreateModelCard",
         "toCreateModelExplainabilityJobDefinition",
+        "toCreateModelMonitorConfig",
         "toCreateModelPackage",
         "toCreateModelPackageGroup",
         "toCreateModelQualityJobDefinition",
@@ -7420,6 +7730,31 @@
       ],
       "relatedResourceTypes": [],
       "keyLiteral": "AcceleratorTypes",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "sagemaker:AgentType",
+      "methodName": "ifAgentType",
+      "description": "Filters access by the agent type associated with the request",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/list_amazonsagemaker.html#amazonsagemaker-policy-keys",
+      "relatedActionMethods": [
+        "toCreateConversation",
+        "toDeleteConversation",
+        "toGetAgentSession",
+        "toGetConversation",
+        "toInvokeAgent",
+        "toSendTurnAction",
+        "toStartAgentSession",
+        "toUpdateAgentSession",
+        "toUpdateConversation"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "AgentType",
       "valueKind": "string",
       "defaultOperator": "StringLike",
       "valueTypes": [
@@ -8335,6 +8670,7 @@
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/list_amazonsagemaker.html#amazonsagemaker-policy-keys",
       "relatedActionMethods": [
         "toAddAssociation",
+        "toAddCandidate",
         "toAddInferenceGateway",
         "toAddTags",
         "toAssociateTrialComponent",
@@ -8394,6 +8730,7 @@
         "toCreateInferenceRouter",
         "toCreateJob",
         "toCreateLabelingJob",
+        "toCreateLeaderboard",
         "toCreateMlflowApp",
         "toCreateMlflowTrackingServer",
         "toCreateModel",
@@ -8401,6 +8738,7 @@
         "toCreateModelCard",
         "toCreateModelCardExportJob",
         "toCreateModelExplainabilityJobDefinition",
+        "toCreateModelMonitorConfig",
         "toCreateModelPackage",
         "toCreateModelPackageGroup",
         "toCreateModelQualityJobDefinition",
@@ -8437,6 +8775,7 @@
         "toDeleteAppImageConfig",
         "toDeleteArtifact",
         "toDeleteAssociation",
+        "toDeleteCandidate",
         "toDeleteCluster",
         "toDeleteClusterExtension",
         "toDeleteClusterSchedulerConfig",
@@ -8467,12 +8806,14 @@
         "toDeleteInferenceExperiment",
         "toDeleteInferenceRouter",
         "toDeleteJob",
+        "toDeleteLeaderboard",
         "toDeleteMlflowApp",
         "toDeleteMlflowTrackingServer",
         "toDeleteModel",
         "toDeleteModelBiasJobDefinition",
         "toDeleteModelCard",
         "toDeleteModelExplainabilityJobDefinition",
+        "toDeleteModelMonitorConfig",
         "toDeleteModelPackage",
         "toDeleteModelPackageGroup",
         "toDeleteModelPackageGroupPolicy",
@@ -8582,11 +8923,15 @@
         "toDisassociateTrialComponent",
         "toExecuteSamplingOperation",
         "toExecuteTrainingOperation",
+        "toGetCandidate",
         "toGetCapacityReservationUsage",
         "toGetDeployments",
         "toGetDeviceFleetReport",
         "toGetDeviceRegistration",
         "toGetEndpointPolicy",
+        "toGetLeaderboard",
+        "toGetModelMonitorConfig",
+        "toGetModelMonitorExecution",
         "toGetModelPackageGroupPolicy",
         "toGetRecord",
         "toGetSamplingOperationResult",
@@ -8601,6 +8946,7 @@
         "toInvokeInferenceRouter",
         "toInvokeInferenceRouterAsync",
         "toListAliases",
+        "toListCandidates",
         "toListClusterEvents",
         "toListClusterExtensions",
         "toListClusterNodes",
@@ -8611,6 +8957,7 @@
         "toListLabelingJobsForWorkteam",
         "toListModelCardExportJobs",
         "toListModelCardVersions",
+        "toListModelMonitorExecutions",
         "toListModelPackages",
         "toListPipelineExecutionSteps",
         "toListPipelineExecutions",
@@ -8694,6 +9041,7 @@
         "toUpdateMlflowApp",
         "toUpdateMlflowTrackingServer",
         "toUpdateModelCard",
+        "toUpdateModelMonitorConfig",
         "toUpdateModelPackage",
         "toUpdateMonitoringAlert",
         "toUpdateMonitoringSchedule",
@@ -8713,9 +9061,20 @@
         "toUpdateWorkforce",
         "toUpdateWorkteam",
         "toAccessModelPackage",
+        "toCreateConversation",
         "toCreateReservedCapacity",
+        "toDeleteConversation",
         "toDescribeClusterInference",
-        "toUpdateClusterInference"
+        "toGetAgentSession",
+        "toGetConversation",
+        "toInvokeAgent",
+        "toMoveClusterNodesFrom",
+        "toMoveClusterNodesTo",
+        "toSendTurnAction",
+        "toStartAgentSession",
+        "toUpdateAgentSession",
+        "toUpdateClusterInference",
+        "toUpdateConversation"
       ],
       "relatedResourceTypes": [
         "action",
@@ -8760,6 +9119,7 @@
         "inference-router",
         "job",
         "labeling-job",
+        "leaderboard",
         "lineage-group",
         "mlflow-app",
         "model",
@@ -8767,6 +9127,7 @@
         "model-card",
         "model-card-export-job",
         "model-explainability-job-definition",
+        "model-monitor-config",
         "model-package",
         "model-package-group",
         "model-quality-job-definition",

@@ -1,0 +1,936 @@
+{
+  "schemaVersion": 1,
+  "filename": "context",
+  "className": "Context",
+  "name": "context",
+  "servicePrefix": "context",
+  "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_context.html",
+  "accessLevelList": {
+    "Write": [
+      "AcceptCurationProposal",
+      "AssociateCurationPolicy",
+      "CancelOntologyInduction",
+      "CancelTask",
+      "CreateAgentContext",
+      "CreateChangeSet",
+      "CreateConnection",
+      "CreateCurationPolicy",
+      "CreateCurationPolicyVersion",
+      "CreateOntology",
+      "DeleteAgentContext",
+      "DeleteConnection",
+      "DeleteCurationPolicy",
+      "DeleteOntology",
+      "DeleteOntologyInduction",
+      "DeleteResourcePolicy",
+      "DisassociateCurationPolicy",
+      "PutResourcePolicy",
+      "PutTrace",
+      "RejectCurationProposal",
+      "StartOntologyInduction",
+      "StartTask",
+      "TagResource",
+      "UntagResource",
+      "UpdateAgentContext",
+      "UpdateChangeSet",
+      "UpdateConnection",
+      "UpdateCurationPolicy",
+      "AllowVendedLogDeliveryForResource",
+      "DeleteEvaluation",
+      "IngestAgentContext",
+      "PassConnection",
+      "StartEvaluation",
+      "StartSampleAgentContextJob",
+      "UpdateOntology"
+    ],
+    "Read": [
+      "AgenticRetrieve",
+      "AgenticRetrieveStream",
+      "ExecuteSql",
+      "GetAgentContext",
+      "GetChangeSet",
+      "GetConnection",
+      "GetCurationPolicy",
+      "GetCurationProposal",
+      "GetOntology",
+      "GetOntologyInduction",
+      "GetResourcePolicy",
+      "GetTask",
+      "ListTagsForResource",
+      "SearchAgentContext",
+      "TraverseAgentContext",
+      "GetAgentContextData",
+      "GetAgentContextGraph",
+      "GetAgentContextStatistics",
+      "GetAgentContextTraceStatistics",
+      "GetEvaluation",
+      "GetSampleAgentContextJob"
+    ],
+    "Permissions management": [
+      "DeleteResourcePolicy",
+      "PutResourcePolicy",
+      "AllowVendedLogDeliveryForResource"
+    ],
+    "List": [
+      "ListAgentContexts",
+      "ListChangeSetOperations",
+      "ListChangeSets",
+      "ListConnections",
+      "ListCurationPolicies",
+      "ListCurationProposals",
+      "ListOntologies",
+      "ListOntologyInductions",
+      "ListTasks",
+      "ListEvaluations"
+    ],
+    "Tagging": [
+      "TagResource",
+      "UntagResource"
+    ]
+  },
+  "actions": [
+    {
+      "name": "AcceptCurationProposal",
+      "methodName": "toAcceptCurationProposal",
+      "description": "Grants permission to accept a curation proposal",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_AcceptCurationProposal.html"
+    },
+    {
+      "name": "AgenticRetrieve",
+      "methodName": "toAgenticRetrieve",
+      "description": "Grants permission to retrieve ranked context from an agent context for a natural-language question",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_AgenticRetrieve.html"
+    },
+    {
+      "name": "AgenticRetrieveStream",
+      "methodName": "toAgenticRetrieveStream",
+      "description": "Grants permission to stream an answer to a natural language question from an agent context",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_AgenticRetrieveStream.html"
+    },
+    {
+      "name": "AssociateCurationPolicy",
+      "methodName": "toAssociateCurationPolicy",
+      "description": "Grants permission to associate a curation policy with an agent context",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_AssociateCurationPolicy.html"
+    },
+    {
+      "name": "CancelOntologyInduction",
+      "methodName": "toCancelOntologyInduction",
+      "description": "Grants permission to cancel an ontology induction",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_CancelOntologyInduction.html"
+    },
+    {
+      "name": "CancelTask",
+      "methodName": "toCancelTask",
+      "description": "Grants permission to cancel a task",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_CancelTask.html"
+    },
+    {
+      "name": "CreateAgentContext",
+      "methodName": "toCreateAgentContext",
+      "description": "Grants permission to create an agent context",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_CreateAgentContext.html"
+    },
+    {
+      "name": "CreateChangeSet",
+      "methodName": "toCreateChangeSet",
+      "description": "Grants permission to create a change set for an agent context",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_CreateChangeSet.html"
+    },
+    {
+      "name": "CreateConnection",
+      "methodName": "toCreateConnection",
+      "description": "Grants permission to create a connection to a data source",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_CreateConnection.html"
+    },
+    {
+      "name": "CreateCurationPolicy",
+      "methodName": "toCreateCurationPolicy",
+      "description": "Grants permission to create a curation policy",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_CreateCurationPolicy.html"
+    },
+    {
+      "name": "CreateCurationPolicyVersion",
+      "methodName": "toCreateCurationPolicyVersion",
+      "description": "Grants permission to create a version of a curation policy",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_CreateCurationPolicyVersion.html"
+    },
+    {
+      "name": "CreateOntology",
+      "methodName": "toCreateOntology",
+      "description": "Grants permission to create an ontology",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_CreateOntology.html"
+    },
+    {
+      "name": "DeleteAgentContext",
+      "methodName": "toDeleteAgentContext",
+      "description": "Grants permission to delete an agent context",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_DeleteAgentContext.html"
+    },
+    {
+      "name": "DeleteConnection",
+      "methodName": "toDeleteConnection",
+      "description": "Grants permission to delete a connection",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_DeleteConnection.html"
+    },
+    {
+      "name": "DeleteCurationPolicy",
+      "methodName": "toDeleteCurationPolicy",
+      "description": "Grants permission to delete a curation policy",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_DeleteCurationPolicy.html"
+    },
+    {
+      "name": "DeleteOntology",
+      "methodName": "toDeleteOntology",
+      "description": "Grants permission to delete an ontology",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_DeleteOntology.html"
+    },
+    {
+      "name": "DeleteOntologyInduction",
+      "methodName": "toDeleteOntologyInduction",
+      "description": "Grants permission to delete an ontology induction",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_DeleteOntologyInduction.html"
+    },
+    {
+      "name": "DeleteResourcePolicy",
+      "methodName": "toDeleteResourcePolicy",
+      "description": "Grants permission to delete the resource-based policy of an agent context",
+      "accessLevel": "Permissions management, Write",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_DeleteResourcePolicy.html"
+    },
+    {
+      "name": "DisassociateCurationPolicy",
+      "methodName": "toDisassociateCurationPolicy",
+      "description": "Grants permission to remove a curation policy from an agent context",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_DisassociateCurationPolicy.html"
+    },
+    {
+      "name": "ExecuteSql",
+      "methodName": "toExecuteSql",
+      "description": "Grants permission to run a SQL query over the data in an agent context",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_ExecuteSql.html"
+    },
+    {
+      "name": "GetAgentContext",
+      "methodName": "toGetAgentContext",
+      "description": "Grants permission to retrieve the configuration and status of an agent context",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_GetAgentContext.html"
+    },
+    {
+      "name": "GetChangeSet",
+      "methodName": "toGetChangeSet",
+      "description": "Grants permission to retrieve a change set",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_GetChangeSet.html"
+    },
+    {
+      "name": "GetConnection",
+      "methodName": "toGetConnection",
+      "description": "Grants permission to retrieve the configuration and status of a connection",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_GetConnection.html"
+    },
+    {
+      "name": "GetCurationPolicy",
+      "methodName": "toGetCurationPolicy",
+      "description": "Grants permission to retrieve a curation policy",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_GetCurationPolicy.html"
+    },
+    {
+      "name": "GetCurationProposal",
+      "methodName": "toGetCurationProposal",
+      "description": "Grants permission to retrieve a curation proposal",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_GetCurationProposal.html"
+    },
+    {
+      "name": "GetOntology",
+      "methodName": "toGetOntology",
+      "description": "Grants permission to retrieve an ontology",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_GetOntology.html"
+    },
+    {
+      "name": "GetOntologyInduction",
+      "methodName": "toGetOntologyInduction",
+      "description": "Grants permission to retrieve an ontology induction",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_GetOntologyInduction.html"
+    },
+    {
+      "name": "GetResourcePolicy",
+      "methodName": "toGetResourcePolicy",
+      "description": "Grants permission to retrieve the resource-based policy of an agent context",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_GetResourcePolicy.html"
+    },
+    {
+      "name": "GetTask",
+      "methodName": "toGetTask",
+      "description": "Grants permission to retrieve a task",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_GetTask.html"
+    },
+    {
+      "name": "ListAgentContexts",
+      "methodName": "toListAgentContexts",
+      "description": "Grants permission to list the agent contexts in your account",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_ListAgentContexts.html"
+    },
+    {
+      "name": "ListChangeSetOperations",
+      "methodName": "toListChangeSetOperations",
+      "description": "Grants permission to list the operations in a change set of an agent context",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_ListChangeSetOperations.html"
+    },
+    {
+      "name": "ListChangeSets",
+      "methodName": "toListChangeSets",
+      "description": "Grants permission to list the change sets of an agent context",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_ListChangeSets.html"
+    },
+    {
+      "name": "ListConnections",
+      "methodName": "toListConnections",
+      "description": "Grants permission to list the connections in your account",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_ListConnections.html"
+    },
+    {
+      "name": "ListCurationPolicies",
+      "methodName": "toListCurationPolicies",
+      "description": "Grants permission to list the curation policies in your account, or the ones associated with an agent context",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_ListCurationPolicies.html"
+    },
+    {
+      "name": "ListCurationProposals",
+      "methodName": "toListCurationProposals",
+      "description": "Grants permission to list the curation proposals of an agent context",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_ListCurationProposals.html"
+    },
+    {
+      "name": "ListOntologies",
+      "methodName": "toListOntologies",
+      "description": "Grants permission to list the ontologies in your account",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_ListOntologies.html"
+    },
+    {
+      "name": "ListOntologyInductions",
+      "methodName": "toListOntologyInductions",
+      "description": "Grants permission to list the ontology inductions in your account",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_ListOntologyInductions.html"
+    },
+    {
+      "name": "ListTagsForResource",
+      "methodName": "toListTagsForResource",
+      "description": "Grants permission to list the tags of an AWS Context resource",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_ListTagsForResource.html"
+    },
+    {
+      "name": "ListTasks",
+      "methodName": "toListTasks",
+      "description": "Grants permission to list the tasks of an agent context",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_ListTasks.html"
+    },
+    {
+      "name": "PutResourcePolicy",
+      "methodName": "toPutResourcePolicy",
+      "description": "Grants permission to attach a resource-based policy to an agent context",
+      "accessLevel": "Permissions management, Write",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_PutResourcePolicy.html"
+    },
+    {
+      "name": "PutTrace",
+      "methodName": "toPutTrace",
+      "description": "Grants permission to submit an agent trace as feedback to AWS Context",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_PutTrace.html"
+    },
+    {
+      "name": "RejectCurationProposal",
+      "methodName": "toRejectCurationProposal",
+      "description": "Grants permission to reject a curation proposal",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_RejectCurationProposal.html"
+    },
+    {
+      "name": "SearchAgentContext",
+      "methodName": "toSearchAgentContext",
+      "description": "Grants permission to search an agent context",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_SearchAgentContext.html"
+    },
+    {
+      "name": "StartOntologyInduction",
+      "methodName": "toStartOntologyInduction",
+      "description": "Grants permission to start an ontology induction, which creates an ontology",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_StartOntologyInduction.html"
+    },
+    {
+      "name": "StartTask",
+      "methodName": "toStartTask",
+      "description": "Grants permission to start a task on an agent context",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_StartTask.html"
+    },
+    {
+      "name": "TagResource",
+      "methodName": "toTagResource",
+      "description": "Grants permission to add tags to an AWS Context resource",
+      "accessLevel": "Tagging, Write",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_TagResource.html"
+    },
+    {
+      "name": "TraverseAgentContext",
+      "methodName": "toTraverseAgentContext",
+      "description": "Grants permission to traverse an agent context",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_TraverseAgentContext.html"
+    },
+    {
+      "name": "UntagResource",
+      "methodName": "toUntagResource",
+      "description": "Grants permission to remove tags from an AWS Context resource",
+      "accessLevel": "Tagging, Write",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_UntagResource.html"
+    },
+    {
+      "name": "UpdateAgentContext",
+      "methodName": "toUpdateAgentContext",
+      "description": "Grants permission to update the configuration of an agent context",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_UpdateAgentContext.html"
+    },
+    {
+      "name": "UpdateChangeSet",
+      "methodName": "toUpdateChangeSet",
+      "description": "Grants permission to update a change set of an agent context",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_UpdateChangeSet.html"
+    },
+    {
+      "name": "UpdateConnection",
+      "methodName": "toUpdateConnection",
+      "description": "Grants permission to update the configuration of a connection",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_UpdateConnection.html"
+    },
+    {
+      "name": "UpdateCurationPolicy",
+      "methodName": "toUpdateCurationPolicy",
+      "description": "Grants permission to update a curation policy",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/APIReference/API_UpdateCurationPolicy.html"
+    },
+    {
+      "name": "AllowVendedLogDeliveryForResource",
+      "methodName": "toAllowVendedLogDeliveryForResource",
+      "description": "Grants permission to configure vended log delivery for an agent context",
+      "accessLevel": "Permissions management, Write",
+      "url": "https://docs.aws.amazon.com/context/latest/userguide/security-iam.html"
+    },
+    {
+      "name": "DeleteEvaluation",
+      "methodName": "toDeleteEvaluation",
+      "description": "Grants permission to delete an evaluation",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/userguide/eval-permissions.html"
+    },
+    {
+      "name": "GetAgentContextData",
+      "methodName": "toGetAgentContextData",
+      "description": "Grants permission to retrieve an overview of the data in an agent context",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/context/latest/userguide/security-iam.html"
+    },
+    {
+      "name": "GetAgentContextGraph",
+      "methodName": "toGetAgentContextGraph",
+      "description": "Grants permission to retrieve the top nodes of an agent context and the edges between them",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/context/latest/userguide/security-iam.html"
+    },
+    {
+      "name": "GetAgentContextStatistics",
+      "methodName": "toGetAgentContextStatistics",
+      "description": "Grants permission to retrieve the node, edge, and curation proposal counts of an agent context, its ingestion counts, and the backfill status of its connections",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/context/latest/userguide/security-iam.html"
+    },
+    {
+      "name": "GetAgentContextTraceStatistics",
+      "methodName": "toGetAgentContextTraceStatistics",
+      "description": "Grants permission to retrieve the trace analysis statistics of an agent context",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/context/latest/userguide/security-iam.html"
+    },
+    {
+      "name": "GetEvaluation",
+      "methodName": "toGetEvaluation",
+      "description": "Grants permission to retrieve an evaluation",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/context/latest/userguide/eval-permissions.html"
+    },
+    {
+      "name": "GetSampleAgentContextJob",
+      "methodName": "toGetSampleAgentContextJob",
+      "description": "Grants permission to retrieve the sample agent context job in your account",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/context/latest/userguide/security-iam.html"
+    },
+    {
+      "name": "IngestAgentContext",
+      "methodName": "toIngestAgentContext",
+      "description": "Grants permission to deliver ingestion payloads to the agent contexts subscribed to a data source",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/userguide/security-iam.html"
+    },
+    {
+      "name": "ListEvaluations",
+      "methodName": "toListEvaluations",
+      "description": "Grants permission to list the evaluations of an agent context",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/context/latest/userguide/eval-permissions.html"
+    },
+    {
+      "name": "PassConnection",
+      "methodName": "toPassConnection",
+      "description": "Grants permission to link a connection to an agent context",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/userguide/security-iam.html"
+    },
+    {
+      "name": "StartEvaluation",
+      "methodName": "toStartEvaluation",
+      "description": "Grants permission to start an evaluation of an agent context",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/userguide/eval-permissions.html"
+    },
+    {
+      "name": "StartSampleAgentContextJob",
+      "methodName": "toStartSampleAgentContextJob",
+      "description": "Grants permission to start a job that fills your sample agent context with sample data",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/userguide/security-iam.html"
+    },
+    {
+      "name": "UpdateOntology",
+      "methodName": "toUpdateOntology",
+      "description": "Grants permission to update an ontology",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/userguide/security-iam.html"
+    }
+  ],
+  "resources": [
+    {
+      "name": "agent-context",
+      "methodName": "onAgentContext",
+      "url": "https://docs.aws.amazon.com/context/latest/userguide/what-is-key-resources.html",
+      "arn": "arn:${Partition}:context:${Region}:${Account}:agent-context/${AgentContextId}",
+      "placeholders": [
+        {
+          "placeholder": "AgentContextId",
+          "name": "agentContextId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "connection",
+      "methodName": "onConnection",
+      "url": "https://docs.aws.amazon.com/context/latest/userguide/what-is-key-resources.html",
+      "arn": "arn:${Partition}:context:${Region}:${Account}:connection/${ConnectionId}",
+      "placeholders": [
+        {
+          "placeholder": "ConnectionId",
+          "name": "connectionId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "curation-policy",
+      "methodName": "onCurationPolicy",
+      "url": "https://docs.aws.amazon.com/context/latest/userguide/what-is-key-resources.html",
+      "arn": "arn:${Partition}:context:${Region}:${Account}:curation-policy/${CurationPolicyId}",
+      "placeholders": [
+        {
+          "placeholder": "CurationPolicyId",
+          "name": "curationPolicyId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "evaluation",
+      "methodName": "onEvaluation",
+      "url": "https://docs.aws.amazon.com/context/latest/userguide/what-is-key-resources.html",
+      "arn": "arn:${Partition}:context:${Region}:${Account}:agent-context/${AgentContextId}/evaluation/${EvaluationId}",
+      "placeholders": [
+        {
+          "placeholder": "AgentContextId",
+          "name": "agentContextId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "EvaluationId",
+          "name": "evaluationId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "ontology",
+      "methodName": "onOntology",
+      "url": "https://docs.aws.amazon.com/context/latest/userguide/what-is-key-resources.html",
+      "arn": "arn:${Partition}:context:${Region}:${Account}:ontology/${OntologyId}",
+      "placeholders": [
+        {
+          "placeholder": "OntologyId",
+          "name": "ontologyId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "ontology-induction",
+      "methodName": "onOntologyInduction",
+      "url": "https://docs.aws.amazon.com/context/latest/userguide/what-is-key-resources.html",
+      "arn": "arn:${Partition}:context:${Region}:${Account}:ontology-induction/${OntologyInductionId}",
+      "placeholders": [
+        {
+          "placeholder": "OntologyInductionId",
+          "name": "ontologyInductionId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "task",
+      "methodName": "onTask",
+      "url": "https://docs.aws.amazon.com/context/latest/userguide/what-is-key-resources.html",
+      "arn": "arn:${Partition}:context:${Region}:${Account}:agent-context/${AgentContextId}/task/${TaskId}",
+      "placeholders": [
+        {
+          "placeholder": "AgentContextId",
+          "name": "agentContextId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "TaskId",
+          "name": "taskId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "key": "aws:RequestTag/${TagKey}",
+      "methodName": "ifAwsRequestTag",
+      "description": "Filters access by a tag's key and value in a request",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag",
+      "relatedActionMethods": [
+        "toCreateAgentContext",
+        "toCreateConnection",
+        "toCreateCurationPolicy",
+        "toCreateOntology",
+        "toStartOntologyInduction",
+        "toTagResource",
+        "toPassConnection"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "aws:RequestTag/",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "keyParam": "tagKey",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "aws:ResourceTag/${TagKey}",
+      "methodName": "ifAwsResourceTag",
+      "description": "Filters actions based on the presence of tag key-value pairs in the request",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag",
+      "relatedActionMethods": [
+        "toAcceptCurationProposal",
+        "toAgenticRetrieve",
+        "toAgenticRetrieveStream",
+        "toAssociateCurationPolicy",
+        "toCancelOntologyInduction",
+        "toCancelTask",
+        "toCreateAgentContext",
+        "toCreateChangeSet",
+        "toCreateConnection",
+        "toCreateCurationPolicy",
+        "toCreateCurationPolicyVersion",
+        "toCreateOntology",
+        "toDeleteAgentContext",
+        "toDeleteConnection",
+        "toDeleteCurationPolicy",
+        "toDeleteOntology",
+        "toDeleteOntologyInduction",
+        "toDeleteResourcePolicy",
+        "toDisassociateCurationPolicy",
+        "toExecuteSql",
+        "toGetAgentContext",
+        "toGetChangeSet",
+        "toGetConnection",
+        "toGetCurationPolicy",
+        "toGetCurationProposal",
+        "toGetOntology",
+        "toGetOntologyInduction",
+        "toGetResourcePolicy",
+        "toGetTask",
+        "toListChangeSetOperations",
+        "toListChangeSets",
+        "toListCurationPolicies",
+        "toListCurationProposals",
+        "toListTagsForResource",
+        "toListTasks",
+        "toPutResourcePolicy",
+        "toPutTrace",
+        "toRejectCurationProposal",
+        "toSearchAgentContext",
+        "toStartOntologyInduction",
+        "toStartTask",
+        "toTagResource",
+        "toTraverseAgentContext",
+        "toUntagResource",
+        "toUpdateAgentContext",
+        "toUpdateChangeSet",
+        "toUpdateConnection",
+        "toUpdateCurationPolicy",
+        "toAllowVendedLogDeliveryForResource",
+        "toDeleteEvaluation",
+        "toGetAgentContextData",
+        "toGetAgentContextGraph",
+        "toGetAgentContextStatistics",
+        "toGetAgentContextTraceStatistics",
+        "toGetEvaluation",
+        "toIngestAgentContext",
+        "toListEvaluations",
+        "toPassConnection",
+        "toStartEvaluation",
+        "toUpdateOntology"
+      ],
+      "relatedResourceTypes": [
+        "agent-context",
+        "connection",
+        "curation-policy",
+        "evaluation",
+        "ontology",
+        "ontology-induction",
+        "task"
+      ],
+      "keyLiteral": "aws:ResourceTag/",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "keyParam": "tagKey",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "aws:TagKeys",
+      "methodName": "ifAwsTagKeys",
+      "description": "Filters access by the tag keys in a request",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tagkeys",
+      "relatedActionMethods": [
+        "toCreateAgentContext",
+        "toCreateConnection",
+        "toCreateCurationPolicy",
+        "toCreateOntology",
+        "toStartOntologyInduction",
+        "toTagResource",
+        "toUntagResource",
+        "toPassConnection"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "aws:TagKeys",
+      "valueKind": "string",
+      "defaultOperator": "ForAnyValue:StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "context:SourceArn",
+      "methodName": "ifSourceArn",
+      "description": "Filters access by the ARN of the data source that an ingestion payload is delivered from",
+      "url": "https://docs.aws.amazon.com/context/latest/userguide/glue-data-catalog-source.html",
+      "relatedActionMethods": [
+        "toIngestAgentContext"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "SourceArn",
+      "valueKind": "arn",
+      "defaultOperator": "ArnLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_ARN"
+    }
+  ]
+}

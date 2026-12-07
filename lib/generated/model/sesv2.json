@@ -1406,7 +1406,9 @@
           "kind": "partition"
         }
       ],
-      "conditionMethods": [],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ],
       "cdkRef": {
         "module": "aws_ses",
         "interface": "IMultiRegionEndpointRef",
@@ -1522,7 +1524,6 @@
         "toCreateEmailTemplate",
         "toCreateMultiRegionEndpoint",
         "toCreateTenant",
-        "toCreateTenantResourceAssociation",
         "toTagResource"
       ],
       "relatedResourceTypes": [],
@@ -1634,6 +1635,7 @@
         "deliverability-test-report",
         "identity",
         "mailmanager-archive",
+        "multi-region-endpoint",
         "template",
         "tenant"
       ],
@@ -1661,7 +1663,6 @@
         "toCreateEmailTemplate",
         "toCreateMultiRegionEndpoint",
         "toCreateTenant",
-        "toCreateTenantResourceAssociation",
         "toTagResource",
         "toUntagResource"
       ],

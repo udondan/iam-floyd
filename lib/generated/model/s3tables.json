@@ -12,6 +12,7 @@
       "CreateTable",
       "CreateTableBucket",
       "DeleteNamespace",
+      "DeleteStorageLensConfiguration",
       "DeleteTable",
       "DeleteTableBucket",
       "DeleteTableBucketEncryption",
@@ -21,6 +22,7 @@
       "DeleteTablePolicy",
       "DeleteTableReplication",
       "DisassociateTableReplication",
+      "PutStorageLensConfiguration",
       "PutTableBucketEncryption",
       "PutTableBucketLogging",
       "PutTableBucketMaintenanceConfiguration",
@@ -32,7 +34,6 @@
       "PutTablePolicy",
       "PutTableRecordExpirationConfiguration",
       "PutTableReplication",
-      "PutTableStorageClass",
       "RenameTable",
       "StartTableMigration",
       "SyncTableMigration",
@@ -41,7 +42,8 @@
       "UpdateTableMetadataLocation",
       "UpdateTableMigration",
       "PutTableData",
-      "PutTableEncryption"
+      "PutTableEncryption",
+      "PutTableStorageClass"
     ],
     "Permissions management": [
       "DeleteTableBucketPolicy",
@@ -50,7 +52,9 @@
       "PutTablePolicy"
     ],
     "Read": [
+      "GetChannel",
       "GetNamespace",
+      "GetStorageLensConfiguration",
       "GetTable",
       "GetTableBucket",
       "GetTableBucketEncryption",
@@ -71,10 +75,12 @@
       "GetTableReplication",
       "GetTableReplicationStatus",
       "GetTableStorageClass",
+      "GetStorageLensDashboard",
       "GetTableData"
     ],
     "List": [
       "ListNamespaces",
+      "ListStorageLensConfigurations",
       "ListTableBuckets",
       "ListTableMigrations",
       "ListTables",
@@ -120,6 +126,13 @@
       "description": "Grants permission to delete a namespace",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_DeleteNamespace.html"
+    },
+    {
+      "name": "DeleteStorageLensConfiguration",
+      "methodName": "toDeleteStorageLensConfiguration",
+      "description": "Grants permission to delete an Amazon S3 Storage Lens for Tables configuration",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_DeleteStorageLensConfiguration.html"
     },
     {
       "name": "DeleteTable",
@@ -185,11 +198,25 @@
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_DisassociateTableReplication.html"
     },
     {
+      "name": "GetChannel",
+      "methodName": "toGetChannel",
+      "description": "Grants permission to get the current state of a table's channel",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_GetChannel.html"
+    },
+    {
       "name": "GetNamespace",
       "methodName": "toGetNamespace",
       "description": "Grants permission to get a namespace",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_GetNamespace.html"
+    },
+    {
+      "name": "GetStorageLensConfiguration",
+      "methodName": "toGetStorageLensConfiguration",
+      "description": "Grants permission to get an Amazon S3 Storage Lens for Tables configuration",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_GetStorageLensConfiguration.html"
     },
     {
       "name": "GetTable",
@@ -339,6 +366,13 @@
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_ListNamespaces.html"
     },
     {
+      "name": "ListStorageLensConfigurations",
+      "methodName": "toListStorageLensConfigurations",
+      "description": "Grants permission to list Amazon S3 Storage Lens for Tables configurations",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_ListStorageLensConfigurations.html"
+    },
+    {
       "name": "ListTableBuckets",
       "methodName": "toListTableBuckets",
       "description": "Grants permission to list table buckets",
@@ -365,6 +399,13 @@
       "description": "Grants permission to list the tags for an S3 Tables resource",
       "accessLevel": "List",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-tables-tagging.html"
+    },
+    {
+      "name": "PutStorageLensConfiguration",
+      "methodName": "toPutStorageLensConfiguration",
+      "description": "Grants permission to create or update an Amazon S3 Storage Lens for Tables configuration",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_PutStorageLensConfiguration.html"
     },
     {
       "name": "PutTableBucketEncryption",
@@ -444,13 +485,6 @@
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_PutTableReplication.html"
     },
     {
-      "name": "PutTableStorageClass",
-      "methodName": "toPutTableStorageClass",
-      "description": "Grants permission to set or update the storage class configuration for a table",
-      "accessLevel": "Write",
-      "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_PutTableStorageClass.html"
-    },
-    {
       "name": "RenameTable",
       "methodName": "toRenameTable",
       "description": "Grants permission to rename a table or move a table across namespaces",
@@ -500,6 +534,13 @@
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_UpdateTableMigration.html"
     },
     {
+      "name": "GetStorageLensDashboard",
+      "methodName": "toGetStorageLensDashboard",
+      "description": "Grants permission to get an Amazon S3 Storage Lens for Tables dashboard",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html"
+    },
+    {
       "name": "GetTableData",
       "methodName": "toGetTableData",
       "description": "Grants permission to read metadata and data objects from a table storage endpoint using S3 APIs",
@@ -519,9 +560,47 @@
       "description": "Grants permission to put encryption configuration on a table",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-setting-up.html#s3-tables-actions"
+    },
+    {
+      "name": "PutTableStorageClass",
+      "methodName": "toPutTableStorageClass",
+      "description": "Grants permission to set or update the storage class configuration for a table",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-setting-up.html#s3-tables-actions"
     }
   ],
   "resources": [
+    {
+      "name": "StorageLens",
+      "methodName": "onStorageLens",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html",
+      "arn": "arn:${Partition}:s3tables:${Region}:${Account}:storage-lens/${StorageLensId}",
+      "placeholders": [
+        {
+          "placeholder": "StorageLensId",
+          "name": "storageLensId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
     {
       "name": "Table",
       "methodName": "onTable",
@@ -609,6 +688,7 @@
       "relatedActionMethods": [
         "toCreateTable",
         "toCreateTableBucket",
+        "toPutStorageLensConfiguration",
         "toStartTableMigration",
         "toTagResource"
       ],
@@ -633,6 +713,7 @@
         "toCreateTable",
         "toCreateTableBucket",
         "toDeleteNamespace",
+        "toDeleteStorageLensConfiguration",
         "toDeleteTable",
         "toDeleteTableBucket",
         "toDeleteTableBucketEncryption",
@@ -642,7 +723,9 @@
         "toDeleteTablePolicy",
         "toDeleteTableReplication",
         "toDisassociateTableReplication",
+        "toGetChannel",
         "toGetNamespace",
+        "toGetStorageLensConfiguration",
         "toGetTable",
         "toGetTableBucket",
         "toGetTableBucketEncryption",
@@ -667,6 +750,7 @@
         "toListTableMigrations",
         "toListTables",
         "toListTagsForResource",
+        "toPutStorageLensConfiguration",
         "toPutTableBucketEncryption",
         "toPutTableBucketLogging",
         "toPutTableBucketMaintenanceConfiguration",
@@ -678,7 +762,6 @@
         "toPutTablePolicy",
         "toPutTableRecordExpirationConfiguration",
         "toPutTableReplication",
-        "toPutTableStorageClass",
         "toRenameTable",
         "toStartTableMigration",
         "toSyncTableMigration",
@@ -686,11 +769,14 @@
         "toUntagResource",
         "toUpdateTableMetadataLocation",
         "toUpdateTableMigration",
+        "toGetStorageLensDashboard",
         "toGetTableData",
         "toPutTableData",
-        "toPutTableEncryption"
+        "toPutTableEncryption",
+        "toPutTableStorageClass"
       ],
       "relatedResourceTypes": [
+        "StorageLens",
         "Table",
         "TableBucket"
       ],
@@ -711,6 +797,7 @@
       "relatedActionMethods": [
         "toCreateTable",
         "toCreateTableBucket",
+        "toPutStorageLensConfiguration",
         "toStartTableMigration",
         "toTagResource",
         "toUntagResource"
@@ -802,6 +889,7 @@
         "toDeleteTablePolicy",
         "toDeleteTableReplication",
         "toDisassociateTableReplication",
+        "toGetChannel",
         "toGetNamespace",
         "toGetTable",
         "toGetTableBucket",
@@ -838,7 +926,6 @@
         "toPutTablePolicy",
         "toPutTableRecordExpirationConfiguration",
         "toPutTableReplication",
-        "toPutTableStorageClass",
         "toRenameTable",
         "toStartTableMigration",
         "toSyncTableMigration",
@@ -848,7 +935,8 @@
         "toUpdateTableMigration",
         "toGetTableData",
         "toPutTableData",
-        "toPutTableEncryption"
+        "toPutTableEncryption",
+        "toPutTableStorageClass"
       ],
       "relatedResourceTypes": [
         "Table",
@@ -876,6 +964,7 @@
         "toDeleteTablePolicy",
         "toDeleteTableReplication",
         "toDisassociateTableReplication",
+        "toGetChannel",
         "toGetNamespace",
         "toGetTable",
         "toGetTableEncryption",
@@ -896,7 +985,6 @@
         "toPutTablePolicy",
         "toPutTableRecordExpirationConfiguration",
         "toPutTableReplication",
-        "toPutTableStorageClass",
         "toRenameTable",
         "toStartTableMigration",
         "toSyncTableMigration",
@@ -906,7 +994,8 @@
         "toUpdateTableMigration",
         "toGetTableData",
         "toPutTableData",
-        "toPutTableEncryption"
+        "toPutTableEncryption",
+        "toPutTableStorageClass"
       ],
       "relatedResourceTypes": [
         "Table"
@@ -930,6 +1019,7 @@
         "toDeleteTablePolicy",
         "toDeleteTableReplication",
         "toDisassociateTableReplication",
+        "toGetChannel",
         "toGetTable",
         "toGetTableEncryption",
         "toGetTableMaintenanceConfiguration",
@@ -948,7 +1038,6 @@
         "toPutTablePolicy",
         "toPutTableRecordExpirationConfiguration",
         "toPutTableReplication",
-        "toPutTableStorageClass",
         "toRenameTable",
         "toSyncTableMigration",
         "toTagResource",
@@ -957,7 +1046,8 @@
         "toUpdateTableMigration",
         "toGetTableData",
         "toPutTableData",
-        "toPutTableEncryption"
+        "toPutTableEncryption",
+        "toPutTableStorageClass"
       ],
       "relatedResourceTypes": [
         "Table"
