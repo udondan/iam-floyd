@@ -17,7 +17,7 @@ For the git hooks you also need [qlty](https://docs.qlty.sh/cli/quickstart) and 
 mise run hooks
 ```
 
-`mise run hooks` links the scripts of `.githooks/` into the hooks directory shared by all worktrees. Never bypass them with `--no-verify`, and never set a repository-local `core.hooksPath`. Two hooks are installed:
+`mise run hooks` links the scripts of `.githooks/` into the hooks directory shared by all worktrees. Run it again in the main checkout after a hook was added. Never bypass them with `--no-verify`, and never set a repository-local `core.hooksPath`. Two hooks are installed:
 
 - pre-commit: what CI checks fast, in the versions of CI: eslint (naming convention), the exact versions of the dependencies and `qlty check --all` (`bin/lint --fast`), then the qlty smells that are new against `origin/main`. It emits the service classes first when they are missing or the commit changes `lib/generated/model/` or `lib/generator/`. It aborts with a message when `node_modules`, `tooter/node_modules`, qlty or jq is missing.
 - pre-push: `mise run lint`, all linters of the `lint` job of CI, which adds the slow ones (doc8, gofmt, `dotnet format`, checkstyle) to the pre-commit checks.
