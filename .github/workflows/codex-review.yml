@@ -7,7 +7,9 @@ name: Codex Review Gate
 # for the result. Unresolved review threads block the merge through the ruleset.
 #
 # Renovate PRs and the release PR of release-please need no Codex review and pass
-# right away, as does any PR with the label skip-codex-review.
+# right away, as does any PR with the label skip-codex-review. The branch of the release PR
+# is release-please--branches--main--components--iam-floyd, as release-please appends the
+# component, so skip-branches matches it with a wildcard.
 #
 # Uses the fork udondan/codex-review-gate until skip-authors, skip-branches and skip-labels are
 # available upstream (lakshyashastri/codex-review-gate).
@@ -73,7 +75,7 @@ jobs:
         with:
           protected-branches: main
           skip-authors: renovate[bot]
-          skip-branches: release-please--branches--main
+          skip-branches: release-please--branches--main*
           skip-labels: skip-codex-review
           # A rebase by boarding-gate keeps the review when the changes stay the same.
           # Otherwise a new review is requested with a user token: Codex ignores bots.
