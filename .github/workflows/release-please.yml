@@ -57,7 +57,8 @@ jobs:
         run: |
           set -euo pipefail
           MESSAGE="chore: add the IAM changes to the changelog"
-          if [[ "$(git log -1 --format=%s)" == "${MESSAGE}" ]]; then
+          # Searches the whole branch, not only its last commit: the next step can commit after it
+          if git log --format=%s "origin/${DEFAULT_BRANCH}..HEAD" | grep -qxF "${MESSAGE}"; then
             echo "The changelog already has the IAM changes"
             exit 0
           fi
@@ -71,6 +72,17 @@ jobs:
           git push "https://udondan:${{ secrets.OVERRIDE_TOKEN }}@github.com/${{ github.repository }}.git" "HEAD:${BRANCH}"
         env:
           BRANCH: ${{ steps.pr.outputs.BRANCH }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+
+      # Renovate updates the same dependency again and again between two releases, and
+      # release-please lists every update. This merges them into one entry with all pull requests.
+      # publish.yml takes the release notes from CHANGELOG.md, so they get the merged entries too.
+      - name: Merge repeated dependency updates in the changelog
+        if: steps.pr.outputs.BRANCH != ''
+        uses: udondan/release-please-dedupe-changelog@413f01c39f381dd55279e2abd401d41583fff2b8 # v1.0.0
+        with:
+          mode: changelog
+          token: ${{ secrets.OVERRIDE_TOKEN }}
 
   # Draft releases don't trigger workflows, so the publish workflow is started here. It publishes
   # the packages, adds the assets and publishes the release.
