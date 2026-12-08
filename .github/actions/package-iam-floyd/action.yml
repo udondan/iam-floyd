@@ -41,10 +41,8 @@ runs:
       if: inputs.language == 'python'
       uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
-    # Maven Central limits the requests of the runners. The Maven cache of the build holds the
-    # plugins of the build and the dependencies of the tests, trivy.yml restores it as well. Without
-    # the build, as in the coverage job, the cache has a key of its own, so it never replaces the
-    # cache of the build with one that lacks the plugins of the build.
+    # The Maven cache holds the plugins of the build and the dependencies of the tests, Maven
+    # Central limits the requests of the runners. Its key is restored in trivy.yml as well.
     - name: Set up Java to build
       if: inputs.language == 'java'
       uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
@@ -53,7 +51,7 @@ runs:
         java-version: 25
         cache: ${{ inputs.cache == 'true' && 'maven' || '' }}
         cache-dependency-path: |
-          ${{ inputs.package == 'true' && 'java/pom.xml' || '' }}
+          java/pom.xml
           test/transpile/java/pom.xml
 
     # The SDK of the newest version builds, and the tests run with the framework of the version
