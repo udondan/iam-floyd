@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.857.0](https://github.com/udondan/iam-floyd/compare/v0.856.0...v0.857.0) (2026-12-08)
+
+
+### Features
+
+* add latest IAM updates from AWS ([#2544](https://github.com/udondan/iam-floyd/issues/2544)) ([0c98ee8](https://github.com/udondan/iam-floyd/commit/0c98ee881f741ca724554b9a691707f1643f3984))
+* update AWS managed policies and service principals ([#2532](https://github.com/udondan/iam-floyd/issues/2532)) ([650903d](https://github.com/udondan/iam-floyd/commit/650903d6e66de4ac1a4f9978951fe6b20719906c))
+
+
+### Bug Fixes
+
+* **deps:** upgrade docutils to 0.23.1 ([#2547](https://github.com/udondan/iam-floyd/issues/2547)) ([919527f](https://github.com/udondan/iam-floyd/commit/919527fb385f074695da5f0cd2b13e8d735d7ebc))
+* map the condition type ArrayOfIPAddress to IPAddress ([#2542](https://github.com/udondan/iam-floyd/issues/2542)) ([1495514](https://github.com/udondan/iam-floyd/commit/1495514ea48915bf61c1123ac35d68af036d2286))
+
 ## [0.856.0](https://github.com/udondan/iam-floyd/compare/v0.855.0...v0.856.0) (2026-11-30)
 
 
