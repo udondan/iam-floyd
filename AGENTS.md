@@ -178,7 +178,7 @@ qlty (`.qlty/qlty.toml`) runs most linters, in the job `qlty` of `test.yml` (par
 | markdownlint (`.markdownlint.json`) | Markdown, except `CHANGELOG.md`                                                  |
 | yamllint (`.yamllint.yaml`)         | YAML                                                                             |
 | actionlint, zizmor                  | GitHub workflows (zizmor also the actions)                                       |
-| shellcheck, shfmt                   | shell scripts: `*.sh` and `bin/*` (`[file_types.shell]`), shfmt with tabs        |
+| shellcheck, shfmt                   | shell scripts: `*.sh`, `bin/*` and `.githooks/*` (`[file_types.shell]`), tabs    |
 | ruff (`ruff.toml`)                  | Python, with `ruff format` except `examples/`                                    |
 | golangci-lint                       | the hand-written Go module `go/iamfloyd/`                                        |
 | bandit, radarlint, gitleaks         | Python, Java, Go and secrets                                                     |

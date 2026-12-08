@@ -191,9 +191,10 @@ plugins = ["golangci-lint"]
 file_patterns = ["examples/**", "test/**"]
 
 [file_types.shell]
-globs = ["*.sh", "bin/*"]
+globs = ["*.sh", "bin/*", ".githooks/*"]
 
-# The scripts in bin/ have no extension, and the TypeScript files there are no shell scripts.
+# The scripts in bin/ and the git hooks in .githooks/ have no extension, and qlty doesn't detect
+# them by their shebang. The TypeScript files in bin/ are no shell scripts.
 [[exclude]]
 plugins = ["shellcheck", "shfmt"]
 file_patterns = ["bin/*.ts"]
