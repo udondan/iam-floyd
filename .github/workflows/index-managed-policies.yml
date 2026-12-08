@@ -42,6 +42,10 @@ jobs:
       - name: Index service principals
         run: mise run index-service-principals
 
+      # the policy converter of the docs knows the service principals from services.json
+      - name: Update the service principals of the policy converter
+        run: mise run emit
+
       - name: Check for changes
         id: changes
         run: |

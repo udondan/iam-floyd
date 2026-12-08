@@ -19,7 +19,7 @@ inputs:
     required: false
     default: "true"
   cache:
-    description: Whether mise caches Node.js and Bun, off in publish.yml
+    description: Whether mise caches Node.js and Bun and setup-java the Maven packages, off in publish.yml
     required: false
     default: "true"
 
@@ -41,12 +41,18 @@ runs:
       if: inputs.language == 'python'
       uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
+    # The Maven cache holds the plugins of the build and the dependencies of the tests, Maven
+    # Central limits the requests of the runners. Its key is restored in trivy.yml as well.
     - name: Set up Java to build
       if: inputs.language == 'java'
       uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
       with:
         distribution: temurin
         java-version: 25
+        cache: ${{ inputs.cache == 'true' && 'maven' || '' }}
+        cache-dependency-path: |
+          java/pom.xml
+          test/transpile/java/pom.xml
 
     # The SDK of the newest version builds, and the tests run with the framework of the version
     - name: Set up .NET
