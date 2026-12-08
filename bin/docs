@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds and serves the Sphinx documentation in docs/, in a Python virtualenv under docs/.venv.
 # Subcommands:
-#   install     create the virtualenv and install docs/requirements.txt
+#   install     create the virtualenv and install docs/requirements.txt with uv
 #   html        build the HTML documentation into docs/build
 #   clean-html  remove docs/build and build the HTML documentation
 #   serve       build and serve with live reload
@@ -15,8 +15,12 @@ sphinx_build="$venv/bin/sphinx-build"
 
 case "${1:-}" in
 install)
+	# uv, because pip can't override the docutils constraint of sphinx_rtd_theme
+	# (see requirements-overrides.txt). .readthedocs.yaml installs the same way.
 	[ -d "$venv" ] || python3 -m venv "$venv"
-	"$venv/bin/pip" install -r requirements.txt
+	"$venv/bin/pip" install --quiet uv
+	"$venv/bin/uv" pip install --python "$venv/bin/python" \
+		--requirement requirements.txt --override requirements-overrides.txt
 	;;
 html)
 	"$sphinx_build" -M html source build

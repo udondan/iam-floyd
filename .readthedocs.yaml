@@ -7,12 +7,18 @@ build:
   tools:
     python: "3.14"
 
+  jobs:
+    # As bin/docs install: uv, because pip can't override the docutils constraint of
+    # sphinx_rtd_theme (see docs/requirements-overrides.txt)
+    install:
+      - "$READTHEDOCS_VIRTUALENV_PATH/bin/python -m pip install --quiet uv"
+      - >-
+        "$READTHEDOCS_VIRTUALENV_PATH/bin/python" -m uv pip install
+        --python "$READTHEDOCS_VIRTUALENV_PATH/bin/python"
+        --requirement docs/requirements.txt --override docs/requirements-overrides.txt
+
 sphinx:
   configuration: docs/source/conf.py
 
 formats:
   - pdf
-
-python:
-  install:
-    - requirements: docs/requirements.txt
