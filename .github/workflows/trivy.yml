@@ -37,6 +37,20 @@ jobs:
       - name: Write package-lock.json
         run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
 
+      # Trivy resolves the dependencies of the pom.xml files on Maven Central, which answers too
+      # many requests with HTTP 429. It reads ~/.m2/repository first, restored from the Maven
+      # caches of setup-java in test.yml (keys as setup-java builds them), and only asks Maven
+      # Central for what's missing.
+      - name: Restore the Maven cache of the build
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.m2/repository
+          key: setup-java-${{ runner.os }}-x64-maven-${{ hashFiles('java/pom.xml', 'test/transpile/java/pom.xml') }}
+      - name: Restore the Maven cache of checkstyle
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.m2/repository
+          key: setup-java-${{ runner.os }}-x64-maven-${{ hashFiles('lint/pom.xml') }}
       - name: Scan
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
