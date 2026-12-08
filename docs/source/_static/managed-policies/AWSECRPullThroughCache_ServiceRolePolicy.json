@@ -35,6 +35,26 @@
           "aws:ResourceAccount": "${aws:PrincipalAccount}"
         }
       }
+    },
+    {
+      "Sid": "ECRPublicPremiumAuth",
+      "Effect": "Allow",
+      "Action": [
+        "ecr-public:GetAuthorizationToken",
+        "sts:GetServiceBearerToken"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceAccount": "${aws:PrincipalAccount}"
+        }
+      }
+    },
+    {
+      "Sid": "ECRPublicPremiumPull",
+      "Effect": "Allow",
+      "Action": "ecr-public:GetPremiumImage",
+      "Resource": "arn:aws:ecr-public:::entitled-repository/*"
     }
   ]
 }

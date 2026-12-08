@@ -398,6 +398,33 @@
           "iam:PassedToService": "malware-protection.guardduty.amazonaws.com"
         }
       }
+    },
+    {
+      "Sid": "AwsBackupExternalReadAccess",
+      "Effect": "Allow",
+      "Action": [
+        "backup-external:GetActivationCredentials",
+        "backup-external:GetAgentDownload",
+        "backup-external:GetAgentUpgradeSettings",
+        "backup-external:GetAppliance",
+        "backup-external:GetApplianceSizingRecommendation",
+        "backup-external:GetNode",
+        "backup-external:GetResourceProvider",
+        "backup-external:GetResourceTarget",
+        "backup-external:ListAppliances",
+        "backup-external:ListDisks",
+        "backup-external:ListNodes",
+        "backup-external:ListResourceProviders",
+        "backup-external:ListResourceTargets",
+        "backup-external:ListTags"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AwsBackupExternalResourceSync",
+      "Effect": "Allow",
+      "Action": "backup-external:StartResourceProviderSync",
+      "Resource": "*"
     }
   ]
 }

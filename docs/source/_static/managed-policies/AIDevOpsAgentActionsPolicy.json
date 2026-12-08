@@ -31,6 +31,57 @@
         "sts:DecodeAuthorizationMessage"
       ],
       "Resource": "*"
+    },
+    {
+      "Sid": "AIDevOpsElevatedCreateInternetMonitorSLR",
+      "Effect": "Allow",
+      "Action": "iam:CreateServiceLinkedRole",
+      "Resource": "arn:aws:iam::*:role/aws-service-role/internetmonitor.amazonaws.com/AWSServiceRoleForInternetMonitor",
+      "Condition": {
+        "StringEquals": {
+          "aws:CalledViaLast": "internetmonitor.amazonaws.com",
+          "iam:AWSServiceName": "internetmonitor.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "AIDevOpsElevatedCreateNetworkFlowMonitorSLR",
+      "Effect": "Allow",
+      "Action": "iam:CreateServiceLinkedRole",
+      "Resource": [
+        "arn:aws:iam::*:role/aws-service-role/networkflowmonitor.amazonaws.com/AWSServiceRoleForNetworkFlowMonitor",
+        "arn:aws:iam::*:role/aws-service-role/topology.networkflowmonitor.amazonaws.com/AWSServiceRoleForNetworkFlowMonitor_Topology"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:CalledViaLast": "networkflowmonitor.amazonaws.com",
+          "iam:AWSServiceName": [
+            "networkflowmonitor.amazonaws.com",
+            "topology.networkflowmonitor.amazonaws.com"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "AIDevOpsElevatedCreateNetworkMonitorSLR",
+      "Effect": "Allow",
+      "Action": "iam:CreateServiceLinkedRole",
+      "Resource": "arn:aws:iam::*:role/aws-service-role/networkmonitor.amazonaws.com/AWSServiceRoleForNetworkMonitor",
+      "Condition": {
+        "StringEquals": {
+          "aws:CalledViaLast": "networkmonitor.amazonaws.com",
+          "iam:AWSServiceName": "networkmonitor.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "AIDevOpsElevatedGetNetworkObservabilitySLRs",
+      "Effect": "Allow",
+      "Action": "iam:GetRole",
+      "Resource": [
+        "arn:aws:iam::*:role/AWSServiceRoleForNetworkFlowMonitor",
+        "arn:aws:iam::*:role/AWSServiceRoleForNetworkFlowMonitor_Topology"
+      ]
     }
   ]
 }

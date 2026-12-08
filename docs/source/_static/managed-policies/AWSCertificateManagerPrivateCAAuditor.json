@@ -12,7 +12,9 @@
         "acm-pca:GetCertificate",
         "acm-pca:GetPolicy",
         "acm-pca:ListPermissions",
-        "acm-pca:ListTags"
+        "acm-pca:ListTags",
+        "acm-pca:ListCertificateAuthorityReplicas",
+        "acm-pca:ListCertificateAuthorityAssociations"
       ],
       "Resource": "arn:aws:acm-pca:*:*:certificate-authority/*"
     },

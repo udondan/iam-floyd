@@ -404,6 +404,12 @@ export class AwsManagedPolicy {
     public static AmazonElasticFileSystemClientReadOnlyAccess = 'AmazonElasticFileSystemClientReadOnlyAccess';
     /** Provides read and write client access to an Amazon EFS file system */
     public static AmazonElasticFileSystemClientReadWriteAccess = 'AmazonElasticFileSystemClientReadWriteAccess';
+    /** Provides root client access to an Amazon EFS file system using mount targets or an endpoint. */
+    public static AmazonElasticFileSystemEndpointClientFullAccess = 'AmazonElasticFileSystemEndpointClientFullAccess';
+    /** Provides read only client access to an Amazon EFS file system using mount targets or an endpoint. */
+    public static AmazonElasticFileSystemEndpointClientReadOnlyAccess = 'AmazonElasticFileSystemEndpointClientReadOnlyAccess';
+    /** Provides read and write client access to an Amazon EFS file system using mount targets or an endpoint. */
+    public static AmazonElasticFileSystemEndpointClientReadWriteAccess = 'AmazonElasticFileSystemEndpointClientReadWriteAccess';
     /** Provides full access to Amazon EFS via the AWS Management Console. */
     public static AmazonElasticFileSystemFullAccess = 'AmazonElasticFileSystemFullAccess';
     /** Provides read only access to Amazon EFS via the AWS Management Console. */
@@ -882,6 +888,12 @@ export class AwsManagedPolicy {
     public static AmazonS3FilesClientReadWriteAccess = 'AmazonS3FilesClientReadWriteAccess';
     /** Provides management access to Amazon S3 Files resources */
     public static AmazonS3FilesCSIDriverPolicy = 'service-role/AmazonS3FilesCSIDriverPolicy';
+    /** Provides root client access to an S3 Files file system using mount targets or an endpoint. */
+    public static AmazonS3FilesEndpointClientFullAccess = 'AmazonS3FilesEndpointClientFullAccess';
+    /** Provides read only client access to an S3 Files file system using mount targets or an endpoint. */
+    public static AmazonS3FilesEndpointClientReadOnlyAccess = 'AmazonS3FilesEndpointClientReadOnlyAccess';
+    /** Provides read and write client access to an S3 Files file system using mount targets or an endpoint. */
+    public static AmazonS3FilesEndpointClientReadWriteAccess = 'AmazonS3FilesEndpointClientReadWriteAccess';
     /** Provides full access to all S3 Files via the AWS Management Console. */
     public static AmazonS3FilesFullAccess = 'AmazonS3FilesFullAccess';
     /** Provides read only access to all S3 Files via the AWS Management Console. */
@@ -904,12 +916,16 @@ export class AwsManagedPolicy {
     public static AmazonS3TablesReadOnlyAccess = 'AmazonS3TablesReadOnlyAccess';
     /** Service role policy used by the AWS Service Catalog service to provision products from Amazon SageMaker portfolio of products. Grants permissions to a set of related services including CodePipeline, CodeBuild, CodeCommit, Glue, CloudFormation, etc,. */
     public static AmazonSageMakerAdminServiceCatalogProductsServiceRolePolicy = 'AmazonSageMakerAdmin-ServiceCatalogProductsServiceRolePolicy';
+    /** Grants permissions for core Amazon SageMaker AI workflows, including managing agent conversations, using private JupyterLab spaces in Amazon SageMaker Studio, invoking Amazon Bedrock models, reading the AWS Glue Data Catalog and running Amazon Athena queries, using AWS CodeCommit repositories, and managing network interfaces for VPC access. */
+    public static AmazonSageMakerAICoreAccess = 'AmazonSageMakerAICoreAccess';
     /** Grants permissions for data preparation in Amazon SageMaker AI, including generating, transforming, evaluating, and labeling datasets with SageMaker jobs, and managing spaces for human review. */
     public static AmazonSageMakerAIDataPreparationAccess = 'AmazonSageMakerAIDataPreparationAccess';
     /** Grants permissions for evaluating models with retrieval from Amazon Bedrock Knowledge Bases in Amazon SageMaker AI, including reading and retrieving from Knowledge Bases, creating, versioning, and reading Amazon Bedrock prompt templates, and listing trial components to record evaluation lineage. */
     public static AmazonSageMakerAIKnowledgeBaseEvaluationAccess = 'AmazonSageMakerAIKnowledgeBaseEvaluationAccess';
     /** Grants permissions for deploying and customizing models in Amazon SageMaker AI, including updating endpoints, running inference benchmark and recommendation jobs, creating MLflow apps, configuring endpoint auto scaling with Application Auto Scaling (including its service-linked role) and Amazon CloudWatch alarms, deleting endpoint log groups in Amazon CloudWatch Logs, creating the SageMaker default Amazon S3 bucket, requesting SageMaker quota increases in Service Quotas, and updating AWS Lambda reward functions. */
     public static AmazonSageMakerAIModelDeploymentAndCustomizationAccess = 'AmazonSageMakerAIModelDeploymentAndCustomizationAccess';
+    /** Grants permissions for model monitoring in Amazon SageMaker AI, including managing monitoring configurations and their executions, reading and writing the CloudWatch Logs data they evaluate, querying monitoring results with CloudWatch telemetry queries, and using customer managed AWS KMS keys through CloudWatch Logss */
+    public static AmazonSageMakerAIModelMonitoringAccess = 'AmazonSageMakerAIModelMonitoringAccess';
     /** Grants permissions for prompt optimization in Amazon SageMaker AI, including creating and managing Amazon Bedrock prompt optimization jobs and prompt versions, AWS Lambda grader functions, and the pipeline executions that produce optimized prompts. */
     public static AmazonSageMakerAIPromptOptimizationAccess = 'AmazonSageMakerAIPromptOptimizationAccess';
     /** Grants the permissions an execution role needs to run model evaluation jobs in Amazon SageMaker AI on its own: reading evaluation datasets and writing results in Amazon S3, writing job logs in Amazon CloudWatch Logs, reading evaluation criteria and JumpStart models from SageMaker AI hubs, invoking Amazon Bedrock models, models served through the Amazon Bedrock Mantle OpenAI-compatible endpoint, SageMaker AI endpoints and custom scorer AWS Lambda functions, retrieving from Amazon Bedrock Knowledge Bases and reading Amazon Bedrock prompt templates for RAG evaluation, hosting JumpStart and fine-tuned candidates through SageMaker AI inference recommendation, benchmark and optimization jobs, recording results in MLflow and lineage, and passing a role to SageMaker AI for those jobs (IAM PassRole). */
@@ -1376,6 +1392,8 @@ export class AwsManagedPolicy {
     public static AWSBackupServiceLinkedRolePolicyForBackupTest = 'aws-service-role/AWSBackupServiceLinkedRolePolicyForBackupTest';
     /** Provides AWS Backup permission to create backups on your behalf across AWS services */
     public static AWSBackupServiceRolePolicyForBackup = 'service-role/AWSBackupServiceRolePolicyForBackup';
+    /** Provides AWS Backup appliances permission to discover, back up, and restore your on-premises and self-managed workloads, and to copy backups between the appliance and AWS. Includes permissions to receive commands from AWS Backup through Amazon SQS, read AWS Secrets Manager secrets that you tag for AWS Backup, use AWS KMS keys to encrypt and decrypt backup data, write backup and restore reports to Amazon S3, and publish appliance metrics to Amazon CloudWatch. */
+    public static AWSBackupServiceRolePolicyForBackupAppliance = 'service-role/AWSBackupServiceRolePolicyForBackupAppliance';
     /** Policy containing permissions necessary for AWS Backup to index recovery points. */
     public static AWSBackupServiceRolePolicyForIndexing = 'AWSBackupServiceRolePolicyForIndexing';
     /** Policy containing permissions necessary for AWS Backup to restore individual items in a recovery point */
@@ -1432,6 +1450,10 @@ export class AwsManagedPolicy {
     public static AWSBugBustServiceRolePolicy = 'aws-service-role/AWSBugBustServiceRolePolicy';
     /** Provides full access to AWS Certificate Manager (ACM) */
     public static AWSCertificateManagerFullAccess = 'AWSCertificateManagerFullAccess';
+    /** Provides full access to AWS Certificate Manager Inventory and permissions to configure related AWS Organizations and subscription settings. */
+    public static AWSCertificateManagerInventoryFullAccess = 'AWSCertificateManagerInventoryFullAccess';
+    /** Provides read-only access to AWS Certificate Manager Inventory and related AWS Organizations information. */
+    public static AWSCertificateManagerInventoryReadOnlyAccess = 'AWSCertificateManagerInventoryReadOnlyAccess';
     /** Provides auditor access to AWS Certificate Manager Private Certificate Authority */
     public static AWSCertificateManagerPrivateCAAuditor = 'AWSCertificateManagerPrivateCAAuditor';
     /** Provides full access to AWS Certificate Manager Private Certificate Authority */
@@ -2984,6 +3006,8 @@ export class AwsManagedPolicy {
     public static IAMAuditRootUserCredentials = 'root-task/IAMAuditRootUserCredentials';
     /** Provides access required to create a root user password using the Security Token Service (STS) AssumeRoot API.  Use this managed policy only with the STS AssumeRoot action. */
     public static IAMCreateRootUserPassword = 'root-task/IAMCreateRootUserPassword';
+    /** Provides full access to IAM Credential Broker */
+    public static IAMCredentialBrokerFullAccess = 'IAMCredentialBrokerFullAccess';
     /** Provides access required to delete all root user credentials such as root password and root access keys using the Security Token Service (STS) AssumeRoot API.  Use this managed policy only with the STS AssumeRoot action. */
     public static IAMDeleteRootUserCredentials = 'root-task/IAMDeleteRootUserCredentials';
     /** Provides full access to IAM via the AWS Management Console. */
@@ -3224,6 +3248,8 @@ export class AwsManagedPolicy {
     public static SplitCostAllocationDataServiceRolePolicy = 'aws-service-role/SplitCostAllocationDataServiceRolePolicy';
     /** Provides access required to unlock a SQS queue policy using the Security Token Service (STS) AssumeRoot API. Use this managed policy only with the STS AssumeRoot action. */
     public static SQSUnlockQueuePolicy = 'root-task/SQSUnlockQueuePolicy';
+    /** Provides SSEConnect read-only access to onboarded-partner integration secrets and their metadata in your account's AWS Secrets Manager, used to provision and operate your connection. */
+    public static SSEConnectServiceRolePolicy = 'aws-service-role/SSEConnectServiceRolePolicy';
     /** Provides permissions to check Quick Setup configuration health, ensure consistent use of parameters and provisioned resources, and remediate resources when drift is detected. */
     public static SSMQuickSetupRolePolicy = 'aws-service-role/SSMQuickSetupRolePolicy';
     /** This policy grants permissions to troubleshoot and resolve issues in an AWS account. This policy also enables the user to contact AWS support to create and manage cases. */

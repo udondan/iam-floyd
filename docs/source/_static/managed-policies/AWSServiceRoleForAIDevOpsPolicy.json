@@ -96,6 +96,36 @@
           "iam:AWSServiceName": "vpc-lattice.amazonaws.com"
         }
       }
+    },
+    {
+      "Sid": "ManageAIDevOpsManagedNetworkScopes",
+      "Effect": "Allow",
+      "Action": [
+        "networkmanager:AssociateNetworkScopePrincipal",
+        "networkmanager:DeleteNetworkScope",
+        "networkmanager:DisassociateNetworkScopePrincipal"
+      ],
+      "Resource": "arn:aws:networkmanager:*:*:network-scope/*",
+      "Condition": {
+        "StringEquals": {
+          "networkmanager:ManagedBy": "aidevops.amazonaws.com",
+          "aws:ResourceAccount": "${aws:PrincipalAccount}"
+        }
+      }
+    },
+    {
+      "Sid": "ReadAIDevOpsManagedNetworkScopes",
+      "Effect": "Allow",
+      "Action": [
+        "networkmanager:GetNetworkScope",
+        "networkmanager:ListNetworkScopePrincipals"
+      ],
+      "Resource": "arn:aws:networkmanager:*:*:network-scope/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceAccount": "${aws:PrincipalAccount}"
+        }
+      }
     }
   ]
 }

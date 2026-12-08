@@ -1,0 +1,84 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ModelMonitorListOperations",
+      "Effect": "Allow",
+      "Action": [
+        "sagemaker:ListAssociations",
+        "logs:GetQueryResults"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEqualsIfExists": {
+          "aws:ResourceAccount": "${aws:PrincipalAccount}"
+        }
+      }
+    },
+    {
+      "Sid": "MonitoringLogDiscovery",
+      "Effect": "Allow",
+      "Action": "logs:DescribeLogGroups",
+      "Resource": "*",
+      "Condition": {
+        "StringEqualsIfExists": {
+          "aws:ResourceAccount": "${aws:PrincipalAccount}"
+        }
+      }
+    },
+    {
+      "Sid": "MonitoringSourceLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:StartQuery",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": "arn:aws:logs:*:*:log-group:*",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceAccount": "${aws:PrincipalAccount}"
+        },
+        "Null": {
+          "aws:ResourceTag/SageMakerModelMonitoring": "false"
+        }
+      }
+    },
+    {
+      "Sid": "MonitoringTelemetryQueries",
+      "Effect": "Allow",
+      "Action": [
+        "cloudwatch:ListTelemetryQuerySessions",
+        "cloudwatch:StartTelemetryQuerySession",
+        "cloudwatch:StopTelemetryQuerySession",
+        "cloudwatch:StartTelemetryQuery",
+        "cloudwatch:GetTelemetryQueryResults",
+        "cloudwatch:GetRecords"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEqualsIfExists": {
+          "aws:ResourceAccount": "${aws:PrincipalAccount}"
+        }
+      }
+    },
+    {
+      "Sid": "MonitoringCustomerKeyUse",
+      "Effect": "Allow",
+      "Action": [
+        "kms:Decrypt",
+        "kms:GenerateDataKey"
+      ],
+      "Resource": "arn:aws:kms:*:*:key/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceAccount": "${aws:PrincipalAccount}"
+        },
+        "StringLike": {
+          "kms:ViaService": "logs.*.amazonaws.com",
+          "kms:EncryptionContext:aws:logs:arn": "arn:aws:logs:*:${aws:PrincipalAccount}:log-group:*"
+        }
+      }
+    }
+  ]
+}

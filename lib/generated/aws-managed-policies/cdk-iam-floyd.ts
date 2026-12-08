@@ -1019,6 +1019,21 @@ export class AwsManagedPolicy extends AwsManagedPolicyStatic {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AmazonElasticFileSystemClientReadWriteAccess);
     }
 
+    /** Provides root client access to an Amazon EFS file system using mount targets or an endpoint. */
+    public AmazonElasticFileSystemEndpointClientFullAccess(): aws_iam.IManagedPolicy {
+        return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AmazonElasticFileSystemEndpointClientFullAccess);
+    }
+
+    /** Provides read only client access to an Amazon EFS file system using mount targets or an endpoint. */
+    public AmazonElasticFileSystemEndpointClientReadOnlyAccess(): aws_iam.IManagedPolicy {
+        return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AmazonElasticFileSystemEndpointClientReadOnlyAccess);
+    }
+
+    /** Provides read and write client access to an Amazon EFS file system using mount targets or an endpoint. */
+    public AmazonElasticFileSystemEndpointClientReadWriteAccess(): aws_iam.IManagedPolicy {
+        return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AmazonElasticFileSystemEndpointClientReadWriteAccess);
+    }
+
     /** Provides full access to Amazon EFS via the AWS Management Console. */
     public AmazonElasticFileSystemFullAccess(): aws_iam.IManagedPolicy {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AmazonElasticFileSystemFullAccess);
@@ -2214,6 +2229,21 @@ export class AwsManagedPolicy extends AwsManagedPolicyStatic {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AmazonS3FilesCSIDriverPolicy);
     }
 
+    /** Provides root client access to an S3 Files file system using mount targets or an endpoint. */
+    public AmazonS3FilesEndpointClientFullAccess(): aws_iam.IManagedPolicy {
+        return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AmazonS3FilesEndpointClientFullAccess);
+    }
+
+    /** Provides read only client access to an S3 Files file system using mount targets or an endpoint. */
+    public AmazonS3FilesEndpointClientReadOnlyAccess(): aws_iam.IManagedPolicy {
+        return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AmazonS3FilesEndpointClientReadOnlyAccess);
+    }
+
+    /** Provides read and write client access to an S3 Files file system using mount targets or an endpoint. */
+    public AmazonS3FilesEndpointClientReadWriteAccess(): aws_iam.IManagedPolicy {
+        return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AmazonS3FilesEndpointClientReadWriteAccess);
+    }
+
     /** Provides full access to all S3 Files via the AWS Management Console. */
     public AmazonS3FilesFullAccess(): aws_iam.IManagedPolicy {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AmazonS3FilesFullAccess);
@@ -2269,6 +2299,11 @@ export class AwsManagedPolicy extends AwsManagedPolicyStatic {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AmazonSageMakerAdminServiceCatalogProductsServiceRolePolicy);
     }
 
+    /** Grants permissions for core Amazon SageMaker AI workflows, including managing agent conversations, using private JupyterLab spaces in Amazon SageMaker Studio, invoking Amazon Bedrock models, reading the AWS Glue Data Catalog and running Amazon Athena queries, using AWS CodeCommit repositories, and managing network interfaces for VPC access. */
+    public AmazonSageMakerAICoreAccess(): aws_iam.IManagedPolicy {
+        return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AmazonSageMakerAICoreAccess);
+    }
+
     /** Grants permissions for data preparation in Amazon SageMaker AI, including generating, transforming, evaluating, and labeling datasets with SageMaker jobs, and managing spaces for human review. */
     public AmazonSageMakerAIDataPreparationAccess(): aws_iam.IManagedPolicy {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AmazonSageMakerAIDataPreparationAccess);
@@ -2282,6 +2317,11 @@ export class AwsManagedPolicy extends AwsManagedPolicyStatic {
     /** Grants permissions for deploying and customizing models in Amazon SageMaker AI, including updating endpoints, running inference benchmark and recommendation jobs, creating MLflow apps, configuring endpoint auto scaling with Application Auto Scaling (including its service-linked role) and Amazon CloudWatch alarms, deleting endpoint log groups in Amazon CloudWatch Logs, creating the SageMaker default Amazon S3 bucket, requesting SageMaker quota increases in Service Quotas, and updating AWS Lambda reward functions. */
     public AmazonSageMakerAIModelDeploymentAndCustomizationAccess(): aws_iam.IManagedPolicy {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AmazonSageMakerAIModelDeploymentAndCustomizationAccess);
+    }
+
+    /** Grants permissions for model monitoring in Amazon SageMaker AI, including managing monitoring configurations and their executions, reading and writing the CloudWatch Logs data they evaluate, querying monitoring results with CloudWatch telemetry queries, and using customer managed AWS KMS keys through CloudWatch Logss */
+    public AmazonSageMakerAIModelMonitoringAccess(): aws_iam.IManagedPolicy {
+        return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AmazonSageMakerAIModelMonitoringAccess);
     }
 
     /** Grants permissions for prompt optimization in Amazon SageMaker AI, including creating and managing Amazon Bedrock prompt optimization jobs and prompt versions, AWS Lambda grader functions, and the pipeline executions that produce optimized prompts. */
@@ -3449,6 +3489,11 @@ export class AwsManagedPolicy extends AwsManagedPolicyStatic {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSBackupServiceRolePolicyForBackup);
     }
 
+    /** Provides AWS Backup appliances permission to discover, back up, and restore your on-premises and self-managed workloads, and to copy backups between the appliance and AWS. Includes permissions to receive commands from AWS Backup through Amazon SQS, read AWS Secrets Manager secrets that you tag for AWS Backup, use AWS KMS keys to encrypt and decrypt backup data, write backup and restore reports to Amazon S3, and publish appliance metrics to Amazon CloudWatch. */
+    public AWSBackupServiceRolePolicyForBackupAppliance(): aws_iam.IManagedPolicy {
+        return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSBackupServiceRolePolicyForBackupAppliance);
+    }
+
     /** Policy containing permissions necessary for AWS Backup to index recovery points. */
     public AWSBackupServiceRolePolicyForIndexing(): aws_iam.IManagedPolicy {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSBackupServiceRolePolicyForIndexing);
@@ -3587,6 +3632,16 @@ export class AwsManagedPolicy extends AwsManagedPolicyStatic {
     /** Provides full access to AWS Certificate Manager (ACM) */
     public AWSCertificateManagerFullAccess(): aws_iam.IManagedPolicy {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSCertificateManagerFullAccess);
+    }
+
+    /** Provides full access to AWS Certificate Manager Inventory and permissions to configure related AWS Organizations and subscription settings. */
+    public AWSCertificateManagerInventoryFullAccess(): aws_iam.IManagedPolicy {
+        return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSCertificateManagerInventoryFullAccess);
+    }
+
+    /** Provides read-only access to AWS Certificate Manager Inventory and related AWS Organizations information. */
+    public AWSCertificateManagerInventoryReadOnlyAccess(): aws_iam.IManagedPolicy {
+        return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSCertificateManagerInventoryReadOnlyAccess);
     }
 
     /** Provides auditor access to AWS Certificate Manager Private Certificate Authority */
@@ -7469,6 +7524,11 @@ export class AwsManagedPolicy extends AwsManagedPolicyStatic {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.IAMCreateRootUserPassword);
     }
 
+    /** Provides full access to IAM Credential Broker */
+    public IAMCredentialBrokerFullAccess(): aws_iam.IManagedPolicy {
+        return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.IAMCredentialBrokerFullAccess);
+    }
+
     /** Provides access required to delete all root user credentials such as root password and root access keys using the Security Token Service (STS) AssumeRoot API.  Use this managed policy only with the STS AssumeRoot action. */
     public IAMDeleteRootUserCredentials(): aws_iam.IManagedPolicy {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.IAMDeleteRootUserCredentials);
@@ -8067,6 +8127,11 @@ export class AwsManagedPolicy extends AwsManagedPolicyStatic {
     /** Provides access required to unlock a SQS queue policy using the Security Token Service (STS) AssumeRoot API. Use this managed policy only with the STS AssumeRoot action. */
     public SQSUnlockQueuePolicy(): aws_iam.IManagedPolicy {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.SQSUnlockQueuePolicy);
+    }
+
+    /** Provides SSEConnect read-only access to onboarded-partner integration secrets and their metadata in your account's AWS Secrets Manager, used to provision and operate your connection. */
+    public SSEConnectServiceRolePolicy(): aws_iam.IManagedPolicy {
+        return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.SSEConnectServiceRolePolicy);
     }
 
     /** Provides permissions to check Quick Setup configuration health, ensure consistent use of parameters and provisioned resources, and remediate resources when drift is detected. */

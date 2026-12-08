@@ -1,0 +1,22 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "S3FilesClientPermissions",
+      "Effect": "Allow",
+      "Action": [
+        "s3files:ClientMount",
+        "s3files:CreateMountSession"
+      ],
+      "Resource": "arn:aws:s3files:*:*:file-system/*"
+    },
+    {
+      "Sid": "S3FilesEndpointClientPermissions",
+      "Effect": "Allow",
+      "Action": [
+        "s3files-endpoint:ClientMount"
+      ],
+      "Resource": "arn:aws:s3files:*:*:file-system/*"
+    }
+  ]
+}

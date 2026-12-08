@@ -597,6 +597,45 @@
         "backup:DescribeRestoreJob"
       ],
       "Resource": "*"
+    },
+    {
+      "Sid": "EC2AttachDetachVolumePermissions",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:AttachVolume",
+        "ec2:DetachVolume"
+      ],
+      "Resource": [
+        "arn:aws:ec2:*:*:instance/*",
+        "arn:aws:ec2:*:*:volume/*"
+      ],
+      "Condition": {
+        "Null": {
+          "aws:ResourceTag/aws:backup:source-resource": "false"
+        }
+      }
+    },
+    {
+      "Sid": "EC2ModifyInstanceAttributePermissions",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:ModifyInstanceAttribute"
+      ],
+      "Resource": [
+        "arn:aws:ec2:*:*:instance/*",
+        "arn:aws:ec2:*:*:volume/*"
+      ],
+      "Condition": {
+        "Null": {
+          "aws:ResourceTag/aws:backup:source-resource": "false"
+        }
+      }
+    },
+    {
+      "Sid": "BackupExternalRestoreJobPermissions",
+      "Effect": "Allow",
+      "Action": "backup-external:StartRestoreJob",
+      "Resource": "*"
     }
   ]
 }

@@ -37,7 +37,8 @@
         "aws-marketplace:ListPurchaseOptions",
         "aws-marketplace:ListFulfillmentOptions",
         "aws-marketplace:SearchFacets",
-        "aws-marketplace:SearchListings"
+        "aws-marketplace:SearchListings",
+        "aws-marketplace:ListListingAttributes"
       ],
       "Resource": [
         "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/product/*",

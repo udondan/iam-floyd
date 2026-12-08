@@ -697,6 +697,7 @@
         "networkmanager:GetNetworkResourceRelationships",
         "networkmanager:GetNetworkResources",
         "networkmanager:GetNetworkRoutes",
+        "networkmanager:GetNetworkScope",
         "networkmanager:GetSites",
         "networkmanager:GetSiteToSiteVpnAttachment",
         "networkmanager:GetTransitGatewayPeering",
@@ -704,6 +705,7 @@
         "networkmanager:GetTransitGatewayRouteTableAttachment",
         "networkmanager:GetVpcAttachment",
         "networkmanager:List*",
+        "networkmanager:QueryTopology",
         "networkmonitor:GetMonitor",
         "networkmonitor:GetProbe",
         "networkmonitor:ListMonitors",
@@ -981,6 +983,8 @@
         "wafv2:GetWebACL",
         "wafv2:GetWebACLForResource",
         "wafv2:List*",
+        "wellarchitected:ListAgent*",
+        "wellarchitected:GetAgent*",
         "wisdom:Get*",
         "wisdom:List*",
         "wisdom:Query*",
@@ -1005,6 +1009,22 @@
         "xray:List*"
       ],
       "Resource": "*"
+    },
+    {
+      "Sid": "AIOPSFinOpsAgentAccess",
+      "Effect": "Allow",
+      "Action": [
+        "finops-agent:CreateConversation",
+        "finops-agent:CreateTurn",
+        "finops-agent:GetTurn",
+        "finops-agent:CancelTurn"
+      ],
+      "Resource": "arn:aws:finops-agent:*:*:agentspace/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceAccount": "${aws:PrincipalAccount}"
+        }
+      }
     },
     {
       "Sid": "AIOPSAPIGatewayAccess",

@@ -111,6 +111,43 @@
       }
     },
     {
+      "Sid": "CatalogDiscoveryStatusForConsole",
+      "Effect": "Allow",
+      "Action": [
+        "aws-catalog:GetCatalogDiscovery"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ResourceExplorerIndexForCatalogDiscovery",
+      "Effect": "Allow",
+      "Action": [
+        "resource-explorer-2:CreateIndex"
+      ],
+      "Resource": "arn:aws:resource-explorer-2:*:*:index/*"
+    },
+    {
+      "Sid": "ResourceExplorerStreamingAccessForCatalogDiscovery",
+      "Effect": "Allow",
+      "Action": [
+        "resource-explorer-2:CreateStreamingAccessForService"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ResourceExplorerServiceLinkedRole",
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreateServiceLinkedRole"
+      ],
+      "Resource": "arn:aws:iam::*:role/aws-service-role/resource-explorer-2.amazonaws.com/AWSServiceRoleForResourceExplorer",
+      "Condition": {
+        "StringEquals": {
+          "iam:AWSServiceName": "resource-explorer-2.amazonaws.com"
+        }
+      }
+    },
+    {
       "Effect": "Allow",
       "Action": [
         "ec2:RunInstances"
