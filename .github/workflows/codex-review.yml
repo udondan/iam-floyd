@@ -60,11 +60,8 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository))
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    # On the job, not the workflow: a skipped run (any comment not by Codex) must not
-    # cancel a running check, because GitHub shows a cancelled run as a failed check.
-    concurrency:
-      group: codex-review-${{ github.event.pull_request.number || github.event.issue.number || inputs.pr }}
-      cancel-in-progress: false
+    # No concurrency group: GitHub cancels queued runs of a group and shows each cancelled
+    # run as a failed check. Overlapping runs compare their decisions with each other.
     permissions:
       contents: read
       issues: read
