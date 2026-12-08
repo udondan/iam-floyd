@@ -1,0 +1,5 @@
+# Versions that replace the constraints of other packages, for `uv pip install --override`.
+# sphinx_rtd_theme 3.1.0 declares docutils <0.23, but docutils 0.23.1 fixes security issues and
+# works with the theme. Remove once the theme allows it:
+# https://github.com/readthedocs/sphinx_rtd_theme/pull/1712
+docutils==0.23.1
