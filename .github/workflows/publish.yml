@@ -479,7 +479,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy-retry.outputs.page_url }}
     outputs:
       new-versions: ${{ steps.build.outputs.new-versions }}
       proxy-url: ${{ steps.build.outputs.proxy-url }}
@@ -511,8 +511,23 @@ jobs:
           name: github-pages-${{ github.run_attempt }}
           path: ${{ steps.build.outputs.path }}
 
+      # The list of artifacts that deploy-pages reads right after the upload sometimes doesn't have
+      # the new artifact yet, then it fails before creating a deployment, and a second try a minute
+      # later finds it
       - name: Deploy to GitHub Pages
         id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+
+      - name: Wait before the second try
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+
+      - name: Deploy to GitHub Pages (second try)
+        id: deploy-retry
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
