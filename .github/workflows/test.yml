@@ -46,6 +46,7 @@ jobs:
     # Fail instead of skip if boarding-gate failed: a skipped job counts as passed.
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       # boarding-gate is skipped for forks and on push to main
       - name: Check turn
@@ -158,6 +159,7 @@ jobs:
     # Fail instead of skip if boarding-gate failed, see lint.
     if: ${{ !cancelled() && github.event_name == 'pull_request' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
       pull-requests: read # paths-filter lists the files of the pull request via the API
@@ -255,6 +257,7 @@ jobs:
     # Without !cancelled() the skipped wait of forks would skip this job as well.
     if: ${{ !cancelled() && github.event_name == 'pull_request' && needs.lint.result == 'success' && (needs.changes.result == 'skipped' || needs.changes.outputs.code == 'true') }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -345,6 +348,7 @@ jobs:
     needs: [boarding-gate, lint, changes]
     if: ${{ !cancelled() && needs.lint.result == 'success' && (needs.changes.result == 'skipped' || needs.changes.outputs.code == 'true') && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
       id-token: write # OIDC for Codecov
@@ -406,6 +410,7 @@ jobs:
     needs: [boarding-gate, lint, changes]
     if: ${{ !cancelled() && needs.lint.result == 'success' && (needs.changes.result == 'skipped' || needs.changes.outputs.code == 'true') && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
       id-token: write # OIDC for AWS and Codecov
@@ -477,6 +482,7 @@ jobs:
     needs: [boarding-gate, lint, changes]
     if: ${{ !cancelled() && needs.lint.result == 'success' && (needs.changes.result == 'skipped' || needs.changes.outputs.code == 'true') && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
       id-token: write # OIDC for AWS and Codecov
@@ -553,6 +559,7 @@ jobs:
     # Without !cancelled() the skipped wait of forks would skip this job as well.
     if: ${{ !cancelled() && github.event_name == 'pull_request' && needs.lint.result == 'success' && (needs.changes.result == 'skipped' || needs.changes.outputs.code == 'true') }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
