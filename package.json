@@ -41,9 +41,9 @@
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
   "devDependencies": {
-    "@aws-sdk/client-iam": "3.1185.0",
-    "@aws-sdk/client-s3": "3.1185.0",
-    "@aws-sdk/client-sqs": "3.1185.0",
+    "@aws-sdk/client-iam": "3.1186.0",
+    "@aws-sdk/client-s3": "3.1186.0",
+    "@aws-sdk/client-sqs": "3.1186.0",
     "@jsii/spec": "1.143.0",
     "@swc/core": "1.16.30",
     "@swc/helpers": "0.5.24",
@@ -57,14 +57,14 @@
     "glob": "15.0.2",
     "jsii-docgen": "10.13.6",
     "jsii-pacmak": "1.143.0",
-    "oxlint": "1.96.0",
+    "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",
     "prettier": "3.10.2",
     "regenerator-runtime": "0.14.1",
     "ts-morph": "28.0.0",
     "ts-node": "10.9.2",
     "typescript": "5.9.3",
-    "typescript-eslint": "8.74.0",
+    "typescript-eslint": "8.75.0",
     "vitest": "5.1.2"
   },
   "overrides": {
@@ -72,7 +72,7 @@
     "re2js": "2.10.0",
     "test-exclude": {
       "glob": "15.0.2",
-      "minimatch": "11.0.10"
+      "minimatch": "11.0.11"
     }
   }
 }
