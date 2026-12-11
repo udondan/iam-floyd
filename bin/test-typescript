@@ -24,6 +24,16 @@ cdk)
 		node "$f" >"${f%.js}.ts.result" || exit
 		diff -I ".*\${Token\[.*\]}.*" "${f%.js}.ts.result" "${f%.js}.result" || exit
 	done
+	# the examples with code of their own for cdk-iam-floyd, examples/<name>/cdk/<name>.ts, compared with
+	# cdk/<name>.result if the output differs from that of iam-floyd (in the AWS CDK, toJSON() has no
+	# default resource and another order of the keys), otherwise with <name>.result
+	for f in examples/*/cdk/*.js; do
+		echo "Testing $(basename "$f") (cdk-iam-floyd)"
+		node "$f" >"${f%.js}.ts.result" || exit
+		expected="${f%.js}.result"
+		[[ -f $expected ]] || expected="$(dirname "$(dirname "$f")")/$(basename "${f%.js}").result"
+		diff -I ".*\${Token\[.*\]}.*" "${f%.js}.ts.result" "$expected" || exit
+	done
 	;;
 *)
 	echo "Unknown variant: $variant (expected standalone or cdk)" >&2
