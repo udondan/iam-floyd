@@ -1,0 +1,1171 @@
+{
+  "schemaVersion": 1,
+  "filename": "amplifygen3",
+  "className": "Amplifygen3",
+  "name": "amplifygen3",
+  "servicePrefix": "amplifygen3",
+  "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_amplifygen3.html",
+  "accessLevelList": {
+    "Write": [
+      "AcceptForkPullRequestDeployment",
+      "CancelGradualRollout",
+      "Connect",
+      "CreateApp",
+      "CreateDeployment",
+      "CreateDomainAssociation",
+      "CreateEnvironment",
+      "CreateIntegrationConfiguration",
+      "CreateIntegrationConnection",
+      "CreateNetworkConnector",
+      "CreateSourceUpload",
+      "DeleteAlias",
+      "DeleteApp",
+      "DeleteBackendFromApp",
+      "DeleteBranch",
+      "DeleteDeployment",
+      "DeleteDomainAssociation",
+      "DeleteEnvironment",
+      "DeleteEnvironmentVariables",
+      "DeleteGitConnection",
+      "DeleteIdentityProviderConfig",
+      "DeleteIntegrationConfiguration",
+      "DeleteIntegrationConnection",
+      "DeleteNetworkConnector",
+      "DeleteSourceUpload",
+      "DisableAccessControl",
+      "EnableAccessControl",
+      "PutEnvironmentVariables",
+      "PutIdentityProviderConfig",
+      "ResetCache",
+      "RestoreBranch",
+      "ResumeBackend",
+      "RevokeApiKey",
+      "RotateIdentityProviderSecret",
+      "StartAuthorizationFlow",
+      "StartCacheRevalidation",
+      "TagResource",
+      "UntagResource",
+      "UpdateAccessControl",
+      "UpdateAliasRouting",
+      "UpdateApp",
+      "UpdateDomainAssociation",
+      "UpdateEnvironment",
+      "UpdateIntegrationConfiguration",
+      "UpdateNetworkConnector",
+      "AllowVendedLogDeliveryForResource",
+      "AssociateWebACL",
+      "DisassociateWebACL"
+    ],
+    "Read": [
+      "GetAccessControl",
+      "GetAlias",
+      "GetApiKey",
+      "GetApp",
+      "GetBranch",
+      "GetDeployment",
+      "GetDomainAssociation",
+      "GetDomainConnectUrl",
+      "GetEnvironment",
+      "GetFile",
+      "GetFolder",
+      "GetIdentityProviderConfig",
+      "GetIntegrationConfiguration",
+      "GetIntegrationConnection",
+      "GetNetworkConnector",
+      "GetRestoreWindow",
+      "GetSourceUpload",
+      "ListEnvironmentVariables",
+      "ListPlanViolations",
+      "ListTagsForResource",
+      "GetWebACLForResource"
+    ],
+    "List": [
+      "GetEnvironmentsForNetworkConnector",
+      "ListAccessControls",
+      "ListAliases",
+      "ListApiKeys",
+      "ListApps",
+      "ListBranches",
+      "ListDeploymentsForApp",
+      "ListDeploymentsForEnvironment",
+      "ListDomainAssociationsForAccount",
+      "ListDomainAssociationsForApp",
+      "ListEnvironments",
+      "ListGitBranches",
+      "ListGitConnections",
+      "ListIntegrationConfigurations",
+      "ListIntegrationConnections",
+      "ListIntegrationTypes",
+      "ListNetworkConnectors",
+      "ListRepositories",
+      "ListSourceUploads",
+      "ListResourcesForWebACL"
+    ],
+    "Tagging": [
+      "TagResource",
+      "UntagResource"
+    ],
+    "Permissions management": [
+      "AllowVendedLogDeliveryForResource"
+    ]
+  },
+  "actions": [
+    {
+      "name": "AcceptForkPullRequestDeployment",
+      "methodName": "toAcceptForkPullRequestDeployment",
+      "description": "Grants permission to accept a pull request deployment from a forked repository",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_AcceptForkPullRequestDeployment.html"
+    },
+    {
+      "name": "CancelGradualRollout",
+      "methodName": "toCancelGradualRollout",
+      "description": "Grants permission to cancel a gradual rollout for an alias of an environment",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_CancelGradualRollout.html"
+    },
+    {
+      "name": "Connect",
+      "methodName": "toConnect",
+      "description": "Grants permission to connect to an Amplify Gen 3 backend as a service identity, through the REST interface or Postgres relay",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html"
+    },
+    {
+      "name": "CreateApp",
+      "methodName": "toCreateApp",
+      "description": "Grants permission to create a new App",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_CreateApp.html"
+    },
+    {
+      "name": "CreateDeployment",
+      "methodName": "toCreateDeployment",
+      "description": "Grants permission to create a deployment for an environment of an App",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_CreateDeployment.html"
+    },
+    {
+      "name": "CreateDomainAssociation",
+      "methodName": "toCreateDomainAssociation",
+      "description": "Grants permission to create a new domain association for an App",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_CreateDomainAssociation.html"
+    },
+    {
+      "name": "CreateEnvironment",
+      "methodName": "toCreateEnvironment",
+      "description": "Grants permission to create a new environment for an App",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_CreateEnvironment.html"
+    },
+    {
+      "name": "CreateIntegrationConfiguration",
+      "methodName": "toCreateIntegrationConfiguration",
+      "description": "Grants permission to create a new integration configuration",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_CreateIntegrationConfiguration.html"
+    },
+    {
+      "name": "CreateIntegrationConnection",
+      "methodName": "toCreateIntegrationConnection",
+      "description": "Grants permission to create a connection between an integration configuration and an environment",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_CreateIntegrationConnection.html"
+    },
+    {
+      "name": "CreateNetworkConnector",
+      "methodName": "toCreateNetworkConnector",
+      "description": "Grants permission to create a new network connector",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_CreateNetworkConnector.html"
+    },
+    {
+      "name": "CreateSourceUpload",
+      "methodName": "toCreateSourceUpload",
+      "description": "Grants permission to create a source upload and retrieve a pre-signed URL for uploading source artifacts",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_CreateSourceUpload.html"
+    },
+    {
+      "name": "DeleteAlias",
+      "methodName": "toDeleteAlias",
+      "description": "Grants permission to delete an alias for an environment of an App",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_DeleteAlias.html"
+    },
+    {
+      "name": "DeleteApp",
+      "methodName": "toDeleteApp",
+      "description": "Grants permission to delete an App",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_DeleteApp.html"
+    },
+    {
+      "name": "DeleteBackendFromApp",
+      "methodName": "toDeleteBackendFromApp",
+      "description": "Grants permission to delete the backend from an App",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_DeleteBackendFromApp.html"
+    },
+    {
+      "name": "DeleteBranch",
+      "methodName": "toDeleteBranch",
+      "description": "Grants permission to delete a branch for an environment of an App",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_DeleteBranch.html"
+    },
+    {
+      "name": "DeleteDeployment",
+      "methodName": "toDeleteDeployment",
+      "description": "Grants permission to delete a deployment for an environment of an App",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_DeleteDeployment.html"
+    },
+    {
+      "name": "DeleteDomainAssociation",
+      "methodName": "toDeleteDomainAssociation",
+      "description": "Grants permission to delete a domain association for an App",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_DeleteDomainAssociation.html"
+    },
+    {
+      "name": "DeleteEnvironment",
+      "methodName": "toDeleteEnvironment",
+      "description": "Grants permission to delete an environment for an App",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_DeleteEnvironment.html"
+    },
+    {
+      "name": "DeleteEnvironmentVariables",
+      "methodName": "toDeleteEnvironmentVariables",
+      "description": "Grants permission to delete environment variables for an environment of an App",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_DeleteEnvironmentVariables.html"
+    },
+    {
+      "name": "DeleteGitConnection",
+      "methodName": "toDeleteGitConnection",
+      "description": "Grants permission to delete a Git connection",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_DeleteGitConnection.html"
+    },
+    {
+      "name": "DeleteIdentityProviderConfig",
+      "methodName": "toDeleteIdentityProviderConfig",
+      "description": "Grants permission to delete the identity provider configuration for an App",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_DeleteIdentityProviderConfig.html"
+    },
+    {
+      "name": "DeleteIntegrationConfiguration",
+      "methodName": "toDeleteIntegrationConfiguration",
+      "description": "Grants permission to delete an integration configuration",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_DeleteIntegrationConfiguration.html"
+    },
+    {
+      "name": "DeleteIntegrationConnection",
+      "methodName": "toDeleteIntegrationConnection",
+      "description": "Grants permission to delete an integration connection",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_DeleteIntegrationConnection.html"
+    },
+    {
+      "name": "DeleteNetworkConnector",
+      "methodName": "toDeleteNetworkConnector",
+      "description": "Grants permission to delete a network connector",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_DeleteNetworkConnector.html"
+    },
+    {
+      "name": "DeleteSourceUpload",
+      "methodName": "toDeleteSourceUpload",
+      "description": "Grants permission to delete a source upload",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_DeleteSourceUpload.html"
+    },
+    {
+      "name": "DisableAccessControl",
+      "methodName": "toDisableAccessControl",
+      "description": "Grants permission to disable access control for an environment of an App",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_DisableAccessControl.html"
+    },
+    {
+      "name": "EnableAccessControl",
+      "methodName": "toEnableAccessControl",
+      "description": "Grants permission to enable access control for an environment of an App",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_EnableAccessControl.html"
+    },
+    {
+      "name": "GetAccessControl",
+      "methodName": "toGetAccessControl",
+      "description": "Grants permission to retrieve the access control configuration for an environment of an App",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_GetAccessControl.html"
+    },
+    {
+      "name": "GetAlias",
+      "methodName": "toGetAlias",
+      "description": "Grants permission to retrieve an alias for an environment of an App",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_GetAlias.html"
+    },
+    {
+      "name": "GetApiKey",
+      "methodName": "toGetApiKey",
+      "description": "Grants permission to retrieve an API key of a branch",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_GetApiKey.html"
+    },
+    {
+      "name": "GetApp",
+      "methodName": "toGetApp",
+      "description": "Grants permission to retrieve an App",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_GetApp.html"
+    },
+    {
+      "name": "GetBranch",
+      "methodName": "toGetBranch",
+      "description": "Grants permission to retrieve a branch for an environment of an App",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_GetBranch.html"
+    },
+    {
+      "name": "GetDeployment",
+      "methodName": "toGetDeployment",
+      "description": "Grants permission to retrieve a deployment for an environment of an App",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_GetDeployment.html"
+    },
+    {
+      "name": "GetDomainAssociation",
+      "methodName": "toGetDomainAssociation",
+      "description": "Grants permission to retrieve a domain association for an App",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_GetDomainAssociation.html"
+    },
+    {
+      "name": "GetDomainConnectUrl",
+      "methodName": "toGetDomainConnectUrl",
+      "description": "Grants permission to retrieve a domain connect redirect URL for one-click DNS setup",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_GetDomainConnectUrl.html"
+    },
+    {
+      "name": "GetEnvironment",
+      "methodName": "toGetEnvironment",
+      "description": "Grants permission to retrieve an environment for an App",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_GetEnvironment.html"
+    },
+    {
+      "name": "GetEnvironmentsForNetworkConnector",
+      "methodName": "toGetEnvironmentsForNetworkConnector",
+      "description": "Grants permission to retrieve the environments associated with a network connector",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_GetEnvironmentsForNetworkConnector.html"
+    },
+    {
+      "name": "GetFile",
+      "methodName": "toGetFile",
+      "description": "Grants permission to retrieve a file from a repository",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_GetFile.html"
+    },
+    {
+      "name": "GetFolder",
+      "methodName": "toGetFolder",
+      "description": "Grants permission to retrieve a folder from a repository",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_GetFolder.html"
+    },
+    {
+      "name": "GetIdentityProviderConfig",
+      "methodName": "toGetIdentityProviderConfig",
+      "description": "Grants permission to retrieve the identity provider configuration for an App",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_GetIdentityProviderConfig.html"
+    },
+    {
+      "name": "GetIntegrationConfiguration",
+      "methodName": "toGetIntegrationConfiguration",
+      "description": "Grants permission to retrieve an integration configuration",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_GetIntegrationConfiguration.html"
+    },
+    {
+      "name": "GetIntegrationConnection",
+      "methodName": "toGetIntegrationConnection",
+      "description": "Grants permission to retrieve an integration connection",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_GetIntegrationConnection.html"
+    },
+    {
+      "name": "GetNetworkConnector",
+      "methodName": "toGetNetworkConnector",
+      "description": "Grants permission to retrieve a network connector",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_GetNetworkConnector.html"
+    },
+    {
+      "name": "GetRestoreWindow",
+      "methodName": "toGetRestoreWindow",
+      "description": "Grants permission to retrieve the point-in-time restore window of a branch",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_GetRestoreWindow.html"
+    },
+    {
+      "name": "GetSourceUpload",
+      "methodName": "toGetSourceUpload",
+      "description": "Grants permission to retrieve a source upload",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_GetSourceUpload.html"
+    },
+    {
+      "name": "ListAccessControls",
+      "methodName": "toListAccessControls",
+      "description": "Grants permission to list access control configurations for an App",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_ListAccessControls.html"
+    },
+    {
+      "name": "ListAliases",
+      "methodName": "toListAliases",
+      "description": "Grants permission to list aliases for an environment of an App",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_ListAliases.html"
+    },
+    {
+      "name": "ListApiKeys",
+      "methodName": "toListApiKeys",
+      "description": "Grants permission to list the API keys of a branch",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_ListApiKeys.html"
+    },
+    {
+      "name": "ListApps",
+      "methodName": "toListApps",
+      "description": "Grants permission to list Apps",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_ListApps.html"
+    },
+    {
+      "name": "ListBranches",
+      "methodName": "toListBranches",
+      "description": "Grants permission to list branches for an environment of an App",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_ListBranches.html"
+    },
+    {
+      "name": "ListDeploymentsForApp",
+      "methodName": "toListDeploymentsForApp",
+      "description": "Grants permission to list deployments for an App",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_ListDeploymentsForApp.html"
+    },
+    {
+      "name": "ListDeploymentsForEnvironment",
+      "methodName": "toListDeploymentsForEnvironment",
+      "description": "Grants permission to list deployments for an environment of an App",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_ListDeploymentsForEnvironment.html"
+    },
+    {
+      "name": "ListDomainAssociationsForAccount",
+      "methodName": "toListDomainAssociationsForAccount",
+      "description": "Grants permission to list domain associations for an account",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_ListDomainAssociationsForAccount.html"
+    },
+    {
+      "name": "ListDomainAssociationsForApp",
+      "methodName": "toListDomainAssociationsForApp",
+      "description": "Grants permission to list domain associations for an App",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_ListDomainAssociationsForApp.html"
+    },
+    {
+      "name": "ListEnvironmentVariables",
+      "methodName": "toListEnvironmentVariables",
+      "description": "Grants permission to list environment variables for an environment of an App",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_ListEnvironmentVariables.html"
+    },
+    {
+      "name": "ListEnvironments",
+      "methodName": "toListEnvironments",
+      "description": "Grants permission to list environments for an App",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_ListEnvironments.html"
+    },
+    {
+      "name": "ListGitBranches",
+      "methodName": "toListGitBranches",
+      "description": "Grants permission to list branches for a repository",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_ListGitBranches.html"
+    },
+    {
+      "name": "ListGitConnections",
+      "methodName": "toListGitConnections",
+      "description": "Grants permission to list Git connections",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_ListGitConnections.html"
+    },
+    {
+      "name": "ListIntegrationConfigurations",
+      "methodName": "toListIntegrationConfigurations",
+      "description": "Grants permission to list integration configurations",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_ListIntegrationConfigurations.html"
+    },
+    {
+      "name": "ListIntegrationConnections",
+      "methodName": "toListIntegrationConnections",
+      "description": "Grants permission to list integration connections",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_ListIntegrationConnections.html"
+    },
+    {
+      "name": "ListIntegrationTypes",
+      "methodName": "toListIntegrationTypes",
+      "description": "Grants permission to list the available integration types",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_ListIntegrationTypes.html"
+    },
+    {
+      "name": "ListNetworkConnectors",
+      "methodName": "toListNetworkConnectors",
+      "description": "Grants permission to list network connectors",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_ListNetworkConnectors.html"
+    },
+    {
+      "name": "ListPlanViolations",
+      "methodName": "toListPlanViolations",
+      "description": "Grants permission to list the resources in your account that a target plan tier does not support",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_ListPlanViolations.html"
+    },
+    {
+      "name": "ListRepositories",
+      "methodName": "toListRepositories",
+      "description": "Grants permission to list repositories for a Git connection",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_ListRepositories.html"
+    },
+    {
+      "name": "ListSourceUploads",
+      "methodName": "toListSourceUploads",
+      "description": "Grants permission to list source uploads",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_ListSourceUploads.html"
+    },
+    {
+      "name": "ListTagsForResource",
+      "methodName": "toListTagsForResource",
+      "description": "Grants permission to list tags for a resource",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_ListTagsForResource.html"
+    },
+    {
+      "name": "PutEnvironmentVariables",
+      "methodName": "toPutEnvironmentVariables",
+      "description": "Grants permission to set environment variables for an environment of an App",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_PutEnvironmentVariables.html"
+    },
+    {
+      "name": "PutIdentityProviderConfig",
+      "methodName": "toPutIdentityProviderConfig",
+      "description": "Grants permission to set the identity provider configuration for an App",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_PutIdentityProviderConfig.html"
+    },
+    {
+      "name": "ResetCache",
+      "methodName": "toResetCache",
+      "description": "Grants permission to purge cached content by cache tag for a deployment of an environment",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_ResetCache.html"
+    },
+    {
+      "name": "RestoreBranch",
+      "methodName": "toRestoreBranch",
+      "description": "Grants permission to restore a branch to a point in time into a new branch",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_RestoreBranch.html"
+    },
+    {
+      "name": "ResumeBackend",
+      "methodName": "toResumeBackend",
+      "description": "Grants permission to resume the paused backend of an App",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_ResumeBackend.html"
+    },
+    {
+      "name": "RevokeApiKey",
+      "methodName": "toRevokeApiKey",
+      "description": "Grants permission to revoke an API key of a branch",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_RevokeApiKey.html"
+    },
+    {
+      "name": "RotateIdentityProviderSecret",
+      "methodName": "toRotateIdentityProviderSecret",
+      "description": "Grants permission to rotate the client secret of the identity provider configuration for an App",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_RotateIdentityProviderSecret.html"
+    },
+    {
+      "name": "StartAuthorizationFlow",
+      "methodName": "toStartAuthorizationFlow",
+      "description": "Grants permission to start an authorization flow for connecting a Git provider",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_StartAuthorizationFlow.html"
+    },
+    {
+      "name": "StartCacheRevalidation",
+      "methodName": "toStartCacheRevalidation",
+      "description": "Grants permission to revalidate cached content by cache tag for a deployment of an environment",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_StartCacheRevalidation.html"
+    },
+    {
+      "name": "TagResource",
+      "methodName": "toTagResource",
+      "description": "Grants permission to tag a resource",
+      "accessLevel": "Tagging, Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_TagResource.html"
+    },
+    {
+      "name": "UntagResource",
+      "methodName": "toUntagResource",
+      "description": "Grants permission to remove tags from a resource",
+      "accessLevel": "Tagging, Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_UntagResource.html"
+    },
+    {
+      "name": "UpdateAccessControl",
+      "methodName": "toUpdateAccessControl",
+      "description": "Grants permission to update the access control configuration for an environment of an App",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_UpdateAccessControl.html"
+    },
+    {
+      "name": "UpdateAliasRouting",
+      "methodName": "toUpdateAliasRouting",
+      "description": "Grants permission to update the routing configuration of an alias for an environment of an App",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_UpdateAliasRouting.html"
+    },
+    {
+      "name": "UpdateApp",
+      "methodName": "toUpdateApp",
+      "description": "Grants permission to update an App",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_UpdateApp.html"
+    },
+    {
+      "name": "UpdateDomainAssociation",
+      "methodName": "toUpdateDomainAssociation",
+      "description": "Grants permission to update a domain association for an App",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_UpdateDomainAssociation.html"
+    },
+    {
+      "name": "UpdateEnvironment",
+      "methodName": "toUpdateEnvironment",
+      "description": "Grants permission to update an environment for an App",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_UpdateEnvironment.html"
+    },
+    {
+      "name": "UpdateIntegrationConfiguration",
+      "methodName": "toUpdateIntegrationConfiguration",
+      "description": "Grants permission to update an integration configuration",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_UpdateIntegrationConfiguration.html"
+    },
+    {
+      "name": "UpdateNetworkConnector",
+      "methodName": "toUpdateNetworkConnector",
+      "description": "Grants permission to update a network connector",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_UpdateNetworkConnector.html"
+    },
+    {
+      "name": "AllowVendedLogDeliveryForResource",
+      "methodName": "toAllowVendedLogDeliveryForResource",
+      "description": "Grants permission to configure vended log delivery for AmplifyGen3",
+      "accessLevel": "Permissions management, Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html"
+    },
+    {
+      "name": "AssociateWebACL",
+      "methodName": "toAssociateWebACL",
+      "description": "Grants permission to associate a WebACL with an App",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html"
+    },
+    {
+      "name": "DisassociateWebACL",
+      "methodName": "toDisassociateWebACL",
+      "description": "Grants permission to disassociate a WebACL from an App",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html"
+    },
+    {
+      "name": "GetWebACLForResource",
+      "methodName": "toGetWebACLForResource",
+      "description": "Grants permission to retrieve the WebACL associated with an App",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html"
+    },
+    {
+      "name": "ListResourcesForWebACL",
+      "methodName": "toListResourcesForWebACL",
+      "description": "Grants permission to list the resources associated with a WebACL",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html"
+    }
+  ],
+  "resources": [
+    {
+      "name": "Alias",
+      "methodName": "onAlias",
+      "url": "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html",
+      "arn": "arn:${Partition}:amplifygen3:${Region}:${Account}:app/${AppName}/environment/${EnvironmentName}/alias/${AliasName}",
+      "placeholders": [
+        {
+          "placeholder": "AppName",
+          "name": "appName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "EnvironmentName",
+          "name": "environmentName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "AliasName",
+          "name": "aliasName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "App",
+      "methodName": "onApp",
+      "url": "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html",
+      "arn": "arn:${Partition}:amplifygen3:${Region}:${Account}:app/${AppName}",
+      "placeholders": [
+        {
+          "placeholder": "AppName",
+          "name": "appName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "Branch",
+      "methodName": "onBranch",
+      "url": "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html",
+      "arn": "arn:${Partition}:amplifygen3:${Region}:${Account}:app/${AppName}/environment/${EnvironmentName}/branch/${BranchName}",
+      "placeholders": [
+        {
+          "placeholder": "AppName",
+          "name": "appName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "EnvironmentName",
+          "name": "environmentName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "BranchName",
+          "name": "branchName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "Deployment",
+      "methodName": "onDeployment",
+      "url": "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html",
+      "arn": "arn:${Partition}:amplifygen3:${Region}:${Account}:app/${AppName}/environment/${EnvironmentName}/deployment/${DeploymentId}",
+      "placeholders": [
+        {
+          "placeholder": "AppName",
+          "name": "appName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "EnvironmentName",
+          "name": "environmentName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "DeploymentId",
+          "name": "deploymentId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "DomainAssociation",
+      "methodName": "onDomainAssociation",
+      "url": "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html",
+      "arn": "arn:${Partition}:amplifygen3:${Region}:${Account}:app/${AppName}/domain/${DomainName}",
+      "placeholders": [
+        {
+          "placeholder": "AppName",
+          "name": "appName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "DomainName",
+          "name": "domainName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "Environment",
+      "methodName": "onEnvironment",
+      "url": "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html",
+      "arn": "arn:${Partition}:amplifygen3:${Region}:${Account}:app/${AppName}/environment/${EnvironmentName}",
+      "placeholders": [
+        {
+          "placeholder": "AppName",
+          "name": "appName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "EnvironmentName",
+          "name": "environmentName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "IntegrationConfiguration",
+      "methodName": "onIntegrationConfiguration",
+      "url": "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html",
+      "arn": "arn:${Partition}:amplifygen3:${Region}:${Account}:integration-configuration/${IntegrationName}",
+      "placeholders": [
+        {
+          "placeholder": "IntegrationName",
+          "name": "integrationName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "NetworkConnector",
+      "methodName": "onNetworkConnector",
+      "url": "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html",
+      "arn": "arn:${Partition}:amplifygen3:${Region}:${Account}:network-connector/${NetworkConnectorName}",
+      "placeholders": [
+        {
+          "placeholder": "NetworkConnectorName",
+          "name": "networkConnectorName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "key": "aws:RequestTag/${TagKey}",
+      "methodName": "ifAwsRequestTag",
+      "description": "Filters access by a tag's key and value in a request",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag",
+      "relatedActionMethods": [
+        "toCreateApp",
+        "toCreateDeployment",
+        "toCreateDomainAssociation",
+        "toCreateEnvironment",
+        "toCreateIntegrationConfiguration",
+        "toCreateNetworkConnector",
+        "toTagResource"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "aws:RequestTag/",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "keyParam": "tagKey",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "aws:ResourceTag/${TagKey}",
+      "methodName": "ifAwsResourceTag",
+      "description": "Filters actions based on the presence of tag key-value pairs in the request",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag",
+      "relatedActionMethods": [
+        "toAcceptForkPullRequestDeployment",
+        "toCancelGradualRollout",
+        "toConnect",
+        "toCreateApp",
+        "toCreateDeployment",
+        "toCreateDomainAssociation",
+        "toCreateEnvironment",
+        "toCreateIntegrationConfiguration",
+        "toCreateIntegrationConnection",
+        "toCreateNetworkConnector",
+        "toDeleteAlias",
+        "toDeleteApp",
+        "toDeleteBackendFromApp",
+        "toDeleteBranch",
+        "toDeleteDeployment",
+        "toDeleteDomainAssociation",
+        "toDeleteEnvironment",
+        "toDeleteEnvironmentVariables",
+        "toDeleteIdentityProviderConfig",
+        "toDeleteIntegrationConfiguration",
+        "toDeleteNetworkConnector",
+        "toDisableAccessControl",
+        "toEnableAccessControl",
+        "toGetAccessControl",
+        "toGetAlias",
+        "toGetApiKey",
+        "toGetApp",
+        "toGetBranch",
+        "toGetDeployment",
+        "toGetDomainAssociation",
+        "toGetDomainConnectUrl",
+        "toGetEnvironment",
+        "toGetEnvironmentsForNetworkConnector",
+        "toGetIdentityProviderConfig",
+        "toGetIntegrationConfiguration",
+        "toGetNetworkConnector",
+        "toGetRestoreWindow",
+        "toListAccessControls",
+        "toListAliases",
+        "toListApiKeys",
+        "toListBranches",
+        "toListDeploymentsForApp",
+        "toListDeploymentsForEnvironment",
+        "toListDomainAssociationsForApp",
+        "toListEnvironmentVariables",
+        "toListEnvironments",
+        "toListTagsForResource",
+        "toPutEnvironmentVariables",
+        "toPutIdentityProviderConfig",
+        "toResetCache",
+        "toRestoreBranch",
+        "toResumeBackend",
+        "toRevokeApiKey",
+        "toRotateIdentityProviderSecret",
+        "toStartCacheRevalidation",
+        "toTagResource",
+        "toUntagResource",
+        "toUpdateAccessControl",
+        "toUpdateAliasRouting",
+        "toUpdateApp",
+        "toUpdateDomainAssociation",
+        "toUpdateEnvironment",
+        "toUpdateIntegrationConfiguration",
+        "toUpdateNetworkConnector",
+        "toAllowVendedLogDeliveryForResource",
+        "toAssociateWebACL",
+        "toDisassociateWebACL",
+        "toGetWebACLForResource"
+      ],
+      "relatedResourceTypes": [
+        "Alias",
+        "App",
+        "Branch",
+        "Deployment",
+        "DomainAssociation",
+        "Environment",
+        "IntegrationConfiguration",
+        "NetworkConnector"
+      ],
+      "keyLiteral": "aws:ResourceTag/",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "keyParam": "tagKey",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "aws:TagKeys",
+      "methodName": "ifAwsTagKeys",
+      "description": "Filters access by the tag keys in a request",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tagkeys",
+      "relatedActionMethods": [
+        "toCreateApp",
+        "toCreateDeployment",
+        "toCreateDomainAssociation",
+        "toCreateEnvironment",
+        "toCreateIntegrationConfiguration",
+        "toCreateNetworkConnector",
+        "toTagResource",
+        "toUntagResource"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "aws:TagKeys",
+      "valueKind": "string",
+      "defaultOperator": "ForAnyValue:StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    }
+  ]
+}

@@ -1,0 +1,624 @@
+{
+  "schemaVersion": 1,
+  "filename": "ecr-public",
+  "className": "EcrPublic",
+  "name": "ecr-public",
+  "servicePrefix": "ecr-public",
+  "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecr-public.html",
+  "accessLevelList": {
+    "Write": [
+      "AssociateRepositories",
+      "BatchDeleteImage",
+      "CompleteLayerUpload",
+      "CreatePremiumRepository",
+      "CreateRepository",
+      "DeletePremiumRepository",
+      "DeletePremiumRepositoryPolicy",
+      "DeleteRepository",
+      "DeleteRepositoryPolicy",
+      "DisassociateRepositories",
+      "InitiateLayerUpload",
+      "PutImage",
+      "PutPremiumRepositoryCatalogData",
+      "PutPremiumRepositoryProducts",
+      "PutRegistryCatalogData",
+      "PutRepositoryCatalogData",
+      "SetImageStatus",
+      "SetPremiumRepositoryPolicy",
+      "SetRepositoryPolicy",
+      "SetRepositoryState",
+      "TagResource",
+      "UntagResource",
+      "UploadLayerPart"
+    ],
+    "Read": [
+      "BatchCheckLayerAvailability",
+      "DescribeEntitledImages",
+      "DescribeImageScanFindings",
+      "DescribeImages",
+      "GetAuthorizationToken",
+      "GetDownloadUrlForPublisherReport",
+      "GetPremiumRepositoryCatalogData",
+      "GetPremiumRepositoryPolicy",
+      "GetRegistryCatalogData",
+      "GetRepositoryCatalogData",
+      "GetRepositoryPolicy",
+      "ListTagsForResource",
+      "GetPremiumImage"
+    ],
+    "List": [
+      "DescribeEntitledImageTags",
+      "DescribeEntitledRepositories",
+      "DescribeImageTags",
+      "DescribePremiumRepositories",
+      "DescribeRegistries",
+      "DescribeRepositories",
+      "ListPublisherReports"
+    ],
+    "Permissions management": [
+      "SetPremiumRepositoryPolicy",
+      "SetRepositoryPolicy"
+    ],
+    "Tagging": [
+      "TagResource",
+      "UntagResource"
+    ]
+  },
+  "actions": [
+    {
+      "name": "AssociateRepositories",
+      "methodName": "toAssociateRepositories",
+      "description": "Grants permission to associate a premium repository with a repository",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_AssociateRepositories.html"
+    },
+    {
+      "name": "BatchCheckLayerAvailability",
+      "methodName": "toBatchCheckLayerAvailability",
+      "description": "Grants permission to check the availability of multiple image layers in a specified registry and repository",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_BatchCheckLayerAvailability.html"
+    },
+    {
+      "name": "BatchDeleteImage",
+      "methodName": "toBatchDeleteImage",
+      "description": "Grants permission to delete a list of specified images within a specified repository",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_BatchDeleteImage.html"
+    },
+    {
+      "name": "CompleteLayerUpload",
+      "methodName": "toCompleteLayerUpload",
+      "description": "Grants permission to inform Amazon ECR that the image layer upload for a specified registry, repository name, and upload ID, has completed",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_CompleteLayerUpload.html"
+    },
+    {
+      "name": "CreatePremiumRepository",
+      "methodName": "toCreatePremiumRepository",
+      "description": "Grants permission to create a premium repository",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_CreatePremiumRepository.html"
+    },
+    {
+      "name": "CreateRepository",
+      "methodName": "toCreateRepository",
+      "description": "Grants permission to create an image repository",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_CreateRepository.html"
+    },
+    {
+      "name": "DeletePremiumRepository",
+      "methodName": "toDeletePremiumRepository",
+      "description": "Grants permission to delete a premium repository",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_DeletePremiumRepository.html"
+    },
+    {
+      "name": "DeletePremiumRepositoryPolicy",
+      "methodName": "toDeletePremiumRepositoryPolicy",
+      "description": "Grants permission to delete the repository policy from a specified premium repository",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_DeletePremiumRepositoryPolicy.html"
+    },
+    {
+      "name": "DeleteRepository",
+      "methodName": "toDeleteRepository",
+      "description": "Grants permission to delete an existing image repository",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_DeleteRepository.html"
+    },
+    {
+      "name": "DeleteRepositoryPolicy",
+      "methodName": "toDeleteRepositoryPolicy",
+      "description": "Grants permission to delete the repository policy from a specified repository",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_DeleteRepositoryPolicy.html"
+    },
+    {
+      "name": "DescribeEntitledImageTags",
+      "methodName": "toDescribeEntitledImageTags",
+      "description": "Grants permission to describe the image tags in a premium repository that the account is entitled to pull",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_DescribeEntitledImageTags.html"
+    },
+    {
+      "name": "DescribeEntitledImages",
+      "methodName": "toDescribeEntitledImages",
+      "description": "Grants permission to describe the images in a premium repository that the account is entitled to pull",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_DescribeEntitledImages.html"
+    },
+    {
+      "name": "DescribeEntitledRepositories",
+      "methodName": "toDescribeEntitledRepositories",
+      "description": "Grants permission to describe the premium repositories that the account is entitled to pull",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_DescribeEntitledRepositories.html"
+    },
+    {
+      "name": "DescribeImageScanFindings",
+      "methodName": "toDescribeImageScanFindings",
+      "description": "Grants permission to describe the image scan findings for an image in a repository",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_DescribeImageScanFindings.html"
+    },
+    {
+      "name": "DescribeImageTags",
+      "methodName": "toDescribeImageTags",
+      "description": "Grants permission to describe all the image tags for a given repository",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_DescribeImageTags.html"
+    },
+    {
+      "name": "DescribeImages",
+      "methodName": "toDescribeImages",
+      "description": "Grants permission to get metadata about the images in a repository, including image size, image tags, and creation date",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_DescribeImages.html"
+    },
+    {
+      "name": "DescribePremiumRepositories",
+      "methodName": "toDescribePremiumRepositories",
+      "description": "Grants permission to describe premium repositories in a registry",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_DescribePremiumRepositories.html"
+    },
+    {
+      "name": "DescribeRegistries",
+      "methodName": "toDescribeRegistries",
+      "description": "Grants permission to retrieve the catalog data associated with a registry",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_DescribeRegistries.html"
+    },
+    {
+      "name": "DescribeRepositories",
+      "methodName": "toDescribeRepositories",
+      "description": "Grants permission to describe image repositories in a registry",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_DescribeRepositories.html"
+    },
+    {
+      "name": "DisassociateRepositories",
+      "methodName": "toDisassociateRepositories",
+      "description": "Grants permission to disassociate a premium repository from a repository",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_DisassociateRepositories.html"
+    },
+    {
+      "name": "GetAuthorizationToken",
+      "methodName": "toGetAuthorizationToken",
+      "description": "Grants permission to retrieve a token that is valid for a specified registry for 12 hours",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_GetAuthorizationToken.html"
+    },
+    {
+      "name": "GetDownloadUrlForPublisherReport",
+      "methodName": "toGetDownloadUrlForPublisherReport",
+      "description": "Grants permission to retrieve the download URL for a publisher report",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_GetDownloadUrlForPublisherReport.html"
+    },
+    {
+      "name": "GetPremiumRepositoryCatalogData",
+      "methodName": "toGetPremiumRepositoryCatalogData",
+      "description": "Grants permission to retrieve the catalog data associated with a premium repository",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_GetPremiumRepositoryCatalogData.html"
+    },
+    {
+      "name": "GetPremiumRepositoryPolicy",
+      "methodName": "toGetPremiumRepositoryPolicy",
+      "description": "Grants permission to retrieve the repository policy for a specified premium repository",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_GetPremiumRepositoryPolicy.html"
+    },
+    {
+      "name": "GetRegistryCatalogData",
+      "methodName": "toGetRegistryCatalogData",
+      "description": "Grants permission to retrieve the catalog data associated with a registry",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_GetRegistryCatalogData.html"
+    },
+    {
+      "name": "GetRepositoryCatalogData",
+      "methodName": "toGetRepositoryCatalogData",
+      "description": "Grants permission to retrieve the catalog data associated with a repository",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_GetRepositoryCatalogData.html"
+    },
+    {
+      "name": "GetRepositoryPolicy",
+      "methodName": "toGetRepositoryPolicy",
+      "description": "Grants permission to retrieve the repository policy for a specified repository",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_GetRepositoryPolicy.html"
+    },
+    {
+      "name": "InitiateLayerUpload",
+      "methodName": "toInitiateLayerUpload",
+      "description": "Grants permission to notify Amazon ECR that you intend to upload an image layer",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_InitiateLayerUpload.html"
+    },
+    {
+      "name": "ListPublisherReports",
+      "methodName": "toListPublisherReports",
+      "description": "Grants permission to list the publisher reports for a registry",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_ListPublisherReports.html"
+    },
+    {
+      "name": "ListTagsForResource",
+      "methodName": "toListTagsForResource",
+      "description": "Grants permission to list the tags for an Amazon ECR resource",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_ListTagsForResource.html"
+    },
+    {
+      "name": "PutImage",
+      "methodName": "toPutImage",
+      "description": "Grants permission to create or update the image manifest associated with an image",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_PutImage.html"
+    },
+    {
+      "name": "PutPremiumRepositoryCatalogData",
+      "methodName": "toPutPremiumRepositoryCatalogData",
+      "description": "Grants permission to update the catalog data associated with a premium repository",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_PutPremiumRepositoryCatalogData.html"
+    },
+    {
+      "name": "PutPremiumRepositoryProducts",
+      "methodName": "toPutPremiumRepositoryProducts",
+      "description": "Grants permission to update the AWS Marketplace products associated with a premium repository",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_PutPremiumRepositoryProducts.html"
+    },
+    {
+      "name": "PutRegistryCatalogData",
+      "methodName": "toPutRegistryCatalogData",
+      "description": "Grants permission to create and update the catalog data associated with a registry",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_PutRegistryCatalogData.html"
+    },
+    {
+      "name": "PutRepositoryCatalogData",
+      "methodName": "toPutRepositoryCatalogData",
+      "description": "Grants permission to update the catalog data associated with a repository",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_PutRepositoryCatalogData.html"
+    },
+    {
+      "name": "SetImageStatus",
+      "methodName": "toSetImageStatus",
+      "description": "Grants permission to set the status of an image in a repository",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_SetImageStatus.html"
+    },
+    {
+      "name": "SetPremiumRepositoryPolicy",
+      "methodName": "toSetPremiumRepositoryPolicy",
+      "description": "Grants permission to apply a repository policy on a specified premium repository to control access permissions",
+      "accessLevel": "Permissions management, Write",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_SetPremiumRepositoryPolicy.html"
+    },
+    {
+      "name": "SetRepositoryPolicy",
+      "methodName": "toSetRepositoryPolicy",
+      "description": "Grants permission to apply a repository policy on a specified repository to control access permissions",
+      "accessLevel": "Permissions management, Write",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_SetRepositoryPolicy.html"
+    },
+    {
+      "name": "SetRepositoryState",
+      "methodName": "toSetRepositoryState",
+      "description": "Grants permission to set the state of a repository",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_SetRepositoryState.html"
+    },
+    {
+      "name": "TagResource",
+      "methodName": "toTagResource",
+      "description": "Grants permission to tag an Amazon ECR resource",
+      "accessLevel": "Tagging, Write",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_TagResource.html"
+    },
+    {
+      "name": "UntagResource",
+      "methodName": "toUntagResource",
+      "description": "Grants permission to untag an Amazon ECR resource",
+      "accessLevel": "Tagging, Write",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_UntagResource.html"
+    },
+    {
+      "name": "UploadLayerPart",
+      "methodName": "toUploadLayerPart",
+      "description": "Grants permission to upload an image layer part to Amazon ECR Public",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_UploadLayerPart.html"
+    },
+    {
+      "name": "GetPremiumImage",
+      "methodName": "toGetPremiumImage",
+      "description": "Grants permission to pull images from a premium repository",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/AmazonECR/latest/public/security_iam_service-with-iam.html"
+    }
+  ],
+  "resources": [
+    {
+      "name": "entitled-repository",
+      "methodName": "onEntitledRepository",
+      "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/iam-policy-structure.html#ECR-Public_ARN_Format",
+      "arn": "arn:${Partition}:ecr-public:::entitled-repository/${RegistryAlias}/${RepositoryName}",
+      "placeholders": [
+        {
+          "placeholder": "RegistryAlias",
+          "name": "registryAlias",
+          "kind": "required"
+        },
+        {
+          "placeholder": "RepositoryName",
+          "name": "repositoryName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": []
+    },
+    {
+      "name": "premium-repository",
+      "methodName": "onPremiumRepository",
+      "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/iam-policy-structure.html#ECR-Public_ARN_Format",
+      "arn": "arn:${Partition}:ecr-public::${Account}:premium-repository/${RepositoryName}",
+      "placeholders": [
+        {
+          "placeholder": "RepositoryName",
+          "name": "repositoryName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag",
+        "ifResourceTag"
+      ]
+    },
+    {
+      "name": "registry",
+      "methodName": "onRegistry",
+      "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/iam-policy-structure.html#ECR-Public_ARN_Format",
+      "arn": "arn:${Partition}:ecr-public::${Account}:registry/${RegistryId}",
+      "placeholders": [
+        {
+          "placeholder": "RegistryId",
+          "name": "registryId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": []
+    },
+    {
+      "name": "repository",
+      "methodName": "onRepository",
+      "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/iam-policy-structure.html#ECR-Public_ARN_Format",
+      "arn": "arn:${Partition}:ecr-public::${Account}:repository/${RepositoryName}",
+      "placeholders": [
+        {
+          "placeholder": "RepositoryName",
+          "name": "repositoryName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag",
+        "ifResourceTag"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "key": "aws:RequestTag/${TagKey}",
+      "methodName": "ifAwsRequestTag",
+      "description": "Filters access by the tags that are passed in the request",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag",
+      "relatedActionMethods": [
+        "toCreatePremiumRepository",
+        "toCreateRepository",
+        "toTagResource"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "aws:RequestTag/",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "keyParam": "tagKey",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "aws:ResourceTag/${TagKey}",
+      "methodName": "ifAwsResourceTag",
+      "description": "Filters access by the tags associated with the resource",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag",
+      "relatedActionMethods": [
+        "toAssociateRepositories",
+        "toBatchCheckLayerAvailability",
+        "toBatchDeleteImage",
+        "toCompleteLayerUpload",
+        "toCreatePremiumRepository",
+        "toCreateRepository",
+        "toDeletePremiumRepository",
+        "toDeletePremiumRepositoryPolicy",
+        "toDeleteRepository",
+        "toDeleteRepositoryPolicy",
+        "toDescribeImageScanFindings",
+        "toDescribeImageTags",
+        "toDescribeImages",
+        "toDescribePremiumRepositories",
+        "toDescribeRepositories",
+        "toDisassociateRepositories",
+        "toGetPremiumRepositoryCatalogData",
+        "toGetPremiumRepositoryPolicy",
+        "toGetRepositoryCatalogData",
+        "toGetRepositoryPolicy",
+        "toInitiateLayerUpload",
+        "toListTagsForResource",
+        "toPutImage",
+        "toPutPremiumRepositoryCatalogData",
+        "toPutPremiumRepositoryProducts",
+        "toPutRepositoryCatalogData",
+        "toSetImageStatus",
+        "toSetPremiumRepositoryPolicy",
+        "toSetRepositoryPolicy",
+        "toSetRepositoryState",
+        "toTagResource",
+        "toUntagResource",
+        "toUploadLayerPart",
+        "toGetPremiumImage"
+      ],
+      "relatedResourceTypes": [
+        "premium-repository",
+        "repository"
+      ],
+      "keyLiteral": "aws:ResourceTag/",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "keyParam": "tagKey",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "aws:TagKeys",
+      "methodName": "ifAwsTagKeys",
+      "description": "Filters access by the tag keys that are passed in the request",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tagkeys",
+      "relatedActionMethods": [
+        "toCreatePremiumRepository",
+        "toCreateRepository",
+        "toTagResource",
+        "toUntagResource"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "aws:TagKeys",
+      "valueKind": "string",
+      "defaultOperator": "ForAnyValue:StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "ecr-public:ResourceTag/${TagKey}",
+      "methodName": "ifResourceTag",
+      "description": "Filters access by the tag value associated with the resource",
+      "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/security_iam_service-with-iam.html#security_iam_service-with-iam-id-based-policies-conditionkeys",
+      "relatedActionMethods": [
+        "toAssociateRepositories",
+        "toBatchCheckLayerAvailability",
+        "toBatchDeleteImage",
+        "toCompleteLayerUpload",
+        "toCreatePremiumRepository",
+        "toCreateRepository",
+        "toDeletePremiumRepository",
+        "toDeletePremiumRepositoryPolicy",
+        "toDeleteRepository",
+        "toDeleteRepositoryPolicy",
+        "toDescribeImageScanFindings",
+        "toDescribeImageTags",
+        "toDescribeImages",
+        "toDescribePremiumRepositories",
+        "toDescribeRepositories",
+        "toDisassociateRepositories",
+        "toGetPremiumRepositoryCatalogData",
+        "toGetPremiumRepositoryPolicy",
+        "toGetRepositoryCatalogData",
+        "toGetRepositoryPolicy",
+        "toInitiateLayerUpload",
+        "toListTagsForResource",
+        "toPutImage",
+        "toPutPremiumRepositoryCatalogData",
+        "toPutPremiumRepositoryProducts",
+        "toPutRepositoryCatalogData",
+        "toSetImageStatus",
+        "toSetPremiumRepositoryPolicy",
+        "toSetRepositoryPolicy",
+        "toSetRepositoryState",
+        "toTagResource",
+        "toUntagResource",
+        "toUploadLayerPart",
+        "toGetPremiumImage"
+      ],
+      "relatedResourceTypes": [
+        "premium-repository",
+        "repository"
+      ],
+      "keyLiteral": "ResourceTag/",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "keyParam": "tagKey",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    }
+  ]
+}

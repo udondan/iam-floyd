@@ -1,0 +1,7 @@
+{
+  "MD013": false,
+  "MD033": {
+    "allowed_elements": ["br", "details", "img", "picture", "source", "summary"]
+  },
+  "MD010": { "ignore_code_languages": ["go"] }
+}

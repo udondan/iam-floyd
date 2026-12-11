@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "filename": "greenlight",
+  "className": "Greenlight",
+  "name": "greenlight",
+  "servicePrefix": "greenlight",
+  "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_greenlight.html",
+  "accessLevelList": {
+    "Read": [
+      "AnalyzePolicies",
+      "CheckAction"
+    ],
+    "Write": [
+      "SimulatePolicies"
+    ]
+  },
+  "actions": [
+    {
+      "name": "AnalyzePolicies",
+      "methodName": "toAnalyzePolicies",
+      "description": "Grants permission to analyze a policy set for redundant policies, actions that can never be called, and actions that are unrestricted",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/greenlight/latest/APIReference/API_AnalyzePolicies.html"
+    },
+    {
+      "name": "CheckAction",
+      "methodName": "toCheckAction",
+      "description": "Grants permission to check whether a call, or a class of calls, is always or sometimes permitted or denied by a policy set",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/greenlight/latest/APIReference/API_CheckAction.html"
+    },
+    {
+      "name": "SimulatePolicies",
+      "methodName": "toSimulatePolicies",
+      "description": "Grants permission to simulate a set of policies against a sequence of agent tool calls",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/greenlight/latest/APIReference/API_SimulatePolicies.html",
+      "conditionMethods": [
+        "ifSimulationEventSourceBucket",
+        "ifSimulationResultsBucket"
+      ]
+    }
+  ],
+  "resources": [],
+  "conditions": [
+    {
+      "key": "greenlight:SimulationEventSourceBucket",
+      "methodName": "ifSimulationEventSourceBucket",
+      "description": "Filters access by the name of the Amazon S3 bucket that SimulatePolicies reads its events from, when the events are an S3 object",
+      "url": "https://docs.aws.amazon.com/greenlight/latest/userguide/security-iam.html",
+      "relatedActionMethods": [
+        "toSimulatePolicies"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "SimulationEventSourceBucket",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "greenlight:SimulationResultsBucket",
+      "methodName": "ifSimulationResultsBucket",
+      "description": "Filters access by the name of the Amazon S3 bucket that SimulatePolicies writes its results to",
+      "url": "https://docs.aws.amazon.com/greenlight/latest/userguide/security-iam.html",
+      "relatedActionMethods": [
+        "toSimulatePolicies"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "SimulationResultsBucket",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CertificateManagerInventoryFullAccess",
+      "Effect": "Allow",
+      "Action": [
+        "acm:DeleteMemberCertificate",
+        "acm:DeleteMemberCertificateAuthority",
+        "acm:GetInventoryConfiguration",
+        "acm:GetInventoryInsights",
+        "acm:ListInventoryFindings",
+        "acm:ListInventoryRelatedResources",
+        "acm:ListInventoryUsages",
+        "acm:PutInventoryConfiguration",
+        "acm:RenewMemberCertificate",
+        "acm:RestoreMemberCertificateAuthority",
+        "acm:RevokeMemberCertificate",
+        "acm:RevokeMemberIssuedCertificate",
+        "acm:SearchInventory",
+        "acm:UpdateMemberCertificateAuthority",
+        "acm:UpdateMemberCertificateOptions"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CreateCertificateManagerInventoryServiceLinkedRole",
+      "Effect": "Allow",
+      "Action": "iam:CreateServiceLinkedRole",
+      "Resource": "arn:aws:iam::*:role/aws-service-role/inventory.acm.amazonaws.com/AWSServiceRoleForCertificateManagerInventory",
+      "Condition": {
+        "StringEquals": {
+          "iam:AWSServiceName": "inventory.acm.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "CreateCertificateManagerOrganizationManagementServiceLinkedRole",
+      "Effect": "Allow",
+      "Action": "iam:CreateServiceLinkedRole",
+      "Resource": "arn:aws:iam::*:role/aws-service-role/management.acm.amazonaws.com/AWSServiceRoleForCertificateManagerOrganizationManagement",
+      "Condition": {
+        "StringEquals": {
+          "iam:AWSServiceName": "management.acm.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "ReadOrganization",
+      "Effect": "Allow",
+      "Action": [
+        "organizations:DescribeAccount",
+        "organizations:DescribeOrganization",
+        "organizations:DescribeOrganizationalUnit",
+        "organizations:ListAccounts",
+        "organizations:ListAccountsForParent",
+        "organizations:ListAWSServiceAccessForOrganization",
+        "organizations:ListDelegatedAdministrators",
+        "organizations:ListOrganizationalUnitsForParent",
+        "organizations:ListRoots"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ManageCertificateManagerTrustedAccess",
+      "Effect": "Allow",
+      "Action": "organizations:EnableAWSServiceAccess",
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "organizations:ServicePrincipal": "inventory.acm.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "ManageCertificateManagerDelegatedAdministrator",
+      "Effect": "Allow",
+      "Action": [
+        "organizations:RegisterDelegatedAdministrator",
+        "organizations:DeregisterDelegatedAdministrator"
+      ],
+      "Resource": "arn:aws:organizations::*:account/o-*/*",
+      "Condition": {
+        "StringEquals": {
+          "organizations:ServicePrincipal": "inventory.acm.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "ManageCertificateManagerInventoryTier",
+      "Effect": "Allow",
+      "Action": [
+        "user-subscriptions:CreateClaim",
+        "user-subscriptions:DeleteClaim",
+        "user-subscriptions:ListApplicationClaims",
+        "user-subscriptions:UpdateClaim"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "ForAnyValue:StringEquals": {
+          "aws:CalledVia": "inventory.acm.amazonaws.com"
+        }
+      }
+    }
+  ]
+}

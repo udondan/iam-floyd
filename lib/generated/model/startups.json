@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "filename": "startups",
+  "className": "Startups",
+  "name": "startups",
+  "servicePrefix": "startups",
+  "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_startups.html",
+  "accessLevelList": {
+    "Read": [
+      "GetBenefitRedemption",
+      "GetSpendSummary"
+    ],
+    "List": [
+      "ListBenefitRedemptions"
+    ],
+    "Write": [
+      "StartBenefitRedemption"
+    ]
+  },
+  "actions": [
+    {
+      "name": "GetBenefitRedemption",
+      "methodName": "toGetBenefitRedemption",
+      "description": "Grants permission to read a benefit redemption request",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/startupadvisor/latest/userguide/#"
+    },
+    {
+      "name": "GetSpendSummary",
+      "methodName": "toGetSpendSummary",
+      "description": "Grants permission to summarize billing, cost, and cost forecast information for which you have permissions",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/startupadvisor/latest/userguide/#"
+    },
+    {
+      "name": "ListBenefitRedemptions",
+      "methodName": "toListBenefitRedemptions",
+      "description": "Grants permission to list benefit redemption requests",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/startupadvisor/latest/userguide/#"
+    },
+    {
+      "name": "StartBenefitRedemption",
+      "methodName": "toStartBenefitRedemption",
+      "description": "Grants permission to request a startup-exclusive benefit",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/startupadvisor/latest/userguide/#"
+    }
+  ],
+  "resources": [
+    {
+      "name": "benefit-redemption",
+      "methodName": "onBenefitRedemption",
+      "url": "https://docs.aws.amazon.com/startupadvisor/latest/userguide/getting-started.html",
+      "arn": "arn:${Partition}:startups:${Region}:${Account}:benefit-redemption/${BenefitRedemptionId}",
+      "placeholders": [
+        {
+          "placeholder": "BenefitRedemptionId",
+          "name": "benefitRedemptionId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": []
+    }
+  ],
+  "conditions": []
+}

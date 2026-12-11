@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# Runs the fast lint checks of CI before a commit, so findings show up locally
+# instead of on the pull request: eslint, the exact versions and the qlty
+# plugins (`bin/lint --fast`), and the qlty smells that are new against
+# origin/main. Install with `mise run hooks`.
+set -euo pipefail
+
+need() {
+	if ! command -v "$1" >/dev/null; then
+		echo "$1 is not installed, see $2" >&2
+		exit 1
+	fi
+}
+
+need bun https://bun.sh
+need qlty https://docs.qlty.sh/cli/quickstart
+need jq https://jqlang.org/download/
+
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+
+if [ ! -d node_modules ]; then
+	echo "node_modules is missing; run: bun install" >&2
+	exit 1
+fi
+if [ ! -d tooter/node_modules ]; then
+	echo "tooter/node_modules is missing; run: bun install --cwd tooter --frozen-lockfile" >&2
+	exit 1
+fi
+
+# oxlint checks with types, which needs the emitted service classes (not
+# committed). Emitting takes a while, so only when they are missing or the
+# commit changes what they are emitted from.
+if [ ! -f lib/generated/index.ts ] ||
+	git diff --cached --name-only | grep -qE '^lib/generated/model/|^lib/generator/'; then
+	need mise https://mise.jdx.dev
+	mise run emit
+fi
+
+# eslint, exact versions and `qlty check --all`, like the jobs lint and qlty
+bin/lint --fast
+
+# Like CI: only smells that are new compared to main block the commit.
+upstream=origin/main
+if ! git rev-parse --verify --quiet "$upstream" >/dev/null; then
+	echo "$upstream is missing; run git fetch origin" >&2
+	exit 1
+fi
+if ! smells_json=$(qlty smells --upstream "$upstream" --json --quiet); then
+	echo "qlty smells --upstream $upstream failed" >&2
+	exit 1
+fi
+smells=$(jq length <<<"$smells_json")
+if ! [[ $smells =~ ^[0-9]+$ ]]; then
+	echo "qlty smells did not return a JSON array" >&2
+	exit 1
+fi
+if [ "$smells" -gt 0 ]; then
+	qlty smells --upstream "$upstream" --no-snippets
+	echo "qlty found $smells new code smell(s) compared to $upstream" >&2
+	exit 1
+fi

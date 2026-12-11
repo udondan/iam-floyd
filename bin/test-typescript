@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Compiles the examples and diffs their output against the stored .result files.
+# Pass "standalone" for examples/**/*.js (without .cdk.) or "cdk" for examples/**/*.cdk.js.
+set -euo pipefail
+
+variant="${1:-standalone}"
+
+echo "Compiling TypeScript to JS"
+
+case "$variant" in
+standalone)
+	bunx tsc -p ./tsconfig.test-iam-floyd.json
+	for f in examples/**/*.js; do
+		[[ $f == *".cdk."* ]] && continue
+		echo "Testing $(basename "$f")"
+		node "$f" >"${f%.js}.ts.result" || exit
+		diff "${f%.js}.ts.result" "${f%.js}.result" || exit
+	done
+	;;
+cdk)
+	bunx tsc -p ./tsconfig.test-cdk-iam-floyd.json
+	for f in examples/**/*.cdk.js; do
+		echo "Testing $(basename "$f")"
+		node "$f" >"${f%.js}.ts.result" || exit
+		diff -I ".*\${Token\[.*\]}.*" "${f%.js}.ts.result" "${f%.js}.result" || exit
+	done
+	;;
+*)
+	echo "Unknown variant: $variant (expected standalone or cdk)" >&2
+	exit 1
+	;;
+esac

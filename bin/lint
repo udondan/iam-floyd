@@ -1,0 +1,132 @@
+#!/usr/bin/env bash
+# Runs the linters that qlty (.qlty/qlty.toml) has no plugin for, and eslint for the naming
+# convention. Fixes what can be fixed with `--fix`. Locally, it also runs qlty, which has the other
+# linters (oxlint, prettier, markdownlint, yamllint, actionlint, zizmor, shellcheck, shfmt, ruff,
+# golangci-lint, ...). In CI, the job `qlty` of test.yml runs qlty.
+#
+# Needs Node.js, Bun, uv, Go, the .NET SDK and Maven. The versions of the linters are pinned in
+# package.json and lint/. Locally, linters whose runtime is missing are skipped, in CI they fail.
+
+set -uo pipefail
+
+FIX=false
+FAST=false
+case "${1:-}" in
+--fix) FIX=true ;;
+--fast) FAST=true ;; # only eslint, the exact versions and qlty, as the pre-commit hook runs them
+esac
+
+FAILED=()
+SKIPPED=()
+
+function run() {
+	local name="$1"
+	shift
+	echo -e "\033[0;36m${name}\033[0m"
+	if ! "$@"; then
+		FAILED+=("${name}")
+	fi
+}
+
+# Checks that the runtime of a linter is installed
+function has() {
+	if command -v "$1" >/dev/null; then
+		return 0
+	fi
+	if [[ -n ${CI:-} ]]; then
+		echo "$1 is missing" >&2
+		FAILED+=("$1")
+	else
+		SKIPPED+=("$1")
+	fi
+	return 1
+}
+
+# doc8, installed by uv from lint/requirements.txt
+function py() {
+	uv run --quiet --isolated --no-project --with-requirements lint/requirements.txt -- "$@"
+}
+
+# The dependencies in package.json files have exact versions
+function exactVersions() {
+	local ranges
+	ranges="$(git ls-files 'package.json' '**/package.json' | xargs jq -r '
+    (.dependencies // {}) + (.devDependencies // {}) | to_entries[]
+    | select(.value | test("^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$") | not)
+    | "\(input_filename): \(.key) \(.value)"')"
+	if [[ -n ${ranges} ]]; then
+		echo "${ranges}"
+		echo "Use exact versions" >&2
+		return 1
+	fi
+}
+
+function gofmtCheck() {
+	local files
+	files="$(gofmt -l "$@")"
+	if [[ -n ${files} ]]; then
+		echo "${files}"
+		return 1
+	fi
+}
+
+GO_FILES=()
+while IFS= read -r file; do
+	GO_FILES+=("${file}")
+done < <(git ls-files '*.go')
+
+DOTNET_FOLDERS=(examples test/jsii test/transpile/dotnet dotnet/src/IAM.Floyd/Js.cs dotnet/src/IAM.Floyd/Json.cs)
+
+# The naming convention is the only rule of eslint, oxlint has no rule for it (eslint.config.mjs)
+run eslint bunx eslint .
+run 'exact versions' exactVersions
+
+if ! ${FAST}; then
+	if has uv; then
+		run doc8 py doc8 --quiet docs/source
+	fi
+
+	if has go; then
+		if ${FIX}; then
+			run gofmt gofmt -w "${GO_FILES[@]}"
+		else
+			run gofmt gofmtCheck "${GO_FILES[@]}"
+		fi
+	fi
+
+	if has dotnet; then
+		if ${FIX}; then
+			run 'dotnet format' dotnet format whitespace --folder . --include "${DOTNET_FOLDERS[@]}"
+		else
+			run 'dotnet format' dotnet format whitespace --folder . --include "${DOTNET_FOLDERS[@]}" \
+				--verify-no-changes
+		fi
+	fi
+
+	if has mvn; then
+		run checkstyle mvn --quiet --file lint/pom.xml checkstyle:check
+	fi
+fi
+
+# The other linters. In CI, the job `qlty` of test.yml runs them.
+if [[ -z ${CI:-} ]]; then
+	if command -v qlty >/dev/null; then
+		if ${FIX}; then
+			run 'qlty fmt' qlty fmt --all
+			run 'qlty check' qlty check --all --fix
+		else
+			run qlty qlty check --all
+		fi
+	else
+		SKIPPED+=(qlty)
+	fi
+fi
+
+if [[ ${#SKIPPED[@]} -gt 0 ]]; then
+	echo -e "\033[0;33mSkipped, not installed: ${SKIPPED[*]}\033[0m"
+fi
+if [[ ${#FAILED[@]} -gt 0 ]]; then
+	echo -e "\033[0;31mFailed: ${FAILED[*]}\033[0m"
+	exit 1
+fi
+echo -e "\033[0;32mAll linters passed\033[0m"

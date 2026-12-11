@@ -1,0 +1,27 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ElasticFileSystemClientPermissions",
+      "Effect": "Allow",
+      "Action": [
+        "elasticfilesystem:ClientMount",
+        "elasticfilesystem:ClientWrite",
+        "elasticfilesystem:ClientRootAccess",
+        "elasticfilesystem:DescribeMountTargets",
+        "elasticfilesystem:CreateMountSession"
+      ],
+      "Resource": "arn:aws:elasticfilesystem:*:*:file-system/*"
+    },
+    {
+      "Sid": "ElasticFileSystemEndpointClientPermissions",
+      "Effect": "Allow",
+      "Action": [
+        "elasticfilesystem-endpoint:ClientMount",
+        "elasticfilesystem-endpoint:ClientWrite",
+        "elasticfilesystem-endpoint:ClientRootAccess"
+      ],
+      "Resource": "arn:aws:elasticfilesystem:*:*:file-system/*"
+    }
+  ]
+}

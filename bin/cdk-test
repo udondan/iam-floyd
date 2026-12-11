@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# The CDK integration test in test/. Subcommands:
+#   clean    remove node_modules, the lock file and the emitted .js and .d.ts files
+#   install  install the packed cdk-iam-floyd tarball
+#   test-cdk (default) install, deploy a CloudFormation stack with the AWS CDK and destroy it again
+# Needs AWS credentials.
+set -euo pipefail
+
+cd "$(dirname "$0")/../test"
+
+clean() {
+	rm -rf node_modules bun.lock
+	find . -type f \( -iname \*.js -o -iname \*.d.ts \) -delete
+}
+
+install() {
+	local version
+	version="$(node -p "require('../package.json').version")"
+	bun add --no-save "../cdk-iam-floyd-${version}.tgz"
+}
+
+case "${1:-test-cdk}" in
+clean)
+	clean
+	;;
+install)
+	install
+	;;
+test-cdk)
+	install
+	bun run build
+	bunx cdk diff
+	bunx cdk deploy --require-approval never
+	bunx cdk destroy --force
+	cat cdk.out/IAM-Floyd-Test.template.json
+	;;
+*)
+	echo "Usage: $0 {clean|install|test-cdk}" >&2
+	exit 1
+	;;
+esac

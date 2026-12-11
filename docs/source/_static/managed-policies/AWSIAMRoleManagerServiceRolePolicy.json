@@ -1,0 +1,33 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ManageServiceLinkedAnalyzer",
+      "Effect": "Allow",
+      "Action": [
+        "access-analyzer:CreateServiceLinkedAnalyzer",
+        "access-analyzer:DeleteServiceLinkedAnalyzer"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ListAnalyzers",
+      "Effect": "Allow",
+      "Action": [
+        "access-analyzer:ListAnalyzers"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CreateAccessAnalyzerServiceLinkedRole",
+      "Effect": "Allow",
+      "Action": "iam:CreateServiceLinkedRole",
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "iam:AWSServiceName": "access-analyzer.amazonaws.com"
+        }
+      }
+    }
+  ]
+}

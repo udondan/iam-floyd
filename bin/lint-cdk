@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# After `mise run cdk`: lints the CDK variant of the TypeScript code (the other files are the same).
+# eslint checks the naming convention, oxlint all other rules with types. The files that import
+# `cdk-iam-floyd` are linted without types in the standalone variant (.oxlintrc.json), but with
+# types here. oxlint uses the tsconfig.json nearest to each file, so while it runs, these map
+# `cdk-iam-floyd` to lib/, like tsconfig.lint-cdk.json does for eslint.
+set -euo pipefail
+
+[ -d tooter/node_modules ] || bun install --cwd tooter --frozen-lockfile
+
+config=.oxlintrc.cdk.json
+backup="$(mktemp -d)"
+
+function restore() {
+	rm -f "${config}"
+	cp "${backup}/root.json" tsconfig.json
+	cp "${backup}/test.json" test/tsconfig.json
+	rm -rf "${backup}"
+}
+
+cp tsconfig.json "${backup}/root.json"
+cp test/tsconfig.json "${backup}/test.json"
+trap restore EXIT
+
+jq '.overrides |= map(select(.files | index("test/cdk.ts") | not))' .oxlintrc.json >"${config}"
+jq '.compilerOptions.paths = {"cdk-iam-floyd": ["./lib"]}' "${backup}/root.json" >tsconfig.json
+jq '.compilerOptions.paths = {"cdk-iam-floyd": ["../lib"]}' "${backup}/test.json" >test/tsconfig.json
+
+bunx eslint .
+node_modules/.bin/oxlint --config "${config}"

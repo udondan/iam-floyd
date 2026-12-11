@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Removes the .js files emitted next to the TypeScript sources in lib and bin, so the next run
+# transpiles them again. generate, generate-force, index-managed-policies and index-service-principals
+# call it after writing the model.
+set -euo pipefail
+
+find lib bin -name "*.js" -type f -exec rm -vf {} \;

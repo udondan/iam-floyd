@@ -1,0 +1,266 @@
+[tools]
+# Runtime and package manager. The only place for these versions: the workflows
+# install them with jdx/mise-action.
+node = "26"
+bun = "1.4.5"
+
+# The tasks that build or test other languages read LANGUAGES, with the default of all of them.
+# Limit them with e.g. `LANGUAGES=python mise run package-native`. NOCACHE, NPM_PUBLISH, COVERAGE
+# and the PYTHON_WHEEL, JAVA_JAR, DOTNET_PACKAGES, GO_MODULE of test-transpile are read from the
+# environment. Longer shell logic is in scripts under bin/.
+
+[tasks.emit]
+description = "Emit lib/generated/policy-statements/ and lib/generated/index.ts from the model"
+run = "bun run emit"
+
+[tasks.build]
+description = "Emit, then compile lib/ into .js and .d.ts files"
+depends = ["emit"]
+run = [
+  "rm -rf *.tsbuildinfo",
+  "bun run build",
+]
+
+[tasks.generate]
+description = "Scrape the AWS documentation into the model and emit, with a cache of 25 hours"
+run = [
+  "bun run generate",
+  "bin/clean-emitted-js",
+]
+
+[tasks.generate-force]
+description = "Like generate, without the time-based cache (NOCACHE=1)"
+env = { NOCACHE = "1" }
+run = [
+  "bun run generate",
+  "bin/clean-emitted-js",
+]
+
+[tasks.cdk-refs]
+description = "Match the resource types of the model with the CDK reference interfaces"
+run = "bun run cdk-refs"
+
+[tasks.index-managed-policies]
+description = "Regenerate the AWS managed policies index (needs AWS credentials)"
+run = [
+  "bun run index-managed-policies",
+  "bin/clean-emitted-js",
+]
+
+[tasks.index-service-principals]
+description = "Collect the service principals and check them with IAM (needs AWS credentials)"
+run = [
+  "bun run index-service-principals",
+  "bin/clean-emitted-js",
+]
+
+[tasks.package]
+description = "Build, then npm pack with README.md in TypeScript"
+depends = ["build"]
+run = "bin/npm-with-readme npm pack"
+
+[tasks.package-native]
+description = "Transpile and build the native packages of iam-floyd into dist/iam-floyd/ (LANGUAGES limits the languages)"
+depends = ["emit"]
+run = "bin/package-native"
+
+[tasks.package-jsii]
+description = "After cdk: build, write the .jsii and run jsii-pacmak into dist/ (LANGUAGES limits the languages)"
+depends = ["build"]
+run = "bin/package-jsii"
+
+[tasks.cdk]
+description = "Transform the working tree into the CDK variant (cdk-iam-floyd)"
+run = [
+  "bunx ts-node bin/mkcdk.ts",
+  "bun install",
+]
+
+[tasks.uncdk]
+description = "Revert the CDK variant with git stash and re-emit"
+run = "bin/uncdk"
+
+[tasks.cdk-test]
+description = "CDK integration test: real deploy and destroy via the AWS CDK (needs AWS credentials)"
+run = "bin/cdk-test test-cdk"
+
+[tasks.cdk-all]
+# Strictly in order: depends would let mise run them in parallel, but install deletes node_modules
+# and cdk-test needs the finished build.
+description = "cdk, install, build, then the CDK integration test"
+run = [
+  "mise run cdk",
+  "mise run install",
+  "mise run build",
+  "mise run cdk-test",
+]
+
+[tasks.test-jsii]
+description = "Test the packages of package-jsii against TypeScript (LANGUAGES limits the languages)"
+run = "test/jsii/run.sh ${LANGUAGES:-typescript python java dotnet go}"
+
+[tasks.test-transpile]
+description = "Transpile, compare the scenarios of test/transpile/ with TypeScript and run the examples"
+depends = ["emit"]
+run = "test/transpile/run.sh $(bin/transpile-languages)"
+
+[tasks.changelog]
+description = "Print the changes of the managed policies and the model since the last tag"
+run = "bin/mkchangelog"
+
+[tasks.stats]
+description = "Update the counts in README.md and the documentation from the model"
+run = "bin/mkstats"
+
+[tasks.clean]
+description = "Remove node_modules, the lock files, the build output and the emitted .js and .d.ts files"
+run = "bin/clean"
+
+[tasks.install]
+description = "Clean, then bun install"
+depends = ["clean"]
+run = "bun install"
+
+[tasks.docs]
+description = "Build the Sphinx documentation into docs/build (clean first)"
+run = "bin/docs clean-html"
+
+[tasks."docs:install"]
+description = "Create the docs virtualenv and install docs/requirements.txt"
+run = "bin/docs install"
+
+[tasks."docs:html"]
+description = "Build the HTML documentation into docs/build"
+run = "bin/docs html"
+
+[tasks."docs:serve"]
+description = "Build and serve the documentation with live reload"
+run = "bin/docs serve"
+
+[tasks."docs:clean-venv"]
+description = "Remove the docs virtualenv"
+run = "bin/docs clean-venv"
+
+[tasks.test-typescript]
+description = "Compile the examples and diff their output against the .result files (standalone)"
+depends = ["emit"]
+run = "bin/test-typescript standalone"
+
+[tasks.test-typescript-cdk]
+description = "After cdk: compile and diff the CDK examples (examples/**/*.cdk.ts)"
+depends = ["emit"]
+run = "bin/test-typescript cdk"
+
+[tasks.clean-test-resources]
+description = "Delete the test policies and buckets of test-typescript older than an hour"
+run = "bunx ts-node bin/clean-test-resources.ts"
+
+[tasks.regenerate-code-example-results]
+description = "Write the .result files of the examples after an intended change of the output"
+depends = ["emit"]
+run = "bin/regenerate-code-example-results"
+
+[tasks.toot]
+description = "Toot the IAM changes of a release"
+depends = ["install"]
+run = "bunx ts-node bin/toot.ts"
+
+[tasks.publish]
+description = "Dry-run npm publish, check the package and publish when NPM_PUBLISH=true"
+run = "bin/publish"
+
+[tasks.lint]
+description = "Emit, then run all linters (as in CI)"
+depends = ["emit"]
+run = "bin/lint"
+
+[tasks.lint-fix]
+description = "Emit, then fix what the linters can fix"
+depends = ["emit"]
+run = "bin/lint --fix"
+
+[tasks.hooks]
+description = "Install the git hooks from .githooks as symlinks"
+# The hooks directory is shared by all worktrees; the links point to the main
+# checkout's copies of the scripts.
+run = """
+hooks="$(git rev-parse --path-format=absolute --git-common-dir)/hooks"
+mkdir -p "$hooks"
+for hook in .githooks/*; do
+  name="$(basename "$hook")"
+  ln -sf "../../.githooks/$name" "$hooks/$name"
+  echo "installed $hooks/$name"
+  # The relative link assumes the git directory is <checkout>/.git, which a
+  # separate git directory (git init --separate-git-dir) breaks.
+  if [ ! -x "$hooks/$name" ]; then
+    echo "warning: $hooks/$name does not resolve to an executable file; the hook will not run (a separate git directory, or the main checkout lacks .githooks/$name)" >&2
+  fi
+done
+# Git ignores the hooks directory when core.hooksPath is set. The hooks then
+# only run if the hooks in that path call the ones installed here.
+path="$(git config --get core.hooksPath || true)"
+if [ -n "$path" ]; then
+  echo "note: core.hooksPath is set to $path; the installed hooks run only if the hooks there call $hooks/<name>" >&2
+fi
+"""
+
+[tasks.lint-cdk]
+description = "After cdk: eslint on the CDK variant"
+run = "bin/lint-cdk"
+
+[tasks.test-unit]
+description = "Unit tests of lib/generator and bin with vitest, fails below 100% coverage"
+depends = ["emit"]
+run = "bunx vitest run --coverage"
+
+[tasks.coverage]
+description = "Standalone TypeScript tests with coverage into coverage/lcov.info"
+depends = ["emit"]
+run = "bin/coverage"
+
+[tasks.coverage-cdk]
+description = "After cdk: CDK TypeScript tests with coverage into coverage/cdk/lcov.info"
+depends = ["emit"]
+run = "bin/coverage-cdk"
+
+[tasks.coverage-native]
+description = "test-transpile against the transpiled sources with the coverage of the hand-written runtime"
+depends = ["emit"]
+env = { COVERAGE = "1" }
+run = "test/transpile/run.sh $(bin/transpile-languages)"
+
+[tasks."tooter:clean"]
+description = "tooter: remove node_modules and the emitted .js and .d.ts files"
+run = "bin/tooter clean"
+
+[tasks."tooter:install"]
+description = "tooter: clean, then bun install --frozen-lockfile"
+run = "bin/tooter install"
+
+[tasks."tooter:build"]
+description = "tooter: bun run build"
+run = "bin/tooter build"
+
+[tasks."tooter:diff"]
+description = "tooter: build, then cdk diff"
+run = "bin/tooter diff"
+
+[tasks."tooter:synth"]
+description = "tooter: build, then cdk synth"
+run = "bin/tooter synth"
+
+[tasks."tooter:deploy"]
+description = "tooter: build, then cdk deploy"
+run = "bin/tooter deploy"
+
+[tasks."tooter:DESTROY"]
+description = "tooter: cdk destroy"
+run = "bin/tooter DESTROY"
+
+[tasks."test:clean"]
+description = "test: remove node_modules, the lock file and the emitted .js and .d.ts files"
+run = "bin/cdk-test clean"
+
+[tasks."test:install"]
+description = "test: install the packed cdk-iam-floyd tarball"
+run = "bin/cdk-test install"
