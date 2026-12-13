@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "filename": "coda-access",
+  "className": "CodaAccess",
+  "name": "coda-access",
+  "servicePrefix": "coda-access",
+  "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_coda-access.html",
+  "accessLevelList": {
+    "Write": [
+      "IssueGrantContext"
+    ]
+  },
+  "actions": [
+    {
+      "name": "IssueGrantContext",
+      "methodName": "toIssueGrantContext",
+      "description": "Grants permission to issue a grant context for the role of a capability grant through an access group",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_access_IssueGrantContext.html"
+    }
+  ],
+  "resources": [
+    {
+      "name": "capability-grant",
+      "methodName": "onCapabilityGrant",
+      "url": "https://docs.aws.amazon.com/coda/latest/userguide/security-iam.html",
+      "arn": "arn:${Partition}:coda::${Account}:capability-grant/${CapabilityGrantId}",
+      "placeholders": [
+        {
+          "placeholder": "CapabilityGrantId",
+          "name": "capabilityGrantId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag",
+        "ifCodaCapabilityArn",
+        "ifCodaDelegationArn",
+        "ifCodaGrantType",
+        "ifCodaLinkedAccountId"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "key": "aws:ResourceTag/${TagKey}",
+      "methodName": "ifAwsResourceTag",
+      "description": "Filters access by the tags associated with the resource",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag",
+      "relatedActionMethods": [
+        "toIssueGrantContext"
+      ],
+      "relatedResourceTypes": [
+        "capability-grant"
+      ],
+      "keyLiteral": "aws:ResourceTag/",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "keyParam": "tagKey",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "coda:CapabilityArn",
+      "methodName": "ifCodaCapabilityArn",
+      "description": "Filters access by the ARN of the capability that the capability grant names",
+      "url": "https://docs.aws.amazon.com/coda/latest/userguide/security-iam.html",
+      "relatedActionMethods": [
+        "toIssueGrantContext"
+      ],
+      "relatedResourceTypes": [
+        "capability-grant"
+      ],
+      "keyLiteral": "coda:CapabilityArn",
+      "valueKind": "arn",
+      "defaultOperator": "ArnLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_ARN"
+    },
+    {
+      "key": "coda:DelegationArn",
+      "methodName": "ifCodaDelegationArn",
+      "description": "Filters access by the ARN of the delegation that the capability grant belongs to",
+      "url": "https://docs.aws.amazon.com/coda/latest/userguide/security-iam.html",
+      "relatedActionMethods": [
+        "toIssueGrantContext"
+      ],
+      "relatedResourceTypes": [
+        "capability-grant"
+      ],
+      "keyLiteral": "coda:DelegationArn",
+      "valueKind": "arn",
+      "defaultOperator": "ArnLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_ARN"
+    },
+    {
+      "key": "coda:GrantType",
+      "methodName": "ifCodaGrantType",
+      "description": "Filters access by the type of the capability grant",
+      "url": "https://docs.aws.amazon.com/coda/latest/userguide/security-iam.html",
+      "relatedActionMethods": [
+        "toIssueGrantContext"
+      ],
+      "relatedResourceTypes": [
+        "capability-grant"
+      ],
+      "keyLiteral": "coda:GrantType",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "coda:LinkedAccountId",
+      "methodName": "ifCodaLinkedAccountId",
+      "description": "Filters access by the ID of the customer account that the capability grant is deployed into",
+      "url": "https://docs.aws.amazon.com/coda/latest/userguide/security-iam.html",
+      "relatedActionMethods": [
+        "toIssueGrantContext"
+      ],
+      "relatedResourceTypes": [
+        "capability-grant"
+      ],
+      "keyLiteral": "coda:LinkedAccountId",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    }
+  ]
+}

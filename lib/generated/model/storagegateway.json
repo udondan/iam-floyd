@@ -67,6 +67,7 @@
       "UpdateNFSFileShare",
       "UpdateSMBFileShare",
       "UpdateSMBFileShareVisibility",
+      "UpdateSMBLdapsSettings",
       "UpdateSMBLocalGroups",
       "UpdateSMBSecurityStrategy",
       "UpdateSnapshotSchedule",
@@ -775,6 +776,13 @@
       "url": "https://docs.aws.amazon.com/storagegateway/latest/APIReference/API_UpdateSMBFileShareVisibility.html"
     },
     {
+      "name": "UpdateSMBLdapsSettings",
+      "methodName": "toUpdateSMBLdapsSettings",
+      "description": "Grants permission to update the LDAP settings for Active Directory on a file gateway",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/storagegateway/latest/APIReference/API_UpdateSMBLdapsSettings.html"
+    },
+    {
       "name": "UpdateSMBLocalGroups",
       "methodName": "toUpdateSMBLocalGroups",
       "description": "Grants permission to update the list of Active Directory users and groups that have special permissions for SMB file shares on the gateway",
@@ -1235,6 +1243,7 @@
         "toUpdateNFSFileShare",
         "toUpdateSMBFileShare",
         "toUpdateSMBFileShareVisibility",
+        "toUpdateSMBLdapsSettings",
         "toUpdateSMBLocalGroups",
         "toUpdateSMBSecurityStrategy",
         "toUpdateSnapshotSchedule",

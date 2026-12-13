@@ -1,0 +1,587 @@
+{
+  "schemaVersion": 1,
+  "filename": "coda",
+  "className": "Coda",
+  "name": "coda",
+  "servicePrefix": "coda",
+  "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_coda.html",
+  "accessLevelList": {
+    "Permissions management": [
+      "AcceptDelegation",
+      "AcceptDelegationRenewal",
+      "AssociateCapabilityGrant",
+      "CancelDelegation",
+      "CreateDelegationRenewal",
+      "DisassociateCapabilityGrant",
+      "PutAccessGroupPolicy",
+      "RejectDelegation",
+      "RejectDelegationRenewal",
+      "RevokeDelegation"
+    ],
+    "Write": [
+      "AcceptDelegation",
+      "AcceptDelegationRenewal",
+      "AssociateCapabilityGrant",
+      "CancelDelegation",
+      "CreateAccessGroup",
+      "CreateCapability",
+      "CreateDelegation",
+      "CreateDelegationRenewal",
+      "CreatePackage",
+      "DeleteAccessGroup",
+      "DeleteCapability",
+      "DeletePackage",
+      "DisassociateCapabilityGrant",
+      "PutAccessGroupPolicy",
+      "RejectDelegation",
+      "RejectDelegationRenewal",
+      "RevokeDelegation",
+      "TagResource",
+      "UntagResource",
+      "UpdateAccessGroup",
+      "UpdateLinkedAccount",
+      "UpdateSettings"
+    ],
+    "Read": [
+      "GetAccessGroup",
+      "GetAccessGroupPolicy",
+      "GetCapability",
+      "GetCapabilityGrant",
+      "GetDelegation",
+      "GetLinkedAccount",
+      "GetPackage",
+      "GetSettings",
+      "ListTagsForResource"
+    ],
+    "List": [
+      "ListAccessGroups",
+      "ListCapabilities",
+      "ListCapabilityGrants",
+      "ListDelegations",
+      "ListLinkedAccounts",
+      "ListPackages"
+    ],
+    "Tagging": [
+      "TagResource",
+      "UntagResource"
+    ]
+  },
+  "actions": [
+    {
+      "name": "AcceptDelegation",
+      "methodName": "toAcceptDelegation",
+      "description": "Grants permission to accept a delegation that targets your account or organization",
+      "accessLevel": "Permissions management, Write",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_AcceptDelegation.html"
+    },
+    {
+      "name": "AcceptDelegationRenewal",
+      "methodName": "toAcceptDelegationRenewal",
+      "description": "Grants permission to accept the renewal of a delegation that targets your account or organization",
+      "accessLevel": "Permissions management, Write",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_AcceptDelegationRenewal.html"
+    },
+    {
+      "name": "AssociateCapabilityGrant",
+      "methodName": "toAssociateCapabilityGrant",
+      "description": "Grants permission to add a capability grant to an access group",
+      "accessLevel": "Permissions management, Write",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_AssociateCapabilityGrant.html"
+    },
+    {
+      "name": "CancelDelegation",
+      "methodName": "toCancelDelegation",
+      "description": "Grants permission to cancel a delegation that you offered before it is accepted",
+      "accessLevel": "Permissions management, Write",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_CancelDelegation.html"
+    },
+    {
+      "name": "CreateAccessGroup",
+      "methodName": "toCreateAccessGroup",
+      "description": "Grants permission to create an access group. Requires coda:TagResource when tags are specified",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_CreateAccessGroup.html"
+    },
+    {
+      "name": "CreateCapability",
+      "methodName": "toCreateCapability",
+      "description": "Grants permission to create a capability. Requires coda:TagResource when tags are specified",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_CreateCapability.html"
+    },
+    {
+      "name": "CreateDelegation",
+      "methodName": "toCreateDelegation",
+      "description": "Grants permission to create a delegation that offers a package to a customer account or organization. Requires coda:TagResource when tags are specified",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_CreateDelegation.html"
+    },
+    {
+      "name": "CreateDelegationRenewal",
+      "methodName": "toCreateDelegationRenewal",
+      "description": "Grants permission to request the renewal of a delegation that you offered",
+      "accessLevel": "Permissions management, Write",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_CreateDelegationRenewal.html"
+    },
+    {
+      "name": "CreatePackage",
+      "methodName": "toCreatePackage",
+      "description": "Grants permission to create a package. Requires coda:TagResource when tags are specified",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_CreatePackage.html"
+    },
+    {
+      "name": "DeleteAccessGroup",
+      "methodName": "toDeleteAccessGroup",
+      "description": "Grants permission to delete an access group",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_DeleteAccessGroup.html"
+    },
+    {
+      "name": "DeleteCapability",
+      "methodName": "toDeleteCapability",
+      "description": "Grants permission to delete a capability",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_DeleteCapability.html"
+    },
+    {
+      "name": "DeletePackage",
+      "methodName": "toDeletePackage",
+      "description": "Grants permission to delete a package",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_DeletePackage.html"
+    },
+    {
+      "name": "DisassociateCapabilityGrant",
+      "methodName": "toDisassociateCapabilityGrant",
+      "description": "Grants permission to remove a capability grant from an access group",
+      "accessLevel": "Permissions management, Write",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_DisassociateCapabilityGrant.html"
+    },
+    {
+      "name": "GetAccessGroup",
+      "methodName": "toGetAccessGroup",
+      "description": "Grants permission to get the details of an access group",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_GetAccessGroup.html"
+    },
+    {
+      "name": "GetAccessGroupPolicy",
+      "methodName": "toGetAccessGroupPolicy",
+      "description": "Grants permission to get the resource policy of an access group",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_GetAccessGroupPolicy.html"
+    },
+    {
+      "name": "GetCapability",
+      "methodName": "toGetCapability",
+      "description": "Grants permission to get the details of a capability",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_GetCapability.html"
+    },
+    {
+      "name": "GetCapabilityGrant",
+      "methodName": "toGetCapabilityGrant",
+      "description": "Grants permission to get the details of a capability grant",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_GetCapabilityGrant.html"
+    },
+    {
+      "name": "GetDelegation",
+      "methodName": "toGetDelegation",
+      "description": "Grants permission to get the details of a delegation",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_GetDelegation.html"
+    },
+    {
+      "name": "GetLinkedAccount",
+      "methodName": "toGetLinkedAccount",
+      "description": "Grants permission to get the details of a linked account",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_GetLinkedAccount.html"
+    },
+    {
+      "name": "GetPackage",
+      "methodName": "toGetPackage",
+      "description": "Grants permission to get the details of a package",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_GetPackage.html"
+    },
+    {
+      "name": "GetSettings",
+      "methodName": "toGetSettings",
+      "description": "Grants permission to get the settings of your account",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_GetSettings.html"
+    },
+    {
+      "name": "ListAccessGroups",
+      "methodName": "toListAccessGroups",
+      "description": "Grants permission to list the access groups in your account",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_ListAccessGroups.html"
+    },
+    {
+      "name": "ListCapabilities",
+      "methodName": "toListCapabilities",
+      "description": "Grants permission to list capabilities in an ownership scope",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_ListCapabilities.html"
+    },
+    {
+      "name": "ListCapabilityGrants",
+      "methodName": "toListCapabilityGrants",
+      "description": "Grants permission to list capability grants",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_ListCapabilityGrants.html"
+    },
+    {
+      "name": "ListDelegations",
+      "methodName": "toListDelegations",
+      "description": "Grants permission to list the delegations offered by or targeting your account",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_ListDelegations.html"
+    },
+    {
+      "name": "ListLinkedAccounts",
+      "methodName": "toListLinkedAccounts",
+      "description": "Grants permission to list the linked accounts in your account",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_ListLinkedAccounts.html"
+    },
+    {
+      "name": "ListPackages",
+      "methodName": "toListPackages",
+      "description": "Grants permission to list the packages visible to your account",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_ListPackages.html"
+    },
+    {
+      "name": "ListTagsForResource",
+      "methodName": "toListTagsForResource",
+      "description": "Grants permission to list the tags on a resource",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_ListTagsForResource.html"
+    },
+    {
+      "name": "PutAccessGroupPolicy",
+      "methodName": "toPutAccessGroupPolicy",
+      "description": "Grants permission to set the resource policy of an access group",
+      "accessLevel": "Permissions management, Write",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_PutAccessGroupPolicy.html"
+    },
+    {
+      "name": "RejectDelegation",
+      "methodName": "toRejectDelegation",
+      "description": "Grants permission to reject a delegation that targets your account or organization",
+      "accessLevel": "Permissions management, Write",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_RejectDelegation.html"
+    },
+    {
+      "name": "RejectDelegationRenewal",
+      "methodName": "toRejectDelegationRenewal",
+      "description": "Grants permission to reject the renewal of a delegation that targets your account or organization",
+      "accessLevel": "Permissions management, Write",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_RejectDelegationRenewal.html"
+    },
+    {
+      "name": "RevokeDelegation",
+      "methodName": "toRevokeDelegation",
+      "description": "Grants permission to revoke a delegation that you offered or that targets your account or organization",
+      "accessLevel": "Permissions management, Write",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_RevokeDelegation.html"
+    },
+    {
+      "name": "TagResource",
+      "methodName": "toTagResource",
+      "description": "Grants permission to add or overwrite tags on a resource",
+      "accessLevel": "Tagging, Write",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_TagResource.html"
+    },
+    {
+      "name": "UntagResource",
+      "methodName": "toUntagResource",
+      "description": "Grants permission to remove tags from a resource",
+      "accessLevel": "Tagging, Write",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_UntagResource.html"
+    },
+    {
+      "name": "UpdateAccessGroup",
+      "methodName": "toUpdateAccessGroup",
+      "description": "Grants permission to update the name or description of an access group",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_UpdateAccessGroup.html"
+    },
+    {
+      "name": "UpdateLinkedAccount",
+      "methodName": "toUpdateLinkedAccount",
+      "description": "Grants permission to update the display name of a linked account",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_UpdateLinkedAccount.html"
+    },
+    {
+      "name": "UpdateSettings",
+      "methodName": "toUpdateSettings",
+      "description": "Grants permission to update the settings of your account",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/coda/latest/APIReference/API_UpdateSettings.html"
+    }
+  ],
+  "resources": [
+    {
+      "name": "access-group",
+      "methodName": "onAccessGroup",
+      "url": "https://docs.aws.amazon.com/coda/latest/userguide/security-iam.html",
+      "arn": "arn:${Partition}:coda::${Account}:access-group/${AccessGroupId}",
+      "placeholders": [
+        {
+          "placeholder": "AccessGroupId",
+          "name": "accessGroupId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "capability",
+      "methodName": "onCapability",
+      "url": "https://docs.aws.amazon.com/coda/latest/userguide/security-iam.html",
+      "arn": "arn:${Partition}:coda::${Account}:capability/${CapabilityId}",
+      "placeholders": [
+        {
+          "placeholder": "CapabilityId",
+          "name": "capabilityId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "capability-grant",
+      "methodName": "onCapabilityGrant",
+      "url": "https://docs.aws.amazon.com/coda/latest/userguide/security-iam.html",
+      "arn": "arn:${Partition}:coda::${Account}:capability-grant/${CapabilityGrantId}",
+      "placeholders": [
+        {
+          "placeholder": "CapabilityGrantId",
+          "name": "capabilityGrantId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "delegation",
+      "methodName": "onDelegation",
+      "url": "https://docs.aws.amazon.com/coda/latest/userguide/security-iam.html",
+      "arn": "arn:${Partition}:coda::${Account}:delegation/${DelegationId}",
+      "placeholders": [
+        {
+          "placeholder": "DelegationId",
+          "name": "delegationId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "linked-account",
+      "methodName": "onLinkedAccount",
+      "url": "https://docs.aws.amazon.com/coda/latest/userguide/security-iam.html",
+      "arn": "arn:${Partition}:coda::${Account}:linked-account/${LinkedAccountId}",
+      "placeholders": [
+        {
+          "placeholder": "LinkedAccountId",
+          "name": "linkedAccountId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "package",
+      "methodName": "onPackage",
+      "url": "https://docs.aws.amazon.com/coda/latest/userguide/security-iam.html",
+      "arn": "arn:${Partition}:coda::${Account}:package/${PackageId}",
+      "placeholders": [
+        {
+          "placeholder": "PackageId",
+          "name": "packageId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "key": "aws:RequestTag/${TagKey}",
+      "methodName": "ifAwsRequestTag",
+      "description": "Filters access by a tag's key and value in a request",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag",
+      "relatedActionMethods": [
+        "toCreateAccessGroup",
+        "toCreateCapability",
+        "toCreateDelegation",
+        "toCreatePackage",
+        "toTagResource"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "aws:RequestTag/",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "keyParam": "tagKey",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "aws:ResourceTag/${TagKey}",
+      "methodName": "ifAwsResourceTag",
+      "description": "Filters access by the tags associated with the resource",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag",
+      "relatedActionMethods": [
+        "toAcceptDelegation",
+        "toAcceptDelegationRenewal",
+        "toAssociateCapabilityGrant",
+        "toCancelDelegation",
+        "toCreateAccessGroup",
+        "toCreateCapability",
+        "toCreateDelegation",
+        "toCreateDelegationRenewal",
+        "toCreatePackage",
+        "toDeleteAccessGroup",
+        "toDeleteCapability",
+        "toDeletePackage",
+        "toDisassociateCapabilityGrant",
+        "toGetAccessGroup",
+        "toGetAccessGroupPolicy",
+        "toGetCapability",
+        "toGetCapabilityGrant",
+        "toGetDelegation",
+        "toGetLinkedAccount",
+        "toGetPackage",
+        "toListTagsForResource",
+        "toPutAccessGroupPolicy",
+        "toRejectDelegation",
+        "toRejectDelegationRenewal",
+        "toRevokeDelegation",
+        "toTagResource",
+        "toUntagResource",
+        "toUpdateAccessGroup",
+        "toUpdateLinkedAccount"
+      ],
+      "relatedResourceTypes": [
+        "access-group",
+        "capability",
+        "capability-grant",
+        "delegation",
+        "linked-account",
+        "package"
+      ],
+      "keyLiteral": "aws:ResourceTag/",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "keyParam": "tagKey",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "aws:TagKeys",
+      "methodName": "ifAwsTagKeys",
+      "description": "Filters access by the tag keys in a request",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tagkeys",
+      "relatedActionMethods": [
+        "toCreateAccessGroup",
+        "toCreateCapability",
+        "toCreateDelegation",
+        "toCreatePackage",
+        "toTagResource",
+        "toUntagResource"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "aws:TagKeys",
+      "valueKind": "string",
+      "defaultOperator": "ForAnyValue:StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    }
+  ]
+}

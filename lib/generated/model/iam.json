@@ -122,6 +122,7 @@
       "UpdateAccountPasswordPolicy",
       "UpdateAssumeRolePolicy",
       "UpdateCloudFrontPublicKey",
+      "UpdateDelegationRequest",
       "UpdateGroup",
       "UpdateLoginProfile",
       "UpdateOpenIDConnectProvider",
@@ -1731,6 +1732,13 @@
       "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-trusted-signers.html"
     },
     {
+      "name": "UpdateDelegationRequest",
+      "methodName": "toUpdateDelegationRequest",
+      "description": "Updates an existing delegation request with additional information",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateDelegationRequest.html"
+    },
+    {
       "name": "UpdateGroup",
       "methodName": "toUpdateGroup",
       "description": "Grants permission to update the name or path of the specified IAM group",
@@ -1854,14 +1862,14 @@
       "methodName": "toAssociateWorkloadIdentityTemplate",
       "description": "Grants permission to associate a workload identity template with an organization-scoped workload identity provider",
       "accessLevel": "Write",
-      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_workload-identities.html#associate-workload-identity-template"
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-create-provider.html#wi-cp-org"
     },
     {
       "name": "DisassociateWorkloadIdentityTemplate",
       "methodName": "toDisassociateWorkloadIdentityTemplate",
       "description": "Grants permission to disassociate a workload identity template from an organization-scoped workload identity provider",
       "accessLevel": "Write",
-      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_workload-identities.html#disassociate-workload-identity-template"
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-create-provider.html#wi-cp-org"
     },
     {
       "name": "PassRole",
@@ -1875,7 +1883,7 @@
       "methodName": "toPassWorkloadIdentityTemplate",
       "description": "Grants permission to pass a workload identity template to a service",
       "accessLevel": "Write",
-      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_workload-identities.html#pass-workload-identity-template"
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-control-access.html#wi-ca-manage-pass"
     }
   ],
   "resources": [
@@ -1954,9 +1962,7 @@
           "kind": "partition"
         }
       ],
-      "conditionMethods": [
-        "ifDelegationRequestOwner"
-      ]
+      "conditionMethods": []
     },
     {
       "name": "federated-user",
@@ -2314,7 +2320,7 @@
     {
       "name": "workload-identity-provider",
       "methodName": "onWorkloadIdentityProvider",
-      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_workload-identities.html#workload-identity-provider",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-manage-providers.html",
       "arn": "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-provider/${WorkloadIdentityProviderName}",
       "placeholders": [
         {
@@ -2340,7 +2346,7 @@
     {
       "name": "workload-identity-template",
       "methodName": "onWorkloadIdentityTemplate",
-      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_workload-identities.html#workload-identity-template",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-templates.html",
       "arn": "arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-template/${WorkloadIdentityTemplateName}",
       "placeholders": [
         {
@@ -2723,16 +2729,13 @@
       "relatedActionMethods": [
         "toAcceptDelegationRequest",
         "toAssociateDelegationRequest",
-        "toCreateDelegationRequest",
         "toGetDelegationRequest",
-        "toGetHumanReadableSummary",
         "toListDelegationRequests",
         "toRejectDelegationRequest",
-        "toSendDelegationToken"
+        "toSendDelegationToken",
+        "toUpdateDelegationRequest"
       ],
-      "relatedResourceTypes": [
-        "delegation-request"
-      ],
+      "relatedResourceTypes": [],
       "keyLiteral": "DelegationRequestOwner",
       "valueKind": "arn",
       "defaultOperator": "ArnLike",
@@ -3017,6 +3020,8 @@
       "relatedActionMethods": [
         "toCreateOpenIDConnectProvider",
         "toCreateSAMLProvider",
+        "toDeleteOpenIDConnectProvider",
+        "toDeleteSAMLProvider",
         "toUpdateOpenIDConnectProvider",
         "toUpdateSAMLProvider"
       ],
@@ -3037,6 +3042,8 @@
       "relatedActionMethods": [
         "toCreateOpenIDConnectProvider",
         "toCreateSAMLProvider",
+        "toDeleteOpenIDConnectProvider",
+        "toDeleteSAMLProvider",
         "toUpdateOpenIDConnectProvider",
         "toUpdateSAMLProvider"
       ],

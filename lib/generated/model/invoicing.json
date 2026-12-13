@@ -8,6 +8,7 @@
   "accessLevelList": {
     "Read": [
       "BatchGetInvoiceProfile",
+      "GetEinvoiceDocument",
       "GetInvoicePDF",
       "GetInvoiceUnit",
       "GetProcurementPortalPreference",
@@ -88,6 +89,13 @@
       "conditionMethods": [
         "ifAwsResourceTag"
       ]
+    },
+    {
+      "name": "GetEinvoiceDocument",
+      "methodName": "toGetEinvoiceDocument",
+      "description": "Grants permission to get an e-invoice document in a standard e-invoicing format",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_invoicing_GetEinvoiceDocument.html"
     },
     {
       "name": "GetInvoicePDF",

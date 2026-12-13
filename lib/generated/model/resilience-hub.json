@@ -47,6 +47,7 @@
       "ImportResourcesToDraftAppVersion",
       "PublishAppVersion",
       "PutDraftAppVersionTemplate",
+      "PutScoringConfiguration",
       "PutTestSources",
       "RejectResourceGroupingRecommendations",
       "RemoveDraftAppVersionResourceMappings",
@@ -90,6 +91,8 @@
       "GetDependencyInsights",
       "GetFailureModeFinding",
       "GetPolicy",
+      "GetResilienceScore",
+      "GetScoringConfiguration",
       "GetService",
       "GetSystem",
       "GetTest",
@@ -108,6 +111,7 @@
       "ListResources",
       "ListServiceEvents",
       "ListServiceFunctions",
+      "ListServiceScoreEvents",
       "ListServiceTopologyEdges",
       "ListServices",
       "ListSystemEvents",
@@ -495,6 +499,20 @@
       "url": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_GetPolicy.html"
     },
     {
+      "name": "GetResilienceScore",
+      "methodName": "toGetResilienceScore",
+      "description": "Grants permission to get the resilience score of a service, or its score under a proposed scoring configuration",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_GetResilienceScore.html"
+    },
+    {
+      "name": "GetScoringConfiguration",
+      "methodName": "toGetScoringConfiguration",
+      "description": "Grants permission to get the active resilience scoring configuration for the account",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_GetScoringConfiguration.html"
+    },
+    {
       "name": "GetService",
       "methodName": "toGetService",
       "description": "Grants permission to retrieve a service",
@@ -754,6 +772,13 @@
       "url": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_ListServiceFunctions.html"
     },
     {
+      "name": "ListServiceScoreEvents",
+      "methodName": "toListServiceScoreEvents",
+      "description": "Grants permission to list the resilience score events of a service",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_ListServiceScoreEvents.html"
+    },
+    {
       "name": "ListServiceTopologyEdges",
       "methodName": "toListServiceTopologyEdges",
       "description": "Grants permission to list service topology edges",
@@ -892,6 +917,13 @@
       "description": "Grants permission to put draft application version template",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/resilience-hub/latest/APIReference/API_PutDraftAppVersionTemplate.html"
+    },
+    {
+      "name": "PutScoringConfiguration",
+      "methodName": "toPutScoringConfiguration",
+      "description": "Grants permission to set the resilience scoring configuration for the account",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_PutScoringConfiguration.html"
     },
     {
       "name": "PutTestSources",
@@ -1419,6 +1451,7 @@
         "toGetDependencyInsights",
         "toGetFailureModeFinding",
         "toGetPolicy",
+        "toGetResilienceScore",
         "toGetService",
         "toGetSystem",
         "toGetTest",
@@ -1449,6 +1482,7 @@
         "toListResources",
         "toListServiceEvents",
         "toListServiceFunctions",
+        "toListServiceScoreEvents",
         "toListServiceTopologyEdges",
         "toListSopRecommendations",
         "toListSystemEvents",

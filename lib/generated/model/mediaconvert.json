@@ -20,6 +20,7 @@
       "DeleteQueue",
       "DisassociateCertificate",
       "PutPolicy",
+      "StartJobsQuery",
       "TagResource",
       "UntagResource",
       "UpdateJobTemplate",
@@ -28,6 +29,7 @@
     ],
     "List": [
       "DescribeEndpoints",
+      "GetJobsQueryResults",
       "ListJobTemplates",
       "ListJobs",
       "ListPresets",
@@ -166,6 +168,13 @@
       "url": "https://docs.aws.amazon.com/mediaconvert/latest/apireference/jobtemplates-name.html"
     },
     {
+      "name": "GetJobsQueryResults",
+      "methodName": "toGetJobsQueryResults",
+      "description": "Grants permission to get AWS Elemental MediaConvert jobs queries",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/mediaconvert/latest/apireference/jobsqueries-id.html"
+    },
+    {
       "name": "GetPolicy",
       "methodName": "toGetPolicy",
       "description": "Grants permission to get an AWS Elemental MediaConvert policy",
@@ -248,6 +257,13 @@
       "description": "Grants permission to search AWS Elemental MediaConvert jobs",
       "accessLevel": "List",
       "url": "https://docs.aws.amazon.com/mediaconvert/latest/apireference/search.html"
+    },
+    {
+      "name": "StartJobsQuery",
+      "methodName": "toStartJobsQuery",
+      "description": "Grants permission to start AWS Elemental MediaConvert jobs queries",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/mediaconvert/latest/apireference/jobsqueries.html"
     },
     {
       "name": "TagResource",
@@ -509,6 +525,7 @@
         "toListJobs",
         "toListTagsForResource",
         "toSearchJobs",
+        "toStartJobsQuery",
         "toTagResource",
         "toUntagResource",
         "toUpdateJobTemplate",

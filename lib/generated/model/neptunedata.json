@@ -7,6 +7,8 @@
   "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_neptunedata.html",
   "accessLevelList": {
     "Write": [
+      "CancelExportJob",
+      "CancelIndexRebuild",
       "CancelLoaderJob",
       "CancelMLDataProcessingJob",
       "CancelMLModelTrainingJob",
@@ -18,6 +20,8 @@
       "DeleteStatistics",
       "ManageStatistics",
       "ResetDatabase",
+      "StartExportJob",
+      "StartIndexRebuild",
       "StartLoaderJob",
       "StartMLDataProcessingJob",
       "StartMLModelTrainingJob",
@@ -27,7 +31,9 @@
     ],
     "Read": [
       "GetEngineStatus",
+      "GetExportJobStatus",
       "GetGraphSummary",
+      "GetIndexRebuildStatus",
       "GetLoaderJobStatus",
       "GetMLDataProcessingJobStatus",
       "GetMLEndpointStatus",
@@ -35,10 +41,13 @@
       "GetMLModelTransformJobStatus",
       "GetQueryStatus",
       "GetStatisticsStatus",
+      "GetStorageInfo",
       "GetStreamRecords",
       "ReadDataViaQuery"
     ],
     "List": [
+      "ListExportJobs",
+      "ListIndexRebuilds",
       "ListLoaderJobs",
       "ListMLDataProcessingJobs",
       "ListMLEndpoints",
@@ -47,6 +56,20 @@
     ]
   },
   "actions": [
+    {
+      "name": "CancelExportJob",
+      "methodName": "toCancelExportJob",
+      "description": "Grants permission to cancel an export job",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#cancelexportjob"
+    },
+    {
+      "name": "CancelIndexRebuild",
+      "methodName": "toCancelIndexRebuild",
+      "description": "Grants permission to cancel an index rebuild",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#cancelindexrebuild"
+    },
     {
       "name": "CancelLoaderJob",
       "methodName": "toCancelLoaderJob",
@@ -118,11 +141,25 @@
       "url": "https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#getenginestatus"
     },
     {
+      "name": "GetExportJobStatus",
+      "methodName": "toGetExportJobStatus",
+      "description": "Grants permission to check the status of an export job",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#getexportjobstatus"
+    },
+    {
       "name": "GetGraphSummary",
       "methodName": "toGetGraphSummary",
       "description": "Grants permission to get the graph summary from the database",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#getgraphsummary"
+    },
+    {
+      "name": "GetIndexRebuildStatus",
+      "methodName": "toGetIndexRebuildStatus",
+      "description": "Grants permission to check the status of an index rebuild",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#getindexrebuildstatus"
     },
     {
       "name": "GetLoaderJobStatus",
@@ -174,11 +211,32 @@
       "url": "https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#getstatisticsstatus"
     },
     {
+      "name": "GetStorageInfo",
+      "methodName": "toGetStorageInfo",
+      "description": "Grants permission to get a breakdown of storage usage",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#getstorageinfo"
+    },
+    {
       "name": "GetStreamRecords",
       "methodName": "toGetStreamRecords",
       "description": "Grants permission to fetch stream records from Neptune",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#getstreamrecords"
+    },
+    {
+      "name": "ListExportJobs",
+      "methodName": "toListExportJobs",
+      "description": "Grants permission to list all the export jobs",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#listexportjobs"
+    },
+    {
+      "name": "ListIndexRebuilds",
+      "methodName": "toListIndexRebuilds",
+      "description": "Grants permission to list all the index rebuilds",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#listindexrebuilds"
     },
     {
       "name": "ListLoaderJobs",
@@ -235,6 +293,20 @@
       "description": "Grants permission to get the token needed for reset and resets the Neptune database",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#resetdatabase"
+    },
+    {
+      "name": "StartExportJob",
+      "methodName": "toStartExportJob",
+      "description": "Grants permission to start an export job",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#startexportjob"
+    },
+    {
+      "name": "StartIndexRebuild",
+      "methodName": "toStartIndexRebuild",
+      "description": "Grants permission to start an index rebuild",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#startindexrebuild"
     },
     {
       "name": "StartLoaderJob",

@@ -8,31 +8,56 @@
   "accessLevelList": {
     "Write": [
       "AssociateCollector",
+      "BatchDeletePentests",
       "CreateCodeFinding",
       "CreateCodeScan",
       "CreateCollector",
       "CreateEnvironment",
       "CreateIntegration",
       "CreatePackageDecision",
+      "CreatePentest",
       "CreateSupplyChainPolicy",
       "CreateSupplyChainPolicyException",
+      "CreateTargetDomain",
       "DeleteCollector",
       "DeleteEnvironment",
       "DeleteIntegration",
       "DeleteSupplyChainPolicy",
       "DeleteSupplyChainPolicyException",
+      "DeleteTargetDomain",
       "DisassociateCollector",
       "PutResourcePolicy",
       "StartIntegrationAuthorization",
+      "StartPentestCodeRemediation",
+      "StartPentestJob",
+      "StartPentestLoginValidationRun",
+      "StartPentestThreatModelRun",
+      "StopPentestJob",
+      "StopPentestThreatModelRun",
       "TagResource",
       "UntagResource",
       "UpdateCollector",
       "UpdateEnvironment",
       "UpdateIntegration",
+      "UpdatePentest",
+      "UpdatePentestDiscoveredDomains",
+      "UpdatePentestFinding",
+      "UpdatePentestIntegratedResources",
       "UpdateSupplyChainPolicy",
-      "UpdateSupplyChainPolicyException"
+      "UpdateSupplyChainPolicyException",
+      "UpdateTargetDomain",
+      "VerifyTargetDomain"
     ],
     "Read": [
+      "BatchGetPentestFindings",
+      "BatchGetPentestJobContentMetadata",
+      "BatchGetPentestJobTasks",
+      "BatchGetPentestJobs",
+      "BatchGetPentestLoginValidationRuns",
+      "BatchGetPentestThreatModelRuns",
+      "BatchGetPentestThreats",
+      "BatchGetPentests",
+      "BatchGetTargetDomains",
       "GetCodeFinding",
       "GetCodeIssue",
       "GetCodeIssueArtifact",
@@ -61,8 +86,20 @@
       "ListCollectors",
       "ListEnvironments",
       "ListIntegrations",
+      "ListPentestActorMessages",
+      "ListPentestDiscoveredDomains",
+      "ListPentestDiscoveredEndpoints",
+      "ListPentestFindings",
+      "ListPentestIntegratedResources",
+      "ListPentestJobTasks",
+      "ListPentestJobs",
+      "ListPentestResourcesFromIntegration",
+      "ListPentestThreatModelRuns",
+      "ListPentestThreats",
+      "ListPentests",
       "ListSupplyChainPolicies",
-      "ListSupplyChainPolicyExceptions"
+      "ListSupplyChainPolicyExceptions",
+      "ListTargetDomains"
     ],
     "Tagging": [
       "TagResource",
@@ -76,6 +113,76 @@
       "description": "Grants permission to associate a collector with an environment",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_AssociateCollector.html"
+    },
+    {
+      "name": "BatchDeletePentests",
+      "methodName": "toBatchDeletePentests",
+      "description": "Grants permission to delete multiple penetration tests in a single request",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchDeletePentests.html"
+    },
+    {
+      "name": "BatchGetPentestFindings",
+      "methodName": "toBatchGetPentestFindings",
+      "description": "Grants permission to retrieve multiple penetration test findings in a single request",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchGetPentestFindings.html"
+    },
+    {
+      "name": "BatchGetPentestJobContentMetadata",
+      "methodName": "toBatchGetPentestJobContentMetadata",
+      "description": "Grants permission to retrieve the content metadata of multiple penetration test jobs in a single request",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchGetPentestJobContentMetadata.html"
+    },
+    {
+      "name": "BatchGetPentestJobTasks",
+      "methodName": "toBatchGetPentestJobTasks",
+      "description": "Grants permission to retrieve multiple penetration test job tasks in a single request",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchGetPentestJobTasks.html"
+    },
+    {
+      "name": "BatchGetPentestJobs",
+      "methodName": "toBatchGetPentestJobs",
+      "description": "Grants permission to retrieve multiple penetration test jobs in a single request",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchGetPentestJobs.html"
+    },
+    {
+      "name": "BatchGetPentestLoginValidationRuns",
+      "methodName": "toBatchGetPentestLoginValidationRuns",
+      "description": "Grants permission to retrieve multiple login validation runs in a single request",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchGetPentestLoginValidationRuns.html"
+    },
+    {
+      "name": "BatchGetPentestThreatModelRuns",
+      "methodName": "toBatchGetPentestThreatModelRuns",
+      "description": "Grants permission to retrieve multiple threat model runs in a single request",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchGetPentestThreatModelRuns.html"
+    },
+    {
+      "name": "BatchGetPentestThreats",
+      "methodName": "toBatchGetPentestThreats",
+      "description": "Grants permission to retrieve multiple threats in a single request",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchGetPentestThreats.html"
+    },
+    {
+      "name": "BatchGetPentests",
+      "methodName": "toBatchGetPentests",
+      "description": "Grants permission to retrieve multiple penetration tests in a single request",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchGetPentests.html"
+    },
+    {
+      "name": "BatchGetTargetDomains",
+      "methodName": "toBatchGetTargetDomains",
+      "description": "Grants permission to retrieve multiple target domains in a single request",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchGetTargetDomains.html"
     },
     {
       "name": "CreateCodeFinding",
@@ -120,6 +227,13 @@
       "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreatePackageDecision.html"
     },
     {
+      "name": "CreatePentest",
+      "methodName": "toCreatePentest",
+      "description": "Grants permission to create a penetration test in an environment",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreatePentest.html"
+    },
+    {
       "name": "CreateSupplyChainPolicy",
       "methodName": "toCreateSupplyChainPolicy",
       "description": "Grants permission to create a Supply Chain policy",
@@ -132,6 +246,13 @@
       "description": "Grants permission to create a Supply Chain policy exception",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreateSupplyChainPolicyException.html"
+    },
+    {
+      "name": "CreateTargetDomain",
+      "methodName": "toCreateTargetDomain",
+      "description": "Grants permission to register a target domain",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreateTargetDomain.html"
     },
     {
       "name": "DeleteCollector",
@@ -167,6 +288,13 @@
       "description": "Grants permission to delete a Supply Chain policy exception",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_DeleteSupplyChainPolicyException.html"
+    },
+    {
+      "name": "DeleteTargetDomain",
+      "methodName": "toDeleteTargetDomain",
+      "description": "Grants permission to delete a target domain",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_DeleteTargetDomain.html"
     },
     {
       "name": "DisassociateCollector",
@@ -351,6 +479,83 @@
       "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPackageDecisions.html"
     },
     {
+      "name": "ListPentestActorMessages",
+      "methodName": "toListPentestActorMessages",
+      "description": "Grants permission to list the MFA messages received for a penetration test actor at its service-generated address",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestActorMessages.html"
+    },
+    {
+      "name": "ListPentestDiscoveredDomains",
+      "methodName": "toListPentestDiscoveredDomains",
+      "description": "Grants permission to list the domains discovered by a penetration test",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestDiscoveredDomains.html"
+    },
+    {
+      "name": "ListPentestDiscoveredEndpoints",
+      "methodName": "toListPentestDiscoveredEndpoints",
+      "description": "Grants permission to list the endpoints discovered by a penetration test job",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestDiscoveredEndpoints.html"
+    },
+    {
+      "name": "ListPentestFindings",
+      "methodName": "toListPentestFindings",
+      "description": "Grants permission to list penetration test findings",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestFindings.html"
+    },
+    {
+      "name": "ListPentestIntegratedResources",
+      "methodName": "toListPentestIntegratedResources",
+      "description": "Grants permission to list the integrated resources of an environment",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestIntegratedResources.html"
+    },
+    {
+      "name": "ListPentestJobTasks",
+      "methodName": "toListPentestJobTasks",
+      "description": "Grants permission to list the tasks of a penetration test job",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestJobTasks.html"
+    },
+    {
+      "name": "ListPentestJobs",
+      "methodName": "toListPentestJobs",
+      "description": "Grants permission to list penetration test jobs",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestJobs.html"
+    },
+    {
+      "name": "ListPentestResourcesFromIntegration",
+      "methodName": "toListPentestResourcesFromIntegration",
+      "description": "Grants permission to list the resources available from an integration",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestResourcesFromIntegration.html"
+    },
+    {
+      "name": "ListPentestThreatModelRuns",
+      "methodName": "toListPentestThreatModelRuns",
+      "description": "Grants permission to list threat model runs",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestThreatModelRuns.html"
+    },
+    {
+      "name": "ListPentestThreats",
+      "methodName": "toListPentestThreats",
+      "description": "Grants permission to list the threats found by a threat model run",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestThreats.html"
+    },
+    {
+      "name": "ListPentests",
+      "methodName": "toListPentests",
+      "description": "Grants permission to list penetration tests",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentests.html"
+    },
+    {
       "name": "ListSupplyChainPolicies",
       "methodName": "toListSupplyChainPolicies",
       "description": "Grants permission to list Supply Chain policies",
@@ -372,6 +577,13 @@
       "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListTagsForResource.html"
     },
     {
+      "name": "ListTargetDomains",
+      "methodName": "toListTargetDomains",
+      "description": "Grants permission to list target domains",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListTargetDomains.html"
+    },
+    {
       "name": "PutResourcePolicy",
       "methodName": "toPutResourcePolicy",
       "description": "Grants permission to attach a resource policy to a resource",
@@ -384,6 +596,48 @@
       "description": "Grants permission to start an OAuth authorization for a new integration",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_StartIntegrationAuthorization.html"
+    },
+    {
+      "name": "StartPentestCodeRemediation",
+      "methodName": "toStartPentestCodeRemediation",
+      "description": "Grants permission to start code remediation for penetration test findings",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_StartPentestCodeRemediation.html"
+    },
+    {
+      "name": "StartPentestJob",
+      "methodName": "toStartPentestJob",
+      "description": "Grants permission to start a penetration test job",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_StartPentestJob.html"
+    },
+    {
+      "name": "StartPentestLoginValidationRun",
+      "methodName": "toStartPentestLoginValidationRun",
+      "description": "Grants permission to start a login validation run for a penetration test",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_StartPentestLoginValidationRun.html"
+    },
+    {
+      "name": "StartPentestThreatModelRun",
+      "methodName": "toStartPentestThreatModelRun",
+      "description": "Grants permission to start a threat model run for a penetration test",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_StartPentestThreatModelRun.html"
+    },
+    {
+      "name": "StopPentestJob",
+      "methodName": "toStopPentestJob",
+      "description": "Grants permission to stop a running penetration test job",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_StopPentestJob.html"
+    },
+    {
+      "name": "StopPentestThreatModelRun",
+      "methodName": "toStopPentestThreatModelRun",
+      "description": "Grants permission to stop a running threat model run",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_StopPentestThreatModelRun.html"
     },
     {
       "name": "TagResource",
@@ -421,6 +675,34 @@
       "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdateIntegration.html"
     },
     {
+      "name": "UpdatePentest",
+      "methodName": "toUpdatePentest",
+      "description": "Grants permission to update a penetration test",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdatePentest.html"
+    },
+    {
+      "name": "UpdatePentestDiscoveredDomains",
+      "methodName": "toUpdatePentestDiscoveredDomains",
+      "description": "Grants permission to update the classification of domains discovered by a penetration test",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdatePentestDiscoveredDomains.html"
+    },
+    {
+      "name": "UpdatePentestFinding",
+      "methodName": "toUpdatePentestFinding",
+      "description": "Grants permission to update a penetration test finding",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdatePentestFinding.html"
+    },
+    {
+      "name": "UpdatePentestIntegratedResources",
+      "methodName": "toUpdatePentestIntegratedResources",
+      "description": "Grants permission to update the integrated resources of an environment",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdatePentestIntegratedResources.html"
+    },
+    {
       "name": "UpdateSupplyChainPolicy",
       "methodName": "toUpdateSupplyChainPolicy",
       "description": "Grants permission to update a Supply Chain policy",
@@ -433,6 +715,20 @@
       "description": "Grants permission to update a Supply Chain policy exception",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdateSupplyChainPolicyException.html"
+    },
+    {
+      "name": "UpdateTargetDomain",
+      "methodName": "toUpdateTargetDomain",
+      "description": "Grants permission to update a target domain",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdateTargetDomain.html"
+    },
+    {
+      "name": "VerifyTargetDomain",
+      "methodName": "toVerifyTargetDomain",
+      "description": "Grants permission to verify ownership of a target domain",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_VerifyTargetDomain.html"
     }
   ],
   "resources": [
@@ -623,7 +919,9 @@
           "kind": "partition"
         }
       ],
-      "conditionMethods": []
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
     },
     {
       "name": "supply-chain-managed-policy",
@@ -715,6 +1013,37 @@
       "conditionMethods": [
         "ifAwsResourceTag"
       ]
+    },
+    {
+      "name": "target-domain",
+      "methodName": "onTargetDomain",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchGetTargetDomains.html",
+      "arn": "arn:${Partition}:continuum:${Region}:${Account}:target-domain/${TargetDomainId}",
+      "placeholders": [
+        {
+          "placeholder": "TargetDomainId",
+          "name": "targetDomainId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
     }
   ],
   "conditions": [
@@ -724,8 +1053,10 @@
       "description": "Filters access by a tag's key and value in a request",
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag",
       "relatedActionMethods": [
+        "toCreateIntegration",
         "toCreateSupplyChainPolicy",
         "toCreateSupplyChainPolicyException",
+        "toCreateTargetDomain",
         "toTagResource"
       ],
       "relatedResourceTypes": [],
@@ -744,23 +1075,40 @@
       "description": "Filters actions based on the presence of tag key-value pairs in the request",
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag",
       "relatedActionMethods": [
+        "toBatchGetTargetDomains",
+        "toCreateEnvironment",
+        "toCreateIntegration",
         "toCreateSupplyChainPolicy",
         "toCreateSupplyChainPolicyException",
+        "toCreateTargetDomain",
+        "toDeleteIntegration",
         "toDeleteSupplyChainPolicy",
         "toDeleteSupplyChainPolicyException",
+        "toDeleteTargetDomain",
+        "toGetIntegration",
         "toGetSupplyChainPolicy",
         "toGetSupplyChainPolicyException",
+        "toListIntegrations",
+        "toListPentestResourcesFromIntegration",
         "toListSupplyChainPolicies",
         "toListSupplyChainPolicyExceptions",
         "toListTagsForResource",
+        "toListTargetDomains",
         "toTagResource",
         "toUntagResource",
+        "toUpdateEnvironment",
+        "toUpdateIntegration",
+        "toUpdatePentestIntegratedResources",
         "toUpdateSupplyChainPolicy",
-        "toUpdateSupplyChainPolicyException"
+        "toUpdateSupplyChainPolicyException",
+        "toUpdateTargetDomain",
+        "toVerifyTargetDomain"
       ],
       "relatedResourceTypes": [
+        "integrations",
         "supply-chain-policy",
-        "supply-chain-policy-exception"
+        "supply-chain-policy-exception",
+        "target-domain"
       ],
       "keyLiteral": "aws:ResourceTag/",
       "valueKind": "string",
@@ -777,8 +1125,10 @@
       "description": "Filters access by the tag keys in a request",
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tagkeys",
       "relatedActionMethods": [
+        "toCreateIntegration",
         "toCreateSupplyChainPolicy",
         "toCreateSupplyChainPolicyException",
+        "toCreateTargetDomain",
         "toTagResource",
         "toUntagResource"
       ],

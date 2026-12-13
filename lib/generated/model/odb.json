@@ -40,6 +40,7 @@
       "RestoreAutonomousDatabase",
       "ShrinkAutonomousDatabase",
       "StartAutonomousDatabase",
+      "StartAutonomousDatabaseRefresh",
       "StartDbNode",
       "StopAutonomousDatabase",
       "StopDbNode",
@@ -90,6 +91,7 @@
       "ListAutonomousDatabaseCharacterSets",
       "ListAutonomousDatabaseClones",
       "ListAutonomousDatabasePeers",
+      "ListAutonomousDatabaseRefreshableClones",
       "ListAutonomousDatabaseVersions",
       "ListAutonomousDatabases",
       "ListAutonomousVirtualMachines",
@@ -445,6 +447,13 @@
       "url": "https://docs.aws.amazon.com/odb/latest/APIReference/API_ListAutonomousDatabasePeers.html"
     },
     {
+      "name": "ListAutonomousDatabaseRefreshableClones",
+      "methodName": "toListAutonomousDatabaseRefreshableClones",
+      "description": "Grants permission to list the refreshable clones of the specified Autonomous Database",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/odb/latest/APIReference/API_ListAutonomousDatabaseRefreshableClones.html"
+    },
+    {
       "name": "ListAutonomousDatabaseVersions",
       "methodName": "toListAutonomousDatabaseVersions",
       "description": "Grants permission to list information about the Oracle Database software versions that are available for Autonomous Databases",
@@ -604,6 +613,13 @@
       "description": "Grants permission to start the specified Autonomous Database",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/odb/latest/APIReference/API_StartAutonomousDatabase.html"
+    },
+    {
+      "name": "StartAutonomousDatabaseRefresh",
+      "methodName": "toStartAutonomousDatabaseRefresh",
+      "description": "Grants permission to start a refresh of the specified refreshable clone Autonomous Database with data from its source database",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/odb/latest/APIReference/API_StartAutonomousDatabaseRefresh.html"
     },
     {
       "name": "StartDbNode",
@@ -1211,6 +1227,7 @@
         "toListAutonomousDatabaseBackups",
         "toListAutonomousDatabaseClones",
         "toListAutonomousDatabasePeers",
+        "toListAutonomousDatabaseRefreshableClones",
         "toListAutonomousVirtualMachines",
         "toListCloudAutonomousVmClusters",
         "toListCloudVmClusters",
@@ -1225,6 +1242,7 @@
         "toRestoreAutonomousDatabase",
         "toShrinkAutonomousDatabase",
         "toStartAutonomousDatabase",
+        "toStartAutonomousDatabaseRefresh",
         "toStartDbNode",
         "toStopAutonomousDatabase",
         "toStopDbNode",

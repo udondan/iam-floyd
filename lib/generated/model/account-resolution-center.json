@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "filename": "account-resolution-center",
+  "className": "AccountResolutionCenter",
+  "name": "account-resolution-center",
+  "servicePrefix": "account-resolution-center",
+  "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_account-resolution-center.html",
+  "accessLevelList": {
+    "Write": [
+      "BatchUpdateResourceDecision",
+      "CreateCase",
+      "StartAccountResolution",
+      "StartResourceDeletion",
+      "StartResourceDiscovery",
+      "UpdateResolution"
+    ],
+    "Read": [
+      "GetAction",
+      "GetResourceDeletion",
+      "GetResourceDiscovery"
+    ],
+    "List": [
+      "ListActions",
+      "ListAffectedResources",
+      "ListCases",
+      "ListDocuments",
+      "ListResources"
+    ]
+  },
+  "actions": [
+    {
+      "name": "BatchUpdateResourceDecision",
+      "methodName": "toBatchUpdateResourceDecision",
+      "description": "Grants permission to choose whether to keep or delete resources identified for review",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/awssupport/latest/user/account-resolution-center.html"
+    },
+    {
+      "name": "CreateCase",
+      "methodName": "toCreateCase",
+      "description": "Grants permission to create a support case to request a review",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/awssupport/latest/user/account-resolution-center.html"
+    },
+    {
+      "name": "GetAction",
+      "methodName": "toGetAction",
+      "description": "Grants permission to get the details and steps of a required action",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/awssupport/latest/user/account-resolution-center.html"
+    },
+    {
+      "name": "GetResourceDeletion",
+      "methodName": "toGetResourceDeletion",
+      "description": "Grants permission to get the progress and results of a resource deletion",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/awssupport/latest/user/account-resolution-center.html"
+    },
+    {
+      "name": "GetResourceDiscovery",
+      "methodName": "toGetResourceDiscovery",
+      "description": "Grants permission to get the progress and counts of a resource discovery",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/awssupport/latest/user/account-resolution-center.html"
+    },
+    {
+      "name": "ListActions",
+      "methodName": "toListActions",
+      "description": "Grants permission to list the actions required to resolve restrictions on an account",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/awssupport/latest/user/account-resolution-center.html"
+    },
+    {
+      "name": "ListAffectedResources",
+      "methodName": "toListAffectedResources",
+      "description": "Grants permission to list the resources that deleting the resources marked for deletion would also delete, such as the resources in a CloudFormation stack or the instances in an Auto Scaling group",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/awssupport/latest/user/account-resolution-center.html"
+    },
+    {
+      "name": "ListCases",
+      "methodName": "toListCases",
+      "description": "Grants permission to list the account resolution support cases for an account",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/awssupport/latest/user/account-resolution-center.html"
+    },
+    {
+      "name": "ListDocuments",
+      "methodName": "toListDocuments",
+      "description": "Grants permission to list the documents submitted for account resolution",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/awssupport/latest/user/account-resolution-center.html"
+    },
+    {
+      "name": "ListResources",
+      "methodName": "toListResources",
+      "description": "Grants permission to list the resources identified for review in an account",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/awssupport/latest/user/account-resolution-center.html"
+    },
+    {
+      "name": "StartAccountResolution",
+      "methodName": "toStartAccountResolution",
+      "description": "Grants permission to start resolving a required action",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/awssupport/latest/user/account-resolution-center.html"
+    },
+    {
+      "name": "StartResourceDeletion",
+      "methodName": "toStartResourceDeletion",
+      "description": "Grants permission to start deleting the resources chosen for deletion",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/awssupport/latest/user/account-resolution-center.html"
+    },
+    {
+      "name": "StartResourceDiscovery",
+      "methodName": "toStartResourceDiscovery",
+      "description": "Grants permission to start identifying resources in an account that need review",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/awssupport/latest/user/account-resolution-center.html"
+    },
+    {
+      "name": "UpdateResolution",
+      "methodName": "toUpdateResolution",
+      "description": "Grants permission to verify a step of a required action that is completed outside the account resolution flow",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/awssupport/latest/user/account-resolution-center.html"
+    }
+  ],
+  "resources": [],
+  "conditions": []
+}

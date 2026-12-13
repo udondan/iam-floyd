@@ -146,21 +146,30 @@
       "methodName": "toListAssessments",
       "description": "Grants permission to list existing assessments",
       "accessLevel": "List",
-      "url": "https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/API_ListAssessments.html"
+      "url": "https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/API_ListAssessments.html",
+      "conditionMethods": [
+        "ifCatalog"
+      ]
     },
     {
       "name": "ListChangeSets",
       "methodName": "toListChangeSets",
       "description": "Grants permission to list existing change sets",
       "accessLevel": "List",
-      "url": "https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/API_ListChangeSets.html"
+      "url": "https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/API_ListChangeSets.html",
+      "conditionMethods": [
+        "ifCatalog"
+      ]
     },
     {
       "name": "ListEntities",
       "methodName": "toListEntities",
       "description": "Grants permission to list existing entities",
       "accessLevel": "List",
-      "url": "https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/API_ListEntities.html"
+      "url": "https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/API_ListEntities.html",
+      "conditionMethods": [
+        "ifCatalog"
+      ]
     },
     {
       "name": "ListInvoiceSubmissionTasks",
@@ -568,6 +577,25 @@
     }
   ],
   "conditions": [
+    {
+      "key": "aws-marketplace:Catalog",
+      "methodName": "ifCatalog",
+      "description": "Filters access by the catalog the request is made against (the Catalog parameter in the request)",
+      "url": "https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/api-access-control.html",
+      "relatedActionMethods": [
+        "toListAssessments",
+        "toListChangeSets",
+        "toListEntities"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "Catalog",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
     {
       "key": "aws-marketplace:Intent",
       "methodName": "ifIntent",

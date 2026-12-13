@@ -35,6 +35,7 @@
       "PutResourcePolicy",
       "RegisterDelegatedAdministrator",
       "RemoveAccountFromOrganization",
+      "ResendOneTimePasscode",
       "TagResource",
       "TerminateResponsibilityTransfer",
       "UntagResource",
@@ -519,6 +520,13 @@
       "description": "Grants permission to remove the specified account from the organization",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/organizations/latest/APIReference/API_RemoveAccountFromOrganization.html"
+    },
+    {
+      "name": "ResendOneTimePasscode",
+      "methodName": "toResendOneTimePasscode",
+      "description": "Grants permission to resend the one-time passcode",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/organizations/latest/APIReference/API_ResendOneTimePasscode.html"
     },
     {
       "name": "TagResource",

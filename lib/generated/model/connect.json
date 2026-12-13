@@ -17,6 +17,7 @@
       "AssociateDefaultVocabulary",
       "AssociateEmailAddressAlias",
       "AssociateFlow",
+      "AssociateHoursOfOperations",
       "AssociateInstanceStorageConfig",
       "AssociateLambdaFunction",
       "AssociateLexBot",
@@ -122,6 +123,7 @@
       "DisassociateBot",
       "DisassociateEmailAddressAlias",
       "DisassociateFlow",
+      "DisassociateHoursOfOperations",
       "DisassociateInstanceStorageConfig",
       "DisassociateLambdaFunction",
       "DisassociateLexBot",
@@ -344,6 +346,7 @@
       "ListAttachedFilesConfigurations",
       "ListAuthenticationProfiles",
       "ListBots",
+      "ListChildHoursOfOperations",
       "ListContactEvaluations",
       "ListContactFlowModuleAliases",
       "ListContactFlowModuleVersions",
@@ -481,6 +484,13 @@
       "description": "Grants permission to associate a resource with a flow in an Amazon Connect instance",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateFlow.html"
+    },
+    {
+      "name": "AssociateHoursOfOperations",
+      "methodName": "toAssociateHoursOfOperations",
+      "description": "Grants permission to associate parent hours of operation with a child hours of operation in an Amazon Connect instance",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateHoursOfOperations.html"
     },
     {
       "name": "AssociateInstanceStorageConfig",
@@ -1488,6 +1498,13 @@
       "url": "https://docs.aws.amazon.com/connect/latest/APIReference/API_DisassociateFlow.html"
     },
     {
+      "name": "DisassociateHoursOfOperations",
+      "methodName": "toDisassociateHoursOfOperations",
+      "description": "Grants permission to disassociate parent hours of operation from a child hours of operation in an Amazon Connect instance",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/connect/latest/APIReference/API_DisassociateHoursOfOperations.html"
+    },
+    {
       "name": "DisassociateInstanceStorageConfig",
       "methodName": "toDisassociateInstanceStorageConfig",
       "description": "Grants permission to disassociate instance storage for an existing Amazon Connect instance",
@@ -1766,6 +1783,13 @@
       "description": "Grants permission to view the Lex bots of an existing Amazon Connect instance",
       "accessLevel": "List",
       "url": "https://docs.aws.amazon.com/console/connect/amazon-connect-console/grant-instance-permissions"
+    },
+    {
+      "name": "ListChildHoursOfOperations",
+      "methodName": "toListChildHoursOfOperations",
+      "description": "Grants permission to list the child hours of operation of a parent hours of operation in an Amazon Connect instance",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/connect/latest/APIReference/API_ListChildHoursOfOperations.html"
     },
     {
       "name": "ListContactEvaluations",
@@ -2465,7 +2489,10 @@
       "methodName": "toSendOutboundEmail",
       "description": "Grants permission to send outbound email using the Amazon Connect API",
       "accessLevel": "Write",
-      "url": "https://docs.aws.amazon.com/connect/latest/APIReference/API_SendOutboundEmail.html"
+      "url": "https://docs.aws.amazon.com/connect/latest/APIReference/API_SendOutboundEmail.html",
+      "conditionMethods": [
+        "ifInstanceId"
+      ]
     },
     {
       "name": "StartAttachedFileUpload",
@@ -4847,6 +4874,7 @@
         "toAssociateDefaultVocabulary",
         "toAssociateEmailAddressAlias",
         "toAssociateFlow",
+        "toAssociateHoursOfOperations",
         "toAssociateInstanceStorageConfig",
         "toAssociateLambdaFunction",
         "toAssociateLexBot",
@@ -4989,6 +5017,7 @@
         "toDisassociateBot",
         "toDisassociateEmailAddressAlias",
         "toDisassociateFlow",
+        "toDisassociateHoursOfOperations",
         "toDisassociateInstanceStorageConfig",
         "toDisassociateLambdaFunction",
         "toDisassociateLexBot",
@@ -5028,6 +5057,7 @@
         "toListAttachedFilesConfigurations",
         "toListAuthenticationProfiles",
         "toListBots",
+        "toListChildHoursOfOperations",
         "toListContactEvaluations",
         "toListContactFlowModuleAliases",
         "toListContactFlowModuleVersions",
@@ -5121,7 +5151,6 @@
         "toSearchVocabularies",
         "toSearchWorkspaceAssociations",
         "toSearchWorkspaces",
-        "toSendOutboundEmail",
         "toStartAttachedFileUpload",
         "toStartChatContact",
         "toStartContactConversationalAnalyticsJob",
@@ -5460,6 +5489,23 @@
       "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
     },
     {
+      "key": "connect:FileUseCaseType",
+      "methodName": "ifFileUseCaseType",
+      "description": "Filters access by file use case types",
+      "url": "https://docs.aws.amazon.com/connect/latest/adminguide/security_iam_service-with-iam.html",
+      "relatedActionMethods": [
+        "toGetAttachedFile"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "FileUseCaseType",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
       "key": "connect:FlowType",
       "methodName": "ifFlowType",
       "description": "Filters access by Flow type",
@@ -5500,6 +5546,7 @@
         "toAssociateDefaultVocabulary",
         "toAssociateEmailAddressAlias",
         "toAssociateFlow",
+        "toAssociateHoursOfOperations",
         "toAssociateInstanceStorageConfig",
         "toAssociateLambdaFunction",
         "toAssociateLexBot",
@@ -5638,6 +5685,7 @@
         "toDisassociateBot",
         "toDisassociateEmailAddressAlias",
         "toDisassociateFlow",
+        "toDisassociateHoursOfOperations",
         "toDisassociateInstanceStorageConfig",
         "toDisassociateLambdaFunction",
         "toDisassociateLexBot",
@@ -5675,6 +5723,7 @@
         "toListAttachedFilesConfigurations",
         "toListAuthenticationProfiles",
         "toListBots",
+        "toListChildHoursOfOperations",
         "toListContactEvaluations",
         "toListContactFlowModuleAliases",
         "toListContactFlowModuleVersions",
@@ -5952,6 +6001,23 @@
       "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
     },
     {
+      "key": "connect:ReferenceType",
+      "methodName": "ifReferenceType",
+      "description": "Filters access by contact reference types",
+      "url": "https://docs.aws.amazon.com/connect/latest/adminguide/security_iam_service-with-iam.html",
+      "relatedActionMethods": [
+        "toListContactReferences"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "ReferenceType",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
       "key": "connect:SearchContactsByContactAnalysis",
       "methodName": "ifSearchContactsByContactAnalysis",
       "description": "Filters access by restricting searches using analysis outputs from Amazon Connect Contact Lens",
@@ -5996,6 +6062,7 @@
         "toSearchUserHierarchyGroups",
         "toSearchUsers",
         "toSearchViews",
+        "toSearchWorkspaceAssociations",
         "toSearchWorkspaces"
       ],
       "relatedResourceTypes": [],

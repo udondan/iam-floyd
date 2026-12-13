@@ -1888,41 +1888,6 @@
       }
     },
     {
-      "name": "LoadBalancerTlsCertificate",
-      "methodName": "onLoadBalancerTlsCertificate",
-      "url": "https://docs.aws.amazon.com/lightsail/2016-11-28/api-reference/API_LoadBalancerTlsCertificate.html",
-      "arn": "arn:${Partition}:lightsail:${Region}:${Account}:LoadBalancerTlsCertificate/${Id}",
-      "placeholders": [
-        {
-          "placeholder": "Id",
-          "name": "id",
-          "kind": "required"
-        },
-        {
-          "placeholder": "Account",
-          "name": "account",
-          "kind": "account"
-        },
-        {
-          "placeholder": "Region",
-          "name": "region",
-          "kind": "region"
-        },
-        {
-          "placeholder": "Partition",
-          "name": "partition",
-          "kind": "partition"
-        }
-      ],
-      "conditionMethods": [],
-      "cdkRef": {
-        "module": "aws_lightsail",
-        "interface": "ILoadBalancerTlsCertificateRef",
-        "property": "loadBalancerTlsCertificateRef",
-        "arn": "loadBalancerTlsCertificateArn"
-      }
-    },
-    {
       "name": "RelationalDatabase",
       "methodName": "onRelationalDatabase",
       "url": "https://docs.aws.amazon.com/lightsail/2016-11-28/api-reference/API_RelationalDatabase.html",

@@ -26,7 +26,6 @@
       "CreateDomainAccessGrantForOrganization",
       "CreateDomainForOrganization",
       "CreateExperiment",
-      "CreateIngestionEndpoint",
       "CreateIntegration",
       "CreateLookup",
       "CreateOmniAgentAsset",
@@ -51,7 +50,6 @@
       "DeleteDomainForOrganization",
       "DeleteExperiment",
       "DeleteExperimentRun",
-      "DeleteIngestionEndpoint",
       "DeleteInsightRules",
       "DeleteIntegration",
       "DeleteLookup",
@@ -106,7 +104,6 @@
       "UpdateDomain",
       "UpdateDomainForOrganization",
       "UpdateExperiment",
-      "UpdateIngestionEndpoint",
       "UpdateIntegration",
       "UpdateLookup",
       "UpdateOmniAgentAsset",
@@ -151,7 +148,6 @@
       "GetDomainForOrganization",
       "GetExperiment",
       "GetExperimentRun",
-      "GetIngestionEndpoint",
       "GetInsightRuleReport",
       "GetIntegration",
       "GetIntelligenceConfiguration",
@@ -198,7 +194,6 @@
       "ListDomains",
       "ListExperimentRuns",
       "ListExperiments",
-      "ListIngestionEndpoints",
       "ListIntegrationTargets",
       "ListIntegrations",
       "ListLookups",
@@ -332,13 +327,6 @@
         "ifAwsTagKeys",
         "ifHasAccessGrant"
       ]
-    },
-    {
-      "name": "CreateIngestionEndpoint",
-      "methodName": "toCreateIngestionEndpoint",
-      "description": "Grants permission to create an ingestion endpoint",
-      "accessLevel": "Write",
-      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_CreateIngestionEndpoint.html"
     },
     {
       "name": "CreateIntegration",
@@ -534,13 +522,6 @@
       "description": "Grants permission to delete a run of an experiment",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_DeleteExperimentRun.html"
-    },
-    {
-      "name": "DeleteIngestionEndpoint",
-      "methodName": "toDeleteIngestionEndpoint",
-      "description": "Grants permission to delete an ingestion endpoint",
-      "accessLevel": "Write",
-      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_DeleteIngestionEndpoint.html"
     },
     {
       "name": "DeleteInsightRules",
@@ -816,13 +797,6 @@
       "description": "Grants permission to get a run of an experiment",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_GetExperimentRun.html"
-    },
-    {
-      "name": "GetIngestionEndpoint",
-      "methodName": "toGetIngestionEndpoint",
-      "description": "Grants permission to get an ingestion endpoint",
-      "accessLevel": "Read",
-      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_GetIngestionEndpoint.html"
     },
     {
       "name": "GetInsightRuleReport",
@@ -1141,13 +1115,6 @@
       "conditionMethods": [
         "ifHasAccessGrant"
       ]
-    },
-    {
-      "name": "ListIngestionEndpoints",
-      "methodName": "toListIngestionEndpoints",
-      "description": "Grants permission to list ingestion endpoints",
-      "accessLevel": "List",
-      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_ListIngestionEndpoints.html"
     },
     {
       "name": "ListIntegrationTargets",
@@ -1639,13 +1606,6 @@
       "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_UpdateExperiment.html"
     },
     {
-      "name": "UpdateIngestionEndpoint",
-      "methodName": "toUpdateIngestionEndpoint",
-      "description": "Grants permission to update an ingestion endpoint",
-      "accessLevel": "Write",
-      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_UpdateIngestionEndpoint.html"
-    },
-    {
       "name": "UpdateIntegration",
       "methodName": "toUpdateIntegration",
       "description": "Grants permission to update an integration",
@@ -2118,42 +2078,6 @@
         {
           "placeholder": "ExperimentId",
           "name": "experimentId",
-          "kind": "required"
-        },
-        {
-          "placeholder": "Account",
-          "name": "account",
-          "kind": "account"
-        },
-        {
-          "placeholder": "Region",
-          "name": "region",
-          "kind": "region"
-        },
-        {
-          "placeholder": "Partition",
-          "name": "partition",
-          "kind": "partition"
-        }
-      ],
-      "conditionMethods": [
-        "ifAwsResourceTag"
-      ]
-    },
-    {
-      "name": "ingestion-endpoint",
-      "methodName": "onIngestionEndpoint",
-      "url": "https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/Welcome.html",
-      "arn": "arn:${Partition}:cloudwatch:${Region}:${Account}:ingestion-endpoint/${IngestionEndpointName}/${IngestionEndpointId}",
-      "placeholders": [
-        {
-          "placeholder": "IngestionEndpointName",
-          "name": "ingestionEndpointName",
-          "kind": "required"
-        },
-        {
-          "placeholder": "IngestionEndpointId",
-          "name": "ingestionEndpointId",
           "kind": "required"
         },
         {
@@ -2710,7 +2634,6 @@
         "toDeleteDomainForOrganization",
         "toDeleteExperiment",
         "toDeleteExperimentRun",
-        "toDeleteIngestionEndpoint",
         "toDeleteInsightRules",
         "toDeleteIntegration",
         "toDeleteLookup",
@@ -2739,7 +2662,6 @@
         "toGetDomainForOrganization",
         "toGetExperiment",
         "toGetExperimentRun",
-        "toGetIngestionEndpoint",
         "toGetInsightRuleReport",
         "toGetIntegration",
         "toGetLookup",
@@ -2782,7 +2704,6 @@
         "toUpdateDomain",
         "toUpdateDomainForOrganization",
         "toUpdateExperiment",
-        "toUpdateIngestionEndpoint",
         "toUpdateIntegration",
         "toUpdateLookup",
         "toUpdateOmniAgentAsset",
@@ -2805,7 +2726,6 @@
         "dataset",
         "domain",
         "experiment",
-        "ingestion-endpoint",
         "insight-rule",
         "integration",
         "lookup",

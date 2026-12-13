@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 1,
+  "filename": "cloudextensions",
+  "className": "Cloudextensions",
+  "name": "cloudextensions",
+  "servicePrefix": "cloudextensions",
+  "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudextensions.html",
+  "accessLevelList": {
+    "Write": [
+      "CreateProfile",
+      "CreateProfileEntry",
+      "DeleteProfile",
+      "DeleteProfileEntry",
+      "SyncState",
+      "TagResource",
+      "UntagResource",
+      "UpdateProfile",
+      "UpdateProfileEntry"
+    ],
+    "Read": [
+      "GetExtension",
+      "GetProfile",
+      "GetProfileEntry",
+      "ListTagsForResource"
+    ],
+    "List": [
+      "ListExtensionVersions",
+      "ListExtensions",
+      "ListProfileEntries",
+      "ListProfiles"
+    ],
+    "Tagging": [
+      "TagResource",
+      "UntagResource"
+    ]
+  },
+  "actions": [
+    {
+      "name": "CreateProfile",
+      "methodName": "toCreateProfile",
+      "description": "Grants permission to create a profile",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_CreateProfile.html"
+    },
+    {
+      "name": "CreateProfileEntry",
+      "methodName": "toCreateProfileEntry",
+      "description": "Grants permission to create a profile entry that adds an extension to a profile",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_CreateProfileEntry.html"
+    },
+    {
+      "name": "DeleteProfile",
+      "methodName": "toDeleteProfile",
+      "description": "Grants permission to delete a profile",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_DeleteProfile.html"
+    },
+    {
+      "name": "DeleteProfileEntry",
+      "methodName": "toDeleteProfileEntry",
+      "description": "Grants permission to remove a profile entry, removing the extension from the profile",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_DeleteProfileEntry.html"
+    },
+    {
+      "name": "GetExtension",
+      "methodName": "toGetExtension",
+      "description": "Grants permission to retrieve information about an extension",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_GetExtension.html"
+    },
+    {
+      "name": "GetProfile",
+      "methodName": "toGetProfile",
+      "description": "Grants permission to retrieve information about a profile",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_GetProfile.html"
+    },
+    {
+      "name": "GetProfileEntry",
+      "methodName": "toGetProfileEntry",
+      "description": "Grants permission to retrieve a profile entry by its profile and entry identifiers",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_GetProfileEntry.html"
+    },
+    {
+      "name": "ListExtensionVersions",
+      "methodName": "toListExtensionVersions",
+      "description": "Grants permission to list versions of an extension",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_ListExtensionVersions.html"
+    },
+    {
+      "name": "ListExtensions",
+      "methodName": "toListExtensions",
+      "description": "Grants permission to list extensions",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_ListExtensions.html"
+    },
+    {
+      "name": "ListProfileEntries",
+      "methodName": "toListProfileEntries",
+      "description": "Grants permission to list profile entries for a given profile",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_ListProfileEntries.html"
+    },
+    {
+      "name": "ListProfiles",
+      "methodName": "toListProfiles",
+      "description": "Grants permission to list profiles",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_ListProfiles.html"
+    },
+    {
+      "name": "ListTagsForResource",
+      "methodName": "toListTagsForResource",
+      "description": "Grants permission to list the tags of a Cloud Extensions resource",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_ListTagsForResource.html"
+    },
+    {
+      "name": "SyncState",
+      "methodName": "toSyncState",
+      "description": "Grants permission to the Cloud Extensions runtime to sync profile state and retrieve extension artifacts",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/cloud-extensions-security.html#cloud-extensions-security-permissions-for-the-runtime"
+    },
+    {
+      "name": "TagResource",
+      "methodName": "toTagResource",
+      "description": "Grants permission to add or replace tags on a Cloud Extensions resource",
+      "accessLevel": "Tagging, Write",
+      "url": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_TagResource.html"
+    },
+    {
+      "name": "UntagResource",
+      "methodName": "toUntagResource",
+      "description": "Grants permission to remove tags from a Cloud Extensions resource",
+      "accessLevel": "Tagging, Write",
+      "url": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_UntagResource.html"
+    },
+    {
+      "name": "UpdateProfile",
+      "methodName": "toUpdateProfile",
+      "description": "Grants permission to update a profile",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_UpdateProfile.html"
+    },
+    {
+      "name": "UpdateProfileEntry",
+      "methodName": "toUpdateProfileEntry",
+      "description": "Grants permission to update a profile entry's configuration",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/systems-manager-cloud-extensions/latest/APIReference/API_UpdateProfileEntry.html"
+    }
+  ],
+  "resources": [
+    {
+      "name": "extension",
+      "methodName": "onExtension",
+      "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/cloud-extensions-security.html#cloud-extensions-security-iam-permissions-for-the-cloud-extensions-api",
+      "arn": "arn:${Partition}:cloudextensions::aws:extensions/${ExtensionId}",
+      "placeholders": [
+        {
+          "placeholder": "ExtensionId",
+          "name": "extensionId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": []
+    },
+    {
+      "name": "profile",
+      "methodName": "onProfile",
+      "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/cloud-extensions-security.html#cloud-extensions-security-iam-permissions-for-the-cloud-extensions-api",
+      "arn": "arn:${Partition}:cloudextensions:${Region}:${Account}:profiles/${ProfileId}",
+      "placeholders": [
+        {
+          "placeholder": "ProfileId",
+          "name": "profileId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "profileentry",
+      "methodName": "onProfileentry",
+      "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/cloud-extensions-security.html#cloud-extensions-security-iam-permissions-for-the-cloud-extensions-api",
+      "arn": "arn:${Partition}:cloudextensions:${Region}:${Account}:profiles/${ProfileId}/entries/${ProfileEntryId}",
+      "placeholders": [
+        {
+          "placeholder": "ProfileId",
+          "name": "profileId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "ProfileEntryId",
+          "name": "profileEntryId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "key": "aws:RequestTag/${TagKey}",
+      "methodName": "ifAwsRequestTag",
+      "description": "Filters access by the tags that are passed in the request",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag",
+      "relatedActionMethods": [
+        "toCreateProfile",
+        "toCreateProfileEntry",
+        "toTagResource"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "aws:RequestTag/",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "keyParam": "tagKey",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "aws:ResourceTag/${TagKey}",
+      "methodName": "ifAwsResourceTag",
+      "description": "Filters access by the tags associated with the resource",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag",
+      "relatedActionMethods": [
+        "toCreateProfile",
+        "toCreateProfileEntry",
+        "toDeleteProfile",
+        "toDeleteProfileEntry",
+        "toGetProfile",
+        "toGetProfileEntry",
+        "toListProfileEntries",
+        "toListTagsForResource",
+        "toSyncState",
+        "toTagResource",
+        "toUntagResource",
+        "toUpdateProfile",
+        "toUpdateProfileEntry"
+      ],
+      "relatedResourceTypes": [
+        "profile",
+        "profileentry"
+      ],
+      "keyLiteral": "aws:ResourceTag/",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "keyParam": "tagKey",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "aws:TagKeys",
+      "methodName": "ifAwsTagKeys",
+      "description": "Filters access by the tag keys that are passed in the request",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tagkeys",
+      "relatedActionMethods": [
+        "toCreateProfile",
+        "toCreateProfileEntry",
+        "toTagResource",
+        "toUntagResource"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "aws:TagKeys",
+      "valueKind": "string",
+      "defaultOperator": "ForAnyValue:StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    }
+  ]
+}
