@@ -877,6 +877,35 @@
       }
     },
     {
+      "Sid": "KmsDecryptForIdentityCenterCMK",
+      "Effect": "Allow",
+      "Action": "kms:Decrypt",
+      "Resource": "arn:aws:kms:*:*:key/*",
+      "Condition": {
+        "ForAnyValue:StringEquals": {
+          "kms:EncryptionContextKeys": [
+            "aws:sso:instance-arn"
+          ]
+        },
+        "StringLike": {
+          "kms:ViaService": "sso.*.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "IdentityCenterRegionValidation",
+      "Effect": "Allow",
+      "Action": "sso:ListRegions",
+      "Resource": "arn:aws:sso:::instance/*",
+      "Condition": {
+        "ForAnyValue:StringEquals": {
+          "aws:CalledVia": [
+            "cloudwatch.amazonaws.com"
+          ]
+        }
+      }
+    },
+    {
       "Sid": "SnsTopicDiscoveryForAlerts",
       "Effect": "Allow",
       "Action": "sns:ListTopics",
@@ -894,10 +923,8 @@
         "ArnLike": {
           "iam:RoleTemplateARN": "arn:aws:iam::aws:role-template/cloudwatch.amazonaws.com/CloudWatchExternalAgentIntegrationRoleTemplate:*"
         },
-        "ForAnyValue:StringEquals": {
-          "aws:CalledVia": "cloudwatch.amazonaws.com"
-        },
         "StringEquals": {
+          "aws:CalledViaLast": "cloudwatch.amazonaws.com",
           "aws:ResourceAccount": "${aws:PrincipalAccount}"
         }
       }
@@ -908,8 +935,8 @@
       "Action": "iam:GetRoleTemplateVersion",
       "Resource": "arn:aws:iam::aws:role-template/cloudwatch.amazonaws.com/CloudWatchExternalAgentIntegrationRoleTemplate:*",
       "Condition": {
-        "ForAnyValue:StringEquals": {
-          "aws:CalledVia": "cloudwatch.amazonaws.com"
+        "StringEquals": {
+          "aws:CalledViaLast": "cloudwatch.amazonaws.com"
         }
       }
     },
@@ -922,10 +949,8 @@
         "ArnLike": {
           "iam:RoleTemplateARN": "arn:aws:iam::aws:role-template/cloudwatch.amazonaws.com/CloudWatchOmniDevOpsAgentInvestigationAccessRoleTemplate:*"
         },
-        "ForAnyValue:StringEquals": {
-          "aws:CalledVia": "cloudwatch.amazonaws.com"
-        },
         "StringEquals": {
+          "aws:CalledViaLast": "cloudwatch.amazonaws.com",
           "aws:ResourceAccount": "${aws:PrincipalAccount}"
         }
       }
@@ -942,10 +967,8 @@
         "ArnLike": {
           "iam:RoleTemplateARN": "arn:aws:iam::aws:role-template/cloudwatch.amazonaws.com/CloudWatchOmniDevOpsAgentInvestigationAccessRoleTemplate:*"
         },
-        "ForAnyValue:StringEquals": {
-          "aws:CalledVia": "cloudwatch.amazonaws.com"
-        },
         "StringEquals": {
+          "aws:CalledViaLast": "cloudwatch.amazonaws.com",
           "aws:ResourceAccount": "${aws:PrincipalAccount}"
         }
       }
@@ -956,8 +979,8 @@
       "Action": "iam:GetRoleTemplateVersion",
       "Resource": "arn:aws:iam::aws:role-template/cloudwatch.amazonaws.com/CloudWatchOmniDevOpsAgentInvestigationAccessRoleTemplate:*",
       "Condition": {
-        "ForAnyValue:StringEquals": {
-          "aws:CalledVia": "cloudwatch.amazonaws.com"
+        "StringEquals": {
+          "aws:CalledViaLast": "cloudwatch.amazonaws.com"
         }
       }
     },

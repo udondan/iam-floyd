@@ -52,6 +52,11 @@
         "arc-zonal-shift:ListZonalShifts"
       ],
       "Resource": "*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": "secretsmanager:CreateSecret",
+      "Resource": "arn:aws:secretsmanager:*:*:secret:elasticloadbalancing-nlb!*"
     }
   ]
 }

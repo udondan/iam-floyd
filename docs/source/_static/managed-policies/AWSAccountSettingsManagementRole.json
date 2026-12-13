@@ -9,7 +9,8 @@
         "account:GetAccountInformation",
         "account:CloseAccount",
         "account:SendPhoneNumberVerification",
-        "account:VerifyPhoneNumber"
+        "account:VerifyPhoneNumber",
+        "account:ReopenAccount"
       ],
       "Resource": "*"
     },

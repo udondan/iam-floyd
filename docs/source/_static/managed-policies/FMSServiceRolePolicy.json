@@ -341,14 +341,14 @@
       "Action": "ec2:CreateTags",
       "Resource": "arn:aws:ec2:*:*:route-table/*",
       "Condition": {
-        "StringEquals": {
-          "ec2:CreateAction": "CreateRouteTable"
-        },
         "ForAllValues:StringEquals": {
           "aws:TagKeys": [
             "Name",
             "FMManaged"
           ]
+        },
+        "StringEquals": {
+          "ec2:CreateAction": "CreateRouteTable"
         }
       }
     },
@@ -376,14 +376,14 @@
         "arn:aws:ec2:*:*:vpc-endpoint/*"
       ],
       "Condition": {
-        "StringEquals": {
-          "ec2:CreateAction": "CreateVpcEndpoint"
-        },
         "ForAllValues:StringEquals": {
           "aws:TagKeys": [
             "Name",
             "FMManaged"
           ]
+        },
+        "StringEquals": {
+          "ec2:CreateAction": "CreateVpcEndpoint"
         }
       }
     },
@@ -719,6 +719,44 @@
         "ec2:CreateNetworkAcl"
       ],
       "Resource": "*"
+    },
+    {
+      "Sid": "KmsNetworkFirewallDescribe",
+      "Effect": "Allow",
+      "Action": "kms:DescribeKey",
+      "Resource": "arn:aws:kms:*:*:key/*",
+      "Condition": {
+        "StringLike": {
+          "kms:ViaService": "network-firewall.*.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "KmsNetworkFirewallGrant",
+      "Effect": "Allow",
+      "Action": "kms:CreateGrant",
+      "Resource": "arn:aws:kms:*:*:key/*",
+      "Condition": {
+        "Bool": {
+          "kms:GrantIsForAWSResource": "true"
+        },
+        "ForAllValues:StringEquals": {
+          "kms:EncryptionContextKeys": [
+            "aws:network-firewall:resource-id"
+          ],
+          "kms:GrantOperations": [
+            "Decrypt",
+            "GenerateDataKey",
+            "RetireGrant"
+          ]
+        },
+        "StringEquals": {
+          "kms:GrantConstraintType": "EncryptionContextSubset"
+        },
+        "StringLike": {
+          "kms:ViaService": "network-firewall.*.amazonaws.com"
+        }
+      }
     }
   ]
 }
