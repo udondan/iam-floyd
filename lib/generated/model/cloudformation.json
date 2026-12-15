@@ -24,11 +24,13 @@
       "DeleteStack",
       "DeleteStackInstances",
       "DeleteStackSet",
+      "DeleteTypePolicy",
       "DeregisterType",
       "ExecuteChangeSet",
       "ExecuteStackRefactor",
       "ImportStacksToStackSet",
       "PublishType",
+      "PutTypePolicy",
       "RecordHandlerProgress",
       "RegisterPublisher",
       "RegisterType",
@@ -81,7 +83,13 @@
       "GetStackPolicy",
       "GetTemplate",
       "GetTemplateSummary",
+      "GetTypePolicy",
       "ValidateTemplate"
+    ],
+    "Permissions management": [
+      "DeleteTypePolicy",
+      "PutTypePolicy",
+      "SetStackPolicy"
     ],
     "List": [
       "DescribeStacks",
@@ -107,9 +115,6 @@
       "ListTypeRegistrations",
       "ListTypeVersions",
       "ListTypes"
-    ],
-    "Permissions management": [
-      "SetStackPolicy"
     ],
     "Tagging": [
       "TagResource",
@@ -176,7 +181,7 @@
     {
       "name": "CreateStackInstances",
       "methodName": "toCreateStackInstances",
-      "description": "Grants permission to create stack instances for the specified accounts, within the specified regions",
+      "description": "Grants permission to create stack instances for the specified accounts, within the specified regions. The stackset-target resource type applies only to service-managed StackSets",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_CreateStackInstances.html"
     },
@@ -238,7 +243,7 @@
     {
       "name": "DeleteStackInstances",
       "methodName": "toDeleteStackInstances",
-      "description": "Grants permission to delete stack instances for the specified accounts, in the specified regions",
+      "description": "Grants permission to delete stack instances for the specified accounts, in the specified regions. The stackset-target resource type applies only to service-managed StackSets",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_DeleteStackInstances.html"
     },
@@ -248,6 +253,13 @@
       "description": "Grants permission to delete a specified stackset",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_DeleteStackSet.html"
+    },
+    {
+      "name": "DeleteTypePolicy",
+      "methodName": "toDeleteTypePolicy",
+      "description": "Grants permission to delete the policy that shares a private CloudFormation resource type with accounts in the caller's organization",
+      "accessLevel": "Permissions management, Write",
+      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_DeleteTypePolicy.html"
     },
     {
       "name": "DeregisterType",
@@ -480,6 +492,13 @@
       "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_GetTemplateSummary.html"
     },
     {
+      "name": "GetTypePolicy",
+      "methodName": "toGetTypePolicy",
+      "description": "Grants permission to return the policy that shares a private CloudFormation resource type with accounts in the caller's organization",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_GetTypePolicy.html"
+    },
+    {
       "name": "ImportStacksToStackSet",
       "methodName": "toImportStacksToStackSet",
       "description": "Grants permission to enable users to import existing stacks to a new or existing stackset",
@@ -651,6 +670,13 @@
       "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_PublishType.html"
     },
     {
+      "name": "PutTypePolicy",
+      "methodName": "toPutTypePolicy",
+      "description": "Grants permission to create or update the policy that shares a private CloudFormation resource type with accounts in the caller's organization",
+      "accessLevel": "Permissions management, Write",
+      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_PutTypePolicy.html"
+    },
+    {
       "name": "RecordHandlerProgress",
       "methodName": "toRecordHandlerProgress",
       "description": "Grants permission to record the handler progress",
@@ -772,14 +798,14 @@
     {
       "name": "UpdateStackInstances",
       "methodName": "toUpdateStackInstances",
-      "description": "Grants permission to update the parameter values for stack instances for the specified accounts, within the specified regions",
+      "description": "Grants permission to update the parameter values for stack instances for the specified accounts, within the specified regions. The stackset-target resource type applies only to service-managed StackSets",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_UpdateStackInstances.html"
     },
     {
       "name": "UpdateStackSet",
       "methodName": "toUpdateStackSet",
-      "description": "Grants permission to update a stackset as specified in the template",
+      "description": "Grants permission to update a stackset as specified in the template. The stackset-target resource type applies only to service-managed StackSets",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_UpdateStackSet.html"
     },
@@ -978,7 +1004,7 @@
     {
       "name": "stackset-target",
       "methodName": "onStacksetTarget",
-      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-iam-template.html",
+      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/security_iam_id-based-policy-examples.html#resource-level-permissions-service-managed-stack-set",
       "arn": "arn:${Partition}:cloudformation:${Region}:${Account}:stackset-target/${StackSetTarget}",
       "placeholders": [
         {
@@ -1170,7 +1196,6 @@
       "relatedActionMethods": [
         "toCreateChangeSet",
         "toCreateStack",
-        "toCreateStackInstances",
         "toCreateStackSet",
         "toTagResource",
         "toUntagResource",

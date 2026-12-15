@@ -118,6 +118,7 @@
       "GetBenefit",
       "GetBenefitAllocation",
       "GetBenefitApplication",
+      "GetBenefitQualification",
       "GetBusinessPlan",
       "GetBusinessPlanAttachment",
       "GetBusinessPlanAttachmentImportTask",
@@ -690,6 +691,13 @@
       "description": "Grants permission to retrieve benefit application details in AWS Partner Central",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/partner-central/latest/APIReference/API_benefits_GetBenefitApplication.html"
+    },
+    {
+      "name": "GetBenefitQualification",
+      "methodName": "toGetBenefitQualification",
+      "description": "Grants permission to get the qualification status of a benefit in AWS Partner Central",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/partner-central/latest/APIReference/API_benefits_GetBenefitQualification.html"
     },
     {
       "name": "GetBusinessPlan",
@@ -3101,6 +3109,7 @@
         "toGetBenefit",
         "toGetBenefitAllocation",
         "toGetBenefitApplication",
+        "toGetBenefitQualification",
         "toGetBusinessPlan",
         "toGetBusinessPlanAttachment",
         "toGetBusinessPlanAttachmentImportTask",
@@ -3368,6 +3377,7 @@
         "toGetBenefit",
         "toGetBenefitAllocation",
         "toGetBenefitApplication",
+        "toGetBenefitQualification",
         "toGetBusinessPlan",
         "toGetBusinessPlanAttachment",
         "toGetBusinessPlanAttachmentImportTask",
@@ -3574,6 +3584,7 @@
         "toGetBenefit",
         "toGetBenefitAllocation",
         "toGetBenefitApplication",
+        "toGetBenefitQualification",
         "toListBenefitAllocations",
         "toListBenefitApplications",
         "toListBenefits",
@@ -3606,6 +3617,7 @@
         "toDisassociateBenefitApplicationResource",
         "toGetBenefit",
         "toGetBenefitApplication",
+        "toGetBenefitQualification",
         "toListBenefitApplications",
         "toListBenefits",
         "toListTagsForResource",

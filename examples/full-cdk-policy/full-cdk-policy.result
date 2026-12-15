@@ -69,6 +69,7 @@
                 "organizations:PutResourcePolicy",
                 "organizations:RegisterDelegatedAdministrator",
                 "organizations:RemoveAccountFromOrganization",
+                "organizations:ResendOneTimePasscode",
                 "organizations:TagResource",
                 "organizations:TerminateResponsibilityTransfer",
                 "organizations:UntagResource",

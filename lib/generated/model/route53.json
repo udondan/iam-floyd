@@ -16,7 +16,6 @@
       "CreateHealthCheck",
       "CreateHealthCheckSource",
       "CreateHostedZone",
-      "CreateIpGuardrailPolicy",
       "CreateKeySigningKey",
       "CreateQueryLoggingConfig",
       "CreateResourceRecordSetProtections",
@@ -30,7 +29,6 @@
       "DeleteHealthCheck",
       "DeleteHealthCheckSource",
       "DeleteHostedZone",
-      "DeleteIpGuardrailPolicy",
       "DeleteKeySigningKey",
       "DeleteQueryLoggingConfig",
       "DeleteResourceRecordSetProtections",
@@ -45,9 +43,11 @@
       "UpdateHostedZoneComment",
       "UpdateHostedZoneFeatures",
       "UpdateHostedZoneTier",
-      "UpdateIpGuardrailPolicy",
       "UpdateTrafficPolicyComment",
-      "UpdateTrafficPolicyInstance"
+      "UpdateTrafficPolicyInstance",
+      "CreateIpGuardrailPolicy",
+      "DeleteIpGuardrailPolicy",
+      "UpdateIpGuardrailPolicy"
     ],
     "Tagging": [
       "ChangeTagsForResource"
@@ -58,7 +58,6 @@
       "GetHealthCheck",
       "GetHealthCheckSource",
       "GetHostedZoneLimit",
-      "GetIpGuardrailPolicy",
       "GetQueryLoggingConfig",
       "GetReusableDelegationSetLimit",
       "GetTrafficPolicy",
@@ -70,7 +69,8 @@
       "ListTagsForResource",
       "ListTagsForResources",
       "ListTrafficPolicyInstances",
-      "TestDNSAnswer"
+      "TestDNSAnswer",
+      "GetIpGuardrailPolicy"
     ],
     "List": [
       "GetChange",
@@ -92,7 +92,6 @@
       "ListHostedZones",
       "ListHostedZonesByName",
       "ListHostedZonesByVPC",
-      "ListIpGuardrailPolicies",
       "ListQueryLoggingConfigs",
       "ListResourceRecordSetProtections",
       "ListResourceRecordSets",
@@ -100,7 +99,8 @@
       "ListTrafficPolicyInstancesByHostedZone",
       "ListTrafficPolicyInstancesByPolicy",
       "ListTrafficPolicyVersions",
-      "ListVPCAssociationAuthorizations"
+      "ListVPCAssociationAuthorizations",
+      "ListIpGuardrailPolicies"
     ]
   },
   "actions": [
@@ -169,13 +169,6 @@
       "conditionMethods": [
         "ifVPCs"
       ]
-    },
-    {
-      "name": "CreateIpGuardrailPolicy",
-      "methodName": "toCreateIpGuardrailPolicy",
-      "description": "Grants permission to create an IP guardrail policy",
-      "accessLevel": "Write",
-      "url": "https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateIpGuardrailPolicy.html"
     },
     {
       "name": "CreateKeySigningKey",
@@ -267,13 +260,6 @@
       "description": "Grants permission to delete a hosted zone",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/Route53/latest/APIReference/API_DeleteHostedZone.html"
-    },
-    {
-      "name": "DeleteIpGuardrailPolicy",
-      "methodName": "toDeleteIpGuardrailPolicy",
-      "description": "Grants permission to delete an IP guardrail policy",
-      "accessLevel": "Write",
-      "url": "https://docs.aws.amazon.com/Route53/latest/APIReference/API_DeleteIpGuardrailPolicy.html"
     },
     {
       "name": "DeleteKeySigningKey",
@@ -444,13 +430,6 @@
       "url": "https://docs.aws.amazon.com/Route53/latest/APIReference/API_GetHostedZoneLimit.html"
     },
     {
-      "name": "GetIpGuardrailPolicy",
-      "methodName": "toGetIpGuardrailPolicy",
-      "description": "Grants permission to get information about an IP guardrail policy",
-      "accessLevel": "Read",
-      "url": "https://docs.aws.amazon.com/Route53/latest/APIReference/API_GetIpGuardrailPolicy.html"
-    },
-    {
       "name": "GetQueryLoggingConfig",
       "methodName": "toGetQueryLoggingConfig",
       "description": "Grants permission to get information about a specified configuration for DNS query logging",
@@ -573,13 +552,6 @@
       ]
     },
     {
-      "name": "ListIpGuardrailPolicies",
-      "methodName": "toListIpGuardrailPolicies",
-      "description": "Grants permission to list the IP guardrail policies in an organization",
-      "accessLevel": "List",
-      "url": "https://docs.aws.amazon.com/Route53/latest/APIReference/API_ListIpGuardrailPolicies.html"
-    },
-    {
       "name": "ListQueryLoggingConfigs",
       "methodName": "toListQueryLoggingConfigs",
       "description": "Grants permission to list the configurations for DNS query logging that are associated with the current AWS account or the configuration that is associated with a specified hosted zone",
@@ -699,13 +671,6 @@
       "url": "https://docs.aws.amazon.com/Route53/latest/APIReference/API_UpdateHostedZoneTier.html"
     },
     {
-      "name": "UpdateIpGuardrailPolicy",
-      "methodName": "toUpdateIpGuardrailPolicy",
-      "description": "Grants permission to update the rules of an IP guardrail policy",
-      "accessLevel": "Write",
-      "url": "https://docs.aws.amazon.com/Route53/latest/APIReference/API_UpdateIpGuardrailPolicy.html"
-    },
-    {
       "name": "UpdateTrafficPolicyComment",
       "methodName": "toUpdateTrafficPolicyComment",
       "description": "Grants permission to update the comment for a specified traffic policy version",
@@ -718,6 +683,41 @@
       "description": "Grants permission to update the records in a specified hosted zone that were created based on the settings in a specified traffic policy version",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/Route53/latest/APIReference/API_UpdateTrafficPolicyInstance.html"
+    },
+    {
+      "name": "CreateIpGuardrailPolicy",
+      "methodName": "toCreateIpGuardrailPolicy",
+      "description": "Grants permission to create an IP guardrail policy",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/vpc/latest/ipam/iam-ipam-managed-pol.html#iam-ipam-managed-pol-AWSIPAMServiceRolePolicy"
+    },
+    {
+      "name": "DeleteIpGuardrailPolicy",
+      "methodName": "toDeleteIpGuardrailPolicy",
+      "description": "Grants permission to delete an IP guardrail policy",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/vpc/latest/ipam/iam-ipam-managed-pol.html#iam-ipam-managed-pol-AWSIPAMServiceRolePolicy"
+    },
+    {
+      "name": "GetIpGuardrailPolicy",
+      "methodName": "toGetIpGuardrailPolicy",
+      "description": "Grants permission to get information about an IP guardrail policy",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/vpc/latest/ipam/iam-ipam-managed-pol.html#iam-ipam-managed-pol-AWSIPAMServiceRolePolicy"
+    },
+    {
+      "name": "ListIpGuardrailPolicies",
+      "methodName": "toListIpGuardrailPolicies",
+      "description": "Grants permission to list the IP guardrail policies in an organization",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/vpc/latest/ipam/iam-ipam-managed-pol.html#iam-ipam-managed-pol-AWSIPAMServiceRolePolicy"
+    },
+    {
+      "name": "UpdateIpGuardrailPolicy",
+      "methodName": "toUpdateIpGuardrailPolicy",
+      "description": "Grants permission to update the rules of an IP guardrail policy",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/vpc/latest/ipam/iam-ipam-managed-pol.html#iam-ipam-managed-pol-AWSIPAMServiceRolePolicy"
     }
   ],
   "resources": [
@@ -929,35 +929,6 @@
         "property": "trafficPolicyInstanceRef",
         "arn": "trafficPolicyInstanceArn"
       }
-    },
-    {
-      "name": "vpc",
-      "methodName": "onVpc",
-      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Subnets.html",
-      "arn": "arn:${Partition}:ec2:${Region}:${Account}:vpc/${VpcId}",
-      "placeholders": [
-        {
-          "placeholder": "VpcId",
-          "name": "vpcId",
-          "kind": "required"
-        },
-        {
-          "placeholder": "Account",
-          "name": "account",
-          "kind": "account"
-        },
-        {
-          "placeholder": "Region",
-          "name": "region",
-          "kind": "region"
-        },
-        {
-          "placeholder": "Partition",
-          "name": "partition",
-          "kind": "partition"
-        }
-      ],
-      "conditionMethods": []
     }
   ],
   "conditions": [

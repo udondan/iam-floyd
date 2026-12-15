@@ -215,6 +215,7 @@
       "CreateInboundIntegration",
       "PassConnection",
       "PublishDataQuality",
+      "SendMetadata",
       "UseMLTransforms"
     ],
     "Read": [
@@ -2860,6 +2861,13 @@
       "description": "Grants permission to publish Data Quality results",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-data-quality-api.html"
+    },
+    {
+      "name": "SendMetadata",
+      "methodName": "toSendMetadata",
+      "description": "Grants permission to send Data Catalog metadata to AWS Context",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/context/latest/userguide/glue-data-catalog-source.html"
     },
     {
       "name": "UseMLTransforms",

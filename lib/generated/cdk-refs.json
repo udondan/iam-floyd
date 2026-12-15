@@ -482,7 +482,6 @@
     "aws_lightsail.IInstanceSnapshotRef",
     "aws_lightsail.IKeyPairRef",
     "aws_lightsail.ILoadBalancerRef",
-    "aws_lightsail.ILoadBalancerTlsCertificateRef",
     "aws_lightsail.IStaticIpRef",
     "aws_location.IAPIKeyRef",
     "aws_location.IGeofenceCollectionRef",

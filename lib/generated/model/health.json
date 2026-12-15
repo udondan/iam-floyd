@@ -29,6 +29,7 @@
       "DescribeEvents",
       "DescribeEventsForOrganization",
       "DescribeHealthServiceStatusForOrganization",
+      "DescribeServiceLifecycle",
       "DescribeTagKeys",
       "DescribeTagKeysForOrganization",
       "DescribeTags",
@@ -175,6 +176,13 @@
       "description": "Grants permission to retrieve the status of enabling or disabling the Organizational View feature",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeHealthServiceStatusForOrganization.html"
+    },
+    {
+      "name": "DescribeServiceLifecycle",
+      "methodName": "toDescribeServiceLifecycle",
+      "description": "Grants permission to retrieve lifecycle information for AWS services",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeServiceLifecycle.html"
     },
     {
       "name": "DescribeTagKeys",
