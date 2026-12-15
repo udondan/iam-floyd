@@ -21,9 +21,9 @@ var examples = map[string]func() any{}
 func resolve(stack awscdk.Stack, result any) any {
 	switch r := result.(type) {
 	case awsiam.PolicyStatement:
-		return []any{stack.Resolve(r.ToStatementJson())}
+		return []any{stack.Resolve(r.ToStatementJson(), nil)}
 	case awsiam.PolicyDocument:
-		return stack.Resolve(r.ToJSON())
+		return stack.Resolve(r.ToJSON(), nil)
 	}
 	// a slice of statements, or the policies of a split, which returns a pointer to the slice
 	value := reflect.Indirect(reflect.ValueOf(result))
@@ -31,9 +31,9 @@ func resolve(stack awscdk.Stack, result any) any {
 	for i := 0; i < value.Len(); i++ {
 		switch item := value.Index(i).Interface().(type) {
 		case awsiam.PolicyDocument:
-			items = append(items, stack.Resolve(item.ToJSON()))
+			items = append(items, stack.Resolve(item.ToJSON(), nil))
 		default:
-			items = append(items, stack.Resolve(item.(awsiam.PolicyStatement).ToStatementJson()))
+			items = append(items, stack.Resolve(item.(awsiam.PolicyStatement).ToStatementJson(), nil))
 		}
 	}
 	return items
