@@ -183,6 +183,7 @@
                 "ec2:DescribeTransitGatewayConnects",
                 "ec2:DescribeTransitGatewayMeteringPolicies",
                 "ec2:DescribeTransitGatewayMulticastDomains",
+                "ec2:DescribeTransitGatewayNetworkFunctionAttachments",
                 "ec2:DescribeTransitGatewayPeeringAttachments",
                 "ec2:DescribeTransitGatewayPolicyTables",
                 "ec2:DescribeTransitGatewayRouteTableAnnouncements",

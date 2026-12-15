@@ -14,6 +14,7 @@
       "GetCaseEventConfiguration",
       "GetDomain",
       "GetLayout",
+      "GetMergeCasesStatus",
       "GetTemplate",
       "ListTagsForResource",
       "SearchAllRelatedItems",
@@ -37,6 +38,7 @@
       "DeleteRelatedItem",
       "DeleteTemplate",
       "PutCaseEventConfiguration",
+      "StartMergeCases",
       "TagResource",
       "UntagResource",
       "UpdateCase",
@@ -197,7 +199,7 @@
     {
       "name": "GetCaseEventConfiguration",
       "methodName": "toGetCaseEventConfiguration",
-      "description": "Grants permission to retrieve information about the case event configuraton in the case domain",
+      "description": "Grants permission to retrieve information about the case event configuration in the case domain",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/cases/latest/APIReference/API_GetCaseEventConfiguration.html"
     },
@@ -214,6 +216,13 @@
       "description": "Grants permission to retrieve information about the layout in the case domain",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/cases/latest/APIReference/API_GetLayout.html"
+    },
+    {
+      "name": "GetMergeCasesStatus",
+      "methodName": "toGetMergeCasesStatus",
+      "description": "Grants permission to get the merge status of a case in the case domain",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/cases/latest/APIReference/API_GetMergeCasesStatus.html"
     },
     {
       "name": "GetTemplate",
@@ -239,7 +248,7 @@
     {
       "name": "ListDomains",
       "methodName": "toListDomains",
-      "description": "Grants permission to list all domains in the aws account",
+      "description": "Grants permission to list all domains in the AWS account",
       "accessLevel": "List",
       "url": "https://docs.aws.amazon.com/cases/latest/APIReference/API_ListDomains.html"
     },
@@ -305,6 +314,13 @@
       "description": "Grants permission to search for related items associated to the case in the case domain",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/cases/latest/APIReference/API_SearchRelatedItems.html"
+    },
+    {
+      "name": "StartMergeCases",
+      "methodName": "toStartMergeCases",
+      "description": "Grants permission to merge cases in the case domain",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/cases/latest/APIReference/API_StartMergeCases.html"
     },
     {
       "name": "TagResource",
@@ -671,6 +687,7 @@
         "toGetCaseEventConfiguration",
         "toGetDomain",
         "toGetLayout",
+        "toGetMergeCasesStatus",
         "toGetTemplate",
         "toListCaseRules",
         "toListCasesForContact",
@@ -682,6 +699,7 @@
         "toSearchAllRelatedItems",
         "toSearchCases",
         "toSearchRelatedItems",
+        "toStartMergeCases",
         "toTagResource",
         "toUntagResource",
         "toUpdateCase",
@@ -730,11 +748,12 @@
     {
       "key": "cases:CreatedBy",
       "methodName": "ifCreatedBy",
-      "description": "Filters access by who created the the resource (user ARN or custom entity)",
+      "description": "Filters access by who created the resource (user ARN or custom entity)",
       "url": "https://docs.aws.amazon.com/connect/latest/adminguide/security_iam_service-with-iam.html",
       "relatedActionMethods": [
         "toCreateRelatedItem",
         "toDeleteRelatedItem",
+        "toStartMergeCases",
         "toTagResource",
         "toUntagResource",
         "toUpdateRelatedItem"
@@ -751,6 +770,20 @@
       "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
     },
     {
+      "key": "cases:IsBatchAction",
+      "methodName": "ifIsBatchAction",
+      "description": "Filters access by whether the action is a batch operation",
+      "url": "https://docs.aws.amazon.com/connect/latest/adminguide/security_iam_service-with-iam.html",
+      "relatedActionMethods": [
+        "toCreateRelatedItem",
+        "toUpdateCase"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "IsBatchAction",
+      "valueKind": "boolean",
+      "defaultOperator": "Bool"
+    },
+    {
       "key": "cases:RelatedItemType",
       "methodName": "ifRelatedItemType",
       "description": "Filters access by the type of related item. Possible values: Contact, Comment, File, Sla, ConnectCase, Custom",
@@ -758,6 +791,7 @@
       "relatedActionMethods": [
         "toCreateRelatedItem",
         "toDeleteRelatedItem",
+        "toStartMergeCases",
         "toTagResource",
         "toUntagResource",
         "toUpdateRelatedItem"
@@ -774,6 +808,24 @@
       "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
     },
     {
+      "key": "cases:SearchTag/${TagKey}",
+      "methodName": "ifSearchTag",
+      "description": "Filters access by the tag key-value pairs in the search filter of the request",
+      "url": "https://docs.aws.amazon.com/connect/latest/adminguide/security_iam_service-with-iam.html",
+      "relatedActionMethods": [
+        "toSearchCases"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "SearchTag/",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "keyParam": "tagKey",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
       "key": "connect:UserArn",
       "methodName": "ifConnectUserArn",
       "description": "Filters access by connect's UserArn",
@@ -781,6 +833,7 @@
       "relatedActionMethods": [
         "toCreateCase",
         "toCreateRelatedItem",
+        "toStartMergeCases",
         "toUpdateCase"
       ],
       "relatedResourceTypes": [],

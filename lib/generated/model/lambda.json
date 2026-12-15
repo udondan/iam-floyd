@@ -26,6 +26,7 @@
       "CreateEventSourceMapping",
       "CreateFunction",
       "CreateFunctionUrlConfig",
+      "CreateLayer",
       "CreateMicrovmAuthToken",
       "CreateMicrovmImage",
       "CreateMicrovmShellAuthToken",
@@ -46,6 +47,7 @@
       "DeleteFunctionConcurrency",
       "DeleteFunctionEventInvokeConfig",
       "DeleteFunctionUrlConfig",
+      "DeleteLayer",
       "DeleteLayerVersion",
       "DeleteMicrovmImage",
       "DeleteMicrovmImageVersion",
@@ -94,6 +96,7 @@
       "UpdateFunctionConfiguration",
       "UpdateFunctionEventInvokeConfig",
       "UpdateFunctionUrlConfig",
+      "UpdateLayer",
       "UpdateMicrovmImage",
       "UpdateMicrovmImageVersion",
       "UpdateNetworkConnector",
@@ -128,6 +131,7 @@
       "GetFunctionRecursionConfig",
       "GetFunctionScalingConfig",
       "GetFunctionUrlConfig",
+      "GetLayer",
       "GetLayerVersion",
       "GetLayerVersionPolicy",
       "GetMicrovm",
@@ -255,6 +259,13 @@
       "description": "Grants permission to create a function url configuration for a Lambda function",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/API_CreateFunctionUrlConfig.html"
+    },
+    {
+      "name": "CreateLayer",
+      "methodName": "toCreateLayer",
+      "description": "Grants permission to create an AWS Lambda layer",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/API_CreateLayer.html"
     },
     {
       "name": "CreateMicrovmAuthToken",
@@ -399,6 +410,13 @@
       "description": "Grants permission to delete function url configuration for a Lambda function",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/API_DeleteFunctionUrlConfig.html"
+    },
+    {
+      "name": "DeleteLayer",
+      "methodName": "toDeleteLayer",
+      "description": "Grants permission to delete an AWS Lambda layer and all of its versions",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/API_DeleteLayer.html"
     },
     {
       "name": "DeleteLayerVersion",
@@ -595,6 +613,13 @@
       "description": "Grants permission to read function url configuration for a Lambda function",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/API_GetFunctionUrlConfig.html"
+    },
+    {
+      "name": "GetLayer",
+      "methodName": "toGetLayer",
+      "description": "Grants permission to view details about an AWS Lambda layer",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/API_GetLayer.html"
     },
     {
       "name": "GetLayerVersion",
@@ -907,7 +932,7 @@
     {
       "name": "ListTags",
       "methodName": "toListTags",
-      "description": "Grants permission to retrieve a list of tags for an AWS Lambda function, event source mapping, capacity provider, code signing configuration, network connector, MicroVM image resource, a web function resource, or a runtime resource",
+      "description": "Grants permission to retrieve a list of tags for an AWS Lambda function, event source mapping, capacity provider, code signing configuration, layer, network connector, MicroVM image resource, a web function resource, or a runtime resource",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/API_ListTags.html"
     },
@@ -1096,7 +1121,7 @@
     {
       "name": "TagResource",
       "methodName": "toTagResource",
-      "description": "Grants permission to add tags to an AWS Lambda function, event source mapping, capacity provider, code signing configuration, network connector, MicroVM image resource, a web function resource, or a runtime resource",
+      "description": "Grants permission to add tags to an AWS Lambda function, event source mapping, capacity provider, code signing configuration, layer, network connector, MicroVM image resource, a web function resource, or a runtime resource",
       "accessLevel": "Tagging, Write",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/API_TagResources.html"
     },
@@ -1110,7 +1135,7 @@
     {
       "name": "UntagResource",
       "methodName": "toUntagResource",
-      "description": "Grants permission to remove tags from an AWS Lambda function, event source mapping, capacity provider, code signing configuration, network connector, MicroVM image resource, a web function resource, or a runtime resource",
+      "description": "Grants permission to remove tags from an AWS Lambda function, event source mapping, capacity provider, code signing configuration, layer, network connector, MicroVM image resource, a web function resource, or a runtime resource",
       "accessLevel": "Tagging, Write",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/API_UntagResource.html"
     },
@@ -1176,6 +1201,13 @@
       "description": "Grants permission to update a function url configuration for a Lambda function",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/API_UpdateFunctionUrlConfig.html"
+    },
+    {
+      "name": "UpdateLayer",
+      "methodName": "toUpdateLayer",
+      "description": "Grants permission to update the configuration of an AWS Lambda layer",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/API_UpdateLayer.html"
     },
     {
       "name": "UpdateMicrovmImage",
@@ -1584,7 +1616,9 @@
           "kind": "partition"
         }
       ],
-      "conditionMethods": []
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
     },
     {
       "name": "layerVersion",
@@ -1618,7 +1652,9 @@
           "kind": "partition"
         }
       ],
-      "conditionMethods": []
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
     },
     {
       "name": "microvmImage",
@@ -1924,6 +1960,7 @@
         "toCreateCodeSigningConfig",
         "toCreateEventSourceMapping",
         "toCreateFunction",
+        "toCreateLayer",
         "toCreateMicrovmImage",
         "toCreateNetworkConnector",
         "toCreateRuntime",
@@ -1946,12 +1983,14 @@
       "description": "Filters access by the tags associated with the resource",
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag",
       "relatedActionMethods": [
+        "toAddLayerVersionPermission",
         "toAddPermission",
         "toCheckpointDurableExecution",
         "toCreateAlias",
         "toCreateCapacityProvider",
         "toCreateFunction",
         "toCreateFunctionUrlConfig",
+        "toCreateLayer",
         "toCreateMicrovmAuthToken",
         "toCreateMicrovmShellAuthToken",
         "toCreateNetworkConnector",
@@ -1971,6 +2010,8 @@
         "toDeleteFunctionConcurrency",
         "toDeleteFunctionEventInvokeConfig",
         "toDeleteFunctionUrlConfig",
+        "toDeleteLayer",
+        "toDeleteLayerVersion",
         "toDeleteMicrovmImage",
         "toDeleteMicrovmImageVersion",
         "toDeleteNetworkConnector",
@@ -1997,6 +2038,9 @@
         "toGetFunctionRecursionConfig",
         "toGetFunctionScalingConfig",
         "toGetFunctionUrlConfig",
+        "toGetLayer",
+        "toGetLayerVersion",
+        "toGetLayerVersionPolicy",
         "toGetMicrovm",
         "toGetMicrovmImage",
         "toGetMicrovmImageBuild",
@@ -2020,6 +2064,7 @@
         "toListFunctionUrlConfigs",
         "toListFunctionVersionsByCapacityProvider",
         "toListFunctionsByCodeSigningConfig",
+        "toListLayerVersions",
         "toListManagedMicrovmImageVersions",
         "toListMicrovmImageBuilds",
         "toListMicrovmImageVersions",
@@ -2032,6 +2077,7 @@
         "toListWebFunctionEndpoints",
         "toListWebFunctionRevisions",
         "toPauseDurableExecution",
+        "toPublishLayerVersion",
         "toPublishVersion",
         "toPutFunctionCodeSigningConfig",
         "toPutFunctionConcurrency",
@@ -2041,6 +2087,7 @@
         "toPutProvisionedConcurrencyConfig",
         "toPutResourcePolicy",
         "toPutRuntimeManagementConfig",
+        "toRemoveLayerVersionPermission",
         "toRemovePermission",
         "toRestoreRuntime",
         "toResumeDurableExecution",
@@ -2063,6 +2110,7 @@
         "toUpdateFunctionConfiguration",
         "toUpdateFunctionEventInvokeConfig",
         "toUpdateFunctionUrlConfig",
+        "toUpdateLayer",
         "toUpdateMicrovmImage",
         "toUpdateMicrovmImageVersion",
         "toUpdateNetworkConnector",
@@ -2086,6 +2134,8 @@
         "function",
         "function alias",
         "function version",
+        "layer",
+        "layerVersion",
         "microvmImage",
         "networkConnector",
         "runtime",
@@ -2114,6 +2164,7 @@
         "toCreateCodeSigningConfig",
         "toCreateEventSourceMapping",
         "toCreateFunction",
+        "toCreateLayer",
         "toCreateMicrovmImage",
         "toCreateNetworkConnector",
         "toCreateRuntime",

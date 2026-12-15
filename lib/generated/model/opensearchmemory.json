@@ -64,7 +64,11 @@
       "methodName": "toCreateSpace",
       "description": "Grants permission to create an OpenSearch Memory space",
       "accessLevel": "Write",
-      "url": "https://docs.aws.amazon.com/opensearch-service/latest/MemoryAPIReference/API_CreateSpace.html"
+      "url": "https://docs.aws.amazon.com/opensearch-service/latest/MemoryAPIReference/API_CreateSpace.html",
+      "conditionMethods": [
+        "ifAwsRequestTag",
+        "ifAwsTagKeys"
+      ]
     },
     {
       "name": "DeleteEvent",
@@ -241,7 +245,6 @@
         "toBatchGetEvent",
         "toCreateEvent",
         "toCreateMemory",
-        "toCreateSpace",
         "toDeleteEvent",
         "toDeleteMemory",
         "toDeleteSpace",
@@ -250,7 +253,6 @@
         "toGetSpace",
         "toListEvents",
         "toListMemories",
-        "toListSpaces",
         "toListTagsForResource",
         "toSearchEvents",
         "toSearchMemories",

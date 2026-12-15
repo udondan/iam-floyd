@@ -384,7 +384,7 @@
       "name": "contactchannel",
       "methodName": "onContactchannel",
       "url": "https://docs.aws.amazon.com/incident-manager/latest/userguide/contacts.html",
-      "arn": "arn:${Partition}:ssm-contacts:${Region}:${Account}:contactchannel/${ContactAlias}/${ContactChannelId}",
+      "arn": "arn:${Partition}:ssm-contacts:${Region}:${Account}:contact-channel/${ContactAlias}/${ContactChannelId}",
       "placeholders": [
         {
           "placeholder": "ContactAlias",

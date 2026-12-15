@@ -19,12 +19,15 @@
       "AuthorizeVpcEndpointAccess",
       "CancelDomainConfigChange",
       "CancelElasticsearchServiceSoftwareUpdate",
+      "CancelIngestionJob",
       "CancelServiceSoftwareUpdate",
       "CreateApplication",
       "CreateDomain",
       "CreateElasticsearchDomain",
       "CreateElasticsearchServiceRole",
       "CreateIndex",
+      "CreateIngestionJob",
+      "CreateIngestionStream",
       "CreateOutboundConnection",
       "CreateOutboundCrossClusterSearchConnection",
       "CreatePackage",
@@ -39,6 +42,7 @@
       "DeleteInboundConnection",
       "DeleteInboundCrossClusterSearchConnection",
       "DeleteIndex",
+      "DeleteIngestionStream",
       "DeleteOutboundConnection",
       "DeleteOutboundCrossClusterSearchConnection",
       "DeletePackage",
@@ -112,6 +116,8 @@
       "GetDirectQueryDataSource",
       "GetDomainMaintenanceStatus",
       "GetIndex",
+      "GetIngestionJob",
+      "GetIngestionStream",
       "GetMigration",
       "GetPackageVersionHistory",
       "GetUpgradeHistory",
@@ -144,6 +150,8 @@
       "ListElasticsearchInstanceTypeDetails",
       "ListElasticsearchInstanceTypes",
       "ListElasticsearchVersions",
+      "ListIngestionJobs",
+      "ListIngestionStreams",
       "ListInsights",
       "ListInstanceTypeDetails",
       "ListMigrations",
@@ -194,7 +202,7 @@
     {
       "name": "AddTags",
       "methodName": "toAddTags",
-      "description": "Grants permission to attach resource tags to an OpenSearch Service domain, data source, or application",
+      "description": "Grants permission to attach resource tags to an OpenSearch Service domain, data source, application, ingestion job, or ingestion stream",
       "accessLevel": "Tagging, Write",
       "url": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_AddTags.html"
     },
@@ -239,6 +247,13 @@
       "description": "Grants permission to cancel a service software update of a domain. This permission is deprecated. Use CancelServiceSoftwareUpdate instead",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_CancelServiceSoftwareUpdate.html"
+    },
+    {
+      "name": "CancelIngestionJob",
+      "methodName": "toCancelIngestionJob",
+      "description": "Grants permission to cancel an ingestion job on an OpenSearch Service domain",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_CancelIngestionJob.html"
     },
     {
       "name": "CancelServiceSoftwareUpdate",
@@ -292,6 +307,20 @@
       "description": "Grants permission to create index for the OpenSearch Service domain",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_CreateIndex.html"
+    },
+    {
+      "name": "CreateIngestionJob",
+      "methodName": "toCreateIngestionJob",
+      "description": "Grants permission to create an ingestion job on an OpenSearch Service domain",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_CreateIngestionJob.html"
+    },
+    {
+      "name": "CreateIngestionStream",
+      "methodName": "toCreateIngestionStream",
+      "description": "Grants permission to create an ingestion stream on an OpenSearch Service domain",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_CreateIngestionStream.html"
     },
     {
       "name": "CreateOutboundConnection",
@@ -390,6 +419,13 @@
       "description": "Grants permission to delete Index for the OpenSearch Service domain",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_DeleteIndex.html"
+    },
+    {
+      "name": "DeleteIngestionStream",
+      "methodName": "toDeleteIngestionStream",
+      "description": "Grants permission to delete an ingestion stream on an OpenSearch Service domain",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_DeleteIngestionStream.html"
     },
     {
       "name": "DeleteOutboundConnection",
@@ -749,6 +785,20 @@
       "url": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_GetIndex.html"
     },
     {
+      "name": "GetIngestionJob",
+      "methodName": "toGetIngestionJob",
+      "description": "Grants permission to retrieve an ingestion job on an OpenSearch Service domain",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_GetIngestionJob.html"
+    },
+    {
+      "name": "GetIngestionStream",
+      "methodName": "toGetIngestionStream",
+      "description": "Grants permission to retrieve an ingestion stream on an OpenSearch Service domain",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_GetIngestionStream.html"
+    },
+    {
       "name": "GetMigration",
       "methodName": "toGetMigration",
       "description": "Grants permission to get the status and progress of a migration job for an OpenSearch Application",
@@ -854,6 +904,20 @@
       "url": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_ListVersions.html"
     },
     {
+      "name": "ListIngestionJobs",
+      "methodName": "toListIngestionJobs",
+      "description": "Grants permission to list the ingestion jobs on an OpenSearch Service domain",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_ListIngestionJobs.html"
+    },
+    {
+      "name": "ListIngestionStreams",
+      "methodName": "toListIngestionStreams",
+      "description": "Grants permission to list the ingestion streams on an OpenSearch Service domain",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_ListIngestionStreams.html"
+    },
+    {
       "name": "ListInsights",
       "methodName": "toListInsights",
       "description": "Grants permission to list insights for OpenSearch Service domains in the account",
@@ -891,7 +955,7 @@
     {
       "name": "ListTags",
       "methodName": "toListTags",
-      "description": "Grants permission to display all resource tags for an OpenSearch Service domain, data source, or application",
+      "description": "Grants permission to display all resource tags for an OpenSearch Service domain, data source, application, ingestion job, or ingestion stream",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_ListTags.html"
     },
@@ -975,7 +1039,7 @@
     {
       "name": "RemoveTags",
       "methodName": "toRemoveTags",
-      "description": "Grants permission to remove resource tags from an OpenSearch Service domain, data source, or application",
+      "description": "Grants permission to remove resource tags from an OpenSearch Service domain, data source, application, ingestion job, or ingestion stream",
       "accessLevel": "Tagging, Write",
       "url": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_RemoveTags.html"
     },
@@ -1255,6 +1319,78 @@
       ]
     },
     {
+      "name": "ingestion-job",
+      "methodName": "onIngestionJob",
+      "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/intelligent-ingestion.html",
+      "arn": "arn:${Partition}:es:${Region}:${Account}:domain/${DomainName}/ingestion-job/${IngestionJobId}",
+      "placeholders": [
+        {
+          "placeholder": "DomainName",
+          "name": "domainName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "IngestionJobId",
+          "name": "ingestionJobId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "ingestion-stream",
+      "methodName": "onIngestionStream",
+      "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/intelligent-ingestion.html",
+      "arn": "arn:${Partition}:es:${Region}:${Account}:domain/${DomainName}/ingestion-stream/${IngestionStreamId}",
+      "placeholders": [
+        {
+          "placeholder": "DomainName",
+          "name": "domainName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "IngestionStreamId",
+          "name": "ingestionStreamId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
       "name": "opensearchservice_role",
       "methodName": "onOpensearchserviceRole",
       "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/slr.html",
@@ -1287,7 +1423,9 @@
         "toAddTags",
         "toCreateApplication",
         "toCreateDomain",
-        "toCreateElasticsearchDomain"
+        "toCreateElasticsearchDomain",
+        "toCreateIngestionJob",
+        "toCreateIngestionStream"
       ],
       "relatedResourceTypes": [],
       "keyLiteral": "aws:RequestTag/",
@@ -1314,11 +1452,14 @@
         "toAttachDataSource",
         "toCancelDomainConfigChange",
         "toCancelElasticsearchServiceSoftwareUpdate",
+        "toCancelIngestionJob",
         "toCancelServiceSoftwareUpdate",
         "toCompareDomainConfiguration",
         "toCreateDomain",
         "toCreateElasticsearchDomain",
         "toCreateIndex",
+        "toCreateIngestionJob",
+        "toCreateIngestionStream",
         "toCreateOutboundConnection",
         "toCreateOutboundCrossClusterSearchConnection",
         "toDeleteApplication",
@@ -1327,6 +1468,7 @@
         "toDeleteDomain",
         "toDeleteElasticsearchDomain",
         "toDeleteIndex",
+        "toDeleteIngestionStream",
         "toDeregisterCapability",
         "toDescribeDataSourceAttachment",
         "toDescribeDomain",
@@ -1362,6 +1504,8 @@
         "toGetDirectQueryDataSource",
         "toGetDomainMaintenanceStatus",
         "toGetIndex",
+        "toGetIngestionJob",
+        "toGetIngestionStream",
         "toGetMigration",
         "toGetUpgradeHistory",
         "toGetUpgradeStatus",
@@ -1371,6 +1515,8 @@
         "toListDataSources",
         "toListDirectQueryDataSources",
         "toListDomainMaintenances",
+        "toListIngestionJobs",
+        "toListIngestionStreams",
         "toListInsights",
         "toListMigrations",
         "toListPackagesForDomain",
@@ -1403,6 +1549,8 @@
         "datasource",
         "domain",
         "es_role",
+        "ingestion-job",
+        "ingestion-stream",
         "opensearchservice_role"
       ],
       "keyLiteral": "aws:ResourceTag/",
@@ -1425,6 +1573,8 @@
         "toCreateApplication",
         "toCreateDomain",
         "toCreateElasticsearchDomain",
+        "toCreateIngestionJob",
+        "toCreateIngestionStream",
         "toRemoveTags"
       ],
       "relatedResourceTypes": [],

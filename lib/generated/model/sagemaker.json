@@ -274,6 +274,7 @@
       "UpdateReward",
       "UpdateSpace",
       "UpdateTrainingJob",
+      "UpdateTrainingPlan",
       "UpdateTrial",
       "UpdateTrialComponent",
       "UpdateUserProfile",
@@ -3936,6 +3937,13 @@
       "description": "Grants permission to update a training job",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingJob.html"
+    },
+    {
+      "name": "UpdateTrainingPlan",
+      "methodName": "toUpdateTrainingPlan",
+      "description": "Grants permission to update an existing training plan",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html"
     },
     {
       "name": "UpdateTrial",

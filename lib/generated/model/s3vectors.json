@@ -14,6 +14,7 @@
       "DeleteVectorBucketPolicy",
       "DeleteVectors",
       "PutVectorBucketDefaultIndexMode",
+      "PutVectorBucketLogging",
       "PutVectorBucketPolicy",
       "PutVectors",
       "TagResource",
@@ -28,6 +29,7 @@
     "Read": [
       "GetIndex",
       "GetVectorBucket",
+      "GetVectorBucketLogging",
       "GetVectorBucketPolicy",
       "GetVectors",
       "QueryVectors"
@@ -101,6 +103,13 @@
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_GetVectorBucket.html"
     },
     {
+      "name": "GetVectorBucketLogging",
+      "methodName": "toGetVectorBucketLogging",
+      "description": "Grants permission to get the server access logging configuration for a vector bucket",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_GetVectorBucketLogging.html"
+    },
+    {
       "name": "GetVectorBucketPolicy",
       "methodName": "toGetVectorBucketPolicy",
       "description": "Grants permission to get the IAM resource policy for a specific vector bucket",
@@ -148,6 +157,13 @@
       "description": "Grants permission to update the default index mode for a specified vector bucket",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_PutVectorBucketDefaultIndexMode.html"
+    },
+    {
+      "name": "PutVectorBucketLogging",
+      "methodName": "toPutVectorBucketLogging",
+      "description": "Grants permission to enable, update, or disable server access logging for a vector bucket",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_PutVectorBucketLogging.html"
     },
     {
       "name": "PutVectorBucketPolicy",
@@ -311,12 +327,14 @@
         "toDeleteVectors",
         "toGetIndex",
         "toGetVectorBucket",
+        "toGetVectorBucketLogging",
         "toGetVectorBucketPolicy",
         "toGetVectors",
         "toListIndexes",
         "toListTagsForResource",
         "toListVectors",
         "toPutVectorBucketDefaultIndexMode",
+        "toPutVectorBucketLogging",
         "toPutVectorBucketPolicy",
         "toPutVectors",
         "toQueryVectors",
@@ -372,12 +390,14 @@
         "toDeleteVectors",
         "toGetIndex",
         "toGetVectorBucket",
+        "toGetVectorBucketLogging",
         "toGetVectorBucketPolicy",
         "toGetVectors",
         "toListIndexes",
         "toListTagsForResource",
         "toListVectors",
         "toPutVectorBucketDefaultIndexMode",
+        "toPutVectorBucketLogging",
         "toPutVectorBucketPolicy",
         "toPutVectors",
         "toQueryVectors",

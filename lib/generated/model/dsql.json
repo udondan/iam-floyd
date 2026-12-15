@@ -25,10 +25,12 @@
       "UpdateStream",
       "AddPeerCluster",
       "AllowVendedLogDeliveryForResource",
+      "CreateClusterFromSource",
       "InjectError",
       "PutMultiRegionProperties",
       "PutWitnessRegion",
-      "RemovePeerCluster"
+      "RemovePeerCluster",
+      "UpdateClusterRecoveryConfiguration"
     ],
     "Read": [
       "GetBackupJob",
@@ -242,6 +244,13 @@
       "url": ""
     },
     {
+      "name": "CreateClusterFromSource",
+      "methodName": "toCreateClusterFromSource",
+      "description": "Grants permission to create a cluster from a source cluster's data at a specific point in time",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/aurora-dsql/latest/APIReference/API_CreateCluster.html"
+    },
+    {
       "name": "InjectError",
       "methodName": "toInjectError",
       "description": "Grants permission to inject errors in targeted clusters",
@@ -270,6 +279,13 @@
       "name": "RemovePeerCluster",
       "methodName": "toRemovePeerCluster",
       "description": "Grants permission to remove a peer cluster from a multi-Region cluster",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/aurora-dsql/latest/APIReference/API_UpdateCluster.html"
+    },
+    {
+      "name": "UpdateClusterRecoveryConfiguration",
+      "methodName": "toUpdateClusterRecoveryConfiguration",
+      "description": "Grants permission to set the point-in-time recovery period of a cluster",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/aurora-dsql/latest/APIReference/API_UpdateCluster.html"
     }
@@ -402,9 +418,11 @@
         "toUpdateStream",
         "toAddPeerCluster",
         "toAllowVendedLogDeliveryForResource",
+        "toCreateClusterFromSource",
         "toPutMultiRegionProperties",
         "toPutWitnessRegion",
-        "toRemovePeerCluster"
+        "toRemovePeerCluster",
+        "toUpdateClusterRecoveryConfiguration"
       ],
       "relatedResourceTypes": [
         "Cluster",
