@@ -54,17 +54,17 @@
     "cheerio": "1.2.0",
     "colors": "1.4.0",
     "eslint": "10.17.0",
-    "glob": "15.0.3",
-    "jsii-docgen": "10.13.7",
+    "glob": "15.0.5",
+    "jsii-docgen": "10.13.8",
     "jsii-pacmak": "1.143.0",
-    "oxlint": "1.97.0",
+    "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.0.2009",
     "prettier": "3.10.3",
     "regenerator-runtime": "0.14.1",
     "ts-morph": "28.0.0",
     "ts-node": "10.9.2",
     "typescript": "5.9.3",
-    "typescript-eslint": "8.75.0",
+    "typescript-eslint": "8.76.0",
     "vitest": "5.1.2"
   },
   "overrides": {
@@ -72,7 +72,7 @@
     "katex": "0.19.1",
     "re2js": "2.11.0",
     "test-exclude": {
-      "glob": "15.0.3",
+      "glob": "15.0.5",
       "minimatch": "11.0.13"
     }
   }
