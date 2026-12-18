@@ -30,5 +30,5 @@ sphinxcontrib-jquery==4.1
 sphinxcontrib-jsmath==2.0.0
 sphinxcontrib-qthelp==2.0.0
 sphinxcontrib-serializinghtml==2.0.0
-urllib3==2.8.0
+urllib3==2.8.1
 watchdog==7.1.1
