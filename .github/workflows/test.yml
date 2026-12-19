@@ -235,6 +235,7 @@ jobs:
               - dotnet/**
               - go/**
               - docs/source/_static/**
+              - docs/source/extensions/example/variants.py
               - package.json
               - mise.toml
               - tsconfig*.json
