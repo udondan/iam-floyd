@@ -1712,6 +1712,8 @@ export class AwsManagedPolicy {
     public static AWSEC2CapacityReservationFleetRolePolicy = 'aws-service-role/AWSEC2CapacityReservationFleetRolePolicy';
     /** Allows EC2 Fleet to launch and manage instances. */
     public static AWSEC2FleetServiceRolePolicy = 'aws-service-role/AWSEC2FleetServiceRolePolicy';
+    /** Allows Amazon EC2 to access AWS Organizations to read the structure of your organization, and AWS Account Management to read your accounts' AWS Region opt-in status, so that you can enable EC2 features that use this information. */
+    public static AWSEC2OrganizationsServiceRolePolicy = 'aws-service-role/AWSEC2OrganizationsServiceRolePolicy';
     /** Allows EC2 Spot Fleet to launch and manage spot fleet instances */
     public static AWSEC2SpotFleetServiceRolePolicy = 'aws-service-role/AWSEC2SpotFleetServiceRolePolicy';
     /** Allows EC2 Spot to launch and manage spot instances */
@@ -1802,6 +1804,8 @@ export class AwsManagedPolicy {
     public static AWSElasticDisasterRecoveryStagingAccountPolicyV2 = 'service-role/AWSElasticDisasterRecoveryStagingAccountPolicy_v2';
     /** Service Linked Role Policy for AWS Elastic Load Balancing Control Plane - Classic */
     public static AWSElasticLoadBalancingClassicServiceRolePolicy = 'aws-service-role/AWSElasticLoadBalancingClassicServiceRolePolicy';
+    /** Provides write permissions to CloudWatch Logs. */
+    public static AWSElasticLoadBalancingProxyBasicRole = 'AWSElasticLoadBalancingProxyBasicRole';
     /** Service Linked Role Policy for AWS Elastic Load Balancing Control Plane */
     public static AWSElasticLoadBalancingServiceRolePolicy = 'aws-service-role/AWSElasticLoadBalancingServiceRolePolicy';
     /** Provides full access to create MediaConnect Gateway Bridges and all its associated sub-resources. */
@@ -1874,6 +1878,8 @@ export class AwsManagedPolicy {
     public static AWSGitSyncServiceRolePolicy = 'aws-service-role/AWSGitSyncServiceRolePolicy';
     /** Policy granting permissions to AWS Global Accelerator to manage EC2 Elastic Network Interfaces and Security Groups. */
     public static AWSGlobalAcceleratorSLRPolicy = 'aws-service-role/AWSGlobalAcceleratorSLRPolicy';
+    /** Policy for the AWS Glue catalog sync service role, which allows AWS Glue to read catalog metadata, publish lineage events, and write   crawler logs to Amazon CloudWatch Logs */
+    public static AWSGlueCatalogSyncServiceRole = 'service-role/AWSGlueCatalogSyncServiceRole';
     /** Provides full access to AWS Glue via the AWS Management Console */
     public static AWSGlueConsoleFullAccess = 'AWSGlueConsoleFullAccess';
     /** Provides full access to AWS Glue via the AWS Management Console and access to sagemaker notebook instances. */
@@ -2282,6 +2288,8 @@ export class AwsManagedPolicy {
     public static AWSPartnerProServeToolsIndividualContributor = 'AWSPartnerProServeToolsIndividualContributor';
     /** Provides read access to organizational assessments with ability to manage own assessments. */
     public static AWSPartnerProServeToolsOrganizationReaderIndividualContributor = 'AWSPartnerProServeToolsOrganizationReaderIndividualContributor';
+    /** Grants AWS Payments Manager permissions to read your billing and payment information, and to create and manage AWS Support cases on your behalf. */
+    public static AWSPaymentsManagerServiceRolePolicy = 'service-role/AWSPaymentsManagerServiceRolePolicy';
     /** Grants permission to AWS PCS compute nodes to connect to AWS PCS clusters. */
     public static AWSPCSComputeNodePolicy = 'AWSPCSComputeNodePolicy';
     /** Grants permissions to PCS to manage resources on your behalf. */

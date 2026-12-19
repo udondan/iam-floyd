@@ -6,7 +6,8 @@
       "Effect": "Allow",
       "Action": [
         "logs:CreateLogGroup",
-        "logs:PutRetentionPolicy"
+        "logs:PutRetentionPolicy",
+        "logs:DescribeLogStreams"
       ],
       "Resource": [
         "arn:aws:logs:*:*:log-group:RDS*"

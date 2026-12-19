@@ -282,6 +282,7 @@
   "opsworks-cm.amazonaws.com": {},
   "opsworks.amazonaws.com": {},
   "organizations.amazonaws.com": {},
+  "organizations.ec2.amazonaws.com": {},
   "orgsdatasync.servicecatalog.amazonaws.com": {},
   "osis.amazonaws.com": {},
   "outposts.amazonaws.com": {},

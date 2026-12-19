@@ -26231,6 +26231,7 @@
     "opsworks-cm.amazonaws.com": "OPSWORKS_CM",
     "opsworks.amazonaws.com": "OPSWORKS",
     "organizations.amazonaws.com": "ORGANIZATIONS",
+    "organizations.ec2.amazonaws.com": "ORGANIZATIONS_EC2",
     "orgsdatasync.servicecatalog.amazonaws.com": "ORGSDATASYNC_SERVICECATALOG",
     "osis.amazonaws.com": "OSIS",
     "outposts.amazonaws.com": "OUTPOSTS",

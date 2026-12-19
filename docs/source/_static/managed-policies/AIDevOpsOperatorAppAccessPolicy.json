@@ -102,7 +102,10 @@
         "support:DescribeCases",
         "support:DescribeServices",
         "support:InitiateChatForCase",
-        "support:DescribeSupportLevel"
+        "support:DescribeSupportLevel",
+        "support:CreateCase",
+        "support:AddCommunicationToCase",
+        "support:DescribeSupportedLanguages"
       ],
       "Resource": "*",
       "Condition": {

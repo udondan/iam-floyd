@@ -18,7 +18,8 @@
       "Action": [
         "fsx:DescribeVolumes",
         "fsx:DescribeStorageVirtualMachines",
-        "fsx:DescribeSnapshots"
+        "fsx:DescribeSnapshots",
+        "fsx:DescribeFileSystems"
       ],
       "Resource": "*"
     },

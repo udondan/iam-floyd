@@ -4289,6 +4289,11 @@ export class AwsManagedPolicy extends AwsManagedPolicyStatic {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSEC2FleetServiceRolePolicy);
     }
 
+    /** Allows Amazon EC2 to access AWS Organizations to read the structure of your organization, and AWS Account Management to read your accounts' AWS Region opt-in status, so that you can enable EC2 features that use this information. */
+    public AWSEC2OrganizationsServiceRolePolicy(): aws_iam.IManagedPolicy {
+        return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSEC2OrganizationsServiceRolePolicy);
+    }
+
     /** Allows EC2 Spot Fleet to launch and manage spot fleet instances */
     public AWSEC2SpotFleetServiceRolePolicy(): aws_iam.IManagedPolicy {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSEC2SpotFleetServiceRolePolicy);
@@ -4514,6 +4519,11 @@ export class AwsManagedPolicy extends AwsManagedPolicyStatic {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSElasticLoadBalancingClassicServiceRolePolicy);
     }
 
+    /** Provides write permissions to CloudWatch Logs. */
+    public AWSElasticLoadBalancingProxyBasicRole(): aws_iam.IManagedPolicy {
+        return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSElasticLoadBalancingProxyBasicRole);
+    }
+
     /** Service Linked Role Policy for AWS Elastic Load Balancing Control Plane */
     public AWSElasticLoadBalancingServiceRolePolicy(): aws_iam.IManagedPolicy {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSElasticLoadBalancingServiceRolePolicy);
@@ -4692,6 +4702,11 @@ export class AwsManagedPolicy extends AwsManagedPolicyStatic {
     /** Policy granting permissions to AWS Global Accelerator to manage EC2 Elastic Network Interfaces and Security Groups. */
     public AWSGlobalAcceleratorSLRPolicy(): aws_iam.IManagedPolicy {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSGlobalAcceleratorSLRPolicy);
+    }
+
+    /** Policy for the AWS Glue catalog sync service role, which allows AWS Glue to read catalog metadata, publish lineage events, and write   crawler logs to Amazon CloudWatch Logs */
+    public AWSGlueCatalogSyncServiceRole(): aws_iam.IManagedPolicy {
+        return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSGlueCatalogSyncServiceRole);
     }
 
     /** Provides full access to AWS Glue via the AWS Management Console */
@@ -5712,6 +5727,11 @@ export class AwsManagedPolicy extends AwsManagedPolicyStatic {
     /** Provides read access to organizational assessments with ability to manage own assessments. */
     public AWSPartnerProServeToolsOrganizationReaderIndividualContributor(): aws_iam.IManagedPolicy {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSPartnerProServeToolsOrganizationReaderIndividualContributor);
+    }
+
+    /** Grants AWS Payments Manager permissions to read your billing and payment information, and to create and manage AWS Support cases on your behalf. */
+    public AWSPaymentsManagerServiceRolePolicy(): aws_iam.IManagedPolicy {
+        return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSPaymentsManagerServiceRolePolicy);
     }
 
     /** Grants permission to AWS PCS compute nodes to connect to AWS PCS clusters. */

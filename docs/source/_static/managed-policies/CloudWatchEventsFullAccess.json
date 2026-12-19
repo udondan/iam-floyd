@@ -47,10 +47,33 @@
       "Resource": "arn:aws:secretsmanager:*:*:secret:events!*"
     },
     {
+      "Sid": "SecretsManagerAccessForWebhookEvents",
+      "Effect": "Allow",
+      "Action": [
+        "secretsmanager:CreateSecret",
+        "secretsmanager:UpdateSecret",
+        "secretsmanager:DeleteSecret",
+        "secretsmanager:GetSecretValue",
+        "secretsmanager:PutSecretValue"
+      ],
+      "Resource": "arn:aws:secretsmanager:*:*:secret:events-webhook!*"
+    },
+    {
       "Sid": "IAMPassRoleForCloudWatchEvents",
       "Effect": "Allow",
       "Action": "iam:PassRole",
       "Resource": "arn:aws:iam::*:role/AWS_Events_Invoke_Targets"
+    },
+    {
+      "Sid": "IAMPassRoleAccessForEventBridge",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "arn:aws:iam::*:role/*",
+      "Condition": {
+        "StringLike": {
+          "iam:PassedToService": "events.amazonaws.com"
+        }
+      }
     },
     {
       "Sid": "IAMPassRoleAccessForScheduler",
@@ -58,7 +81,7 @@
       "Action": "iam:PassRole",
       "Resource": "arn:aws:iam::*:role/*",
       "Condition": {
-        "StringEquals": {
+        "StringLike": {
           "iam:PassedToService": "scheduler.amazonaws.com"
         }
       }
@@ -69,7 +92,7 @@
       "Action": "iam:PassRole",
       "Resource": "arn:aws:iam::*:role/*",
       "Condition": {
-        "StringEquals": {
+        "StringLike": {
           "iam:PassedToService": "pipes.amazonaws.com"
         }
       }
