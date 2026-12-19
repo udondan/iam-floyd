@@ -11,8 +11,8 @@
     "@types/aws-lambda": "8.10.165"
   },
   "dependencies": {
-    "@aws-sdk/client-secrets-manager": "3.1191.0",
-    "@aws-sdk/client-sqs": "3.1191.0",
+    "@aws-sdk/client-secrets-manager": "3.1192.0",
+    "@aws-sdk/client-sqs": "3.1192.0",
     "@types/node": "26.6.12",
     "aws-cdk-lib": "2.279.0",
     "constructs": "10.8.1",
