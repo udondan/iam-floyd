@@ -88,5 +88,5 @@ jobs:
             "mcp__github_inline_comment__create_inline_comment"
             "Bash(gh pr comment ${{ github.event.pull_request.number }} --body:*)"
             "Bash(gh api --paginate repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/comments)"
-            "Bash(gh pr diff:*)"
-            "Bash(gh pr view:*)"
+            "Bash(gh pr diff ${{ github.event.pull_request.number }})"
+            "Bash(gh pr view ${{ github.event.pull_request.number }} --comments)"
