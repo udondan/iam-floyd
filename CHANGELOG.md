@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.858.0](https://github.com/udondan/iam-floyd/compare/v0.857.0...v0.858.0) (2026-12-19)
+
+
+### Features
+
+* add latest IAM updates from AWS ([#2566](https://github.com/udondan/iam-floyd/issues/2566)) ([52028f1](https://github.com/udondan/iam-floyd/commit/52028f1ef40b084c747ce3c9dad7d3762b06f397))
+
 ## [0.857.0](https://github.com/udondan/iam-floyd/compare/v0.856.0...v0.857.0) (2026-12-08)
 
 
