@@ -7,6 +7,231 @@
 
 * add latest IAM updates from AWS ([#2566](https://github.com/udondan/iam-floyd/issues/2566)) ([52028f1](https://github.com/udondan/iam-floyd/commit/52028f1ef40b084c747ce3c9dad7d3762b06f397))
 
+---
+
+:warning: **Removed actions:**
+
+- cloudwatch:CreateIngestionEndpoint
+- cloudwatch:DeleteIngestionEndpoint
+- cloudwatch:GetIngestionEndpoint
+- cloudwatch:ListIngestionEndpoints
+- cloudwatch:UpdateIngestionEndpoint
+
+:warning: **Removed resource types:**
+
+- cloudwatch:ingestion-endpoint
+- lightsail:LoadBalancerTlsCertificate
+- route53:vpc
+
+**New services:**
+
+- account-resolution-center
+- cloudextensions
+- coda
+- coda-access
+
+**New actions:**
+
+- account-resolution-center:BatchUpdateResourceDecision
+- account-resolution-center:CreateCase
+- account-resolution-center:GetAction
+- account-resolution-center:GetResourceDeletion
+- account-resolution-center:GetResourceDiscovery
+- account-resolution-center:ListActions
+- account-resolution-center:ListAffectedResources
+- account-resolution-center:ListCases
+- account-resolution-center:ListDocuments
+- account-resolution-center:ListResources
+- account-resolution-center:StartAccountResolution
+- account-resolution-center:StartResourceDeletion
+- account-resolution-center:StartResourceDiscovery
+- account-resolution-center:UpdateResolution
+- aws-marketplace:PreparePunchoutOrder
+- aws-marketplace:ResolvePunchoutConnection
+- cases:GetMergeCasesStatus
+- cases:StartMergeCases
+- cloudextensions:CreateProfile
+- cloudextensions:CreateProfileEntry
+- cloudextensions:DeleteProfile
+- cloudextensions:DeleteProfileEntry
+- cloudextensions:GetExtension
+- cloudextensions:GetProfile
+- cloudextensions:GetProfileEntry
+- cloudextensions:ListExtensionVersions
+- cloudextensions:ListExtensions
+- cloudextensions:ListProfileEntries
+- cloudextensions:ListProfiles
+- cloudextensions:ListTagsForResource
+- cloudextensions:SyncState
+- cloudextensions:TagResource
+- cloudextensions:UntagResource
+- cloudextensions:UpdateProfile
+- cloudextensions:UpdateProfileEntry
+- cloudformation:DeleteTypePolicy
+- cloudformation:GetTypePolicy
+- cloudformation:PutTypePolicy
+- coda-access:IssueGrantContext
+- coda:AcceptDelegation
+- coda:AcceptDelegationRenewal
+- coda:AssociateCapabilityGrant
+- coda:CancelDelegation
+- coda:CreateAccessGroup
+- coda:CreateCapability
+- coda:CreateDelegation
+- coda:CreateDelegationRenewal
+- coda:CreatePackage
+- coda:DeleteAccessGroup
+- coda:DeleteCapability
+- coda:DeletePackage
+- coda:DisassociateCapabilityGrant
+- coda:GetAccessGroup
+- coda:GetAccessGroupPolicy
+- coda:GetCapability
+- coda:GetCapabilityGrant
+- coda:GetDelegation
+- coda:GetLinkedAccount
+- coda:GetPackage
+- coda:GetSettings
+- coda:ListAccessGroups
+- coda:ListCapabilities
+- coda:ListCapabilityGrants
+- coda:ListDelegations
+- coda:ListLinkedAccounts
+- coda:ListPackages
+- coda:ListTagsForResource
+- coda:PutAccessGroupPolicy
+- coda:RejectDelegation
+- coda:RejectDelegationRenewal
+- coda:RevokeDelegation
+- coda:TagResource
+- coda:UntagResource
+- coda:UpdateAccessGroup
+- coda:UpdateLinkedAccount
+- coda:UpdateSettings
+- connect:AssociateHoursOfOperations
+- connect:DisassociateHoursOfOperations
+- connect:ListChildHoursOfOperations
+- continuum:BatchDeletePentests
+- continuum:BatchGetPentestFindings
+- continuum:BatchGetPentestJobContentMetadata
+- continuum:BatchGetPentestJobTasks
+- continuum:BatchGetPentestJobs
+- continuum:BatchGetPentestLoginValidationRuns
+- continuum:BatchGetPentestThreatModelRuns
+- continuum:BatchGetPentestThreats
+- continuum:BatchGetPentests
+- continuum:BatchGetTargetDomains
+- continuum:CreatePentest
+- continuum:CreateTargetDomain
+- continuum:DeleteTargetDomain
+- continuum:ListPentestActorMessages
+- continuum:ListPentestDiscoveredDomains
+- continuum:ListPentestDiscoveredEndpoints
+- continuum:ListPentestFindings
+- continuum:ListPentestIntegratedResources
+- continuum:ListPentestJobTasks
+- continuum:ListPentestJobs
+- continuum:ListPentestResourcesFromIntegration
+- continuum:ListPentestThreatModelRuns
+- continuum:ListPentestThreats
+- continuum:ListPentests
+- continuum:ListTargetDomains
+- continuum:StartPentestCodeRemediation
+- continuum:StartPentestJob
+- continuum:StartPentestLoginValidationRun
+- continuum:StartPentestThreatModelRun
+- continuum:StopPentestJob
+- continuum:StopPentestThreatModelRun
+- continuum:UpdatePentest
+- continuum:UpdatePentestDiscoveredDomains
+- continuum:UpdatePentestFinding
+- continuum:UpdatePentestIntegratedResources
+- continuum:UpdateTargetDomain
+- continuum:VerifyTargetDomain
+- dsql:CreateClusterFromSource
+- dsql:UpdateClusterRecoveryConfiguration
+- ec2:AcceptTransitGatewaySseConnectAttachment
+- ec2:CreateTransitGatewayNetworkFunctionAttachment
+- ec2:DeleteTransitGatewayNetworkFunctionAttachment
+- ec2:DescribeTransitGatewayNetworkFunctionAttachments
+- ec2:FailoverVolumes
+- ec2:ModifyTransitGatewayNetworkFunctionAttachment
+- ec2:RejectTransitGatewaySseConnectAttachment
+- es:CancelIngestionJob
+- es:CreateIngestionJob
+- es:CreateIngestionStream
+- es:DeleteIngestionStream
+- es:GetIngestionJob
+- es:GetIngestionStream
+- es:ListIngestionJobs
+- es:ListIngestionStreams
+- glue:SendMetadata
+- health:DescribeServiceLifecycle
+- iam:UpdateDelegationRequest
+- invoicing:GetEinvoiceDocument
+- lambda:CreateLayer
+- lambda:DeleteLayer
+- lambda:GetLayer
+- lambda:UpdateLayer
+- mediaconvert:GetJobsQueryResults
+- mediaconvert:StartJobsQuery
+- neptune-db:CancelExportJob
+- neptune-db:CancelIndexRebuild
+- neptune-db:GetExportJobStatus
+- neptune-db:GetIndexRebuildStatus
+- neptune-db:GetStorageInfo
+- neptune-db:ListExportJobs
+- neptune-db:ListIndexRebuilds
+- neptune-db:StartExportJob
+- neptune-db:StartIndexRebuild
+- odb:ListAutonomousDatabaseRefreshableClones
+- odb:StartAutonomousDatabaseRefresh
+- organizations:ResendOneTimePasscode
+- partnercentral:GetBenefitQualification
+- resiliencehub:GetResilienceScore
+- resiliencehub:GetScoringConfiguration
+- resiliencehub:ListServiceScoreEvents
+- resiliencehub:PutScoringConfiguration
+- s3vectors:GetVectorBucketLogging
+- s3vectors:PutVectorBucketLogging
+- sagemaker:UpdateTrainingPlan
+- storagegateway:UpdateSMBLdapsSettings
+
+**New resource types:**
+
+- cloudextensions:extension
+- cloudextensions:profile
+- cloudextensions:profileentry
+- coda-access:capability-grant
+- coda:access-group
+- coda:capability
+- coda:capability-grant
+- coda:delegation
+- coda:linked-account
+- coda:package
+- continuum:target-domain
+- es:ingestion-job
+- es:ingestion-stream
+
+**New condition keys:**
+
+- aws-marketplace:Catalog
+- cases:IsBatchAction
+- cases:SearchTag/${TagKey}
+- cloudextensions:RequestTag/${TagKey}
+- cloudextensions:ResourceTag/${TagKey}
+- cloudextensions:TagKeys
+- coda-access:CapabilityArn
+- coda-access:DelegationArn
+- coda-access:GrantType
+- coda-access:LinkedAccountId
+- coda-access:ResourceTag/${TagKey}
+- coda:RequestTag/${TagKey}
+- coda:ResourceTag/${TagKey}
+- coda:TagKeys
+- connect:FileUseCaseType
+- connect:ReferenceType
+
 ## [0.857.0](https://github.com/udondan/iam-floyd/compare/v0.856.0...v0.857.0) (2026-12-08)
 
 
