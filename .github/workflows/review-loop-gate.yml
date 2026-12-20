@@ -44,7 +44,7 @@ jobs:
       checks: read
       statuses: write
     steps:
-      - uses: udondan/review-loop@v0
+      - uses: udondan/review-loop@5f1f14136915dcab32d231dae4bb9a1e201ae8a2 # v0
         with:
           pull-request: ${{ inputs.pull-request }}
           all-open: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.pull-request) }}
