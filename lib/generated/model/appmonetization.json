@@ -1,0 +1,671 @@
+{
+  "schemaVersion": 1,
+  "filename": "appmonetization",
+  "className": "Appmonetization",
+  "name": "appmonetization",
+  "servicePrefix": "appmonetization",
+  "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_appmonetization.html",
+  "accessLevelList": {
+    "Write": [
+      "ArchiveMetric",
+      "ArchivePlan",
+      "CancelSubscription",
+      "CreateApp",
+      "CreateAppPaymentRegistration",
+      "CreateBillingPortalSession",
+      "CreateMetric",
+      "CreateOneTimeCheckoutSession",
+      "CreateOneTimePrice",
+      "CreatePlan",
+      "CreateSubscriptionCheckoutSession",
+      "DeleteApp",
+      "DeleteOneTimePrice",
+      "DeleteThirdPartyCost",
+      "GetEntitlementDecision",
+      "PublishDraft",
+      "PutAwsServiceEvent",
+      "PutCustomCharges",
+      "PutEvent",
+      "PutThirdPartyCost",
+      "TagResource",
+      "UntagResource",
+      "UpdateApp",
+      "UpdateAppPaymentRegistration",
+      "UpdateMetric",
+      "UpdateOneTimePrice",
+      "UpdatePlan",
+      "AllowVendedLogDeliveryForResource"
+    ],
+    "Read": [
+      "GetApp",
+      "GetAppInfraCostSummary",
+      "GetAppPaymentRegistration",
+      "GetAppRevenueSummary",
+      "GetAppSubscriptionSummary",
+      "GetAppUsageSummary",
+      "GetMetric",
+      "GetMetricUsage",
+      "GetOneTimePrice",
+      "GetPlan",
+      "GetPlanRecommendation",
+      "GetSubscription",
+      "GetSubscriptionHistory",
+      "GetThirdPartyCost",
+      "ListApps",
+      "ListMetrics",
+      "ListOneTimePrices",
+      "ListPlans",
+      "ListSubscriptions",
+      "ListTagsForResource",
+      "ListThirdPartyCosts"
+    ],
+    "Tagging": [
+      "TagResource",
+      "UntagResource"
+    ]
+  },
+  "actions": [
+    {
+      "name": "ArchiveMetric",
+      "methodName": "toArchiveMetric",
+      "description": "Grants permission to archive a billing metric",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_ArchiveMetric.html"
+    },
+    {
+      "name": "ArchivePlan",
+      "methodName": "toArchivePlan",
+      "description": "Grants permission to archive a pricing plan",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_ArchivePlan.html"
+    },
+    {
+      "name": "CancelSubscription",
+      "methodName": "toCancelSubscription",
+      "description": "Grants permission to cancel a subscription",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_CancelSubscription.html"
+    },
+    {
+      "name": "CreateApp",
+      "methodName": "toCreateApp",
+      "description": "Grants permission to create a monetization app",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_CreateApp.html",
+      "conditionMethods": [
+        "ifAwsRequestTag",
+        "ifAwsTagKeys"
+      ]
+    },
+    {
+      "name": "CreateAppPaymentRegistration",
+      "methodName": "toCreateAppPaymentRegistration",
+      "description": "Grants permission to create a payment registration",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_CreateAppPaymentRegistration.html"
+    },
+    {
+      "name": "CreateBillingPortalSession",
+      "methodName": "toCreateBillingPortalSession",
+      "description": "Grants permission to create a hosted billing portal session for an app end user",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_CreateBillingPortalSession.html"
+    },
+    {
+      "name": "CreateMetric",
+      "methodName": "toCreateMetric",
+      "description": "Grants permission to create a billing metric",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_CreateMetric.html"
+    },
+    {
+      "name": "CreateOneTimeCheckoutSession",
+      "methodName": "toCreateOneTimeCheckoutSession",
+      "description": "Grants permission to create a one-time checkout session",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_CreateOneTimeCheckoutSession.html"
+    },
+    {
+      "name": "CreateOneTimePrice",
+      "methodName": "toCreateOneTimePrice",
+      "description": "Grants permission to create a one-time price",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_CreateOneTimePrice.html"
+    },
+    {
+      "name": "CreatePlan",
+      "methodName": "toCreatePlan",
+      "description": "Grants permission to create a pricing plan",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_CreatePlan.html"
+    },
+    {
+      "name": "CreateSubscriptionCheckoutSession",
+      "methodName": "toCreateSubscriptionCheckoutSession",
+      "description": "Grants permission to create a subscription checkout session",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_CreateSubscriptionCheckoutSession.html"
+    },
+    {
+      "name": "DeleteApp",
+      "methodName": "toDeleteApp",
+      "description": "Grants permission to delete a monetization app",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_DeleteApp.html"
+    },
+    {
+      "name": "DeleteOneTimePrice",
+      "methodName": "toDeleteOneTimePrice",
+      "description": "Grants permission to delete a one-time price",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_DeleteOneTimePrice.html"
+    },
+    {
+      "name": "DeleteThirdPartyCost",
+      "methodName": "toDeleteThirdPartyCost",
+      "description": "Grants permission to delete a third-party cost for an app",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_DeleteThirdPartyCost.html"
+    },
+    {
+      "name": "GetApp",
+      "methodName": "toGetApp",
+      "description": "Grants permission to get a monetization app",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetApp.html"
+    },
+    {
+      "name": "GetAppInfraCostSummary",
+      "methodName": "toGetAppInfraCostSummary",
+      "description": "Grants permission to get infrastructure cost analytics for an app",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetAppInfraCostSummary.html"
+    },
+    {
+      "name": "GetAppPaymentRegistration",
+      "methodName": "toGetAppPaymentRegistration",
+      "description": "Grants permission to get an app payment registration",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetAppPaymentRegistration.html"
+    },
+    {
+      "name": "GetAppRevenueSummary",
+      "methodName": "toGetAppRevenueSummary",
+      "description": "Grants permission to get revenue analytics for an app",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetAppRevenueSummary.html"
+    },
+    {
+      "name": "GetAppSubscriptionSummary",
+      "methodName": "toGetAppSubscriptionSummary",
+      "description": "Grants permission to get subscription analytics for an app",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetAppSubscriptionSummary.html"
+    },
+    {
+      "name": "GetAppUsageSummary",
+      "methodName": "toGetAppUsageSummary",
+      "description": "Grants permission to get usage analytics for an app",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetAppUsageSummary.html"
+    },
+    {
+      "name": "GetEntitlementDecision",
+      "methodName": "toGetEntitlementDecision",
+      "description": "Grants permission to get an entitlement decision",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetEntitlementDecision.html"
+    },
+    {
+      "name": "GetMetric",
+      "methodName": "toGetMetric",
+      "description": "Grants permission to get a billing metric",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetMetric.html"
+    },
+    {
+      "name": "GetMetricUsage",
+      "methodName": "toGetMetricUsage",
+      "description": "Grants permission to get a user's raw per-metric usage for an app",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetMetricUsage.html"
+    },
+    {
+      "name": "GetOneTimePrice",
+      "methodName": "toGetOneTimePrice",
+      "description": "Grants permission to get a one-time price",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetOneTimePrice.html"
+    },
+    {
+      "name": "GetPlan",
+      "methodName": "toGetPlan",
+      "description": "Grants permission to get a pricing plan",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetPlan.html"
+    },
+    {
+      "name": "GetPlanRecommendation",
+      "methodName": "toGetPlanRecommendation",
+      "description": "Grants permission to get a recommended pricing model and plan set calculated from the inputs in the request",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetPlanRecommendation.html"
+    },
+    {
+      "name": "GetSubscription",
+      "methodName": "toGetSubscription",
+      "description": "Grants permission to get a subscription",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetSubscription.html"
+    },
+    {
+      "name": "GetSubscriptionHistory",
+      "methodName": "toGetSubscriptionHistory",
+      "description": "Grants permission to get subscription history",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetSubscriptionHistory.html"
+    },
+    {
+      "name": "GetThirdPartyCost",
+      "methodName": "toGetThirdPartyCost",
+      "description": "Grants permission to get a third-party cost for an app",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_GetThirdPartyCost.html"
+    },
+    {
+      "name": "ListApps",
+      "methodName": "toListApps",
+      "description": "Grants permission to list monetization apps",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_ListApps.html"
+    },
+    {
+      "name": "ListMetrics",
+      "methodName": "toListMetrics",
+      "description": "Grants permission to list billing metrics",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_ListMetrics.html"
+    },
+    {
+      "name": "ListOneTimePrices",
+      "methodName": "toListOneTimePrices",
+      "description": "Grants permission to list one-time prices",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_ListOneTimePrices.html"
+    },
+    {
+      "name": "ListPlans",
+      "methodName": "toListPlans",
+      "description": "Grants permission to list pricing plans",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_ListPlans.html"
+    },
+    {
+      "name": "ListSubscriptions",
+      "methodName": "toListSubscriptions",
+      "description": "Grants permission to list subscriptions",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_ListSubscriptions.html"
+    },
+    {
+      "name": "ListTagsForResource",
+      "methodName": "toListTagsForResource",
+      "description": "Grants permission to list the tags on an app, pricing plan, billing metric or one-time price",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_ListTagsForResource.html"
+    },
+    {
+      "name": "ListThirdPartyCosts",
+      "methodName": "toListThirdPartyCosts",
+      "description": "Grants permission to list third-party costs for an app",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_ListThirdPartyCosts.html"
+    },
+    {
+      "name": "PublishDraft",
+      "methodName": "toPublishDraft",
+      "description": "Grants permission to publish an app's draft configuration to live",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_PublishDraft.html"
+    },
+    {
+      "name": "PutAwsServiceEvent",
+      "methodName": "toPutAwsServiceEvent",
+      "description": "Grants permission to submit an AWS service event",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_PutAwsServiceEvent.html"
+    },
+    {
+      "name": "PutCustomCharges",
+      "methodName": "toPutCustomCharges",
+      "description": "Grants permission to submit developer-computed custom charges for a user",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_PutCustomCharges.html"
+    },
+    {
+      "name": "PutEvent",
+      "methodName": "toPutEvent",
+      "description": "Grants permission to submit a usage event",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_PutEvent.html"
+    },
+    {
+      "name": "PutThirdPartyCost",
+      "methodName": "toPutThirdPartyCost",
+      "description": "Grants permission to create or update a third-party cost for an app",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_PutThirdPartyCost.html"
+    },
+    {
+      "name": "TagResource",
+      "methodName": "toTagResource",
+      "description": "Grants permission to add or overwrite tags on an app, pricing plan, billing metric or one-time price",
+      "accessLevel": "Tagging, Write",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_TagResource.html"
+    },
+    {
+      "name": "UntagResource",
+      "methodName": "toUntagResource",
+      "description": "Grants permission to remove tags from an app, pricing plan, billing metric or one-time price",
+      "accessLevel": "Tagging, Write",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_UntagResource.html"
+    },
+    {
+      "name": "UpdateApp",
+      "methodName": "toUpdateApp",
+      "description": "Grants permission to update a monetization app",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_UpdateApp.html"
+    },
+    {
+      "name": "UpdateAppPaymentRegistration",
+      "methodName": "toUpdateAppPaymentRegistration",
+      "description": "Grants permission to update an app payment registration",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_UpdateAppPaymentRegistration.html"
+    },
+    {
+      "name": "UpdateMetric",
+      "methodName": "toUpdateMetric",
+      "description": "Grants permission to update a billing metric",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_UpdateMetric.html"
+    },
+    {
+      "name": "UpdateOneTimePrice",
+      "methodName": "toUpdateOneTimePrice",
+      "description": "Grants permission to update a one-time price",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_UpdateOneTimePrice.html"
+    },
+    {
+      "name": "UpdatePlan",
+      "methodName": "toUpdatePlan",
+      "description": "Grants permission to update a pricing plan",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/APIReference/API_UpdatePlan.html"
+    },
+    {
+      "name": "AllowVendedLogDeliveryForResource",
+      "methodName": "toAllowVendedLogDeliveryForResource",
+      "description": "Grants permission to allow vended log delivery for an app",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/userguide/security-iam.html"
+    }
+  ],
+  "resources": [
+    {
+      "name": "apps",
+      "methodName": "onApps",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/userguide/apps.html",
+      "arn": "arn:${Partition}:appmonetization:${Region}:${Account}:apps/${AppId}",
+      "placeholders": [
+        {
+          "placeholder": "AppId",
+          "name": "appId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "metrics",
+      "methodName": "onMetrics",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/userguide/metrics.html",
+      "arn": "arn:${Partition}:appmonetization:${Region}:${Account}:apps/${AppId}/metrics/${MetricId}",
+      "placeholders": [
+        {
+          "placeholder": "AppId",
+          "name": "appId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "MetricId",
+          "name": "metricId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "one-time-price",
+      "methodName": "onOneTimePrice",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/userguide/one-time-prices.html",
+      "arn": "arn:${Partition}:appmonetization:${Region}:${Account}:apps/${AppId}/one-time-price/${OneTimePriceId}",
+      "placeholders": [
+        {
+          "placeholder": "AppId",
+          "name": "appId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "OneTimePriceId",
+          "name": "oneTimePriceId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "plans",
+      "methodName": "onPlans",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/userguide/plans.html",
+      "arn": "arn:${Partition}:appmonetization:${Region}:${Account}:apps/${AppId}/plans/${PlanId}",
+      "placeholders": [
+        {
+          "placeholder": "AppId",
+          "name": "appId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "PlanId",
+          "name": "planId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "key": "aws:RequestTag/${TagKey}",
+      "methodName": "ifAwsRequestTag",
+      "description": "Filters access by tag key-value pairs in the request",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/userguide/reference_policies_condition-keys.html#condition-keys-requesttag",
+      "relatedActionMethods": [
+        "toCreateApp",
+        "toCreateMetric",
+        "toCreateOneTimePrice",
+        "toCreatePlan",
+        "toTagResource"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "aws:RequestTag/",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "keyParam": "tagKey",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "aws:ResourceTag/${TagKey}",
+      "methodName": "ifAwsResourceTag",
+      "description": "Filters access by tag key-value pairs attached to the resource",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/userguide/reference_policies_condition-keys.html#condition-keys-resourcetag",
+      "relatedActionMethods": [
+        "toArchiveMetric",
+        "toArchivePlan",
+        "toCancelSubscription",
+        "toCreateAppPaymentRegistration",
+        "toCreateBillingPortalSession",
+        "toCreateMetric",
+        "toCreateOneTimeCheckoutSession",
+        "toCreateOneTimePrice",
+        "toCreatePlan",
+        "toCreateSubscriptionCheckoutSession",
+        "toDeleteApp",
+        "toDeleteOneTimePrice",
+        "toDeleteThirdPartyCost",
+        "toGetApp",
+        "toGetAppInfraCostSummary",
+        "toGetAppPaymentRegistration",
+        "toGetAppRevenueSummary",
+        "toGetAppSubscriptionSummary",
+        "toGetAppUsageSummary",
+        "toGetEntitlementDecision",
+        "toGetMetric",
+        "toGetMetricUsage",
+        "toGetOneTimePrice",
+        "toGetPlan",
+        "toGetSubscription",
+        "toGetSubscriptionHistory",
+        "toGetThirdPartyCost",
+        "toListMetrics",
+        "toListOneTimePrices",
+        "toListPlans",
+        "toListSubscriptions",
+        "toListTagsForResource",
+        "toListThirdPartyCosts",
+        "toPublishDraft",
+        "toPutAwsServiceEvent",
+        "toPutCustomCharges",
+        "toPutEvent",
+        "toPutThirdPartyCost",
+        "toTagResource",
+        "toUntagResource",
+        "toUpdateApp",
+        "toUpdateAppPaymentRegistration",
+        "toUpdateMetric",
+        "toUpdateOneTimePrice",
+        "toUpdatePlan",
+        "toAllowVendedLogDeliveryForResource"
+      ],
+      "relatedResourceTypes": [
+        "apps",
+        "metrics",
+        "one-time-price",
+        "plans"
+      ],
+      "keyLiteral": "aws:ResourceTag/",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "keyParam": "tagKey",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "aws:TagKeys",
+      "methodName": "ifAwsTagKeys",
+      "description": "Filters access by tag keys in the request",
+      "url": "https://docs.aws.amazon.com/appmonetization/latest/userguide/reference_policies_condition-keys.html#condition-keys-tagkeys",
+      "relatedActionMethods": [
+        "toCreateApp",
+        "toCreateMetric",
+        "toCreateOneTimePrice",
+        "toCreatePlan",
+        "toTagResource",
+        "toUntagResource"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "aws:TagKeys",
+      "valueKind": "string",
+      "defaultOperator": "ForAnyValue:StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    }
+  ]
+}

@@ -63,7 +63,8 @@
       "UpdateWorkflow",
       "UpdateWorkflowVersion",
       "UploadReadSetPart",
-      "AuthorizeRunProcessing"
+      "AuthorizeRunProcessing",
+      "UseConfiguration"
     ],
     "Permissions management": [
       "DeleteS3AccessPolicy",
@@ -917,6 +918,13 @@
       "description": "Grants permission to manage internal service operations required for run and task processing",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/omics/latest/dev/permissions-service.html"
+    },
+    {
+      "name": "UseConfiguration",
+      "methodName": "toUseConfiguration",
+      "description": "Grants permission to use a configuration in a workflow run",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/omics/latest/dev/permissions-service.html"
     }
   ],
   "resources": [
@@ -1569,7 +1577,8 @@
         "toUpdateWorkflow",
         "toUpdateWorkflowVersion",
         "toUploadReadSetPart",
-        "toAuthorizeRunProcessing"
+        "toAuthorizeRunProcessing",
+        "toUseConfiguration"
       ],
       "relatedResourceTypes": [
         "AnnotationStore",

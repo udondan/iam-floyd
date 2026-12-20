@@ -1463,7 +1463,13 @@
       ],
       "conditionMethods": [
         "ifAwsResourceTag"
-      ]
+      ],
+      "cdkRef": {
+        "module": "aws_networkmanager",
+        "interface": "ISseConnectRef",
+        "property": "sseConnectRef",
+        "arn": "sseConnectArn"
+      }
     },
     {
       "name": "sse-connect-tgw-attachment",

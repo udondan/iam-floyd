@@ -17,6 +17,7 @@
       "CreateVodSource",
       "DeleteChannel",
       "DeleteChannelPolicy",
+      "DeleteFunction",
       "DeleteLiveSource",
       "DeletePlaybackConfiguration",
       "DeletePrefetchSchedule",
@@ -24,6 +25,7 @@
       "DeleteSourceLocation",
       "DeleteVodSource",
       "PutChannelPolicy",
+      "PutFunction",
       "PutPlaybackConfiguration",
       "StartChannel",
       "StopChannel",
@@ -47,6 +49,7 @@
       "DescribeVodSource",
       "GetChannelPolicy",
       "GetChannelSchedule",
+      "GetFunction",
       "GetPlaybackConfiguration",
       "GetPrefetchSchedule",
       "ListAlerts",
@@ -57,6 +60,7 @@
       "ListVodSources"
     ],
     "List": [
+      "ListFunctions",
       "ListPlaybackConfigurations",
       "ListPrefetchSchedules"
     ],
@@ -153,6 +157,13 @@
       "url": "https://docs.aws.amazon.com/mediatailor/latest/apireference/channel-channelname-policy.html"
     },
     {
+      "name": "DeleteFunction",
+      "methodName": "toDeleteFunction",
+      "description": "Grants permission to delete the function with the specified function ID",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/mediatailor/latest/apireference/API_DeleteFunction.html"
+    },
+    {
       "name": "DeleteLiveSource",
       "methodName": "toDeleteLiveSource",
       "description": "Grants permission to delete the live source with the specified live source name on the source location with the specified source location name",
@@ -244,6 +255,13 @@
       "url": "https://docs.aws.amazon.com/mediatailor/latest/apireference/channel-channelname-schedule.html"
     },
     {
+      "name": "GetFunction",
+      "methodName": "toGetFunction",
+      "description": "Grants permission to retrieve the function with the specified function ID",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/mediatailor/latest/apireference/API_GetFunction.html"
+    },
+    {
       "name": "GetPlaybackConfiguration",
       "methodName": "toGetPlaybackConfiguration",
       "description": "Grants permission to retrieve the configuration for the specified name",
@@ -270,6 +288,13 @@
       "description": "Grants permission to retrieve the list of existing channels",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/mediatailor/latest/apireference/channels.html"
+    },
+    {
+      "name": "ListFunctions",
+      "methodName": "toListFunctions",
+      "description": "Grants permission to retrieve the list of existing functions",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/mediatailor/latest/apireference/API_ListFunctions.html"
     },
     {
       "name": "ListLiveSources",
@@ -319,6 +344,17 @@
       "description": "Grants permission to set the IAM policy on the channel with the specified channel name",
       "accessLevel": "Permissions management, Write",
       "url": "https://docs.aws.amazon.com/mediatailor/latest/apireference/channel-channelname-policy.html"
+    },
+    {
+      "name": "PutFunction",
+      "methodName": "toPutFunction",
+      "description": "Grants permission to create or update a function",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/mediatailor/latest/apireference/API_PutFunction.html",
+      "conditionMethods": [
+        "ifAwsRequestTag",
+        "ifAwsTagKeys"
+      ]
     },
     {
       "name": "PutPlaybackConfiguration",
@@ -434,6 +470,43 @@
       }
     },
     {
+      "name": "function",
+      "methodName": "onFunction",
+      "url": "https://docs.aws.amazon.com/mediatailor/latest/apireference/API_GetFunction.html",
+      "arn": "arn:${Partition}:mediatailor:${Region}:${Account}:function/${FunctionId}",
+      "placeholders": [
+        {
+          "placeholder": "FunctionId",
+          "name": "functionId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ],
+      "cdkRef": {
+        "module": "aws_mediatailor",
+        "interface": "IFunctionRef",
+        "property": "functionRef",
+        "arn": "functionArn"
+      }
+    },
+    {
       "name": "liveSource",
       "methodName": "onLiveSource",
       "url": "https://docs.aws.amazon.com/mediatailor/latest/apireference/sourcelocation-sourcelocationname-livesource-livesourcename.html",
@@ -533,7 +606,9 @@
           "kind": "partition"
         }
       ],
-      "conditionMethods": [],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ],
       "cdkRef": {
         "module": "aws_mediatailor",
         "interface": "IPrefetchScheduleRef",
@@ -573,7 +648,9 @@
           "kind": "partition"
         }
       ],
-      "conditionMethods": []
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
     },
     {
       "name": "sourceLocation",
@@ -660,6 +737,7 @@
         "toCreateLiveSource",
         "toCreateSourceLocation",
         "toCreateVodSource",
+        "toPutFunction",
         "toPutPlaybackConfiguration",
         "toTagResource"
       ],
@@ -684,17 +762,21 @@
         "toCreatePrefetchSchedule",
         "toDeleteChannel",
         "toDeleteChannelPolicy",
+        "toDeleteFunction",
         "toDeleteLiveSource",
         "toDeletePlaybackConfiguration",
         "toDeletePrefetchSchedule",
+        "toDeleteProgram",
         "toDeleteSourceLocation",
         "toDeleteVodSource",
         "toDescribeChannel",
         "toDescribeLiveSource",
+        "toDescribeProgram",
         "toDescribeSourceLocation",
         "toDescribeVodSource",
         "toGetChannelPolicy",
         "toGetChannelSchedule",
+        "toGetFunction",
         "toGetPlaybackConfiguration",
         "toGetPrefetchSchedule",
         "toListPrefetchSchedules",
@@ -706,13 +788,17 @@
         "toUntagResource",
         "toUpdateChannel",
         "toUpdateLiveSource",
+        "toUpdateProgram",
         "toUpdateSourceLocation",
         "toUpdateVodSource"
       ],
       "relatedResourceTypes": [
         "channel",
+        "function",
         "liveSource",
         "playbackConfiguration",
+        "prefetchSchedule",
+        "program",
         "sourceLocation",
         "vodSource"
       ],
@@ -735,6 +821,7 @@
         "toCreateLiveSource",
         "toCreateSourceLocation",
         "toCreateVodSource",
+        "toPutFunction",
         "toPutPlaybackConfiguration",
         "toTagResource",
         "toUntagResource"

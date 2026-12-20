@@ -16,6 +16,7 @@
       "CreateCustomVerificationEmailTemplate",
       "CreateDedicatedIpPool",
       "CreateDeliverabilityTestReport",
+      "CreateDnsSetupUrl",
       "CreateEmailIdentity",
       "CreateEmailIdentityPolicy",
       "CreateEmailTemplate",
@@ -76,6 +77,7 @@
       "UpdateCustomVerificationEmailTemplate",
       "UpdateEmailIdentityPolicy",
       "UpdateEmailTemplate",
+      "UpdateRecommendation",
       "UpdateReputationEntityCustomerManagedStatus",
       "UpdateReputationEntityPolicy",
       "ApplyTrackingConfigurationOverrides",
@@ -102,13 +104,16 @@
       "GetEmailIdentityPolicies",
       "GetEmailTemplate",
       "GetExportJob",
+      "GetHealth",
       "GetImportJob",
       "GetMessageInsights",
       "GetMultiRegionEndpoint",
+      "GetRecommendation",
       "GetReputationEntity",
       "GetSuppressedDestination",
       "GetTenant",
       "ListDomainDeliverabilityCampaigns",
+      "ListRecommendationEvents",
       "ListRecommendations",
       "ListSuppressedDestinations",
       "ListTagsForResource"
@@ -213,6 +218,13 @@
       "description": "Grants permission to create a new predictive inbox placement test",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_CreateDeliverabilityTestReport.html"
+    },
+    {
+      "name": "CreateDnsSetupUrl",
+      "methodName": "toCreateDnsSetupUrl",
+      "description": "Grants permission to create a URL that sets up the DNS records of an email identity at its DNS provider",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_CreateDnsSetupUrl.html"
     },
     {
       "name": "CreateEmailIdentity",
@@ -532,6 +544,16 @@
       "url": "https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_GetExportJob.html"
     },
     {
+      "name": "GetHealth",
+      "methodName": "toGetHealth",
+      "description": "Grants permission to get the health score and vitals of your account",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_GetHealth.html",
+      "conditionMethods": [
+        "ifApiVersion"
+      ]
+    },
+    {
       "name": "GetImportJob",
       "methodName": "toGetImportJob",
       "description": "Grants permission to provide information about an import job",
@@ -554,6 +576,13 @@
       "description": "Grants permission to get information about a multi-region endpoint",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_GetMultiRegionEndpoint.html"
+    },
+    {
+      "name": "GetRecommendation",
+      "methodName": "toGetRecommendation",
+      "description": "Grants permission to get a recommendation for your account",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_GetRecommendation.html"
     },
     {
       "name": "GetReputationEntity",
@@ -700,6 +729,13 @@
       "conditionMethods": [
         "ifApiVersion"
       ]
+    },
+    {
+      "name": "ListRecommendationEvents",
+      "methodName": "toListRecommendationEvents",
+      "description": "Grants permission to list the history of a recommendation for your account",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_ListRecommendationEvents.html"
     },
     {
       "name": "ListRecommendations",
@@ -1045,6 +1081,13 @@
       "description": "Grants permission to update an email template",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_UpdateEmailTemplate.html"
+    },
+    {
+      "name": "UpdateRecommendation",
+      "methodName": "toUpdateRecommendation",
+      "description": "Grants permission to accept, reject, or revert the change that a recommendation for your account proposes",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_UpdateRecommendation.html"
     },
     {
       "name": "UpdateReputationEntityCustomerManagedStatus",
@@ -1551,6 +1594,7 @@
         "toCreateCustomVerificationEmailTemplate",
         "toCreateDedicatedIpPool",
         "toCreateDeliverabilityTestReport",
+        "toCreateDnsSetupUrl",
         "toCreateEmailIdentity",
         "toCreateEmailIdentityPolicy",
         "toCreateEmailTemplate",
@@ -1583,11 +1627,13 @@
         "toGetEmailIdentityPolicies",
         "toGetEmailTemplate",
         "toGetMultiRegionEndpoint",
+        "toGetRecommendation",
         "toGetReputationEntity",
         "toGetSuppressedDestination",
         "toGetTenant",
         "toListContacts",
         "toListEmailIdentityCertificates",
+        "toListRecommendationEvents",
         "toListRecommendations",
         "toListReputationEntities",
         "toListResourceTenants",
@@ -1623,6 +1669,7 @@
         "toUpdateCustomVerificationEmailTemplate",
         "toUpdateEmailIdentityPolicy",
         "toUpdateEmailTemplate",
+        "toUpdateRecommendation",
         "toUpdateReputationEntityCustomerManagedStatus",
         "toUpdateReputationEntityPolicy",
         "toReplicateEmailIdentityDkimSigningKey"
@@ -1691,6 +1738,7 @@
         "toCreateCustomVerificationEmailTemplate",
         "toCreateDedicatedIpPool",
         "toCreateDeliverabilityTestReport",
+        "toCreateDnsSetupUrl",
         "toCreateEmailIdentity",
         "toCreateEmailIdentityPolicy",
         "toCreateEmailTemplate",
@@ -1732,9 +1780,11 @@
         "toGetEmailIdentityPolicies",
         "toGetEmailTemplate",
         "toGetExportJob",
+        "toGetHealth",
         "toGetImportJob",
         "toGetMessageInsights",
         "toGetMultiRegionEndpoint",
+        "toGetRecommendation",
         "toGetReputationEntity",
         "toGetSuppressedDestination",
         "toGetTenant",
@@ -1751,6 +1801,7 @@
         "toListExportJobs",
         "toListImportJobs",
         "toListMultiRegionEndpoints",
+        "toListRecommendationEvents",
         "toListRecommendations",
         "toListReputationEntities",
         "toListResourceTenants",
@@ -1796,6 +1847,7 @@
         "toUpdateCustomVerificationEmailTemplate",
         "toUpdateEmailIdentityPolicy",
         "toUpdateEmailTemplate",
+        "toUpdateRecommendation",
         "toUpdateReputationEntityCustomerManagedStatus",
         "toUpdateReputationEntityPolicy"
       ],

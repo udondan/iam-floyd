@@ -599,7 +599,13 @@
       ],
       "conditionMethods": [
         "ifAwsResourceTag"
-      ]
+      ],
+      "cdkRef": {
+        "module": "aws_s3tables",
+        "interface": "IStorageLensRef",
+        "property": "storageLensRef",
+        "arn": "storageLensArn"
+      }
     },
     {
       "name": "Table",

@@ -447,7 +447,13 @@
       ],
       "conditionMethods": [
         "ifAwsResourceTag"
-      ]
+      ],
+      "cdkRef": {
+        "module": "aws_apiportal",
+        "interface": "IManagedApiRef",
+        "property": "managedApiRef",
+        "arn": "managedApiArn"
+      }
     },
     {
       "name": "OrganizationDiscoveryConfiguration",
@@ -504,7 +510,13 @@
       ],
       "conditionMethods": [
         "ifAwsResourceTag"
-      ]
+      ],
+      "cdkRef": {
+        "module": "aws_apiportal",
+        "interface": "IPortalRef",
+        "property": "portalRef",
+        "arn": "portalArn"
+      }
     },
     {
       "name": "Product",
@@ -535,7 +547,13 @@
       ],
       "conditionMethods": [
         "ifAwsResourceTag"
-      ]
+      ],
+      "cdkRef": {
+        "module": "aws_apiportal",
+        "interface": "IProductRef",
+        "property": "productRef",
+        "arn": "productArn"
+      }
     },
     {
       "name": "ProductApiPage",
@@ -638,7 +656,13 @@
       ],
       "conditionMethods": [
         "ifAwsResourceTag"
-      ]
+      ],
+      "cdkRef": {
+        "module": "aws_apiportal",
+        "interface": "IProductSharingPolicyRef",
+        "property": "productSharingPolicyRef",
+        "id": "productId"
+      }
     }
   ],
   "conditions": [

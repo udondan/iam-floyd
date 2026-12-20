@@ -46,6 +46,7 @@
       "DeleteDataset",
       "DeleteGateway",
       "DeletePipeline",
+      "DeletePipelineExecutionArtifacts",
       "DeletePortal",
       "DeleteProject",
       "DeleteTask",
@@ -58,6 +59,7 @@
       "PutDefaultEncryptionConfiguration",
       "PutLoggingOptions",
       "PutStorageConfiguration",
+      "RedrivePipelineExecution",
       "StartPipelineExecution",
       "StartQuery",
       "StartSearch",
@@ -491,6 +493,13 @@
       "description": "Grants permission to delete a pipeline definition from a workspace",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_DeletePipeline.html"
+    },
+    {
+      "name": "DeletePipelineExecutionArtifacts",
+      "methodName": "toDeletePipelineExecutionArtifacts",
+      "description": "Grants permission to delete the retained artifacts of a failed pipeline execution in a workspace",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_DeletePipelineExecutionArtifacts.html"
     },
     {
       "name": "DeletePortal",
@@ -1100,6 +1109,13 @@
       "description": "Grants permission to configure storage settings for the AWS account",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_PutStorageConfiguration.html"
+    },
+    {
+      "name": "RedrivePipelineExecution",
+      "methodName": "toRedrivePipelineExecution",
+      "description": "Grants permission to re-run the failed compute nodes of a pipeline execution in a workspace",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_RedrivePipelineExecution.html"
     },
     {
       "name": "StartPipelineExecution",
@@ -1841,6 +1857,7 @@
         "toDeleteDataset",
         "toDeleteGateway",
         "toDeletePipeline",
+        "toDeletePipelineExecutionArtifacts",
         "toDeletePortal",
         "toDeleteProject",
         "toDeleteTask",
@@ -1911,6 +1928,7 @@
         "toListTagsForResource",
         "toListTimeSeries",
         "toPutAssetModelInterfaceRelationship",
+        "toRedrivePipelineExecution",
         "toStartPipelineExecution",
         "toStartQuery",
         "toStartSearch",

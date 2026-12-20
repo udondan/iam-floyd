@@ -357,7 +357,8 @@
         "ifRecipientAttestation",
         "ifRecipientAttestation",
         "ifRecipientAttestation",
-        "ifRecipientAttestation"
+        "ifRecipientAttestation",
+        "ifRecipientAttestationDocumentAgeInSeconds"
       ]
     },
     {
@@ -1563,6 +1564,27 @@
         "string"
       ],
       "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "kms:RecipientAttestationDocumentAgeInSeconds",
+      "methodName": "ifRecipientAttestationDocumentAgeInSeconds",
+      "description": "Filters access to the API operations based on the age (in seconds) of the attestation document in the request",
+      "url": "https://docs.aws.amazon.com/kms/latest/developerguide/conditions-kms.html#conditions-kms-recipient-attestation-document-age",
+      "relatedActionMethods": [
+        "toDecrypt",
+        "toDeriveSharedSecret",
+        "toGenerateDataKey",
+        "toGenerateDataKeyPair",
+        "toGenerateRandom"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "RecipientAttestationDocumentAgeInSeconds",
+      "valueKind": "numeric",
+      "defaultOperator": "NumericEquals",
+      "valueTypes": [
+        "number"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_Numeric"
     },
     {
       "key": "kms:ReplicaRegion",

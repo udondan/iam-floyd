@@ -218,7 +218,8 @@
       "GetWorkloadIdentityTemplate",
       "GetWorkloadIdentityTemplateAttestationPolicy",
       "SimulateCustomPolicy",
-      "SimulatePrincipalPolicy"
+      "SimulatePrincipalPolicy",
+      "TestRequestAuthorizationPolicies"
     ],
     "List": [
       "GetAccountSummary",
@@ -1618,6 +1619,13 @@
       "description": "Grants permission to add tags to a workload identity template",
       "accessLevel": "Tagging, Write",
       "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_TagWorkloadIdentityTemplate.html"
+    },
+    {
+      "name": "TestRequestAuthorizationPolicies",
+      "methodName": "toTestRequestAuthorizationPolicies",
+      "description": "Grants permission to test how replacement policies would affect the authorization outcome of a captured access denied request",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/iam-toolbox/latest/APIReference/API_TestRequestAuthorizationPolicies.html"
     },
     {
       "name": "UntagInstanceProfile",

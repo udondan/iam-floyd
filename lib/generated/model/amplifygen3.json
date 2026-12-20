@@ -805,7 +805,13 @@
       ],
       "conditionMethods": [
         "ifAwsResourceTag"
-      ]
+      ],
+      "cdkRef": {
+        "module": "aws_amplifygen3",
+        "interface": "IAppRef",
+        "property": "appRef",
+        "arn": "appArn"
+      }
     },
     {
       "name": "Branch",
@@ -990,7 +996,13 @@
       ],
       "conditionMethods": [
         "ifAwsResourceTag"
-      ]
+      ],
+      "cdkRef": {
+        "module": "aws_amplifygen3",
+        "interface": "IIntegrationConfigurationRef",
+        "property": "integrationConfigurationRef",
+        "arn": "integrationArn"
+      }
     },
     {
       "name": "NetworkConnector",
@@ -1021,7 +1033,13 @@
       ],
       "conditionMethods": [
         "ifAwsResourceTag"
-      ]
+      ],
+      "cdkRef": {
+        "module": "aws_amplifygen3",
+        "interface": "INetworkConnectorRef",
+        "property": "networkConnectorRef",
+        "arn": "networkConnectorArn"
+      }
     }
   ],
   "conditions": [

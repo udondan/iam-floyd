@@ -33,6 +33,7 @@
       "ListClaimAddOns",
       "ListClaims",
       "ListEntitlements",
+      "ListSeatAssignments",
       "ListUsageLimits",
       "ListUsagesAndLimits",
       "ListUserSubscriptions"
@@ -165,6 +166,13 @@
       "name": "ListEntitlements",
       "methodName": "toListEntitlements",
       "description": "Grants permission to list all User subscription entitlements",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_permissions.html"
+    },
+    {
+      "name": "ListSeatAssignments",
+      "methodName": "toListSeatAssignments",
+      "description": "Grants permission to list User subscription seat assignments",
       "accessLevel": "List",
       "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_permissions.html"
     },

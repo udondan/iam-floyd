@@ -17,6 +17,7 @@
       "DeleteCustomization",
       "DeleteProfile",
       "DisassociateCustomizationPermission",
+      "StartEnterpriseManagementOptIn",
       "TagResource",
       "UntagResource",
       "UpdateCustomization",
@@ -136,6 +137,13 @@
       "methodName": "toListTagsForResource",
       "description": "Grants permission to invoke ListTagsForResource on CodeWhisperer",
       "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/codewhisperer/latest/userguide/security_iam_service-with-iam.html"
+    },
+    {
+      "name": "StartEnterpriseManagementOptIn",
+      "methodName": "toStartEnterpriseManagementOptIn",
+      "description": "Grants permission to move a profile from its legacy settings to Kiro enterprise management",
+      "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/codewhisperer/latest/userguide/security_iam_service-with-iam.html"
     },
     {
@@ -277,6 +285,7 @@
         "toListCustomizationVersions",
         "toListCustomizations",
         "toListTagsForResource",
+        "toStartEnterpriseManagementOptIn",
         "toTagResource",
         "toTestOtelConnection",
         "toUntagResource",

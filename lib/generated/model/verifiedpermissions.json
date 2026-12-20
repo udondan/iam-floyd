@@ -66,7 +66,7 @@
     {
       "name": "CreatePolicyStore",
       "methodName": "toCreatePolicyStore",
-      "description": "Grants permission to create a Cedar policy and save it in the specified policy store",
+      "description": "Grants permission to create a policy store",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_CreatePolicyStore.html",
       "conditionMethods": [
@@ -169,14 +169,14 @@
     {
       "name": "IsAuthorized",
       "methodName": "toIsAuthorized",
-      "description": "Grants permission to make an authorization decision about a service request described in the parameters",
+      "description": "Grants permission to make authorization decisions about the service requests described in the parameters",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_IsAuthorized.html"
     },
     {
       "name": "IsAuthorizedWithToken",
       "methodName": "toIsAuthorizedWithToken",
-      "description": "Grants permission to make an authorization decision about a service request described in the parameters. The principal in this request comes from an external identity source",
+      "description": "Grants permission to make authorization decisions about the service requests described in the parameters. The principal in this request comes from an external identity source",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_IsAuthorizedWithToken.html"
     },
@@ -218,7 +218,7 @@
     {
       "name": "ListTagsForResource",
       "methodName": "toListTagsForResource",
-      "description": "Grants permission to view a list of resource tags for the specified policy store",
+      "description": "Grants permission to view a list of resource tags for the specified resource",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_ListTagsForResource.html"
     },
@@ -232,14 +232,14 @@
     {
       "name": "TagResource",
       "methodName": "toTagResource",
-      "description": "Grants permission to add tags to the specified policy store",
+      "description": "Grants permission to add tags to the specified resource",
       "accessLevel": "Tagging, Write",
       "url": "https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_TagResource.html"
     },
     {
       "name": "UntagResource",
       "methodName": "toUntagResource",
-      "description": "Grants permission to remove tags from the specified policy store",
+      "description": "Grants permission to remove tags from the specified resource",
       "accessLevel": "Tagging, Write",
       "url": "https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_UntagResource.html"
     },

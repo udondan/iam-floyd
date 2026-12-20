@@ -11,6 +11,8 @@
       "GetOffer",
       "GetOfferSet",
       "GetOfferTerms",
+      "GetPrincipalOffer",
+      "GetPrincipalOfferTerms",
       "GetProduct"
     ],
     "List": [
@@ -50,6 +52,20 @@
       "description": "Grants permission to retrieve terms for an offer",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/marketplace/latest/APIReference/API_marketplace-discovery_GetOfferTerms.html"
+    },
+    {
+      "name": "GetPrincipalOffer",
+      "methodName": "toGetPrincipalOffer",
+      "description": "Grants permission to retrieve information about a principal offer",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/marketplace/latest/APIReference/API_marketplace-discovery_GetPrincipalOffer.html"
+    },
+    {
+      "name": "GetPrincipalOfferTerms",
+      "methodName": "toGetPrincipalOfferTerms",
+      "description": "Grants permission to retrieve terms for a principal offer",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/marketplace/latest/APIReference/API_marketplace-discovery_GetPrincipalOfferTerms.html"
     },
     {
       "name": "GetProduct",
@@ -212,6 +228,30 @@
         {
           "placeholder": "OfferSetId",
           "name": "offerSetId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": []
+    },
+    {
+      "name": "PrincipalOffer",
+      "methodName": "onPrincipalOffer",
+      "url": "https://docs.aws.amazon.com/marketplace/latest/APIReference/discovery-apis.html#discovery-data-model",
+      "arn": "arn:${Partition}:aws-marketplace:::catalog/${CatalogName}/principalOffer/${PrincipalOfferId}",
+      "placeholders": [
+        {
+          "placeholder": "CatalogName",
+          "name": "catalogName",
+          "kind": "required"
+        },
+        {
+          "placeholder": "PrincipalOfferId",
+          "name": "principalOfferId",
           "kind": "required"
         },
         {
