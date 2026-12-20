@@ -1,0 +1,18 @@
+---
+name: review-loop relay
+
+# Passes review events on to the review-loop gate: on a fork, a review event
+# only gets a read-only token. Needs no permissions and runs nothing.
+
+on:
+  pull_request_review:
+  pull_request_review_comment:
+
+permissions: {}
+
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - run: "true"

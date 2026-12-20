@@ -1,0 +1,14 @@
+# Read by the review-loop gate from the base branch.
+
+[ready]
+# Every pull request waits for Codex and Claude, unless a label of it
+# switches a bot on or off.
+bots = ["codex", "claude"]
+# Pull requests of Renovate and the release pull request wait for no bot.
+waive_authors = ["renovate[bot]"]
+waive_branches = ["release-please--branches--main*"]
+
+# Claude reviews in a workflow with secrets, which pull requests from forks
+# don't get, so they don't wait for it.
+[bots.claude.ready]
+waive_forks = true

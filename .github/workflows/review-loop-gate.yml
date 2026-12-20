@@ -1,0 +1,54 @@
+---
+name: review-loop gate
+
+# Sets the commit status "review-loop/ready (main)", which the ruleset of main
+# requires: whether Codex and Claude are done with the head of a pull request.
+# The bots and the exceptions are in .github/review-loop.toml; the labels
+# rlp:<bot>:on and rlp:<bot>:off switch a bot for one pull request.
+# Runs on every event that can change the status, and every 15 minutes for what
+# has no event, such as a resolved review thread. Nothing is checked out.
+
+on:
+  # Doesn't check out or run code from the pull request, only reads it, writes a
+  # commit status and asks the bots for a review.
+  pull_request_target: # zizmor: ignore[dangerous-triggers]
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled]
+  issue_comment:
+    types: [created, edited, deleted]
+  check_run:
+    types: [completed]
+  # Started by the relay for review events, which get a read-only token on
+  # forks. Runs nothing of the relay.
+  workflow_run: # zizmor: ignore[dangerous-triggers]
+    workflows: [review-loop relay]
+    types: [completed]
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      pull-request:
+        description: The number of the pull request; empty for every open one.
+
+permissions: {}
+
+jobs:
+  gate:
+    name: review-loop gate
+    if: github.event_name != 'issue_comment' || github.event.issue.pull_request
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      checks: read
+      statuses: write
+    steps:
+      - uses: udondan/review-loop@v0
+        with:
+          pull-request: ${{ inputs.pull-request }}
+          all-open: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.pull-request) }}
+          # The status comes from GitHub Actions, as the ruleset requires. The
+          # bots are asked with the token of a user: Codex ignores other bots.
+          request: true
+          request-token: ${{ secrets.OVERRIDE_TOKEN }}
