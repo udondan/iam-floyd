@@ -22,10 +22,11 @@ jobs:
   # tests and the signing of the Maven bundles, and run the other jobs. The required job fails for
   # them, as the AWS tests didn't run.
   # Every other job waits for this one, and fails in its first step if it failed. It is skipped for
-  # forks and on push to main, where the jobs run without the wait.
+  # forks, where the jobs run without the wait.
+  # On push to main it also rebases the open pull requests that passed and are now behind.
   boarding-gate:
     name: Queue
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       actions: write # the run cancels itself after a rebase or when its pull request was closed
       contents: write # lock refs under refs/boarding-gate/
@@ -36,6 +37,9 @@ jobs:
     # https://github.com/udondan/boarding-gate#reusable-workflow
     # The rebase needs OVERRIDE_TOKEN: pushes with github.token don't start new runs.
     uses: udondan/boarding-gate/.github/workflows/boarding-gate.yml@v1
+    with:
+      # A push to main goes first: Codecov needs its coverage to compare the rebased pull requests.
+      no-pull-request-weight: 100
     secrets:
       update-token: ${{ secrets.OVERRIDE_TOKEN }}
 
@@ -48,7 +52,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      # boarding-gate is skipped for forks and on push to main
+      # boarding-gate is skipped for forks
       - name: Check turn
         if: needs.boarding-gate.result == 'failure' || needs.boarding-gate.result == 'cancelled'
         run: exit 1
@@ -101,7 +105,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      # boarding-gate is skipped for forks and on push to main
+      # boarding-gate is skipped for forks
       - name: Check turn
         if: needs.boarding-gate.result == 'failure' || needs.boarding-gate.result == 'cancelled'
         run: exit 1
@@ -296,7 +300,7 @@ jobs:
             version: stable
             newest: true
     steps:
-      # boarding-gate is skipped for forks and on push to main
+      # boarding-gate is skipped for forks
       - name: Check turn
         if: needs.boarding-gate.result == 'failure' || needs.boarding-gate.result == 'cancelled'
         run: exit 1
@@ -374,7 +378,7 @@ jobs:
             version: stable
             report: go.out
     steps:
-      # boarding-gate is skipped for forks and on push to main
+      # boarding-gate is skipped for forks
       - name: Check turn
         if: needs.boarding-gate.result == 'failure' || needs.boarding-gate.result == 'cancelled'
         run: exit 1
@@ -415,7 +419,7 @@ jobs:
       contents: read
       id-token: write # OIDC for AWS and Codecov
     steps:
-      # boarding-gate is skipped for forks and on push to main
+      # boarding-gate is skipped for forks
       - name: Check turn
         if: needs.boarding-gate.result == 'failure' || needs.boarding-gate.result == 'cancelled'
         run: exit 1
@@ -487,7 +491,7 @@ jobs:
       contents: read
       id-token: write # OIDC for AWS and Codecov
     steps:
-      # boarding-gate is skipped for forks and on push to main
+      # boarding-gate is skipped for forks
       - name: Check turn
         if: needs.boarding-gate.result == 'failure' || needs.boarding-gate.result == 'cancelled'
         run: exit 1
@@ -575,7 +579,7 @@ jobs:
           - language: go
             name: Go
     steps:
-      # boarding-gate is skipped for forks and on push to main
+      # boarding-gate is skipped for forks
       - name: Check turn
         if: needs.boarding-gate.result == 'failure' || needs.boarding-gate.result == 'cancelled'
         run: exit 1
