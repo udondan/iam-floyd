@@ -24,7 +24,7 @@ mise run hooks
 
 Tests, coverage, CodeQL and Trivy run only in CI.
 
-`mise tasks` lists all tasks. `mise run lint` and the packages of the other languages also need uv, Go, the .NET SDK, Java and Maven. Every dependency in a `package.json` has an exact version, without `^` or `~`, and `mise run lint` checks that. The root and `test/` have no lock file. The actions in the workflows are pinned to commit SHAs with the version as comment.
+`mise tasks` lists all tasks. `mise run lint` and the packages of the other languages also need uv, Go, the .NET SDK, Java and Maven. Every dependency in a `package.json` has an exact version, without `^` or `~`, and `mise run lint` checks that. The root and `test/` have no lock file. The actions in the workflows are pinned to commit SHAs with the version as comment, except our own (`udondan/*`), which are used by their major tags.
 
 ## Generated code
 
