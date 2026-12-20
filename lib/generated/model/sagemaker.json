@@ -5664,7 +5664,13 @@
       "conditionMethods": [
         "ifAwsResourceTag",
         "ifResourceTag"
-      ]
+      ],
+      "cdkRef": {
+        "module": "aws_sagemaker",
+        "interface": "IInferenceRouterRef",
+        "property": "inferenceRouterRef",
+        "arn": "inferenceRouterArn"
+      }
     },
     {
       "name": "job",
@@ -5864,7 +5870,10 @@
           "kind": "partition"
         }
       ],
-      "conditionMethods": []
+      "conditionMethods": [
+        "ifAwsResourceTag",
+        "ifResourceTag"
+      ]
     },
     {
       "name": "model",
@@ -7594,6 +7603,7 @@
         "leaderboard",
         "lineage-group",
         "mlflow-app",
+        "mlflow-tracking-server",
         "model",
         "model-bias-job-definition",
         "model-card",
@@ -8487,6 +8497,24 @@
       "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
     },
     {
+      "key": "sagemaker:ModelMonitorJobDefinitionName",
+      "methodName": "ifModelMonitorJobDefinitionName",
+      "description": "Filters access by the name of the monitoring job definition that a monitoring schedule references in the request",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/list_amazonsagemaker.html#amazonsagemaker-policy-keys",
+      "relatedActionMethods": [
+        "toCreateMonitoringSchedule",
+        "toUpdateMonitoringSchedule"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "ModelMonitorJobDefinitionName",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
       "key": "sagemaker:NetworkIsolation",
       "methodName": "ifNetworkIsolation",
       "description": "Filters access by the network isolation associated with the resource in the request",
@@ -9130,6 +9158,7 @@
         "leaderboard",
         "lineage-group",
         "mlflow-app",
+        "mlflow-tracking-server",
         "model",
         "model-bias-job-definition",
         "model-card",

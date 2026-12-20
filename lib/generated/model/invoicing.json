@@ -12,6 +12,7 @@
       "GetInvoicePDF",
       "GetInvoiceUnit",
       "GetProcurementPortalPreference",
+      "ListInvoiceLineItems",
       "ListInvoiceSummaries",
       "ListTagsForResource",
       "GetInvoiceCorrection",
@@ -102,7 +103,10 @@
       "methodName": "toGetInvoicePDF",
       "description": "Grants permission to get downloadable Invoice document pre-signed URL with supplemental documents",
       "accessLevel": "Read",
-      "url": "https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_invoicing_GetInvoicePDF.html"
+      "url": "https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_invoicing_GetInvoicePDF.html",
+      "conditionMethods": [
+        "ifContractId"
+      ]
     },
     {
       "name": "GetInvoiceUnit",
@@ -119,11 +123,24 @@
       "url": "https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_invoicing_GetProcurementPortalPreference.html"
     },
     {
+      "name": "ListInvoiceLineItems",
+      "methodName": "toListInvoiceLineItems",
+      "description": "Grants permission to list the line items of an invoice for your account or linked account",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_invoicing_ListInvoiceLineItems.html",
+      "conditionMethods": [
+        "ifContractId"
+      ]
+    },
+    {
       "name": "ListInvoiceSummaries",
       "methodName": "toListInvoiceSummaries",
       "description": "Grants permission to get Invoice summary information for your account or linked account",
       "accessLevel": "Read",
-      "url": "https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_invoicing_ListInvoiceSummaries.html"
+      "url": "https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_invoicing_ListInvoiceSummaries.html",
+      "conditionMethods": [
+        "ifContractId"
+      ]
     },
     {
       "name": "ListInvoiceUnits",
@@ -389,6 +406,25 @@
       "keyLiteral": "aws:TagKeys",
       "valueKind": "string",
       "defaultOperator": "ForAnyValue:StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "invoicing:ContractId",
+      "methodName": "ifContractId",
+      "description": "Filters access by the contract ID associated with the request",
+      "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/security_iam_id-based-policy-examples.html#billing-permissions-ref",
+      "relatedActionMethods": [
+        "toGetInvoicePDF",
+        "toListInvoiceLineItems",
+        "toListInvoiceSummaries"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "ContractId",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
       "valueTypes": [
         "string"
       ],

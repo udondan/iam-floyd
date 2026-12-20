@@ -2098,7 +2098,13 @@
       ],
       "conditionMethods": [
         "ifAwsResourceTag"
-      ]
+      ],
+      "cdkRef": {
+        "module": "aws_cloudwatch",
+        "interface": "IExperimentRef",
+        "property": "experimentRef",
+        "arn": "experimentArn"
+      }
     },
     {
       "name": "insight-rule",

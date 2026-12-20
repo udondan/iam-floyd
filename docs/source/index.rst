@@ -37,10 +37,10 @@ It comes in two variants: ``iam-floyd`` creates statements as JSON, for the AWS 
 
 Support for:
 
-- 476 Services
-- 23884 Actions
-- 2505 Resource Types
-- 2690 Condition keys
+- 477 Services
+- 24037 Actions
+- 2514 Resource Types
+- 2697 Condition keys
 
 ..
    /stats

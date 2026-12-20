@@ -19,6 +19,7 @@
     "Write": [
       "AddLayerVersionPermission",
       "AddPermission",
+      "CancelDurableExecutionJob",
       "CheckpointDurableExecution",
       "CreateAlias",
       "CreateCapacityProvider",
@@ -83,6 +84,7 @@
       "SendDurableExecutionCallbackHeartbeat",
       "SendDurableExecutionCallbackSuccess",
       "StopDurableExecution",
+      "StopDurableExecutionsByFunction",
       "SuspendMicrovm",
       "TagResource",
       "TerminateMicrovm",
@@ -121,6 +123,7 @@
       "GetCodeSigningConfig",
       "GetDurableExecution",
       "GetDurableExecutionHistory",
+      "GetDurableExecutionJob",
       "GetDurableExecutionState",
       "GetEventSourceMapping",
       "GetFunction",
@@ -156,6 +159,7 @@
       "ListAliases",
       "ListCapacityProviders",
       "ListCodeSigningConfigs",
+      "ListDurableExecutionJobs",
       "ListDurableExecutionsByFunction",
       "ListEventSourceMappings",
       "ListFunctionEventInvokeConfigs",
@@ -201,6 +205,13 @@
       "description": "Grants permission to give an AWS service or another account permission to use an AWS Lambda function",
       "accessLevel": "Permissions management, Write",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/API_AddPermission.html"
+    },
+    {
+      "name": "CancelDurableExecutionJob",
+      "methodName": "toCancelDurableExecutionJob",
+      "description": "Grants permission to cancel an in-progress job for an AWS Lambda durable function",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/API_CancelDurableExecutionJob.html"
     },
     {
       "name": "CheckpointDurableExecution",
@@ -545,6 +556,13 @@
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/API_GetDurableExecutionHistory.html"
     },
     {
+      "name": "GetDurableExecutionJob",
+      "methodName": "toGetDurableExecutionJob",
+      "description": "Grants permission to get details of a job for an AWS Lambda durable function",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/API_GetDurableExecutionJob.html"
+    },
+    {
       "name": "GetDurableExecutionState",
       "methodName": "toGetDurableExecutionState",
       "description": "Grants permission to view current state of an AWS Lambda durable execution",
@@ -783,9 +801,16 @@
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/API_ListCodeSigningConfigs.html"
     },
     {
+      "name": "ListDurableExecutionJobs",
+      "methodName": "toListDurableExecutionJobs",
+      "description": "Grants permission to list jobs for an AWS Lambda durable function",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/API_ListDurableExecutionJobs.html"
+    },
+    {
       "name": "ListDurableExecutionsByFunction",
       "methodName": "toListDurableExecutionsByFunction",
-      "description": "Grants permission to retrieve a list of AWS Lambda durable executions of an AWS Lambda function",
+      "description": "Grants permission to retrieve a list of AWS Lambda durable executions of an AWS Lambda durable function",
       "accessLevel": "List",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/API_ListDurableExecutionsByFunction.html"
     },
@@ -1110,6 +1135,13 @@
       "description": "Grants permission to stop an AWS Lambda durable execution",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/API_StopDurableExecution.html"
+    },
+    {
+      "name": "StopDurableExecutionsByFunction",
+      "methodName": "toStopDurableExecutionsByFunction",
+      "description": "Grants permission to stop all durable executions of an AWS Lambda durable function matching the specified filters",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/API_StopDurableExecutionsByFunction.html"
     },
     {
       "name": "SuspendMicrovm",
@@ -1985,6 +2017,7 @@
       "relatedActionMethods": [
         "toAddLayerVersionPermission",
         "toAddPermission",
+        "toCancelDurableExecutionJob",
         "toCheckpointDurableExecution",
         "toCreateAlias",
         "toCreateCapacityProvider",
@@ -2028,6 +2061,7 @@
         "toGetCodeSigningConfig",
         "toGetDurableExecution",
         "toGetDurableExecutionHistory",
+        "toGetDurableExecutionJob",
         "toGetDurableExecutionState",
         "toGetEventSourceMapping",
         "toGetFunction",
@@ -2059,6 +2093,7 @@
         "toInvokeAsync",
         "toInvokeFunction",
         "toListAliases",
+        "toListDurableExecutionJobs",
         "toListDurableExecutionsByFunction",
         "toListFunctionEventInvokeConfigs",
         "toListFunctionUrlConfigs",
@@ -2097,6 +2132,7 @@
         "toSendDurableExecutionCallbackHeartbeat",
         "toSendDurableExecutionCallbackSuccess",
         "toStopDurableExecution",
+        "toStopDurableExecutionsByFunction",
         "toSuspendMicrovm",
         "toTagResource",
         "toTerminateMicrovm",
@@ -2210,6 +2246,23 @@
       ],
       "relatedResourceTypes": [],
       "keyLiteral": "EventSourceToken",
+      "valueKind": "string",
+      "defaultOperator": "StringLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "lambda:ExecutionStatuses",
+      "methodName": "ifExecutionStatuses",
+      "description": "Filters access by the statuses of the AWS Lambda durable executions specified in the request. Available during StopDurableExecutionsByFunction operation",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.html",
+      "relatedActionMethods": [
+        "toStopDurableExecutionsByFunction"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "ExecutionStatuses",
       "valueKind": "string",
       "defaultOperator": "StringLike",
       "valueTypes": [

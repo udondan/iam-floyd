@@ -28,6 +28,8 @@
       "CreateFindingAggregator",
       "CreateInsight",
       "CreateMembers",
+      "CreateProviderDeployment",
+      "CreateProviderTenant",
       "CreateTicketV2",
       "DeclineInvitations",
       "DeleteActionTarget",
@@ -40,6 +42,8 @@
       "DeleteInsight",
       "DeleteInvitations",
       "DeleteMembers",
+      "DeleteProviderDeployment",
+      "DeleteProviderTenant",
       "DisableImportFindingsForProduct",
       "DisableOrganizationAdminAccount",
       "DisableSecurityHub",
@@ -55,9 +59,11 @@
       "EnableSecurityHubV2",
       "GenerateRecommendedPolicyV2",
       "InviteMembers",
+      "PutProviderParameters",
       "StartConfigurationPolicyAssociation",
       "StartConfigurationPolicyDisassociation",
       "StartExportJobV2",
+      "StartProviderDeployment",
       "TagResource",
       "UntagResource",
       "UpdateActionTarget",
@@ -70,6 +76,8 @@
       "UpdateFindings",
       "UpdateInsight",
       "UpdateOrganizationConfiguration",
+      "UpdateProviderDeployment",
+      "UpdateProviderTenant",
       "UpdateSecurityControl",
       "UpdateSecurityHubConfiguration",
       "UpdateSecurityHubV2",
@@ -106,6 +114,8 @@
       "GetInvitationsCount",
       "GetMasterAccount",
       "GetMembers",
+      "GetProviderDeployment",
+      "GetProviderTenant",
       "GetRecommendedPolicyV2",
       "GetRemediationsV2",
       "GetResourcesStatisticsV2",
@@ -149,6 +159,8 @@
       "ListInvitations",
       "ListMembers",
       "ListOrganizationAdminAccounts",
+      "ListProviderDeployments",
+      "ListProviderTenants",
       "ListSecurityControlDefinitions",
       "ListStandardsControlAssociations",
       "ListAccountUsageV2"
@@ -358,6 +370,28 @@
       "url": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_CreateMembers.html"
     },
     {
+      "name": "CreateProviderDeployment",
+      "methodName": "toCreateProviderDeployment",
+      "description": "Grants permission to create a provider deployment",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_CreateProviderDeployment.html",
+      "conditionMethods": [
+        "ifAwsRequestTag",
+        "ifAwsTagKeys"
+      ]
+    },
+    {
+      "name": "CreateProviderTenant",
+      "methodName": "toCreateProviderTenant",
+      "description": "Grants permission to create a provider tenant",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_CreateProviderTenant.html",
+      "conditionMethods": [
+        "ifAwsRequestTag",
+        "ifAwsTagKeys"
+      ]
+    },
+    {
       "name": "CreateTicketV2",
       "methodName": "toCreateTicketV2",
       "description": "Grants permission to create ticket for a selected OCSF finding",
@@ -440,6 +474,20 @@
       "description": "Grants permission to delete Security Hub member accounts",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_DeleteMembers.html"
+    },
+    {
+      "name": "DeleteProviderDeployment",
+      "methodName": "toDeleteProviderDeployment",
+      "description": "Grants permission to delete a provider deployment",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_DeleteProviderDeployment.html"
+    },
+    {
+      "name": "DeleteProviderTenant",
+      "methodName": "toDeleteProviderTenant",
+      "description": "Grants permission to delete a provider tenant",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_DeleteProviderTenant.html"
     },
     {
       "name": "DescribeActionTargets",
@@ -726,6 +774,20 @@
       "url": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_GetMembers.html"
     },
     {
+      "name": "GetProviderDeployment",
+      "methodName": "toGetProviderDeployment",
+      "description": "Grants permission to retrieve details for a provider deployment",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_GetProviderDeployment.html"
+    },
+    {
+      "name": "GetProviderTenant",
+      "methodName": "toGetProviderTenant",
+      "description": "Grants permission to retrieve details for a provider tenant",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_GetProviderTenant.html"
+    },
+    {
       "name": "GetRecommendedPolicyV2",
       "methodName": "toGetRecommendedPolicyV2",
       "description": "Grants permission to retrieve policy recommendations for an OCSF finding",
@@ -901,6 +963,20 @@
       "url": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_ListOrganizationAdminAccounts.html"
     },
     {
+      "name": "ListProviderDeployments",
+      "methodName": "toListProviderDeployments",
+      "description": "Grants permission to retrieve a list of provider deployments and their metadata for the calling account",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_ListProviderDeployments.html"
+    },
+    {
+      "name": "ListProviderTenants",
+      "methodName": "toListProviderTenants",
+      "description": "Grants permission to retrieve a list of provider tenants and their metadata for the calling account",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_ListProviderTenants.html"
+    },
+    {
       "name": "ListSecurityControlDefinitions",
       "methodName": "toListSecurityControlDefinitions",
       "description": "Grants permission to retrieve a list of security control definitions, which contain details for security controls in the current region",
@@ -922,6 +998,13 @@
       "url": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_ListTagsForResource.html"
     },
     {
+      "name": "PutProviderParameters",
+      "methodName": "toPutProviderParameters",
+      "description": "Grants permission to submit provider parameters for a provider provisioning signal",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_PutProviderParameters.html"
+    },
+    {
       "name": "StartConfigurationPolicyAssociation",
       "methodName": "toStartConfigurationPolicyAssociation",
       "description": "Grants permission to associate a configuration policy with a member account or organizational unit in the calling account's organization",
@@ -941,6 +1024,13 @@
       "description": "Grants permission to start an export job",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_StartExportJobV2.html"
+    },
+    {
+      "name": "StartProviderDeployment",
+      "methodName": "toStartProviderDeployment",
+      "description": "Grants permission to start a provider deployment",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_StartProviderDeployment.html"
     },
     {
       "name": "TagResource",
@@ -1025,6 +1115,20 @@
       "description": "Grants permission to update the organization configuration for Security Hub",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_UpdateOrganizationConfiguration.html"
+    },
+    {
+      "name": "UpdateProviderDeployment",
+      "methodName": "toUpdateProviderDeployment",
+      "description": "Grants permission to update the configuration of a provider deployment",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_UpdateProviderDeployment.html"
+    },
+    {
+      "name": "UpdateProviderTenant",
+      "methodName": "toUpdateProviderTenant",
+      "description": "Grants permission to update a provider tenant",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_UpdateProviderTenant.html"
     },
     {
       "name": "UpdateSecurityControl",
@@ -1528,6 +1632,68 @@
         }
       ],
       "conditionMethods": []
+    },
+    {
+      "name": "provider-deployment",
+      "methodName": "onProviderDeployment",
+      "url": "https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-access.html#resources",
+      "arn": "arn:${Partition}:securityhub:${Region}:${Account}:provider-deployment/${DeploymentId}",
+      "placeholders": [
+        {
+          "placeholder": "DeploymentId",
+          "name": "deploymentId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "provider-tenant",
+      "methodName": "onProviderTenant",
+      "url": "https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-access.html#resources",
+      "arn": "arn:${Partition}:securityhub:${Region}:${Account}:provider-tenant/${TenantId}",
+      "placeholders": [
+        {
+          "placeholder": "TenantId",
+          "name": "tenantId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
     }
   ],
   "conditions": [
@@ -1542,6 +1708,8 @@
         "toCreateConfigurationPolicy",
         "toCreateConnector",
         "toCreateConnectorV2",
+        "toCreateProviderDeployment",
+        "toCreateProviderTenant",
         "toEnableSecurityHub",
         "toEnableSecurityHubV2"
       ],
@@ -1583,6 +1751,8 @@
         "toDeleteInsight",
         "toDeleteInvitations",
         "toDeleteMembers",
+        "toDeleteProviderDeployment",
+        "toDeleteProviderTenant",
         "toDescribeActionTargets",
         "toDescribeHub",
         "toDescribeOrganizationConfiguration",
@@ -1617,6 +1787,8 @@
         "toGetInvitationsCount",
         "toGetMasterAccount",
         "toGetMembers",
+        "toGetProviderDeployment",
+        "toGetProviderTenant",
         "toGetRecommendedPolicyV2",
         "toGetRemediationsV2",
         "toGetResourcesStatisticsV2",
@@ -1636,6 +1808,7 @@
         "toStartConfigurationPolicyAssociation",
         "toStartConfigurationPolicyDisassociation",
         "toStartExportJobV2",
+        "toStartProviderDeployment",
         "toTagResource",
         "toUntagResource",
         "toUpdateActionTarget",
@@ -1647,6 +1820,8 @@
         "toUpdateFindings",
         "toUpdateInsight",
         "toUpdateOrganizationConfiguration",
+        "toUpdateProviderDeployment",
+        "toUpdateProviderTenant",
         "toUpdateSecurityHubConfiguration",
         "toUpdateSecurityHubV2",
         "toUpdateStandardsControl",
@@ -1676,7 +1851,9 @@
         "connector",
         "connectorv2",
         "hub",
-        "hubv2"
+        "hubv2",
+        "provider-deployment",
+        "provider-tenant"
       ],
       "keyLiteral": "aws:ResourceTag/",
       "valueKind": "string",
@@ -1698,6 +1875,8 @@
         "toCreateConfigurationPolicy",
         "toCreateConnector",
         "toCreateConnectorV2",
+        "toCreateProviderDeployment",
+        "toCreateProviderTenant",
         "toEnableSecurityHub",
         "toEnableSecurityHubV2"
       ],

@@ -16,6 +16,7 @@
       "DeleteWhatsAppFlow",
       "DeleteWhatsAppMessageMedia",
       "DeleteWhatsAppMessageTemplate",
+      "DeleteWhatsAppUsername",
       "DeprecateWhatsAppFlow",
       "DisassociateWhatsAppBusinessAccount",
       "GetWhatsAppMessageMedia",
@@ -31,7 +32,8 @@
       "UpdateLinkedWhatsAppBusinessAccountPhoneNumber",
       "UpdateWhatsAppFlow",
       "UpdateWhatsAppFlowAssets",
-      "UpdateWhatsAppMessageTemplate"
+      "UpdateWhatsAppMessageTemplate",
+      "UpdateWhatsAppUsername"
     ],
     "Read": [
       "GetLinkedWhatsAppBusinessAccount",
@@ -41,7 +43,8 @@
       "GetWhatsAppFlow",
       "GetWhatsAppFlowPreview",
       "GetWhatsAppMessageTemplate",
-      "ListTagsForResource"
+      "ListTagsForResource",
+      "ListWhatsAppUsernameSuggestions"
     ],
     "List": [
       "ListLinkedWhatsAppBusinessAccounts",
@@ -123,6 +126,13 @@
       "description": "Grants permission to delete a WhatsApp message template",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_DeleteWhatsAppMessageTemplate.html"
+    },
+    {
+      "name": "DeleteWhatsAppUsername",
+      "methodName": "toDeleteWhatsAppUsername",
+      "description": "Grants permission to delete the username of a WhatsApp phone number",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_DeleteWhatsAppUsername.html"
     },
     {
       "name": "DeprecateWhatsAppFlow",
@@ -237,6 +247,13 @@
       "url": "https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_ListWhatsAppTemplateLibrary.html"
     },
     {
+      "name": "ListWhatsAppUsernameSuggestions",
+      "methodName": "toListWhatsAppUsernameSuggestions",
+      "description": "Grants permission to list the usernames suggested for a WhatsApp phone number",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_ListWhatsAppUsernameSuggestions.html"
+    },
+    {
       "name": "PostWhatsAppMessageMedia",
       "methodName": "toPostWhatsAppMessageMedia",
       "description": "Grants permission to upload a media object to WhatsApp",
@@ -326,6 +343,13 @@
       "description": "Grants permission to update a WhatsApp message template",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_UpdateWhatsAppMessageTemplate.html"
+    },
+    {
+      "name": "UpdateWhatsAppUsername",
+      "methodName": "toUpdateWhatsAppUsername",
+      "description": "Grants permission to set or change the username of a WhatsApp phone number",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_UpdateWhatsAppUsername.html"
     }
   ],
   "resources": [
@@ -427,6 +451,7 @@
         "toDeleteWhatsAppFlow",
         "toDeleteWhatsAppMessageMedia",
         "toDeleteWhatsAppMessageTemplate",
+        "toDeleteWhatsAppUsername",
         "toDeprecateWhatsAppFlow",
         "toDisassociateWhatsAppBusinessAccount",
         "toGetLinkedWhatsAppBusinessAccount",
@@ -442,6 +467,7 @@
         "toListWhatsAppFlows",
         "toListWhatsAppMessageTemplates",
         "toListWhatsAppTemplateLibrary",
+        "toListWhatsAppUsernameSuggestions",
         "toPostWhatsAppMessageMedia",
         "toPublishWhatsAppFlow",
         "toPutWhatsAppBusinessAccountEventDestinations",
@@ -454,7 +480,8 @@
         "toUpdateLinkedWhatsAppBusinessAccountPhoneNumber",
         "toUpdateWhatsAppFlow",
         "toUpdateWhatsAppFlowAssets",
-        "toUpdateWhatsAppMessageTemplate"
+        "toUpdateWhatsAppMessageTemplate",
+        "toUpdateWhatsAppUsername"
       ],
       "relatedResourceTypes": [
         "phone-number-id",

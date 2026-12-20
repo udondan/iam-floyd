@@ -24,6 +24,8 @@
       "CreateServiceFunctionResources",
       "CreateSystem",
       "CreateTest",
+      "CreateTestTemplate",
+      "CreateTestTemplateVersion",
       "CreateUserJourney",
       "DeleteApp",
       "DeleteAppAssessment",
@@ -41,6 +43,7 @@
       "DeleteSystem",
       "DeleteTest",
       "DeleteTestSources",
+      "DeleteTestTemplate",
       "DeleteUserJourney",
       "ImportApp",
       "ImportPolicy",
@@ -74,6 +77,7 @@
       "UpdateServiceFunction",
       "UpdateSystem",
       "UpdateTest",
+      "UpdateTestTemplate",
       "UpdateUserJourney"
     ],
     "Read": [
@@ -123,6 +127,7 @@
       "ListTestRunSources",
       "ListTestRuns",
       "ListTestSources",
+      "ListTestTemplateVersions",
       "ListTestTemplates",
       "ListTests",
       "ListUserJourneys"
@@ -275,6 +280,20 @@
       "url": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_CreateTest.html"
     },
     {
+      "name": "CreateTestTemplate",
+      "methodName": "toCreateTestTemplate",
+      "description": "Grants permission to create a custom test template",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_CreateTestTemplate.html"
+    },
+    {
+      "name": "CreateTestTemplateVersion",
+      "methodName": "toCreateTestTemplateVersion",
+      "description": "Grants permission to create a new version of a test template",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_CreateTestTemplateVersion.html"
+    },
+    {
       "name": "CreateUserJourney",
       "methodName": "toCreateUserJourney",
       "description": "Grants permission to create a user journey within a system",
@@ -392,6 +411,13 @@
       "description": "Grants permission to delete test sources from a test",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_DeleteTestSources.html"
+    },
+    {
+      "name": "DeleteTestTemplate",
+      "methodName": "toDeleteTestTemplate",
+      "description": "Grants permission to delete a test template",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_DeleteTestTemplate.html"
     },
     {
       "name": "DeleteUserJourney",
@@ -877,6 +903,13 @@
       "url": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_ListTestSources.html"
     },
     {
+      "name": "ListTestTemplateVersions",
+      "methodName": "toListTestTemplateVersions",
+      "description": "Grants permission to list the versions of a test template",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_ListTestTemplateVersions.html"
+    },
+    {
       "name": "ListTestTemplates",
       "methodName": "toListTestTemplates",
       "description": "Grants permission to list available test templates",
@@ -1106,6 +1139,13 @@
       "description": "Grants permission to update a test",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_UpdateTest.html"
+    },
+    {
+      "name": "UpdateTestTemplate",
+      "methodName": "toUpdateTestTemplate",
+      "description": "Grants permission to update the description and sharing of a test template",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_UpdateTestTemplate.html"
     },
     {
       "name": "UpdateUserJourney",
@@ -1366,7 +1406,9 @@
           "kind": "partition"
         }
       ],
-      "conditionMethods": []
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
     }
   ],
   "conditions": [
@@ -1382,6 +1424,7 @@
         "toCreateResiliencyPolicy",
         "toCreateService",
         "toCreateSystem",
+        "toCreateTestTemplate",
         "toImportApp",
         "toImportPolicy",
         "toStartAppAssessment",
@@ -1420,6 +1463,8 @@
         "toCreateServiceFunctionResources",
         "toCreateSystem",
         "toCreateTest",
+        "toCreateTestTemplate",
+        "toCreateTestTemplateVersion",
         "toCreateUserJourney",
         "toDeleteApp",
         "toDeleteAppAssessment",
@@ -1437,6 +1482,7 @@
         "toDeleteSystem",
         "toDeleteTest",
         "toDeleteTestSources",
+        "toDeleteTestTemplate",
         "toDeleteUserJourney",
         "toDescribeApp",
         "toDescribeAppAssessment",
@@ -1456,6 +1502,7 @@
         "toGetSystem",
         "toGetTest",
         "toGetTestRun",
+        "toGetTestTemplate",
         "toGetUserJourney",
         "toImportApp",
         "toImportPolicy",
@@ -1494,6 +1541,7 @@
         "toListTestRunSources",
         "toListTestRuns",
         "toListTestSources",
+        "toListTestTemplateVersions",
         "toListTests",
         "toListUnsupportedAppVersionResources",
         "toListUserJourneys",
@@ -1524,6 +1572,7 @@
         "toUpdateServiceFunction",
         "toUpdateSystem",
         "toUpdateTest",
+        "toUpdateTestTemplate",
         "toUpdateUserJourney"
       ],
       "relatedResourceTypes": [
@@ -1533,7 +1582,8 @@
         "recommendation-template",
         "resiliency-policy",
         "service",
-        "system"
+        "system",
+        "test-template"
       ],
       "keyLiteral": "aws:ResourceTag/",
       "valueKind": "string",
@@ -1556,6 +1606,7 @@
         "toCreateResiliencyPolicy",
         "toCreateService",
         "toCreateSystem",
+        "toCreateTestTemplate",
         "toImportApp",
         "toImportPolicy",
         "toStartAppAssessment",

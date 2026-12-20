@@ -841,7 +841,13 @@
       ],
       "conditionMethods": [
         "ifAwsResourceTag"
-      ]
+      ],
+      "cdkRef": {
+        "module": "aws_odb",
+        "interface": "IAutonomousDatabaseRef",
+        "property": "autonomousDatabaseRef",
+        "arn": "autonomousDatabaseArn"
+      }
     },
     {
       "name": "autonomous-database-backup",
@@ -872,7 +878,13 @@
       ],
       "conditionMethods": [
         "ifAwsResourceTag"
-      ]
+      ],
+      "cdkRef": {
+        "module": "aws_odb",
+        "interface": "IAutonomousDatabaseBackupRef",
+        "property": "autonomousDatabaseBackupRef",
+        "arn": "autonomousDatabaseBackupArn"
+      }
     },
     {
       "name": "cloud-autonomous-vm-cluster",

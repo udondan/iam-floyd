@@ -7,25 +7,50 @@
   "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_q.html",
   "accessLevelList": {
     "Write": [
+      "AssignSeats",
       "AssociateConnectorResource",
+      "AssociateCrewAccess",
+      "AssociateEnterpriseManagementResource",
       "AssociateLoginDomain",
       "CreateArtifact",
       "CreateAssignment",
       "CreateAuthGrant",
+      "CreateCrewApiKey",
+      "CreateCrewIdentity",
+      "CreateEnterpriseManagementResource",
       "CreateOAuthAppConnection",
       "CreatePlugin",
+      "CreatePrivateConnection",
       "CreateScimAccessToken",
+      "CreateVpcConnection",
       "DeleteAssignment",
       "DeleteConversation",
+      "DeleteCrewApiKey",
+      "DeleteCrewIdentity",
+      "DeleteEnterpriseManagementResource",
+      "DeleteEnterpriseManagementResourceDraft",
+      "DeleteEnterpriseManagementResourceFile",
       "DeleteOAuthAppConnection",
       "DeletePlugin",
+      "DeletePrivateConnection",
       "DeleteScimAccessToken",
+      "DeleteSeats",
+      "DeleteVpcConnection",
+      "DisassociateCrewAccess",
+      "DisassociateEnterpriseManagementResource",
       "DisassociateLoginDomain",
+      "DiscoverVpc",
       "PassRequest",
       "PerformArtifactAction",
+      "PublishEnterpriseManagementResource",
+      "PurchaseCredits",
+      "PutEnterpriseManagementResourceFiles",
       "RejectConnector",
+      "RestoreEnterpriseManagementResource",
+      "RotateCrewApiKey",
       "SendEvent",
       "SendMessage",
+      "SetUsageLimit",
       "StartConversation",
       "StartTroubleshootingAnalysis",
       "StartTroubleshootingResolutionExplanation",
@@ -34,8 +59,12 @@
       "UpdateAssignment",
       "UpdateAuthGrant",
       "UpdateConversation",
+      "UpdateCrewIdentity",
+      "UpdateCrewWorkloadIdentity",
+      "UpdateEnterpriseManagementResource",
       "UpdateOAuthAppConnection",
       "UpdatePlugin",
+      "UpdatePrivateConnectionCertificate",
       "UpdateTroubleshootingCommandResult",
       "UsePlugin",
       "VerifyOAuthAppConnection"
@@ -51,20 +80,40 @@
       "GetArtifactActionResult",
       "GetConnector",
       "GetConversation",
+      "GetCrewIdentity",
+      "GetEffectiveEnterpriseManagementResource",
+      "GetEnterpriseManagementResource",
+      "GetEnterpriseManagementResourceFile",
       "GetIdentityMetadata",
+      "GetPaymentModelEligibility",
       "GetPlugin",
+      "GetPrivateConnection",
+      "GetPrivateConnectionOptions",
       "GetTroubleshootingResults",
-      "ListConversations"
+      "GetVpcConnection",
+      "ListConversations",
+      "ValidateEnterpriseManagementResource"
     ],
     "List": [
+      "ListAssignments",
+      "ListCreditPurchases",
+      "ListCrewAccess",
+      "ListCrewApiKeys",
+      "ListCrewIdentities",
       "ListDashboardMetrics",
+      "ListEnterpriseManagementResourceFiles",
+      "ListEnterpriseManagementResourceRevisions",
+      "ListEnterpriseManagementResources",
       "ListGroups",
       "ListLoginDomains",
       "ListPluginProviders",
       "ListPlugins",
+      "ListPrivateConnections",
       "ListScimAccessTokens",
       "ListTagsForResource",
-      "ListUsers"
+      "ListUsageLimits",
+      "ListUsers",
+      "ListVpcConnections"
     ],
     "Tagging": [
       "TagResource",
@@ -73,9 +122,30 @@
   },
   "actions": [
     {
+      "name": "AssignSeats",
+      "methodName": "toAssignSeats",
+      "description": "Grants permission to assign seats in the account's Kiro credit pool to users",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
       "name": "AssociateConnectorResource",
       "methodName": "toAssociateConnectorResource",
       "description": "Grants permission to associate an AWS resource with an Amazon Q connector",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "AssociateCrewAccess",
+      "methodName": "toAssociateCrewAccess",
+      "description": "Grants permission to grant a user in the account's Kiro Profile access to a team Crew identity",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "AssociateEnterpriseManagementResource",
+      "methodName": "toAssociateEnterpriseManagementResource",
+      "description": "Grants permission to associate a Kiro enterprise management resource with a target",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
     },
@@ -136,6 +206,27 @@
       "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
     },
     {
+      "name": "CreateCrewApiKey",
+      "methodName": "toCreateCrewApiKey",
+      "description": "Grants permission to create an API key for a team Crew identity",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "CreateCrewIdentity",
+      "methodName": "toCreateCrewIdentity",
+      "description": "Grants permission to create a team Crew identity in the account's Kiro Profile",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "CreateEnterpriseManagementResource",
+      "methodName": "toCreateEnterpriseManagementResource",
+      "description": "Grants permission to create a Kiro enterprise management resource",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
       "name": "CreateOAuthAppConnection",
       "methodName": "toCreateOAuthAppConnection",
       "description": "Grants permission to register an OAuth application in Amazon Q",
@@ -150,9 +241,23 @@
       "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
     },
     {
+      "name": "CreatePrivateConnection",
+      "methodName": "toCreatePrivateConnection",
+      "description": "Grants permission to create a Kiro private connection to a server in a VPC for a Kiro Profile",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
       "name": "CreateScimAccessToken",
       "methodName": "toCreateScimAccessToken",
       "description": "Grants permission to create a SCIM access token for an Amazon Q Developer Profile",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "CreateVpcConnection",
+      "methodName": "toCreateVpcConnection",
+      "description": "Grants permission to create a VPC connection for a Kiro Profile",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
     },
@@ -171,6 +276,41 @@
       "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
     },
     {
+      "name": "DeleteCrewApiKey",
+      "methodName": "toDeleteCrewApiKey",
+      "description": "Grants permission to delete an API key of a team Crew identity",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "DeleteCrewIdentity",
+      "methodName": "toDeleteCrewIdentity",
+      "description": "Grants permission to delete a team Crew identity",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "DeleteEnterpriseManagementResource",
+      "methodName": "toDeleteEnterpriseManagementResource",
+      "description": "Grants permission to delete a Kiro enterprise management resource",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "DeleteEnterpriseManagementResourceDraft",
+      "methodName": "toDeleteEnterpriseManagementResourceDraft",
+      "description": "Grants permission to delete the draft of a Kiro enterprise management resource",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "DeleteEnterpriseManagementResourceFile",
+      "methodName": "toDeleteEnterpriseManagementResourceFile",
+      "description": "Grants permission to delete a file from the draft of a Kiro enterprise management resource",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
       "name": "DeleteOAuthAppConnection",
       "methodName": "toDeleteOAuthAppConnection",
       "description": "Grants permission to delete an OAuth application in Amazon Q",
@@ -185,6 +325,13 @@
       "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
     },
     {
+      "name": "DeletePrivateConnection",
+      "methodName": "toDeletePrivateConnection",
+      "description": "Grants permission to delete a Kiro private connection",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
       "name": "DeleteScimAccessToken",
       "methodName": "toDeleteScimAccessToken",
       "description": "Grants permission to delete a SCIM access token for an Amazon Q Developer Profile",
@@ -192,9 +339,44 @@
       "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
     },
     {
+      "name": "DeleteSeats",
+      "methodName": "toDeleteSeats",
+      "description": "Grants permission to remove unassigned seats from the account's Kiro credit pool",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "DeleteVpcConnection",
+      "methodName": "toDeleteVpcConnection",
+      "description": "Grants permission to delete a Kiro VPC connection",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "DisassociateCrewAccess",
+      "methodName": "toDisassociateCrewAccess",
+      "description": "Grants permission to revoke a user's access to a team Crew identity",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "DisassociateEnterpriseManagementResource",
+      "methodName": "toDisassociateEnterpriseManagementResource",
+      "description": "Grants permission to disassociate a Kiro enterprise management resource from a target",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
       "name": "DisassociateLoginDomain",
       "methodName": "toDisassociateLoginDomain",
       "description": "Grants permission to disassociate a login domain from an Amazon Q Developer Profile",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "DiscoverVpc",
+      "methodName": "toDiscoverVpc",
+      "description": "Grants permission to discover the VPC details that a VPC connection for a Kiro Profile can use",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
     },
@@ -241,9 +423,44 @@
       "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
     },
     {
+      "name": "GetCrewIdentity",
+      "methodName": "toGetCrewIdentity",
+      "description": "Grants permission to get the details of a team Crew identity in the account's Kiro Profile",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "GetEffectiveEnterpriseManagementResource",
+      "methodName": "toGetEffectiveEnterpriseManagementResource",
+      "description": "Grants permission to preview the combined policy and configuration that a subject would receive from a Kiro enterprise management resource",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "GetEnterpriseManagementResource",
+      "methodName": "toGetEnterpriseManagementResource",
+      "description": "Grants permission to get the details of a Kiro enterprise management resource",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "GetEnterpriseManagementResourceFile",
+      "methodName": "toGetEnterpriseManagementResourceFile",
+      "description": "Grants permission to get a file of a Kiro enterprise management resource",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
       "name": "GetIdentityMetadata",
       "methodName": "toGetIdentityMetadata",
       "description": "Grants permission to Amazon Q to get the identity metadata",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "GetPaymentModelEligibility",
+      "methodName": "toGetPaymentModelEligibility",
+      "description": "Grants permission to view the payment model and subscription options available to the account for Kiro",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
     },
@@ -255,10 +472,38 @@
       "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
     },
     {
+      "name": "GetPrivateConnection",
+      "methodName": "toGetPrivateConnection",
+      "description": "Grants permission to get the details of a Kiro private connection",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "GetPrivateConnectionOptions",
+      "methodName": "toGetPrivateConnectionOptions",
+      "description": "Grants permission to get the options for creating Kiro private connections, such as the supported Availability Zones and the connection limit",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
       "name": "GetTroubleshootingResults",
       "methodName": "toGetTroubleshootingResults",
       "description": "Grants permission to get troubleshooting results with Amazon Q",
       "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "GetVpcConnection",
+      "methodName": "toGetVpcConnection",
+      "description": "Grants permission to get the details of a Kiro VPC connection",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "ListAssignments",
+      "methodName": "toListAssignments",
+      "description": "Grants permission to list the users and groups subscribed to a Kiro tier or assigned to the account's Kiro credit pool",
+      "accessLevel": "List",
       "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
     },
     {
@@ -269,9 +514,58 @@
       "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
     },
     {
+      "name": "ListCreditPurchases",
+      "methodName": "toListCreditPurchases",
+      "description": "Grants permission to list the credit purchases for the account's Kiro credit pool",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "ListCrewAccess",
+      "methodName": "toListCrewAccess",
+      "description": "Grants permission to list the users granted access to a team Crew identity",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "ListCrewApiKeys",
+      "methodName": "toListCrewApiKeys",
+      "description": "Grants permission to list the API keys of a team Crew identity",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "ListCrewIdentities",
+      "methodName": "toListCrewIdentities",
+      "description": "Grants permission to list the team Crew identities in the account's Kiro Profile",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
       "name": "ListDashboardMetrics",
       "methodName": "toListDashboardMetrics",
       "description": "Grants permission to read metrics to populate Amazon Q dashboard",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "ListEnterpriseManagementResourceFiles",
+      "methodName": "toListEnterpriseManagementResourceFiles",
+      "description": "Grants permission to list the files of a Kiro enterprise management resource",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "ListEnterpriseManagementResourceRevisions",
+      "methodName": "toListEnterpriseManagementResourceRevisions",
+      "description": "Grants permission to list the revisions of a Kiro enterprise management resource",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "ListEnterpriseManagementResources",
+      "methodName": "toListEnterpriseManagementResources",
+      "description": "Grants permission to list enterprise management resources",
       "accessLevel": "List",
       "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
     },
@@ -304,6 +598,13 @@
       "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
     },
     {
+      "name": "ListPrivateConnections",
+      "methodName": "toListPrivateConnections",
+      "description": "Grants permission to list Kiro private connections",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
       "name": "ListScimAccessTokens",
       "methodName": "toListScimAccessTokens",
       "description": "Grants permission to list SCIM access tokens for an Amazon Q Developer Profile",
@@ -318,9 +619,23 @@
       "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
     },
     {
+      "name": "ListUsageLimits",
+      "methodName": "toListUsageLimits",
+      "description": "Grants permission to list the credit usage limits for the account's Kiro credit pool, groups, and users",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
       "name": "ListUsers",
       "methodName": "toListUsers",
       "description": "Grants permission to list users for an Amazon Q Developer Profile",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "ListVpcConnections",
+      "methodName": "toListVpcConnections",
+      "description": "Grants permission to list Kiro VPC connections",
       "accessLevel": "List",
       "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
     },
@@ -339,9 +654,44 @@
       "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
     },
     {
+      "name": "PublishEnterpriseManagementResource",
+      "methodName": "toPublishEnterpriseManagementResource",
+      "description": "Grants permission to publish the draft of a Kiro enterprise management resource as a new revision",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "PurchaseCredits",
+      "methodName": "toPurchaseCredits",
+      "description": "Grants permission to purchase credits for the account's Kiro credit pool",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "PutEnterpriseManagementResourceFiles",
+      "methodName": "toPutEnterpriseManagementResourceFiles",
+      "description": "Grants permission to write files to the draft of a Kiro enterprise management resource",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
       "name": "RejectConnector",
       "methodName": "toRejectConnector",
       "description": "Grants permission to reject a connection request for an Amazon Q connector",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "RestoreEnterpriseManagementResource",
+      "methodName": "toRestoreEnterpriseManagementResource",
+      "description": "Grants permission to restore an earlier revision of a Kiro enterprise management resource",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "RotateCrewApiKey",
+      "methodName": "toRotateCrewApiKey",
+      "description": "Grants permission to issue a replacement API key for a team Crew identity",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
     },
@@ -356,6 +706,13 @@
       "name": "SendMessage",
       "methodName": "toSendMessage",
       "description": "Grants permission to send a message to Amazon Q",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "SetUsageLimit",
+      "methodName": "toSetUsageLimit",
+      "description": "Grants permission to set or remove a credit usage limit for a Kiro credit pool, group, or user",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
     },
@@ -416,6 +773,27 @@
       "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
     },
     {
+      "name": "UpdateCrewIdentity",
+      "methodName": "toUpdateCrewIdentity",
+      "description": "Grants permission to update the description of a team Crew identity",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "UpdateCrewWorkloadIdentity",
+      "methodName": "toUpdateCrewWorkloadIdentity",
+      "description": "Grants permission to link an IAM workload identity to a team Crew identity, or replace the one it has",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "UpdateEnterpriseManagementResource",
+      "methodName": "toUpdateEnterpriseManagementResource",
+      "description": "Grants permission to update the details of a Kiro enterprise management resource",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
       "name": "UpdateOAuthAppConnection",
       "methodName": "toUpdateOAuthAppConnection",
       "description": "Grants permission to update an OAuth application in Amazon Q",
@@ -426,6 +804,13 @@
       "name": "UpdatePlugin",
       "methodName": "toUpdatePlugin",
       "description": "Grants permission to update a third party plugin in Amazon Q",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "UpdatePrivateConnectionCertificate",
+      "methodName": "toUpdatePrivateConnectionCertificate",
+      "description": "Grants permission to replace the certificates that a Kiro private connection trusts",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
     },
@@ -441,6 +826,13 @@
       "methodName": "toUsePlugin",
       "description": "Grants permission to use Amazon Q plugins",
       "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
+    },
+    {
+      "name": "ValidateEnterpriseManagementResource",
+      "methodName": "toValidateEnterpriseManagementResource",
+      "description": "Grants permission to validate the content of a Kiro enterprise management resource",
+      "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security_iam_manage-access-with-policies.html"
     },
     {
@@ -549,11 +941,14 @@
         "toBatchGetUsers",
         "toCreateAssignment",
         "toCreatePlugin",
+        "toCreatePrivateConnection",
         "toCreateScimAccessToken",
+        "toCreateVpcConnection",
         "toDeleteAssignment",
         "toDeletePlugin",
         "toDeleteScimAccessToken",
         "toDisassociateLoginDomain",
+        "toDiscoverVpc",
         "toGetPlugin",
         "toListGroups",
         "toListLoginDomains",

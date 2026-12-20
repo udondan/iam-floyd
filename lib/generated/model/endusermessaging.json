@@ -7,17 +7,20 @@
   "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_endusermessaging.html",
   "accessLevelList": {
     "Write": [
+      "CreateAgreementAcceptance",
       "CreateBrandProfile",
       "CreateBrandProfileAttributes",
       "CreateBrandProfileFromRegistration",
       "CreateNotifyCodeConfiguration",
       "CreateRegistrationsFromBrandProfile",
+      "DeleteAgreementAcceptance",
       "DeleteBrandProfile",
       "DeleteBrandProfileAttribute",
       "DeleteNotifyCodeConfiguration",
       "SendNotifyCodeVerification",
       "TagResource",
       "UntagResource",
+      "UpdateAgreementAcceptance",
       "UpdateBrandProfile",
       "UpdateBrandProfileAttribute",
       "UpdateBrandProfileFromRegistration",
@@ -26,6 +29,8 @@
       "ValidateNotifyCodeVerification"
     ],
     "Read": [
+      "GetAgreement",
+      "GetAgreementAcceptance",
       "GetBrandProfile",
       "GetBrandProfileAttribute",
       "GetJob",
@@ -33,6 +38,8 @@
       "ListTagsForResource"
     ],
     "List": [
+      "ListAgreementAcceptances",
+      "ListAgreements",
       "ListBrandProfileAttributes",
       "ListBrandProfiles",
       "ListJobs",
@@ -45,6 +52,17 @@
     ]
   },
   "actions": [
+    {
+      "name": "CreateAgreementAcceptance",
+      "methodName": "toCreateAgreementAcceptance",
+      "description": "Grants permission to accept an agreement",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_CreateAgreementAcceptance.html",
+      "conditionMethods": [
+        "ifAwsRequestTag",
+        "ifAwsTagKeys"
+      ]
+    },
     {
       "name": "CreateBrandProfile",
       "methodName": "toCreateBrandProfile",
@@ -93,6 +111,13 @@
       "url": "https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_CreateRegistrationsFromBrandProfile.html"
     },
     {
+      "name": "DeleteAgreementAcceptance",
+      "methodName": "toDeleteAgreementAcceptance",
+      "description": "Grants permission to delete an agreement acceptance",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_DeleteAgreementAcceptance.html"
+    },
+    {
       "name": "DeleteBrandProfile",
       "methodName": "toDeleteBrandProfile",
       "description": "Grants permission to delete a brand profile",
@@ -112,6 +137,20 @@
       "description": "Grants permission to delete a notify code configuration",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_DeleteNotifyCodeConfiguration.html"
+    },
+    {
+      "name": "GetAgreement",
+      "methodName": "toGetAgreement",
+      "description": "Grants permission to get an agreement",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_GetAgreement.html"
+    },
+    {
+      "name": "GetAgreementAcceptance",
+      "methodName": "toGetAgreementAcceptance",
+      "description": "Grants permission to get an agreement acceptance",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_GetAgreementAcceptance.html"
     },
     {
       "name": "GetBrandProfile",
@@ -140,6 +179,20 @@
       "description": "Grants permission to get a notify code configuration",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_GetNotifyCodeConfiguration.html"
+    },
+    {
+      "name": "ListAgreementAcceptances",
+      "methodName": "toListAgreementAcceptances",
+      "description": "Grants permission to list agreement acceptances",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_ListAgreementAcceptances.html"
+    },
+    {
+      "name": "ListAgreements",
+      "methodName": "toListAgreements",
+      "description": "Grants permission to list agreements",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_ListAgreements.html"
     },
     {
       "name": "ListBrandProfileAttributes",
@@ -205,6 +258,13 @@
       "url": "https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_UntagResource.html"
     },
     {
+      "name": "UpdateAgreementAcceptance",
+      "methodName": "toUpdateAgreementAcceptance",
+      "description": "Grants permission to update an agreement acceptance",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_UpdateAgreementAcceptance.html"
+    },
+    {
       "name": "UpdateBrandProfile",
       "methodName": "toUpdateBrandProfile",
       "description": "Grants permission to update a brand profile",
@@ -248,6 +308,32 @@
     }
   ],
   "resources": [
+    {
+      "name": "agreement-acceptance",
+      "methodName": "onAgreementAcceptance",
+      "url": "https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_AgreementAcceptance.html",
+      "arn": "arn:${Partition}:end-user-messaging::${Account}:agreement-acceptance/${ResourceId}",
+      "placeholders": [
+        {
+          "placeholder": "ResourceId",
+          "name": "resourceId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
     {
       "name": "brand-profile",
       "methodName": "onBrandProfile",
@@ -318,6 +404,7 @@
       "description": "Filters access by the tags that are passed in the request",
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag",
       "relatedActionMethods": [
+        "toCreateAgreementAcceptance",
         "toCreateBrandProfile",
         "toCreateBrandProfileFromRegistration",
         "toCreateNotifyCodeConfiguration",
@@ -341,9 +428,11 @@
       "relatedActionMethods": [
         "toCreateBrandProfileAttributes",
         "toCreateRegistrationsFromBrandProfile",
+        "toDeleteAgreementAcceptance",
         "toDeleteBrandProfile",
         "toDeleteBrandProfileAttribute",
         "toDeleteNotifyCodeConfiguration",
+        "toGetAgreementAcceptance",
         "toGetBrandProfile",
         "toGetBrandProfileAttribute",
         "toGetNotifyCodeConfiguration",
@@ -353,6 +442,7 @@
         "toSendNotifyCodeVerification",
         "toTagResource",
         "toUntagResource",
+        "toUpdateAgreementAcceptance",
         "toUpdateBrandProfile",
         "toUpdateBrandProfileAttribute",
         "toUpdateBrandProfileFromRegistration",
@@ -360,6 +450,7 @@
         "toUpdateRegistrationsFromBrandProfile"
       ],
       "relatedResourceTypes": [
+        "agreement-acceptance",
         "brand-profile",
         "notify-code-configuration"
       ],
@@ -378,6 +469,7 @@
       "description": "Filters access by the tag keys that are passed in the request",
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tagkeys",
       "relatedActionMethods": [
+        "toCreateAgreementAcceptance",
         "toCreateBrandProfile",
         "toCreateBrandProfileFromRegistration",
         "toCreateNotifyCodeConfiguration",

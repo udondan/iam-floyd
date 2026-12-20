@@ -543,7 +543,13 @@
       ],
       "conditionMethods": [
         "ifAwsResourceTag"
-      ]
+      ],
+      "cdkRef": {
+        "module": "aws_route53globalresolver",
+        "interface": "ICoreNetworkEndpointRef",
+        "property": "coreNetworkEndpointRef",
+        "arn": "coreNetworkEndpointArn"
+      }
     },
     {
       "name": "dns-view",

@@ -650,7 +650,13 @@
       ],
       "conditionMethods": [
         "ifAwsResourceTag"
-      ]
+      ],
+      "cdkRef": {
+        "module": "aws_kinesis",
+        "interface": "IQueueRef",
+        "property": "queueRef",
+        "arn": "queueArn"
+      }
     },
     {
       "name": "stream",
