@@ -389,6 +389,17 @@
       }
     },
     {
+      "Sid": "ActivateAdvancedServiceQuotasReadAccess",
+      "Effect": "Allow",
+      "Action": "servicequotas:GetServiceQuota",
+      "Resource": "arn:aws:servicequotas:*:*:organizations/L-E619E033",
+      "Condition": {
+        "StringEquals": {
+          "aws:CalledViaLast": "account.amazonaws.com"
+        }
+      }
+    },
+    {
       "Sid": "AllowAWSServiceAccessForCostOptimizationHub",
       "Effect": "Allow",
       "Action": [

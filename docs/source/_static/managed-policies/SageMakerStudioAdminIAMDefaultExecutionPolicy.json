@@ -558,7 +558,8 @@
         "redshift:GetClusterCredentialsWithIAM",
         "redshift:AuthorizeDataShare",
         "redshift:AssociateDataShareConsumer",
-        "redshift-serverless:GetCredentials"
+        "redshift-serverless:GetCredentials",
+        "redshift-serverless:GetExpressConfiguration"
       ],
       "Resource": "*"
     },
@@ -595,6 +596,7 @@
       "Action": [
         "airflow-serverless:List*",
         "airflow-serverless:Get*",
+        "airflow-serverless:CreateAirflowUiUrl",
         "airflow-serverless:CreateWorkflow",
         "airflow-serverless:UpdateWorkflow",
         "airflow-serverless:DeleteWorkflow",
@@ -878,6 +880,19 @@
         },
         "StringLike": {
           "kms:ViaService": "glue.*.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "AthenaKms",
+      "Effect": "Allow",
+      "Action": [
+        "kms:GenerateDataKey"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringLike": {
+          "kms:ViaService": "athena.*.amazonaws.com"
         }
       }
     },

@@ -1,0 +1,42 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "OrganizationsReadAccess",
+      "Effect": "Allow",
+      "Action": [
+        "organizations:DescribeAccount",
+        "organizations:DescribeOrganization",
+        "organizations:DescribeOrganizationalUnit",
+        "organizations:ListAccounts",
+        "organizations:ListChildren",
+        "organizations:ListRoots"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DelegatedAdminReadAccess",
+      "Effect": "Allow",
+      "Action": [
+        "organizations:ListDelegatedAdministrators"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "organizations:ServicePrincipal": "organizations.ec2.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "RegionOptInReadAccess",
+      "Effect": "Allow",
+      "Action": [
+        "account:GetRegionOptStatus"
+      ],
+      "Resource": [
+        "arn:aws:account::*:account",
+        "arn:aws:account::*:account/o-*/*"
+      ]
+    }
+  ]
+}

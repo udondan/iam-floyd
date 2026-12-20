@@ -62,7 +62,9 @@
       "Condition": {
         "StringEquals": {
           "iam:PassedToService": [
-            "config.amazonaws.com"
+            "config.amazonaws.com",
+            "config.c2s.ic.gov",
+            "config.amazonaws.com.cn"
           ]
         }
       }

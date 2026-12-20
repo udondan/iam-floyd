@@ -1254,7 +1254,8 @@
       "Effect": "Allow",
       "Action": [
         "airflow-serverless:ListWorkflow*",
-        "airflow-serverless:ListTask*"
+        "airflow-serverless:ListTask*",
+        "airflow-serverless:CreateAirflowUiUrl"
       ],
       "Resource": "*"
     },

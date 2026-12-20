@@ -4289,6 +4289,11 @@ export class AwsManagedPolicy extends AwsManagedPolicyStatic {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSEC2FleetServiceRolePolicy);
     }
 
+    /** Allows Amazon EC2 to access AWS Organizations to read the structure of your organization, and AWS Account Management to read your accounts' AWS Region opt-in status, so that you can enable EC2 features that use this information. */
+    public AWSEC2OrganizationsServiceRolePolicy(): aws_iam.IManagedPolicy {
+        return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSEC2OrganizationsServiceRolePolicy);
+    }
+
     /** Allows EC2 Spot Fleet to launch and manage spot fleet instances */
     public AWSEC2SpotFleetServiceRolePolicy(): aws_iam.IManagedPolicy {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSEC2SpotFleetServiceRolePolicy);
@@ -4514,6 +4519,11 @@ export class AwsManagedPolicy extends AwsManagedPolicyStatic {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSElasticLoadBalancingClassicServiceRolePolicy);
     }
 
+    /** Provides write permissions to CloudWatch Logs. */
+    public AWSElasticLoadBalancingProxyBasicRole(): aws_iam.IManagedPolicy {
+        return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSElasticLoadBalancingProxyBasicRole);
+    }
+
     /** Service Linked Role Policy for AWS Elastic Load Balancing Control Plane */
     public AWSElasticLoadBalancingServiceRolePolicy(): aws_iam.IManagedPolicy {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSElasticLoadBalancingServiceRolePolicy);
@@ -4692,6 +4702,11 @@ export class AwsManagedPolicy extends AwsManagedPolicyStatic {
     /** Policy granting permissions to AWS Global Accelerator to manage EC2 Elastic Network Interfaces and Security Groups. */
     public AWSGlobalAcceleratorSLRPolicy(): aws_iam.IManagedPolicy {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSGlobalAcceleratorSLRPolicy);
+    }
+
+    /** Policy for the AWS Glue catalog sync service role, which allows AWS Glue to read catalog metadata, publish lineage events, and write   crawler logs to Amazon CloudWatch Logs */
+    public AWSGlueCatalogSyncServiceRole(): aws_iam.IManagedPolicy {
+        return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSGlueCatalogSyncServiceRole);
     }
 
     /** Provides full access to AWS Glue via the AWS Management Console */
@@ -5404,6 +5419,16 @@ export class AwsManagedPolicy extends AwsManagedPolicyStatic {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSMarketplaceSellerProductsReadOnly);
     }
 
+    /** Provides AWS Marketplace Storefront access to manage your AWS Marketplace procurement and software spend on your behalf, including managing your AWS Marketplace resources, purchasing products, reading your billing data and resource inventory, and exporting your cost data. */
+    public AWSMarketplaceStorefrontBuyerServiceRolePolicy(): aws_iam.IManagedPolicy {
+        return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSMarketplaceStorefrontBuyerServiceRolePolicy);
+    }
+
+    /** Provides AWS Marketplace Storefront access to manage your selling and co-selling activity on your behalf, including managing your AWS Marketplace and AWS Partner Central resources. */
+    public AWSMarketplaceStorefrontSellerServiceRolePolicy(): aws_iam.IManagedPolicy {
+        return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSMarketplaceStorefrontSellerServiceRolePolicy);
+    }
+
     /** Enables AWS Marketplace to share Subsidiary Authorization entities across AWS accounts on the customer's behalf using AWS Resource Access Manager. */
     public AWSMarketplaceSubsidiaryAuthorizationServiceRolePolicy(): aws_iam.IManagedPolicy {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSMarketplaceSubsidiaryAuthorizationServiceRolePolicy);
@@ -5712,6 +5737,11 @@ export class AwsManagedPolicy extends AwsManagedPolicyStatic {
     /** Provides read access to organizational assessments with ability to manage own assessments. */
     public AWSPartnerProServeToolsOrganizationReaderIndividualContributor(): aws_iam.IManagedPolicy {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSPartnerProServeToolsOrganizationReaderIndividualContributor);
+    }
+
+    /** Grants AWS Payments Manager permissions to read your billing and payment information, and to create and manage AWS Support cases on your behalf. */
+    public AWSPaymentsManagerServiceRolePolicy(): aws_iam.IManagedPolicy {
+        return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSPaymentsManagerServiceRolePolicy);
     }
 
     /** Grants permission to AWS PCS compute nodes to connect to AWS PCS clusters. */
@@ -7219,11 +7249,6 @@ export class AwsManagedPolicy extends AwsManagedPolicyStatic {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.ConfigConformsServiceRolePolicy);
     }
 
-    /** Policy for Connect Campaigns internal service reserve role */
-    public ConnectCampaignsInternalReserveRolePolicy(): aws_iam.IManagedPolicy {
-        return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.ConnectCampaignsInternalReserveRolePolicy);
-    }
-
     /** For use with accounts created through the Vercel Marketplace integration with AWS. Provides access to manage all resources for the services that are integrated with the Vercel Marketplace. */
     public ConsoleFullAccessFromVercel(): aws_iam.IManagedPolicy {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.ConsoleFullAccessFromVercel);
@@ -7477,6 +7502,11 @@ export class AwsManagedPolicy extends AwsManagedPolicyStatic {
     /** This managed policy grants permission to connect with Amazon Q and utilize the features in the GitLab Duo with Amazon Q integration. */
     public GitLabDuoWithAmazonQPermissionsPolicy(): aws_iam.IManagedPolicy {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.GitLabDuoWithAmazonQPermissionsPolicy);
+    }
+
+    /** Allows Amazon S3 Glacier to publish usage metrics for your account to Amazon CloudWatch. */
+    public GlacierUsageMetricsServiceRolePolicy(): aws_iam.IManagedPolicy {
+        return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.GlacierUsageMetricsServiceRolePolicy);
     }
 
     /** Allow GlobalAccelerator Users full Access to all APIs */

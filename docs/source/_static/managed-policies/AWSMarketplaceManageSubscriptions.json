@@ -38,14 +38,17 @@
         "aws-marketplace:ListFulfillmentOptions",
         "aws-marketplace:SearchFacets",
         "aws-marketplace:SearchListings",
-        "aws-marketplace:ListListingAttributes"
+        "aws-marketplace:ListListingAttributes",
+        "aws-marketplace:GetPrincipalOffer",
+        "aws-marketplace:GetPrincipalOfferTerms"
       ],
       "Resource": [
         "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/product/*",
         "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/listing/*",
         "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/offer/*",
         "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/offerSet/*",
-        "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/purchaseOption/*"
+        "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/purchaseOption/*",
+        "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/principalOffer/*"
       ]
     },
     {

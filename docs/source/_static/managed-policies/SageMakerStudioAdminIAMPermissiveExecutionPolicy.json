@@ -663,6 +663,19 @@
       }
     },
     {
+      "Sid": "AthenaKms",
+      "Effect": "Allow",
+      "Action": [
+        "kms:GenerateDataKey"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringLike": {
+          "kms:ViaService": "athena.*.amazonaws.com"
+        }
+      }
+    },
+    {
       "Sid": "BedrockKms",
       "Effect": "Allow",
       "Action": [

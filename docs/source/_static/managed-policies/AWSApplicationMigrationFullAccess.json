@@ -296,16 +296,62 @@
       }
     },
     {
+      "Sid": "FSxDescribeFileSystemsViaMgn",
+      "Effect": "Allow",
+      "Action": [
+        "fsx:DescribeFileSystems"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "ForAnyValue:StringEquals": {
+          "aws:CalledVia": [
+            "mgn.amazonaws.com"
+          ]
+        }
+      }
+    },
+    {
       "Sid": "FSxCreateVolume",
       "Effect": "Allow",
       "Action": "fsx:CreateVolume",
       "Resource": [
-        "arn:aws:fsx:*:*:volume/*/*",
-        "arn:aws:fsx:*:*:storage-virtual-machine/*/*"
+        "arn:aws:fsx:*:*:volume/*/*"
       ],
       "Condition": {
         "Null": {
           "aws:RequestTag/AWSApplicationMigrationServiceManaged": "false"
+        },
+        "ForAnyValue:StringEquals": {
+          "aws:CalledVia": [
+            "mgn.amazonaws.com"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "FSxCreateVolumeSVM",
+      "Effect": "Allow",
+      "Action": "fsx:CreateVolume",
+      "Resource": "arn:aws:fsx:*:*:storage-virtual-machine/*/*",
+      "Condition": {
+        "ForAnyValue:StringEquals": {
+          "aws:CalledVia": [
+            "mgn.amazonaws.com"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "FSxCreateVolumeCloneSource",
+      "Effect": "Allow",
+      "Action": "fsx:CreateVolume",
+      "Resource": [
+        "arn:aws:fsx:*:*:volume/*/*",
+        "arn:aws:fsx:*:*:snapshot/*/*"
+      ],
+      "Condition": {
+        "Null": {
+          "aws:ResourceTag/AWSApplicationMigrationServiceManaged": "false"
         },
         "ForAnyValue:StringEquals": {
           "aws:CalledVia": [

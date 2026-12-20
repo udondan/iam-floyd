@@ -49,6 +49,7 @@
         "invoicing:GetInvoicePDF",
         "invoicing:GetInvoiceUnit",
         "invoicing:GetInvoiceCorrection",
+        "invoicing:GetEinvoiceDocument",
         "invoicing:ListInvoiceSummaries",
         "invoicing:ListInvoiceUnits",
         "invoicing:GetProcurementPortalPreference",

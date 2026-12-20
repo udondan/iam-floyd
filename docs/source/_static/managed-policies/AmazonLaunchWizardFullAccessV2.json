@@ -532,11 +532,25 @@
       "Sid": "SsmActions7",
       "Effect": "Allow",
       "Action": [
-        "ssm:CreateAssociation",
-        "ssm:DeleteAssociation"
+        "ssm:CreateAssociation"
       ],
       "Resource": [
         "arn:aws:ssm:*:*:document/AWS-ConfigureAWSPackage",
+        "arn:aws:ssm:*:*:association/*"
+      ],
+      "Condition": {
+        "ForAnyValue:StringEquals": {
+          "aws:CalledVia": "launchwizard.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "SsmActions7b",
+      "Effect": "Allow",
+      "Action": [
+        "ssm:DeleteAssociation"
+      ],
+      "Resource": [
         "arn:aws:ssm:*:*:association/*"
       ],
       "Condition": {

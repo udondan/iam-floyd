@@ -36,8 +36,14 @@
         "ec2:DescribeVpcs",
         "ec2:DisassociateAddress",
         "ec2:ModifyNetworkInterfaceAttribute",
+        "ec2:ModifyVpcEndpoint",
         "ec2:ReleaseAddress",
-        "ec2:RevokeSecurityGroupIngress"
+        "ec2:RevokeSecurityGroupIngress",
+        "ec2:CreateVpcEndpoint",
+        "ec2:DescribeVpcEndpoints",
+        "ec2:DeleteVpcEndpoints",
+        "ec2:AssignPrivateIpAddresses",
+        "ec2:UnassignPrivateIpAddresses"
       ],
       "Resource": "*"
     },

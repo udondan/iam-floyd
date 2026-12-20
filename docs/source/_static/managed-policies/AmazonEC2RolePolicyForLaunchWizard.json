@@ -175,7 +175,8 @@
       ],
       "Resource": [
         "arn:aws:ssm:*:*:document/AWSSAP-InstallBackint",
-        "arn:aws:ssm:*:*:document/AWSSAP-InstallBackintForAWSBackup"
+        "arn:aws:ssm:*:*:document/AWSSAP-InstallBackintForAWSBackup",
+        "arn:aws:ssm:*:*:document/AWS-ConfigureAWSPackage"
       ]
     },
     {

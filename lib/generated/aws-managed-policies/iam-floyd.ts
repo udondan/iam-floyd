@@ -1712,6 +1712,8 @@ export class AwsManagedPolicy {
     public static AWSEC2CapacityReservationFleetRolePolicy = 'aws-service-role/AWSEC2CapacityReservationFleetRolePolicy';
     /** Allows EC2 Fleet to launch and manage instances. */
     public static AWSEC2FleetServiceRolePolicy = 'aws-service-role/AWSEC2FleetServiceRolePolicy';
+    /** Allows Amazon EC2 to access AWS Organizations to read the structure of your organization, and AWS Account Management to read your accounts' AWS Region opt-in status, so that you can enable EC2 features that use this information. */
+    public static AWSEC2OrganizationsServiceRolePolicy = 'aws-service-role/AWSEC2OrganizationsServiceRolePolicy';
     /** Allows EC2 Spot Fleet to launch and manage spot fleet instances */
     public static AWSEC2SpotFleetServiceRolePolicy = 'aws-service-role/AWSEC2SpotFleetServiceRolePolicy';
     /** Allows EC2 Spot to launch and manage spot instances */
@@ -1802,6 +1804,8 @@ export class AwsManagedPolicy {
     public static AWSElasticDisasterRecoveryStagingAccountPolicyV2 = 'service-role/AWSElasticDisasterRecoveryStagingAccountPolicy_v2';
     /** Service Linked Role Policy for AWS Elastic Load Balancing Control Plane - Classic */
     public static AWSElasticLoadBalancingClassicServiceRolePolicy = 'aws-service-role/AWSElasticLoadBalancingClassicServiceRolePolicy';
+    /** Provides write permissions to CloudWatch Logs. */
+    public static AWSElasticLoadBalancingProxyBasicRole = 'AWSElasticLoadBalancingProxyBasicRole';
     /** Service Linked Role Policy for AWS Elastic Load Balancing Control Plane */
     public static AWSElasticLoadBalancingServiceRolePolicy = 'aws-service-role/AWSElasticLoadBalancingServiceRolePolicy';
     /** Provides full access to create MediaConnect Gateway Bridges and all its associated sub-resources. */
@@ -1874,6 +1878,8 @@ export class AwsManagedPolicy {
     public static AWSGitSyncServiceRolePolicy = 'aws-service-role/AWSGitSyncServiceRolePolicy';
     /** Policy granting permissions to AWS Global Accelerator to manage EC2 Elastic Network Interfaces and Security Groups. */
     public static AWSGlobalAcceleratorSLRPolicy = 'aws-service-role/AWSGlobalAcceleratorSLRPolicy';
+    /** Policy for the AWS Glue catalog sync service role, which allows AWS Glue to read catalog metadata, publish lineage events, and write   crawler logs to Amazon CloudWatch Logs */
+    public static AWSGlueCatalogSyncServiceRole = 'service-role/AWSGlueCatalogSyncServiceRole';
     /** Provides full access to AWS Glue via the AWS Management Console */
     public static AWSGlueConsoleFullAccess = 'AWSGlueConsoleFullAccess';
     /** Provides full access to AWS Glue via the AWS Management Console and access to sagemaker notebook instances. */
@@ -2158,6 +2164,10 @@ export class AwsManagedPolicy {
     public static AWSMarketplaceSellerProductsFullAccess = 'AWSMarketplaceSellerProductsFullAccess';
     /** Provide sellers read-only access to AWS Marketplace Management Products page. */
     public static AWSMarketplaceSellerProductsReadOnly = 'AWSMarketplaceSellerProductsReadOnly';
+    /** Provides AWS Marketplace Storefront access to manage your AWS Marketplace procurement and software spend on your behalf, including managing your AWS Marketplace resources, purchasing products, reading your billing data and resource inventory, and exporting your cost data. */
+    public static AWSMarketplaceStorefrontBuyerServiceRolePolicy = 'aws-service-role/AWSMarketplaceStorefrontBuyerServiceRolePolicy';
+    /** Provides AWS Marketplace Storefront access to manage your selling and co-selling activity on your behalf, including managing your AWS Marketplace and AWS Partner Central resources. */
+    public static AWSMarketplaceStorefrontSellerServiceRolePolicy = 'aws-service-role/AWSMarketplaceStorefrontSellerServiceRolePolicy';
     /** Enables AWS Marketplace to share Subsidiary Authorization entities across AWS accounts on the customer's behalf using AWS Resource Access Manager. */
     public static AWSMarketplaceSubsidiaryAuthorizationServiceRolePolicy = 'service-role/AWSMarketplaceSubsidiaryAuthorizationServiceRolePolicy';
     /** Provides full access to all MCP service actions. This policy does not grant access to the actions taken by the MCP, only the MCP actions themselves. */
@@ -2282,6 +2292,8 @@ export class AwsManagedPolicy {
     public static AWSPartnerProServeToolsIndividualContributor = 'AWSPartnerProServeToolsIndividualContributor';
     /** Provides read access to organizational assessments with ability to manage own assessments. */
     public static AWSPartnerProServeToolsOrganizationReaderIndividualContributor = 'AWSPartnerProServeToolsOrganizationReaderIndividualContributor';
+    /** Grants AWS Payments Manager permissions to read your billing and payment information, and to create and manage AWS Support cases on your behalf. */
+    public static AWSPaymentsManagerServiceRolePolicy = 'service-role/AWSPaymentsManagerServiceRolePolicy';
     /** Grants permission to AWS PCS compute nodes to connect to AWS PCS clusters. */
     public static AWSPCSComputeNodePolicy = 'AWSPCSComputeNodePolicy';
     /** Grants permissions to PCS to manage resources on your behalf. */
@@ -2884,8 +2896,6 @@ export class AwsManagedPolicy {
     public static ComputeOptimizerServiceRolePolicy = 'aws-service-role/ComputeOptimizerServiceRolePolicy';
     /** Policy needed for AWSConfig to create conformance packs */
     public static ConfigConformsServiceRolePolicy = 'aws-service-role/ConfigConformsServiceRolePolicy';
-    /** Policy for Connect Campaigns internal service reserve role */
-    public static ConnectCampaignsInternalReserveRolePolicy = 'service-role/ConnectCampaignsInternalReserveRolePolicy';
     /** For use with accounts created through the Vercel Marketplace integration with AWS. Provides access to manage all resources for the services that are integrated with the Vercel Marketplace. */
     public static ConsoleFullAccessFromVercel = 'ConsoleFullAccessFromVercel';
     /** For use with accounts created through the Vercel Marketplace integration with AWS. Provides access to view all resources for the services that are integrated with the Vercel Marketplace. */
@@ -2988,6 +2998,8 @@ export class AwsManagedPolicy {
     public static GameLiftGameServerGroupPolicy = 'GameLiftGameServerGroupPolicy';
     /** This managed policy grants permission to connect with Amazon Q and utilize the features in the GitLab Duo with Amazon Q integration. */
     public static GitLabDuoWithAmazonQPermissionsPolicy = 'GitLabDuoWithAmazonQPermissionsPolicy';
+    /** Allows Amazon S3 Glacier to publish usage metrics for your account to Amazon CloudWatch. */
+    public static GlacierUsageMetricsServiceRolePolicy = 'aws-service-role/GlacierUsageMetricsServiceRolePolicy';
     /** Allow GlobalAccelerator Users full Access to all APIs */
     public static GlobalAcceleratorFullAccess = 'GlobalAcceleratorFullAccess';
     /** Allow GlobalAccelerator Users Access to Read Only APIs */

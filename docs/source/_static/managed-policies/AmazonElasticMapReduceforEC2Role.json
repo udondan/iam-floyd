@@ -50,7 +50,8 @@
         "glue:UpdateUserDefinedFunction",
         "glue:DeleteUserDefinedFunction",
         "glue:GetUserDefinedFunction",
-        "glue:GetUserDefinedFunctions"
+        "glue:GetUserDefinedFunctions",
+        "glue:PostLineageEvent"
       ]
     }
   ]

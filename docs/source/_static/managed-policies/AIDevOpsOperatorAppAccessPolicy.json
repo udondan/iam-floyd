@@ -5,6 +5,7 @@
       "Sid": "AllowOperatorAgentSpaceActions",
       "Effect": "Allow",
       "Action": [
+        "aidevops:CompleteUserAssociation",
         "aidevops:CreateAccessToken",
         "aidevops:CreateAsset",
         "aidevops:CreateAssetFile",
@@ -16,6 +17,7 @@
         "aidevops:DeleteAssetFile",
         "aidevops:DeleteKnowledgeItem",
         "aidevops:DeleteTrigger",
+        "aidevops:DeleteUserAssociation",
         "aidevops:DescribeServices",
         "aidevops:DescribeSupportLevel",
         "aidevops:DiscoverTopology",
@@ -33,7 +35,9 @@
         "aidevops:GetPlan",
         "aidevops:GetRecommendation",
         "aidevops:GetTrigger",
+        "aidevops:GetUserAssociation",
         "aidevops:InitiateChatForCase",
+        "aidevops:InitiateUserAssociation",
         "aidevops:ListAccessTokens",
         "aidevops:ListAgentSpaceMetrics",
         "aidevops:ListAssetChanges",
@@ -52,6 +56,7 @@
         "aidevops:ListPendingMessages",
         "aidevops:ListRecommendations",
         "aidevops:ListTriggers",
+        "aidevops:ListUserAssociations",
         "aidevops:ListWebhooks",
         "aidevops:RevokeAccessToken",
         "aidevops:RotateAccessToken",
@@ -66,7 +71,8 @@
         "aidevops:UpdateGoal",
         "aidevops:UpdateKnowledgeItem",
         "aidevops:UpdateRecommendation",
-        "aidevops:UpdateTrigger"
+        "aidevops:UpdateTrigger",
+        "aidevops:UpdateUserAssociation"
       ],
       "Resource": [
         "arn:aws:aidevops:*:*:agentspace/${aws:PrincipalTag/AgentSpaceId}",
@@ -102,7 +108,10 @@
         "support:DescribeCases",
         "support:DescribeServices",
         "support:InitiateChatForCase",
-        "support:DescribeSupportLevel"
+        "support:DescribeSupportLevel",
+        "support:CreateCase",
+        "support:AddCommunicationToCase",
+        "support:DescribeSupportedLanguages"
       ],
       "Resource": "*",
       "Condition": {

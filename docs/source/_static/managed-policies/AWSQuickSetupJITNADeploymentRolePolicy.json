@@ -132,7 +132,7 @@
       "Condition": {
         "ArnEquals": {
           "iam:PolicyARN": [
-            "arn:aws:iam::*:policy/AWSQuickSetupManageJITNAResourcesExecutionPolicy"
+            "arn:aws:iam::aws:policy/AWSQuickSetupManageJITNAResourcesExecutionPolicy"
           ]
         }
       },

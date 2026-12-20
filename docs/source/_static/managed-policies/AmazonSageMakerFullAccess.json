@@ -314,6 +314,7 @@
     },
     {
       "Sid": "AllowCodeBuildActions",
+      "Effect": "Allow",
       "Action": [
         "codebuild:BatchGetBuilds",
         "codebuild:StartBuild"
@@ -321,11 +322,11 @@
       "Resource": [
         "arn:aws:codebuild:*:*:project/sagemaker*",
         "arn:aws:codebuild:*:*:build/*"
-      ],
-      "Effect": "Allow"
+      ]
     },
     {
       "Sid": "AllowStepFunctionsActions",
+      "Effect": "Allow",
       "Action": [
         "states:DescribeExecution",
         "states:GetExecutionHistory",
@@ -336,8 +337,7 @@
       "Resource": [
         "arn:aws:states:*:*:statemachine:*sagemaker*",
         "arn:aws:states:*:*:execution:*sagemaker*:*"
-      ],
-      "Effect": "Allow"
+      ]
     },
     {
       "Sid": "AllowSecretManagerActions",
@@ -474,8 +474,8 @@
     },
     {
       "Sid": "AllowCreateServiceLinkedRoleForSageMakerApplicationAutoscaling",
-      "Action": "iam:CreateServiceLinkedRole",
       "Effect": "Allow",
+      "Action": "iam:CreateServiceLinkedRole",
       "Resource": "arn:aws:iam::*:role/aws-service-role/sagemaker.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_SageMakerEndpoint",
       "Condition": {
         "StringLike": {
@@ -655,6 +655,39 @@
       "Resource": [
         "arn:aws:sagemaker:*:*:user-profile/*"
       ]
+    },
+    {
+      "Sid": "AgentConversations",
+      "Effect": "Allow",
+      "Action": [
+        "sagemaker:CreateConversation",
+        "sagemaker:GetConversation",
+        "sagemaker:UpdateConversation",
+        "sagemaker:DeleteConversation",
+        "sagemaker:InvokeAgent",
+        "sagemaker:SendTurnAction"
+      ],
+      "Resource": "arn:aws:sagemaker:*:*:user-profile/${sagemaker:DomainId}/${sagemaker:UserProfileName}",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceAccount": "${aws:PrincipalAccount}"
+        }
+      }
+    },
+    {
+      "Sid": "AgentSession",
+      "Effect": "Allow",
+      "Action": [
+        "sagemaker:StartAgentSession",
+        "sagemaker:GetAgentSession",
+        "sagemaker:UpdateAgentSession"
+      ],
+      "Resource": "arn:aws:sagemaker:*:*:user-profile/${sagemaker:DomainId}/${sagemaker:UserProfileName}",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceAccount": "${aws:PrincipalAccount}"
+        }
+      }
     },
     {
       "Sid": "AllowCloudformationListStackResources",
