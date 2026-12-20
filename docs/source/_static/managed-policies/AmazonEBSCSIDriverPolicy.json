@@ -11,7 +11,8 @@
         "ec2:DescribeTags",
         "ec2:DescribeVolumes",
         "ec2:DescribeVolumesModifications",
-        "ec2:DescribeVolumeStatus"
+        "ec2:DescribeVolumeStatus",
+        "ec2:GetAwsNetworkPerformanceData"
       ],
       "Resource": "*"
     },
@@ -19,7 +20,8 @@
       "Effect": "Allow",
       "Action": [
         "ec2:CreateSnapshot",
-        "ec2:ModifyVolume"
+        "ec2:ModifyVolume",
+        "ec2:FailoverVolumes"
       ],
       "Resource": "arn:aws:ec2:*:*:volume/*"
     },

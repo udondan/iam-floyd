@@ -12,6 +12,7 @@
         "partnercentral:UpdateBenefitApplication",
         "partnercentral:SubmitBenefitApplication",
         "partnercentral:GetBenefitApplication",
+        "partnercentral:GetBenefitQualification",
         "partnercentral:CancelBenefitApplication",
         "partnercentral:RecallBenefitApplication",
         "partnercentral:ListBenefitApplications",

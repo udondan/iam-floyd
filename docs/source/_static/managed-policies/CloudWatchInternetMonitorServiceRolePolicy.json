@@ -7,6 +7,7 @@
         "cloudfront:GetDistribution",
         "ec2:DescribeNetworkInterfaces",
         "ec2:DescribeVpcs",
+        "ec2:DescribeSecondaryNetworks",
         "elasticloadbalancing:DescribeLoadBalancers",
         "workspaces:DescribeWorkspaceDirectories"
       ],

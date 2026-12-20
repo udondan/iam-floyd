@@ -1,0 +1,29 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "BillingAndPaymentsRead",
+      "Effect": "Allow",
+      "Action": [
+        "payments:GetPaymentStatus",
+        "invoicing:ListInvoiceSummaries"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "SupportCases",
+      "Effect": "Allow",
+      "Action": [
+        "support:DescribeCases",
+        "support:DescribeServices",
+        "support:DescribeSeverityLevels",
+        "support:DescribeCreateCaseOptions",
+        "support:CreateCase",
+        "support:AddAttachmentsToSet",
+        "support:UploadAttachment",
+        "support:AddCommunicationToCase"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

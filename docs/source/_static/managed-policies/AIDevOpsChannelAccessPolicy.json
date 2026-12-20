@@ -45,7 +45,8 @@
         "aidevops:ListExecutions",
         "aidevops:ListJournalRecords",
         "aidevops:GetAssociation",
-        "aidevops:ListAssociations"
+        "aidevops:ListAssociations",
+        "aidevops:GetAgentSpace"
       ],
       "Resource": [
         "arn:aws:aidevops:*:*:agentspace/${aws:PrincipalTag/AgentSpaceId}",
@@ -54,6 +55,24 @@
       "Condition": {
         "StringEquals": {
           "aws:ResourceAccount": "${aws:PrincipalAccount}"
+        }
+      }
+    },
+    {
+      "Sid": "AllowSupportCaseActions",
+      "Effect": "Allow",
+      "Action": [
+        "support:CreateCase",
+        "support:DescribeCases",
+        "support:DescribeSupportedLanguages"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceAccount": "${aws:PrincipalAccount}"
+        },
+        "Null": {
+          "aws:PrincipalTag/AgentSpaceId": "false"
         }
       }
     }

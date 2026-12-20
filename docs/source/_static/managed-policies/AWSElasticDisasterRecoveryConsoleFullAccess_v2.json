@@ -446,6 +446,7 @@
       ],
       "Resource": [
         "arn:aws:ssm:*:*:automation-definition/AWS-CreateImage:$DEFAULT",
+        "arn:aws:ssm:*:*:document/AWS-CreateImage",
         "arn:aws:ssm:*:*:document/AWSMigration-ValidateNetworkConnectivity",
         "arn:aws:ssm:*:*:document/AWSMigration-VerifyMountedVolumes",
         "arn:aws:ssm:*:*:document/AWSMigration-ValidateHttpResponse",

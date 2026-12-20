@@ -472,10 +472,7 @@
       "Sid": "FsxViaMgnCreateVolume",
       "Effect": "Allow",
       "Action": "fsx:CreateVolume",
-      "Resource": [
-        "arn:aws:fsx:*:*:volume/*/*",
-        "arn:aws:fsx:*:*:storage-virtual-machine/*/*"
-      ],
+      "Resource": "arn:aws:fsx:*:*:volume/*/*",
       "Condition": {
         "ForAnyValue:StringEquals": {
           "aws:CalledVia": [
@@ -484,6 +481,46 @@
         },
         "Null": {
           "aws:RequestTag/AWSApplicationMigrationServiceManaged": "false"
+        },
+        "StringEquals": {
+          "aws:RequestedRegion": "${aws:PrincipalTag/TargetRegion}",
+          "aws:ResourceAccount": "${aws:PrincipalAccount}"
+        }
+      }
+    },
+    {
+      "Sid": "FsxViaMgnCreateVolumeSvm",
+      "Effect": "Allow",
+      "Action": "fsx:CreateVolume",
+      "Resource": "arn:aws:fsx:*:*:storage-virtual-machine/*/*",
+      "Condition": {
+        "ForAnyValue:StringEquals": {
+          "aws:CalledVia": [
+            "mgn.amazonaws.com"
+          ]
+        },
+        "StringEquals": {
+          "aws:RequestedRegion": "${aws:PrincipalTag/TargetRegion}",
+          "aws:ResourceAccount": "${aws:PrincipalAccount}"
+        }
+      }
+    },
+    {
+      "Sid": "FsxViaMgnCreateVolumeCloneSource",
+      "Effect": "Allow",
+      "Action": "fsx:CreateVolume",
+      "Resource": [
+        "arn:aws:fsx:*:*:volume/*/*",
+        "arn:aws:fsx:*:*:snapshot/*/*"
+      ],
+      "Condition": {
+        "ForAnyValue:StringEquals": {
+          "aws:CalledVia": [
+            "mgn.amazonaws.com"
+          ]
+        },
+        "Null": {
+          "aws:ResourceTag/AWSApplicationMigrationServiceManaged": "false"
         },
         "StringEquals": {
           "aws:RequestedRegion": "${aws:PrincipalTag/TargetRegion}",
@@ -1111,6 +1148,39 @@
         "StringEquals": {
           "aws:RequestedRegion": "${aws:PrincipalTag/TargetRegion}",
           "aws:ResourceAccount": "${aws:PrincipalAccount}"
+        }
+      }
+    },
+    {
+      "Sid": "SsmViaAwsServiceImageParameterReadOnly",
+      "Effect": "Allow",
+      "Action": [
+        "ssm:GetParameters"
+      ],
+      "Resource": "arn:aws:ssm:*:*:parameter/*",
+      "Condition": {
+        "Bool": {
+          "aws:ViaAWSService": "true"
+        },
+        "StringEquals": {
+          "aws:RequestedRegion": "${aws:PrincipalTag/TargetRegion}",
+          "aws:ResourceAccount": "${aws:PrincipalAccount}"
+        }
+      }
+    },
+    {
+      "Sid": "SsmViaAwsServicePublicImageParameterReadOnly",
+      "Effect": "Allow",
+      "Action": [
+        "ssm:GetParameters"
+      ],
+      "Resource": "arn:aws:ssm:*::parameter/aws/service/*",
+      "Condition": {
+        "Bool": {
+          "aws:ViaAWSService": "true"
+        },
+        "StringEquals": {
+          "aws:RequestedRegion": "${aws:PrincipalTag/TargetRegion}"
         }
       }
     },

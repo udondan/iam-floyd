@@ -300,7 +300,8 @@
         "glue:GetGlossaryTerm",
         "glue:ListGlossaryTerms",
         "glue:GetFormType",
-        "glue:ListFormTypes"
+        "glue:ListFormTypes",
+        "aws-catalog:GetCatalogDiscovery"
       ],
       "Resource": "*",
       "Condition": {
@@ -526,6 +527,20 @@
       "Condition": {
         "StringEquals": {
           "aws:ResourceAccount": "${aws:PrincipalAccount}"
+        }
+      }
+    },
+    {
+      "Sid": "BedrockMarketplace",
+      "Effect": "Allow",
+      "Action": [
+        "aws-marketplace:Subscribe",
+        "aws-marketplace:ViewSubscriptions"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:CalledViaLast": "bedrock.amazonaws.com"
         }
       }
     }
