@@ -41,9 +41,9 @@
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
   "devDependencies": {
-    "@aws-sdk/client-iam": "3.1193.0",
-    "@aws-sdk/client-s3": "3.1193.0",
-    "@aws-sdk/client-sqs": "3.1193.0",
+    "@aws-sdk/client-iam": "3.1194.0",
+    "@aws-sdk/client-s3": "3.1194.0",
+    "@aws-sdk/client-sqs": "3.1194.0",
     "@jsii/spec": "1.500.0",
     "@swc/core": "1.16.31",
     "@swc/helpers": "0.5.24",
