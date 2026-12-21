@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.858.0](https://github.com/udondan/iam-floyd/compare/v0.857.0...v0.858.0) (2026-12-21)
+
+
+### Features
+
+* add latest IAM updates from AWS ([#2566](https://github.com/udondan/iam-floyd/issues/2566)) ([52028f1](https://github.com/udondan/iam-floyd/commit/52028f1ef40b084c747ce3c9dad7d3762b06f397))
+* add latest IAM updates from AWS ([#2581](https://github.com/udondan/iam-floyd/issues/2581)) ([52faaa4](https://github.com/udondan/iam-floyd/commit/52faaa46edc18d4db145351a8a7a47b1a8598491))
+* update AWS managed policies and service principals ([#2565](https://github.com/udondan/iam-floyd/issues/2565)) ([6f8af0c](https://github.com/udondan/iam-floyd/commit/6f8af0c133fc1baa514ba7f4e1e3d5fe63f12dc8))
+
 ## [0.857.0](https://github.com/udondan/iam-floyd/compare/v0.856.0...v0.857.0) (2026-12-08)
 
 
