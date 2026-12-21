@@ -49,7 +49,7 @@
     "aws-cdk-lib": "2.279.0",
     "cdk-iam-floyd": "0.0.0",
     "constructs": "10.8.1",
-    "jsii": "6.0.28",
+    "jsii": "7.1.0",
     "jsii-pacmak": "1.144.0"
   }
 }
