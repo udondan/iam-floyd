@@ -54,8 +54,8 @@
     "cheerio": "1.2.0",
     "colors": "1.4.0",
     "eslint": "10.17.0",
-    "glob": "15.0.8",
-    "jsii-docgen": "10.13.9",
+    "glob": "15.0.9",
+    "jsii-docgen": "10.14.0",
     "jsii-pacmak": "1.144.0",
     "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.1.2000",
@@ -72,8 +72,8 @@
     "katex": "0.19.1",
     "re2js": "2.11.0",
     "test-exclude": {
-      "glob": "15.0.8",
-      "minimatch": "11.0.18"
+      "glob": "15.0.9",
+      "minimatch": "11.0.19"
     }
   }
 }
