@@ -8,7 +8,7 @@
     "build": "bunx tsc"
   },
   "devDependencies": {
-    "@types/aws-lambda": "8.10.165"
+    "@types/aws-lambda": "8.10.166"
   },
   "dependencies": {
     "@aws-sdk/client-secrets-manager": "3.1194.0",
