@@ -21,6 +21,6 @@
     "typescript": "5.9.3"
   },
   "overrides": {
-    "minimatch": "11.0.19"
+    "minimatch": "11.0.20"
   }
 }
