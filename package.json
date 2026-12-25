@@ -61,7 +61,7 @@
     "oxlint-tsgolint": "7.1.2000",
     "prettier": "3.10.3",
     "regenerator-runtime": "0.14.1",
-    "ts-morph": "28.0.0",
+    "ts-morph": "29.0.0",
     "ts-node": "10.9.2",
     "typescript": "5.9.3",
     "typescript-eslint": "8.77.0",
