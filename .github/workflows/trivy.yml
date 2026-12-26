@@ -40,16 +40,17 @@ jobs:
       # Trivy resolves the dependencies of the pom.xml files on Maven Central, which answers too
       # many requests with HTTP 429. It reads ~/.m2/repository first, restored from the Maven
       # caches of setup-java in test.yml (keys as setup-java builds them), and only asks Maven
-      # Central for what's missing.
+      # Central for what's missing. The path has to be the absolute one setup-java saves, it is
+      # part of the version of the cache: with ~/.m2/repository no cache is found.
       - name: Restore the Maven cache of the build
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ~/.m2/repository
+          path: /home/runner/.m2/repository
           key: setup-java-${{ runner.os }}-x64-maven-${{ hashFiles('java/pom.xml', 'test/transpile/java/pom.xml') }}
       - name: Restore the Maven cache of checkstyle
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ~/.m2/repository
+          path: /home/runner/.m2/repository
           key: setup-java-${{ runner.os }}-x64-maven-${{ hashFiles('lint/pom.xml') }}
       - name: Scan
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
