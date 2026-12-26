@@ -41,9 +41,9 @@
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
   "devDependencies": {
-    "@aws-sdk/client-iam": "3.1195.0",
-    "@aws-sdk/client-s3": "3.1195.0",
-    "@aws-sdk/client-sqs": "3.1195.0",
+    "@aws-sdk/client-iam": "3.1196.0",
+    "@aws-sdk/client-s3": "3.1196.0",
+    "@aws-sdk/client-sqs": "3.1196.0",
     "@jsii/spec": "1.500.0",
     "@swc/core": "1.16.32",
     "@swc/helpers": "0.5.24",
@@ -54,14 +54,14 @@
     "cheerio": "1.2.0",
     "colors": "1.4.0",
     "eslint": "10.17.0",
-    "glob": "15.0.9",
+    "glob": "15.0.10",
     "jsii-docgen": "10.14.0",
     "jsii-pacmak": "1.145.0",
     "oxlint": "1.99.0",
     "oxlint-tsgolint": "7.1.2000",
     "prettier": "3.10.3",
     "regenerator-runtime": "0.14.1",
-    "ts-morph": "29.0.1",
+    "ts-morph": "29.1.0",
     "ts-node": "10.9.2",
     "typescript": "5.9.3",
     "typescript-eslint": "8.77.0",
@@ -75,8 +75,8 @@
     "parse5-parser-stream": "8.1.1",
     "re2js": "2.12.0",
     "test-exclude": {
-      "glob": "15.0.9",
-      "minimatch": "11.0.21"
+      "glob": "15.0.10",
+      "minimatch": "11.0.22"
     }
   }
 }
