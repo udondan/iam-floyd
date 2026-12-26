@@ -19,7 +19,7 @@ imagesize==2.0.1
 Jinja2==3.1.6
 MarkupSafe==3.0.4
 packaging==26.4
-Pygments==2.21.0
+Pygments==2.21.1
 requests==2.34.2
 roman-numerals==4.1.0
 snowballstemmer==3.2.1
