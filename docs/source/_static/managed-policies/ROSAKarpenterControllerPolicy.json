@@ -7,11 +7,14 @@
       "Action": [
         "ec2:DescribeAvailabilityZones",
         "ec2:DescribeCapacityReservations",
+        "ec2:DescribeDhcpOptions",
         "ec2:DescribeImages",
         "ec2:DescribeInstances",
+        "ec2:DescribeInstanceStatus",
         "ec2:DescribeInstanceTypeOfferings",
         "ec2:DescribeInstanceTypes",
         "ec2:DescribeLaunchTemplates",
+        "ec2:DescribePlacementGroups",
         "ec2:DescribeSecurityGroups",
         "ec2:DescribeSnapshots",
         "ec2:DescribeSpotPriceHistory",
@@ -104,7 +107,9 @@
       "Resource": [
         "arn:aws:ec2:*:*:security-group/*",
         "arn:aws:ec2:*:*:subnet/*",
-        "arn:aws:ec2:*:*:capacity-reservation/*"
+        "arn:aws:ec2:*:*:capacity-reservation/*",
+        "arn:aws:ec2:*:*:placement-group/*",
+        "arn:aws:ec2:*::snapshot/*"
       ]
     },
     {
@@ -204,6 +209,7 @@
       "Effect": "Allow",
       "Action": [
         "ec2:TerminateInstances",
+        "ec2:RebootInstances",
         "ec2:DeleteLaunchTemplate"
       ],
       "Resource": [

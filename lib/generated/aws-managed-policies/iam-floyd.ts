@@ -1604,6 +1604,8 @@ export class AwsManagedPolicy {
     public static AWSContinuumConfigurationsServiceRolePolicy = 'aws-service-role/AWSContinuumConfigurationsServiceRolePolicy';
     /** Grants Continuum for agents access to AWS Services to perform security assessments for AI agents. */
     public static AWSContinuumForAgentsServiceRolePolicy = 'aws-service-role/AWSContinuumForAgentsServiceRolePolicy';
+    /** Grants permissions to AWS Continuum to create and manage the resources in your account that Continuum uses to connect to your integrations, such as private network connectivity to your self-hosted source code providers. */
+    public static AWSContinuumIntegrationsServiceRolePolicy = 'aws-service-role/AWSContinuumIntegrationsServiceRolePolicy';
     /** Allows AWS Control Tower to call AWS services that provide automated account configuration and centralized governance on your behalf. */
     public static AWSControlTowerAccountServiceRolePolicy = 'aws-service-role/AWSControlTowerAccountServiceRolePolicy';
     /** AWS Control Tower enables AWS CloudTrail as a best practice and provides this role to AWS CloudTrail. AWS CloudTrail assumes this role to create and publish CloudTrail logs */

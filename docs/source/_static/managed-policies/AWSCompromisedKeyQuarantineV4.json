@@ -233,7 +233,23 @@
         "bedrock:InvokeAgent",
         "bedrock:InvokeFlow",
         "bedrock:StartFlowExecution",
-        "bedrock:RetrieveAndGenerate"
+        "bedrock:RetrieveAndGenerate",
+        "payments:*",
+        "invoicing:*",
+        "tax:GetTaxRegistration",
+        "tax:ListTaxRegistrations",
+        "tax:GetTaxRegistrationDocument",
+        "tax:ListSupplementalTaxRegistrations",
+        "tax:GetTaxInheritance",
+        "tax:GetExemptions",
+        "tax:PutTaxRegistration",
+        "tax:BatchPutTaxRegistration",
+        "tax:DeleteTaxRegistration",
+        "tax:BatchDeleteTaxRegistration",
+        "tax:PutSupplementalTaxRegistration",
+        "tax:DeleteSupplementalTaxRegistration",
+        "tax:PutTaxInheritance",
+        "tax:UpdateExemptions"
       ],
       "Resource": [
         "*"
