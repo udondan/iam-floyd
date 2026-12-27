@@ -31,7 +31,23 @@
         "lightsail:Delete*",
         "lightsail:Update*",
         "lightsail:GetInstanceAccessDetails",
-        "lightsail:DownloadDefaultKeyPair"
+        "lightsail:DownloadDefaultKeyPair",
+        "payments:*",
+        "invoicing:*",
+        "tax:GetTaxRegistration",
+        "tax:ListTaxRegistrations",
+        "tax:GetTaxRegistrationDocument",
+        "tax:ListSupplementalTaxRegistrations",
+        "tax:GetTaxInheritance",
+        "tax:GetExemptions",
+        "tax:PutTaxRegistration",
+        "tax:BatchPutTaxRegistration",
+        "tax:DeleteTaxRegistration",
+        "tax:BatchDeleteTaxRegistration",
+        "tax:PutSupplementalTaxRegistration",
+        "tax:DeleteSupplementalTaxRegistration",
+        "tax:PutTaxInheritance",
+        "tax:UpdateExemptions"
       ],
       "Resource": [
         "*"

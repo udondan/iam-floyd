@@ -287,6 +287,16 @@
       "Effect": "Allow",
       "Action": "vpc-lattice:AssociateViaAWSService",
       "Resource": "*"
+    },
+    {
+      "Sid": "LambdaGetWebFunctionRevisionPermission",
+      "Effect": "Allow",
+      "Action": [
+        "lambda:GetWebFunctionRevision"
+      ],
+      "Resource": [
+        "arn:aws:lambda:*:*:web-function/*/revision/*"
+      ]
     }
   ]
 }

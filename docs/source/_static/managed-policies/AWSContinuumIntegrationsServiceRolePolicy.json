@@ -1,0 +1,79 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CreateTaggedResourceGateways",
+      "Effect": "Allow",
+      "Action": "vpc-lattice:CreateResourceGateway",
+      "Resource": "arn:aws:vpc-lattice:*:*:resourcegateway/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/AWSContinuumManaged": "true",
+          "aws:ResourceAccount": "${aws:PrincipalAccount}"
+        },
+        "ForAllValues:StringEquals": {
+          "aws:TagKeys": [
+            "AWSContinuumManaged"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "TagResourceGatewaysOnCreate",
+      "Effect": "Allow",
+      "Action": "vpc-lattice:TagResource",
+      "Resource": "arn:aws:vpc-lattice:*:*:resourcegateway/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/AWSContinuumManaged": "true",
+          "aws:ResourceTag/AWSContinuumManaged": "true",
+          "aws:ResourceAccount": "${aws:PrincipalAccount}"
+        },
+        "ForAllValues:StringEquals": {
+          "aws:TagKeys": [
+            "AWSContinuumManaged"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "ManageTaggedResourceGateways",
+      "Effect": "Allow",
+      "Action": [
+        "vpc-lattice:GetResourceGateway",
+        "vpc-lattice:DeleteResourceGateway"
+      ],
+      "Resource": "arn:aws:vpc-lattice:*:*:resourcegateway/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceTag/AWSContinuumManaged": "true",
+          "aws:ResourceAccount": "${aws:PrincipalAccount}"
+        }
+      }
+    },
+    {
+      "Sid": "DescribeNetworking",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeVpcs",
+        "ec2:DescribeSubnets",
+        "ec2:DescribeSecurityGroups"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CreateVpcLatticeServiceLinkedRole",
+      "Effect": "Allow",
+      "Action": "iam:CreateServiceLinkedRole",
+      "Resource": "arn:aws:iam::*:role/aws-service-role/vpc-lattice.amazonaws.com/AWSServiceRoleForVpcLattice",
+      "Condition": {
+        "StringLike": {
+          "iam:AWSServiceName": "vpc-lattice.amazonaws.com"
+        },
+        "StringEquals": {
+          "aws:ResourceAccount": "${aws:PrincipalAccount}"
+        }
+      }
+    }
+  ]
+}

@@ -4019,6 +4019,11 @@ export class AwsManagedPolicy extends AwsManagedPolicyStatic {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSContinuumForAgentsServiceRolePolicy);
     }
 
+    /** Grants permissions to AWS Continuum to create and manage the resources in your account that Continuum uses to connect to your integrations, such as private network connectivity to your self-hosted source code providers. */
+    public AWSContinuumIntegrationsServiceRolePolicy(): aws_iam.IManagedPolicy {
+        return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSContinuumIntegrationsServiceRolePolicy);
+    }
+
     /** Allows AWS Control Tower to call AWS services that provide automated account configuration and centralized governance on your behalf. */
     public AWSControlTowerAccountServiceRolePolicy(): aws_iam.IManagedPolicy {
         return aws_iam.ManagedPolicy.fromAwsManagedPolicyName(AwsManagedPolicyStatic.AWSControlTowerAccountServiceRolePolicy);

@@ -269,6 +269,19 @@
       "Resource": "*"
     },
     {
+      "Sid": "AWSSettingsAccountResolutionCenterAccess",
+      "Effect": "Allow",
+      "Action": [
+        "account-resolution-center:ListActions",
+        "account-resolution-center:GetAction",
+        "account-resolution-center:ListCases",
+        "account-resolution-center:ListDocuments",
+        "account-resolution-center:StartAccountResolution",
+        "account-resolution-center:CreateCase"
+      ],
+      "Resource": "*"
+    },
+    {
       "Sid": "ActivateAdvancedProvisioningAccess",
       "Effect": "Allow",
       "Action": [

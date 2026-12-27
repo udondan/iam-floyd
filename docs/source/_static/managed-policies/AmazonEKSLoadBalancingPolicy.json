@@ -216,7 +216,8 @@
         "ec2:GetCoipPoolUsage",
         "ec2:GetSecurityGroupsForVpc",
         "ec2:DescribeVpcPeeringConnections",
-        "ec2:DescribeIpamPools"
+        "ec2:DescribeIpamPools",
+        "ec2:ValidateSecurityGroupQuotasForInterface"
       ],
       "Resource": "*"
     },
