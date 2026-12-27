@@ -33,6 +33,7 @@
       "StartFHIRExportJobWithGet",
       "StartFHIRExportJobWithPost",
       "StartFHIRImportJob",
+      "StartFHIRProviderMemberMatchJob",
       "SubmitPreAuthClaim",
       "TagResource",
       "TransformData",
@@ -51,6 +52,7 @@
       "DescribeFHIRExportJob",
       "DescribeFHIRExportJobWithGet",
       "DescribeFHIRImportJob",
+      "DescribeFHIRProviderMemberMatchJob",
       "ExpandValueSetWithGet",
       "ExpandValueSetWithPost",
       "GetCapabilities",
@@ -207,6 +209,13 @@
       "description": "Grants permission to display the properties of a FHIR import job, including the ID, ARN, name, and the status of the datastore",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/healthlake/latest/APIReference/API_DescribeFHIRImportJob.html"
+    },
+    {
+      "name": "DescribeFHIRProviderMemberMatchJob",
+      "methodName": "toDescribeFHIRProviderMemberMatchJob",
+      "description": "Grants permission to describe a FHIR Provider Member Match Job",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/healthlake/latest/devguide/reference-fhir-operations-provider-member-match.html"
     },
     {
       "name": "ExpandValueSetWithGet",
@@ -482,6 +491,13 @@
       "url": "https://docs.aws.amazon.com/healthlake/latest/APIReference/API_StartFHIRImportJob.html"
     },
     {
+      "name": "StartFHIRProviderMemberMatchJob",
+      "methodName": "toStartFHIRProviderMemberMatchJob",
+      "description": "Grants permission to begin a FHIR Provider Member Match Job",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/healthlake/latest/devguide/reference-fhir-operations-provider-member-match.html"
+    },
+    {
       "name": "SubmitPreAuthClaim",
       "methodName": "toSubmitPreAuthClaim",
       "description": "Grants permission to submit a prior authorization Claim request",
@@ -686,6 +702,7 @@
         "toDescribeFHIRExportJob",
         "toDescribeFHIRExportJobWithGet",
         "toDescribeFHIRImportJob",
+        "toDescribeFHIRProviderMemberMatchJob",
         "toExpandValueSetWithGet",
         "toExpandValueSetWithPost",
         "toGenerateDocumentWithGet",
@@ -722,6 +739,7 @@
         "toStartFHIRExportJobWithGet",
         "toStartFHIRExportJobWithPost",
         "toStartFHIRImportJob",
+        "toStartFHIRProviderMemberMatchJob",
         "toSubmitPreAuthClaim",
         "toTagResource",
         "toTransformData",

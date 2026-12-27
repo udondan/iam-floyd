@@ -40,6 +40,8 @@
       "ClaimPhoneNumber",
       "CompleteAttachedFileUpload",
       "CreateAgentStatus",
+      "CreateAnalyticsDashboard",
+      "CreateAnalyticsWidget",
       "CreateAttachedFile",
       "CreateAuthenticationProfile",
       "CreateContact",
@@ -81,6 +83,8 @@
       "CreateWorkspace",
       "CreateWorkspacePage",
       "DeactivateEvaluationForm",
+      "DeleteAnalyticsDashboard",
+      "DeleteAnalyticsWidget",
       "DeleteAttachedFile",
       "DeleteContactEvaluation",
       "DeleteContactFlow",
@@ -177,6 +181,10 @@
       "UntagContact",
       "UntagResource",
       "UpdateAgentStatus",
+      "UpdateAnalyticsDashboardContent",
+      "UpdateAnalyticsDashboardMetadata",
+      "UpdateAnalyticsWidgetContent",
+      "UpdateAnalyticsWidgetMetadata",
       "UpdateAttachedFilesConfiguration",
       "UpdateAuthenticationProfile",
       "UpdateContact",
@@ -255,6 +263,8 @@
       "BatchDescribeDataTableValue",
       "BatchGetAttachedFileMetadata",
       "DescribeAgentStatus",
+      "DescribeAnalyticsDashboard",
+      "DescribeAnalyticsWidget",
       "DescribeAttachedFilesConfiguration",
       "DescribeAuthenticationProfile",
       "DescribeContact",
@@ -310,6 +320,8 @@
       "ListTagsForResource",
       "ListUserNotifications",
       "SearchAgentStatuses",
+      "SearchAnalyticsDashboards",
+      "SearchAnalyticsWidgets",
       "SearchContactEvaluations",
       "SearchContactFlowModules",
       "SearchContactFlows",
@@ -339,8 +351,10 @@
       "BatchGetFlowAssociation",
       "GetTrafficDistribution",
       "ListAgentStatuses",
+      "ListAnalyticsDashboards",
       "ListAnalyticsDataAssociations",
       "ListAnalyticsDataLakeDataSets",
+      "ListAnalyticsWidgets",
       "ListApprovedOrigins",
       "ListAssociatedContacts",
       "ListAttachedFilesConfigurations",
@@ -668,6 +682,20 @@
       "url": "https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateAgentStatus.html"
     },
     {
+      "name": "CreateAnalyticsDashboard",
+      "methodName": "toCreateAnalyticsDashboard",
+      "description": "Grants permission to create an analytics dashboard in an Amazon Connect instance",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateAnalyticsDashboard.html"
+    },
+    {
+      "name": "CreateAnalyticsWidget",
+      "methodName": "toCreateAnalyticsWidget",
+      "description": "Grants permission to create an analytics widget in an Amazon Connect instance",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateAnalyticsWidget.html"
+    },
+    {
       "name": "CreateAttachedFile",
       "methodName": "toCreateAttachedFile",
       "description": "Grants permission to create an attached file upload in an Amazon Connect instance",
@@ -959,6 +987,20 @@
       "url": "https://docs.aws.amazon.com/connect/latest/APIReference/API_DeactivateEvaluationForm.html"
     },
     {
+      "name": "DeleteAnalyticsDashboard",
+      "methodName": "toDeleteAnalyticsDashboard",
+      "description": "Grants permission to delete an analytics dashboard in an Amazon Connect instance",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteAnalyticsDashboard.html"
+    },
+    {
+      "name": "DeleteAnalyticsWidget",
+      "methodName": "toDeleteAnalyticsWidget",
+      "description": "Grants permission to delete an analytics widget in an Amazon Connect instance",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteAnalyticsWidget.html"
+    },
+    {
       "name": "DeleteAttachedFile",
       "methodName": "toDeleteAttachedFile",
       "description": "Grants permission to delete an attached file from an Amazon Connect instance",
@@ -1223,6 +1265,20 @@
       "description": "Grants permission to describe agent status in an Amazon Connect instance",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeAgentStatus.html"
+    },
+    {
+      "name": "DescribeAnalyticsDashboard",
+      "methodName": "toDescribeAnalyticsDashboard",
+      "description": "Grants permission to describe an analytics dashboard in an Amazon Connect instance",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeAnalyticsDashboard.html"
+    },
+    {
+      "name": "DescribeAnalyticsWidget",
+      "methodName": "toDescribeAnalyticsWidget",
+      "description": "Grants permission to describe an analytics widget in an Amazon Connect instance",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeAnalyticsWidget.html"
     },
     {
       "name": "DescribeAttachedFilesConfiguration",
@@ -1736,6 +1792,13 @@
       "url": "https://docs.aws.amazon.com/connect/latest/APIReference/API_ListAgentStatuses.html"
     },
     {
+      "name": "ListAnalyticsDashboards",
+      "methodName": "toListAnalyticsDashboards",
+      "description": "Grants permission to list analytics dashboards in an Amazon Connect instance",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/connect/latest/APIReference/API_ListAnalyticsDashboards.html"
+    },
+    {
       "name": "ListAnalyticsDataAssociations",
       "methodName": "toListAnalyticsDataAssociations",
       "description": "Grants permission to list the association status of a dataset for a given Amazon Connect instance",
@@ -1748,6 +1811,13 @@
       "description": "Grants permission to list data lake datasets available to associate with for a given Amazon Connect instance",
       "accessLevel": "List",
       "url": ""
+    },
+    {
+      "name": "ListAnalyticsWidgets",
+      "methodName": "toListAnalyticsWidgets",
+      "description": "Grants permission to list analytics widgets in an Amazon Connect instance",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/connect/latest/APIReference/API_ListAnalyticsWidgets.html"
     },
     {
       "name": "ListApprovedOrigins",
@@ -2296,6 +2366,20 @@
       "url": "https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchAgentStatuses.html"
     },
     {
+      "name": "SearchAnalyticsDashboards",
+      "methodName": "toSearchAnalyticsDashboards",
+      "description": "Grants permission to search analytics dashboards in an Amazon Connect instance",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchAnalyticsDashboards.html"
+    },
+    {
+      "name": "SearchAnalyticsWidgets",
+      "methodName": "toSearchAnalyticsWidgets",
+      "description": "Grants permission to search analytics widgets in an Amazon Connect instance",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchAnalyticsWidgets.html"
+    },
+    {
       "name": "SearchAvailablePhoneNumbers",
       "methodName": "toSearchAvailablePhoneNumbers",
       "description": "Grants permission to search phone number resources in an Amazon Connect instance or traffic distribution group",
@@ -2682,6 +2766,34 @@
       "description": "Grants permission to update agent status in an Amazon Connect instance",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateAgentStatus.html"
+    },
+    {
+      "name": "UpdateAnalyticsDashboardContent",
+      "methodName": "toUpdateAnalyticsDashboardContent",
+      "description": "Grants permission to update the content of an analytics dashboard in an Amazon Connect instance",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateAnalyticsDashboardContent.html"
+    },
+    {
+      "name": "UpdateAnalyticsDashboardMetadata",
+      "methodName": "toUpdateAnalyticsDashboardMetadata",
+      "description": "Grants permission to update the metadata of an analytics dashboard in an Amazon Connect instance",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateAnalyticsDashboardMetadata.html"
+    },
+    {
+      "name": "UpdateAnalyticsWidgetContent",
+      "methodName": "toUpdateAnalyticsWidgetContent",
+      "description": "Grants permission to update the content of an analytics widget in an Amazon Connect instance",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateAnalyticsWidgetContent.html"
+    },
+    {
+      "name": "UpdateAnalyticsWidgetMetadata",
+      "methodName": "toUpdateAnalyticsWidgetMetadata",
+      "description": "Grants permission to update the metadata of an analytics widget in an Amazon Connect instance",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateAnalyticsWidgetMetadata.html"
     },
     {
       "name": "UpdateAttachedFilesConfiguration",
@@ -3258,6 +3370,78 @@
         {
           "placeholder": "Version",
           "name": "version",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "analytics-dashboard",
+      "methodName": "onAnalyticsDashboard",
+      "url": "https://docs.aws.amazon.com/connect/latest/adminguide/dashboards.html",
+      "arn": "arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId}/analytics-dashboard/${AnalyticsDashboardId}",
+      "placeholders": [
+        {
+          "placeholder": "InstanceId",
+          "name": "instanceId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "AnalyticsDashboardId",
+          "name": "analyticsDashboardId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "analytics-widget",
+      "methodName": "onAnalyticsWidget",
+      "url": "https://docs.aws.amazon.com/connect/latest/adminguide/analytics-widgets.html",
+      "arn": "arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId}/analytics-widget/${AnalyticsWidgetId}",
+      "placeholders": [
+        {
+          "placeholder": "InstanceId",
+          "name": "instanceId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "AnalyticsWidgetId",
+          "name": "analyticsWidgetId",
           "kind": "required"
         },
         {
@@ -4817,6 +5001,8 @@
         "toClaimPhoneNumber",
         "toCompleteAttachedFileUpload",
         "toCreateAgentStatus",
+        "toCreateAnalyticsDashboard",
+        "toCreateAnalyticsWidget",
         "toCreateAttachedFile",
         "toCreateContactFlow",
         "toCreateContactFlowModule",
@@ -4900,6 +5086,8 @@
         "toClaimPhoneNumber",
         "toCompleteAttachedFileUpload",
         "toCreateAgentStatus",
+        "toCreateAnalyticsDashboard",
+        "toCreateAnalyticsWidget",
         "toCreateAttachedFile",
         "toCreateAuthenticationProfile",
         "toCreateContact",
@@ -4940,6 +5128,8 @@
         "toCreateWorkspace",
         "toCreateWorkspacePage",
         "toDeactivateEvaluationForm",
+        "toDeleteAnalyticsDashboard",
+        "toDeleteAnalyticsWidget",
         "toDeleteAttachedFile",
         "toDeleteContactEvaluation",
         "toDeleteContactFlow",
@@ -4978,6 +5168,8 @@
         "toDeleteWorkspaceMedia",
         "toDeleteWorkspacePage",
         "toDescribeAgentStatus",
+        "toDescribeAnalyticsDashboard",
+        "toDescribeAnalyticsWidget",
         "toDescribeAttachedFilesConfiguration",
         "toDescribeAuthenticationProfile",
         "toDescribeContact",
@@ -5050,8 +5242,10 @@
         "toGetTrafficDistribution",
         "toImportPhoneNumber",
         "toImportWorkspaceMedia",
+        "toListAnalyticsDashboards",
         "toListAnalyticsDataAssociations",
         "toListAnalyticsDataLakeDataSets",
+        "toListAnalyticsWidgets",
         "toListApprovedOrigins",
         "toListAssociatedContacts",
         "toListAttachedFilesConfigurations",
@@ -5125,6 +5319,8 @@
         "toResumeContact",
         "toResumeContactRecording",
         "toSearchAgentStatuses",
+        "toSearchAnalyticsDashboards",
+        "toSearchAnalyticsWidgets",
         "toSearchAvailablePhoneNumbers",
         "toSearchContactEvaluations",
         "toSearchContactFlowModules",
@@ -5177,6 +5373,10 @@
         "toUntagContact",
         "toUntagResource",
         "toUpdateAgentStatus",
+        "toUpdateAnalyticsDashboardContent",
+        "toUpdateAnalyticsDashboardMetadata",
+        "toUpdateAnalyticsWidgetContent",
+        "toUpdateAnalyticsWidgetMetadata",
         "toUpdateAttachedFilesConfiguration",
         "toUpdateAuthenticationProfile",
         "toUpdateContact",
@@ -5254,6 +5454,8 @@
       "relatedResourceTypes": [
         "agent-status",
         "ai-agent",
+        "analytics-dashboard",
+        "analytics-widget",
         "application",
         "attached-file",
         "authentication-profile",
@@ -5309,6 +5511,8 @@
         "toClaimPhoneNumber",
         "toCompleteAttachedFileUpload",
         "toCreateAgentStatus",
+        "toCreateAnalyticsDashboard",
+        "toCreateAnalyticsWidget",
         "toCreateAttachedFile",
         "toCreateContactFlow",
         "toCreateContactFlowModule",
@@ -5572,6 +5776,8 @@
         "toClaimPhoneNumber",
         "toCompleteAttachedFileUpload",
         "toCreateAgentStatus",
+        "toCreateAnalyticsDashboard",
+        "toCreateAnalyticsWidget",
         "toCreateAttachedFile",
         "toCreateAuthenticationProfile",
         "toCreateContact",
@@ -5611,6 +5817,8 @@
         "toCreateWorkspace",
         "toCreateWorkspacePage",
         "toDeactivateEvaluationForm",
+        "toDeleteAnalyticsDashboard",
+        "toDeleteAnalyticsWidget",
         "toDeleteAttachedFile",
         "toDeleteContactEvaluation",
         "toDeleteContactFlow",
@@ -5648,6 +5856,8 @@
         "toDeleteWorkspaceMedia",
         "toDeleteWorkspacePage",
         "toDescribeAgentStatus",
+        "toDescribeAnalyticsDashboard",
+        "toDescribeAnalyticsWidget",
         "toDescribeAttachedFilesConfiguration",
         "toDescribeAuthenticationProfile",
         "toDescribeContact",
@@ -5716,8 +5926,10 @@
         "toGetTaskTemplate",
         "toGetTimeOff",
         "toImportWorkspaceMedia",
+        "toListAnalyticsDashboards",
         "toListAnalyticsDataAssociations",
         "toListAnalyticsDataLakeDataSets",
+        "toListAnalyticsWidgets",
         "toListApprovedOrigins",
         "toListAssociatedContacts",
         "toListAttachedFilesConfigurations",
@@ -5782,6 +5994,8 @@
         "toReplicateInstance",
         "toResumeContact",
         "toSearchAgentStatuses",
+        "toSearchAnalyticsDashboards",
+        "toSearchAnalyticsWidgets",
         "toSearchContactEvaluations",
         "toSearchContactFlowModules",
         "toSearchContactFlows",
@@ -5827,6 +6041,10 @@
         "toTransferContact",
         "toUntagContact",
         "toUpdateAgentStatus",
+        "toUpdateAnalyticsDashboardContent",
+        "toUpdateAnalyticsDashboardMetadata",
+        "toUpdateAnalyticsWidgetContent",
+        "toUpdateAnalyticsWidgetMetadata",
         "toUpdateAttachedFilesConfiguration",
         "toUpdateAuthenticationProfile",
         "toUpdateContact",
@@ -6042,6 +6260,8 @@
       "relatedActionMethods": [
         "toAssociateTrafficDistributionGroupUser",
         "toSearchAgentStatuses",
+        "toSearchAnalyticsDashboards",
+        "toSearchAnalyticsWidgets",
         "toSearchContactEvaluations",
         "toSearchContactFlowModules",
         "toSearchContactFlows",

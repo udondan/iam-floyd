@@ -1277,45 +1277,6 @@
         "property": "userPoolRef",
         "arn": "userPoolArn"
       }
-    },
-    {
-      "name": "webacl",
-      "methodName": "onWebacl",
-      "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-waf.html",
-      "arn": "arn:${Partition}:wafv2:${Region}:${Account}:${Scope}/webacl/${Name}/${Id}",
-      "placeholders": [
-        {
-          "placeholder": "Scope",
-          "name": "scope",
-          "kind": "required"
-        },
-        {
-          "placeholder": "Name",
-          "name": "name",
-          "kind": "required"
-        },
-        {
-          "placeholder": "Id",
-          "name": "id",
-          "kind": "required"
-        },
-        {
-          "placeholder": "Account",
-          "name": "account",
-          "kind": "account"
-        },
-        {
-          "placeholder": "Region",
-          "name": "region",
-          "kind": "region"
-        },
-        {
-          "placeholder": "Partition",
-          "name": "partition",
-          "kind": "partition"
-        }
-      ],
-      "conditionMethods": []
     }
   ],
   "conditions": [

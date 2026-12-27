@@ -9,11 +9,13 @@
     "Write": [
       "AcceptPrimaryEmailUpdate",
       "DeleteAlternateContact",
+      "DeleteMpaConfiguration",
       "DisableRegion",
       "EnableRegion",
       "PutAccountName",
       "PutAlternateContact",
       "PutContactInformation",
+      "PutMpaConfiguration",
       "SendPhoneNumberVerification",
       "StartPrimaryEmailUpdate",
       "VerifyPhoneNumber",
@@ -25,6 +27,7 @@
       "GetAlternateContact",
       "GetContactInformation",
       "GetGovCloudAccountInformation",
+      "GetMpaConfiguration",
       "GetPrimaryEmail",
       "GetPrimaryEmailUpdateStatus",
       "GetRegionOptStatus"
@@ -47,6 +50,13 @@
       "description": "Grants permission to delete the alternate contacts for an account",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/accounts/latest/reference/API_DeleteAlternateContact.html"
+    },
+    {
+      "name": "DeleteMpaConfiguration",
+      "methodName": "toDeleteMpaConfiguration",
+      "description": "Grants permission to remove MPA protection from the caller's management account",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/accounts/latest/reference/API_DeleteMpaConfiguration.html"
     },
     {
       "name": "DisableRegion",
@@ -89,6 +99,13 @@
       "description": "Grants permission to retrieve the linked GovCloud account information for an account",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/accounts/latest/reference/API_GetGovCloudAccountInformation.html"
+    },
+    {
+      "name": "GetMpaConfiguration",
+      "methodName": "toGetMpaConfiguration",
+      "description": "Grants permission to retrieve the MPA configuration for the caller's management account",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/accounts/latest/reference/API_GetMpaConfiguration.html"
     },
     {
       "name": "GetPrimaryEmail",
@@ -138,6 +155,13 @@
       "description": "Grants permission to update the primary contact information for an account",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/accounts/latest/reference/API_PutContactInformation.html"
+    },
+    {
+      "name": "PutMpaConfiguration",
+      "methodName": "toPutMpaConfiguration",
+      "description": "Grants permission to enable or update MPA protection for the caller's management account",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/accounts/latest/reference/API_PutMpaConfiguration.html"
     },
     {
       "name": "SendPhoneNumberVerification",
@@ -293,6 +317,23 @@
         "string"
       ],
       "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String"
+    },
+    {
+      "key": "account:MpaApprovalTeamArn",
+      "methodName": "ifMpaApprovalTeamArn",
+      "description": "Filters access by the Multi-party approval team ARN specified in the request",
+      "url": "https://docs.aws.amazon.com/accounts/latest/reference/security_iam_service-with-iam.html#security_iam_service-with-iam-id-based-policies-conditionkeys",
+      "relatedActionMethods": [
+        "toPutMpaConfiguration"
+      ],
+      "relatedResourceTypes": [],
+      "keyLiteral": "MpaApprovalTeamArn",
+      "valueKind": "arn",
+      "defaultOperator": "ArnLike",
+      "valueTypes": [
+        "string"
+      ],
+      "operatorUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_ARN"
     },
     {
       "key": "account:TargetRegion",

@@ -38,9 +38,9 @@ It comes in two variants: ``iam-floyd`` creates statements as JSON, for the AWS 
 Support for:
 
 - 477 Services
-- 24037 Actions
-- 2514 Resource Types
-- 2697 Condition keys
+- 24066 Actions
+- 2516 Resource Types
+- 2698 Condition keys
 
 ..
    /stats
