@@ -2357,8 +2357,6 @@
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.html",
       "relatedActionMethods": [
         "toAddPermission",
-        "toDeleteResourcePolicy",
-        "toPutResourcePolicy",
         "toRemovePermission"
       ],
       "relatedResourceTypes": [],

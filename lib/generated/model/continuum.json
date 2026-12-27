@@ -16,22 +16,27 @@
       "CreateIntegration",
       "CreatePackageDecision",
       "CreatePentest",
+      "CreatePrivateConnection",
       "CreateSupplyChainPolicy",
       "CreateSupplyChainPolicyException",
       "CreateTargetDomain",
       "DeleteCollector",
       "DeleteEnvironment",
       "DeleteIntegration",
+      "DeletePrivateConnection",
       "DeleteSupplyChainPolicy",
       "DeleteSupplyChainPolicyException",
       "DeleteTargetDomain",
       "DisassociateCollector",
       "PutResourcePolicy",
+      "ResumePentestJob",
       "StartIntegrationAuthorization",
       "StartPentestCodeRemediation",
+      "StartPentestEstimationRun",
       "StartPentestJob",
       "StartPentestLoginValidationRun",
       "StartPentestThreatModelRun",
+      "StopPentestEstimationRun",
       "StopPentestJob",
       "StopPentestThreatModelRun",
       "TagResource",
@@ -43,6 +48,7 @@
       "UpdatePentestDiscoveredDomains",
       "UpdatePentestFinding",
       "UpdatePentestIntegratedResources",
+      "UpdatePrivateConnectionCertificate",
       "UpdateSupplyChainPolicy",
       "UpdateSupplyChainPolicyException",
       "UpdateTargetDomain",
@@ -67,6 +73,9 @@
       "GetEnvironment",
       "GetIntegration",
       "GetPackageDecision",
+      "GetPentestEstimate",
+      "GetPrivateConnection",
+      "GetProviderRegistrationManifest",
       "GetResourcePolicy",
       "GetSupplyChainManagedPolicy",
       "GetSupplyChainPolicy",
@@ -97,6 +106,7 @@
       "ListPentestThreatModelRuns",
       "ListPentestThreats",
       "ListPentests",
+      "ListPrivateConnections",
       "ListSupplyChainPolicies",
       "ListSupplyChainPolicyExceptions",
       "ListTargetDomains"
@@ -234,6 +244,13 @@
       "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreatePentest.html"
     },
     {
+      "name": "CreatePrivateConnection",
+      "methodName": "toCreatePrivateConnection",
+      "description": "Grants permission to create a private connection",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreatePrivateConnection.html"
+    },
+    {
       "name": "CreateSupplyChainPolicy",
       "methodName": "toCreateSupplyChainPolicy",
       "description": "Grants permission to create a Supply Chain policy",
@@ -274,6 +291,13 @@
       "description": "Grants permission to delete an integration",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_DeleteIntegration.html"
+    },
+    {
+      "name": "DeletePrivateConnection",
+      "methodName": "toDeletePrivateConnection",
+      "description": "Grants permission to delete a private connection",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_DeletePrivateConnection.html"
     },
     {
       "name": "DeleteSupplyChainPolicy",
@@ -365,6 +389,27 @@
       "description": "Grants permission to retrieve a Supply Chain package decision",
       "accessLevel": "Read",
       "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetPackageDecision.html"
+    },
+    {
+      "name": "GetPentestEstimate",
+      "methodName": "toGetPentestEstimate",
+      "description": "Grants permission to get the estimate for a penetration test",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetPentestEstimate.html"
+    },
+    {
+      "name": "GetPrivateConnection",
+      "methodName": "toGetPrivateConnection",
+      "description": "Grants permission to get a private connection",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetPrivateConnection.html"
+    },
+    {
+      "name": "GetProviderRegistrationManifest",
+      "methodName": "toGetProviderRegistrationManifest",
+      "description": "Grants permission to retrieve the provider registration manifest used for browser-based integration registration",
+      "accessLevel": "Read",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetProviderRegistrationManifest.html"
     },
     {
       "name": "GetResourcePolicy",
@@ -556,6 +601,13 @@
       "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentests.html"
     },
     {
+      "name": "ListPrivateConnections",
+      "methodName": "toListPrivateConnections",
+      "description": "Grants permission to list private connections",
+      "accessLevel": "List",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPrivateConnections.html"
+    },
+    {
       "name": "ListSupplyChainPolicies",
       "methodName": "toListSupplyChainPolicies",
       "description": "Grants permission to list Supply Chain policies",
@@ -591,6 +643,13 @@
       "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_PutResourcePolicy.html"
     },
     {
+      "name": "ResumePentestJob",
+      "methodName": "toResumePentestJob",
+      "description": "Grants permission to resume a paused or stopped penetration test job",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_ResumePentestJob.html"
+    },
+    {
       "name": "StartIntegrationAuthorization",
       "methodName": "toStartIntegrationAuthorization",
       "description": "Grants permission to start an OAuth authorization for a new integration",
@@ -603,6 +662,13 @@
       "description": "Grants permission to start code remediation for penetration test findings",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_StartPentestCodeRemediation.html"
+    },
+    {
+      "name": "StartPentestEstimationRun",
+      "methodName": "toStartPentestEstimationRun",
+      "description": "Grants permission to start an estimation run for a penetration test",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_StartPentestEstimationRun.html"
     },
     {
       "name": "StartPentestJob",
@@ -624,6 +690,13 @@
       "description": "Grants permission to start a threat model run for a penetration test",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_StartPentestThreatModelRun.html"
+    },
+    {
+      "name": "StopPentestEstimationRun",
+      "methodName": "toStopPentestEstimationRun",
+      "description": "Grants permission to stop a running estimation run for the penetration test",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_StopPentestEstimationRun.html"
     },
     {
       "name": "StopPentestJob",
@@ -701,6 +774,13 @@
       "description": "Grants permission to update the integrated resources of an environment",
       "accessLevel": "Write",
       "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdatePentestIntegratedResources.html"
+    },
+    {
+      "name": "UpdatePrivateConnectionCertificate",
+      "methodName": "toUpdatePrivateConnectionCertificate",
+      "description": "Grants permission to update the certificate of a private connection",
+      "accessLevel": "Write",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdatePrivateConnectionCertificate.html"
     },
     {
       "name": "UpdateSupplyChainPolicy",
@@ -861,7 +941,9 @@
           "kind": "partition"
         }
       ],
-      "conditionMethods": []
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
     },
     {
       "name": "environments",
@@ -890,7 +972,9 @@
           "kind": "partition"
         }
       ],
-      "conditionMethods": []
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
     },
     {
       "name": "integrations",
@@ -901,6 +985,37 @@
         {
           "placeholder": "IntegrationId",
           "name": "integrationId",
+          "kind": "required"
+        },
+        {
+          "placeholder": "Account",
+          "name": "account",
+          "kind": "account"
+        },
+        {
+          "placeholder": "Region",
+          "name": "region",
+          "kind": "region"
+        },
+        {
+          "placeholder": "Partition",
+          "name": "partition",
+          "kind": "partition"
+        }
+      ],
+      "conditionMethods": [
+        "ifAwsResourceTag"
+      ]
+    },
+    {
+      "name": "private-connections",
+      "methodName": "onPrivateConnections",
+      "url": "https://docs.aws.amazon.com/continuum/latest/APIReference/integrations.html",
+      "arn": "arn:${Partition}:continuum:${Region}:${Account}:private-connections/${PrivateConnectionId}",
+      "placeholders": [
+        {
+          "placeholder": "PrivateConnectionId",
+          "name": "privateConnectionId",
           "kind": "required"
         },
         {
@@ -1053,7 +1168,10 @@
       "description": "Filters access by a tag's key and value in a request",
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag",
       "relatedActionMethods": [
+        "toCreateCollector",
+        "toCreateEnvironment",
         "toCreateIntegration",
+        "toCreatePrivateConnection",
         "toCreateSupplyChainPolicy",
         "toCreateSupplyChainPolicyException",
         "toCreateTargetDomain",
@@ -1075,37 +1193,100 @@
       "description": "Filters actions based on the presence of tag key-value pairs in the request",
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag",
       "relatedActionMethods": [
+        "toAssociateCollector",
+        "toBatchDeletePentests",
+        "toBatchGetPentestFindings",
+        "toBatchGetPentestJobContentMetadata",
+        "toBatchGetPentestJobTasks",
+        "toBatchGetPentestJobs",
+        "toBatchGetPentestLoginValidationRuns",
+        "toBatchGetPentestThreatModelRuns",
+        "toBatchGetPentestThreats",
+        "toBatchGetPentests",
         "toBatchGetTargetDomains",
+        "toCreateCodeFinding",
+        "toCreateCodeScan",
+        "toCreateCollector",
         "toCreateEnvironment",
         "toCreateIntegration",
+        "toCreatePentest",
+        "toCreatePrivateConnection",
         "toCreateSupplyChainPolicy",
         "toCreateSupplyChainPolicyException",
         "toCreateTargetDomain",
+        "toDeleteCollector",
+        "toDeleteEnvironment",
         "toDeleteIntegration",
+        "toDeletePrivateConnection",
         "toDeleteSupplyChainPolicy",
         "toDeleteSupplyChainPolicyException",
         "toDeleteTargetDomain",
+        "toDisassociateCollector",
+        "toGetCollector",
+        "toGetCollectorDataAccessAuthorization",
+        "toGetEnvironment",
         "toGetIntegration",
+        "toGetPentestEstimate",
+        "toGetPrivateConnection",
+        "toGetProviderRegistrationManifest",
+        "toGetResourcePolicy",
         "toGetSupplyChainPolicy",
         "toGetSupplyChainPolicyException",
+        "toListAssociatedCollectors",
+        "toListAssociatedEnvironments",
+        "toListCodeFindings",
+        "toListCodeIssues",
+        "toListCodeScans",
+        "toListCollectors",
+        "toListEnvironments",
         "toListIntegrations",
+        "toListPentestActorMessages",
+        "toListPentestDiscoveredDomains",
+        "toListPentestDiscoveredEndpoints",
+        "toListPentestFindings",
+        "toListPentestIntegratedResources",
+        "toListPentestJobTasks",
+        "toListPentestJobs",
         "toListPentestResourcesFromIntegration",
+        "toListPentestThreatModelRuns",
+        "toListPentestThreats",
+        "toListPentests",
+        "toListPrivateConnections",
         "toListSupplyChainPolicies",
         "toListSupplyChainPolicyExceptions",
         "toListTagsForResource",
         "toListTargetDomains",
+        "toPutResourcePolicy",
+        "toResumePentestJob",
+        "toStartIntegrationAuthorization",
+        "toStartPentestCodeRemediation",
+        "toStartPentestEstimationRun",
+        "toStartPentestJob",
+        "toStartPentestLoginValidationRun",
+        "toStartPentestThreatModelRun",
+        "toStopPentestEstimationRun",
+        "toStopPentestJob",
+        "toStopPentestThreatModelRun",
         "toTagResource",
         "toUntagResource",
+        "toUpdateCollector",
         "toUpdateEnvironment",
         "toUpdateIntegration",
+        "toUpdatePentest",
+        "toUpdatePentestDiscoveredDomains",
+        "toUpdatePentestFinding",
         "toUpdatePentestIntegratedResources",
+        "toUpdatePrivateConnectionCertificate",
         "toUpdateSupplyChainPolicy",
         "toUpdateSupplyChainPolicyException",
         "toUpdateTargetDomain",
         "toVerifyTargetDomain"
       ],
       "relatedResourceTypes": [
+        "collectors",
+        "environments",
         "integrations",
+        "private-connections",
         "supply-chain-policy",
         "supply-chain-policy-exception",
         "target-domain"
@@ -1125,7 +1306,10 @@
       "description": "Filters access by the tag keys in a request",
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tagkeys",
       "relatedActionMethods": [
+        "toCreateCollector",
+        "toCreateEnvironment",
         "toCreateIntegration",
+        "toCreatePrivateConnection",
         "toCreateSupplyChainPolicy",
         "toCreateSupplyChainPolicyException",
         "toCreateTargetDomain",
