@@ -1,5 +1,67 @@
 # Changelog
 
+## [0.859.0](https://github.com/udondan/iam-floyd/compare/v0.858.0...v0.859.0) (2026-12-28)
+
+
+### Features
+
+* add latest IAM updates from AWS ([#2607](https://github.com/udondan/iam-floyd/issues/2607)) ([b1310b0](https://github.com/udondan/iam-floyd/commit/b1310b0d9abe9a801ca01a8e8e6a710184f31bea))
+* update AWS managed policies and service principals ([#2606](https://github.com/udondan/iam-floyd/issues/2606)) ([5ede69b](https://github.com/udondan/iam-floyd/commit/5ede69b02ae3e06c6db19e47c4e83c223ad61203))
+
+---
+
+**New AWS managed policies:**
+
+- AWSContinuumIntegrationsServiceRolePolicy
+
+---
+
+:warning: **Removed resource types:**
+
+- cognito-idp:webacl
+
+**New actions:**
+
+- account:DeleteMpaConfiguration
+- account:GetMpaConfiguration
+- account:PutMpaConfiguration
+- connect:CreateAnalyticsDashboard
+- connect:CreateAnalyticsWidget
+- connect:DeleteAnalyticsDashboard
+- connect:DeleteAnalyticsWidget
+- connect:DescribeAnalyticsDashboard
+- connect:DescribeAnalyticsWidget
+- connect:ListAnalyticsDashboards
+- connect:ListAnalyticsWidgets
+- connect:SearchAnalyticsDashboards
+- connect:SearchAnalyticsWidgets
+- connect:UpdateAnalyticsDashboardContent
+- connect:UpdateAnalyticsDashboardMetadata
+- connect:UpdateAnalyticsWidgetContent
+- connect:UpdateAnalyticsWidgetMetadata
+- continuum:CreatePrivateConnection
+- continuum:DeletePrivateConnection
+- continuum:GetPentestEstimate
+- continuum:GetPrivateConnection
+- continuum:GetProviderRegistrationManifest
+- continuum:ListPrivateConnections
+- continuum:ResumePentestJob
+- continuum:StartPentestEstimationRun
+- continuum:StopPentestEstimationRun
+- continuum:UpdatePrivateConnectionCertificate
+- healthlake:DescribeFHIRProviderMemberMatchJob
+- healthlake:StartFHIRProviderMemberMatchJob
+
+**New resource types:**
+
+- connect:analytics-dashboard
+- connect:analytics-widget
+- continuum:private-connections
+
+**New condition keys:**
+
+- account:MpaApprovalTeamArn
+
 ## [0.858.0](https://github.com/udondan/iam-floyd/compare/v0.857.0...v0.858.0) (2026-12-21)
 
 
