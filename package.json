@@ -54,7 +54,7 @@
     "cheerio": "1.2.0",
     "colors": "1.4.0",
     "eslint": "10.17.0",
-    "glob": "15.0.10",
+    "glob": "15.0.14",
     "jsii-docgen": "10.14.0",
     "jsii-pacmak": "1.145.0",
     "oxlint": "1.99.0",
@@ -75,7 +75,7 @@
     "parse5-parser-stream": "8.1.1",
     "re2js": "2.12.0",
     "test-exclude": {
-      "glob": "15.0.10",
+      "glob": "15.0.14",
       "minimatch": "11.0.25"
     }
   }
